@@ -47,7 +47,29 @@ command, workload and build fixed; change only the draft path and mode env.
 This artifact has passed patch, compile, header, tokenizer, ID mapping and
 tensor-row checks. [The CPU ggml graph smoke](ggml_smoke.cpp) also checks
 local-to-global gather and final full-vocabulary scatter with real ggml ops.
-Runtime acceptance and speed need the scheduled model run.
+On the eight selection articles, the 8192-row frequency model at K2 reproduced every
+AR token and stop reason. Mean time to a finished summary was 4.331 s versus
+4.658 s for stock K2. [Selection traces and model checksum](../data/3259886c-43c9-4c0a-8e5d-26dce8c3ae0d/native-selection.json).
+
+## Reproduce the selected Gazeta checkpoint
+
+The ORX selection used a frequency ranking trained on editorial summaries and
+the 96 target-model replies. The command below uses that archived ranking and
+writes a separate copy of the measured GGUF. Run it from the repository root.
+
+```sh
+study=experiments/dspark-round-cost/lfm-llama-k3-training
+ranking="$study/data/eee55e9f-fab2-4c1a-9c9b-50eaba359a3d/freq-8192.json"
+output=tmp/lfm-reproduced-freq-8192
+python3 "$study/shortlist/shortlist.py" export --ids "$ranking" --sizes 8192 \
+  --draft ~/models/LFM2.5-2.6B/LFM2.5-2.6B-DSpark-Q8_0.gguf \
+  --target ~/models/LFM2.5-2.6B/LFM2.5-2.6B-Q8_0.gguf --output-dir "$output"
+shasum -a 256 "$output/LFM2.5-2.6B-DSpark-shortlist-8192.gguf"
+```
+
+The measured GGUF has SHA-256 `e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae`.
+Its llama.cpp settings are `--spec-type draft-dspark --spec-draft-n-max 2 --spec-draft-p-min 0`
+and `LLAMA_DSPARK_NATIVE_D2T=0`. [Verified export](../data/f4b7484b-6a2d-43ac-b25e-8fb5fb3d87a5/summary.json) · [Full server command](../transport.py).
 
 [Build provenance](manifest.json) · [Graph patch](dflash-shortlist.patch) ·
 [CPU exporter](shortlist.py)
