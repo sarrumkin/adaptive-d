@@ -1,0 +1,70 @@
+{
+  "split": "calibration",
+  "modes": {
+    "ar": {
+      "n": 8,
+      "seconds": 43.827563373954035,
+      "matches": 8,
+      "proposed": 0,
+      "accepted": 0
+    },
+    "stock-k3": {
+      "n": 8,
+      "seconds": 37.61092162609566,
+      "matches": 8,
+      "proposed": 2267,
+      "accepted": 1196
+    },
+    "release-k3": {
+      "n": 8,
+      "seconds": 37.512020291993394,
+      "matches": 8,
+      "proposed": 2267,
+      "accepted": 1196
+    },
+    "freq-8192": {
+      "n": 8,
+      "seconds": 34.361849748995155,
+      "matches": 8,
+      "proposed": 2267,
+      "accepted": 1196
+    },
+    "prefix-8192": {
+      "n": 8,
+      "seconds": 34.42280554206809,
+      "matches": 8,
+      "proposed": 2267,
+      "accepted": 1196
+    },
+    "index-8192": {
+      "n": 8,
+      "seconds": 45.54268483398482,
+      "matches": 8,
+      "proposed": 3328,
+      "accepted": 843
+    },
+    "freq-16384": {
+      "n": 8,
+      "seconds": 34.44016220798949,
+      "matches": 8,
+      "proposed": 2267,
+      "accepted": 1196
+    },
+    "index-16384": {
+      "n": 8,
+      "seconds": 41.87537708313903,
+      "matches": 8,
+      "proposed": 2956,
+      "accepted": 968
+    },
+    "native-scatter": {
+      "n": 8,
+      "seconds": 35.39720895898063,
+      "matches": 8,
+      "proposed": 2267,
+      "accepted": 1196
+    }
+  },
+  "n": 72,
+  "observed_concurrent": 1
+}
