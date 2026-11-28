@@ -71,5 +71,25 @@ The measured GGUF has SHA-256 `e314b25df6c8830ae4a94086072531c27b0688a16736b3a67
 Its llama.cpp settings are `--spec-type draft-dspark --spec-draft-n-max 2 --spec-draft-p-min 0`
 and `LLAMA_DSPARK_NATIVE_D2T=0`. [Verified export](../data/f4b7484b-6a2d-43ac-b25e-8fb5fb3d87a5/summary.json) · [Full server command](../transport.py).
 
+## Size of the selected draft
+
+The GGUF headers give the following Q8_0 tensor sizes. The output projection has
+2048 columns per token and Markov W2 has 256. Each block of 32 weights occupies
+34 bytes. [Tensor layout and row-copy checks](shortlist.py) · [Exact byte counts](manifest.json).
+
+| Storage | Stock DSpark | Gazeta 8192 |
+|---|---:|---:|
+| Token rows scored by the draft | 128,000 | 8,192 |
+| Output projection and Markov W2, MiB | 298.828 | 19.125 |
+| Complete draft GGUF, MiB | 339.98 | 325.93 |
+
+The two projections shrink by 93.6%. The stock draft borrows its output
+projection from the target. The Gazeta draft carries its own 8192 output rows
+and a 32 KiB local-to-global ID table. Its complete file shrinks by 4.1%.
+The target retains its full vocabulary in both runs. On the eight selection
+articles at K2, mean generation time fell from 3.589 to 3.233 s while the
+accepted token count changed from 1111 to 1108. These clocks cover the full
+generation phase. [Paired measurements](../data/df054f7f-71ad-4240-9b91-13b2051da408/summary.json).
+
 [Build provenance](manifest.json) · [Graph patch](dflash-shortlist.patch) ·
 [CPU exporter](shortlist.py)

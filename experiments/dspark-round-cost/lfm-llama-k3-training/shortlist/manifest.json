@@ -18,11 +18,21 @@
     "llama_server_sha256": "297054053f519c4dac79d11427b8ddb77dea9eaac4222f7c1605e7f483c3cd0c",
     "libllama_sha256": "a43c988de383db84cb6c84b0cb8cbae025f023faa0c6ce4b17d39681b260b80f",
     "ggml_cpu_smoke": "passed: 3 local IDs, two-column argmax, full-vocabulary scatter with -infinity elsewhere",
-    "status": "compiled; model inference not run"
+    "qualification_run": "fed3be84-7fd7-4589-b892-1d3c2fa7dac6",
+    "qualification_trace_sha256": "56f6ecc3bc18cf6b90ea1c5a56a52851c1876fb4341b1b9e2a603ae5d55872fc"
   },
   "source_models": {
     "stock_draft_q8_sha256": "85a98fafdaf1328b6876fd1360d7ed69e74c6cefc14dd07fb6306e1940386c87",
     "target_q8_sha256": "36587fdf27bdfc69caf2637273679a0870ec155162161bde6fd16e8c70bdb757"
+  },
+  "selected_checkpoint": {
+    "export_run": "f4b7484b-6a2d-43ac-b25e-8fb5fb3d87a5",
+    "selection_run": "3259886c-43c9-4c0a-8e5d-26dce8c3ae0d",
+    "sha256": "e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae",
+    "stored_bytes": {
+      "stock": {"draft_file": 356491776, "output_in_target": 278528000, "markov_w2": 34816000},
+      "freq-8192": {"draft_file": 341762656, "output_in_draft": 17825792, "markov_w2": 2228224, "d2t": 32768}
+    }
   },
   "d2t": {
     "ggml_type": "I32",
