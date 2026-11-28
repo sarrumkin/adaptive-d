@@ -1,0 +1,40 @@
+{
+  "llama_source": {
+    "path": "tmp/lfm25-local-runtime/llama-source-b11201.tar.gz",
+    "sha256": "dbc523f59e43c2d4ade94450745c3d6e4e5584191c55c8f78f871a6d438ed3ff",
+    "commit": "2145525a4081d66ff1a87cf43ef809f95a85ac0c",
+    "build": 11201
+  },
+  "patch": {
+    "path": "experiments/dspark-round-cost/lfm-llama-k3-training/shortlist/dflash-shortlist.patch",
+    "sha256": "0fc1a337dda12776575dfbf32f2ef2942fa18885e8558f8f03571a1327ed9e6b",
+    "dry_run_on_clean_source": "passed"
+  },
+  "build": {
+    "path": "tmp/lfm-shortlist-build",
+    "flags": ["GGML_METAL=ON", "GGML_ACCELERATE=ON", "LLAMA_BUILD_APP=OFF", "LLAMA_BUILD_SERVER=ON", "LLAMA_BUILD_UI=OFF", "LLAMA_USE_PREBUILT_UI=OFF"],
+    "compiler": "AppleClang 21.0.0.21000101 arm64",
+    "llama_cli_sha256": "0020f3a7036db64361e7e4c676c63c91caeaa68be35351824bc808fb18909709",
+    "llama_server_sha256": "297054053f519c4dac79d11427b8ddb77dea9eaac4222f7c1605e7f483c3cd0c",
+    "libllama_sha256": "f5969862a470d42f55eb7aa1e106fcd7a57df536e9527f4f71232edd8997857f",
+    "status": "compiled; model inference not run"
+  },
+  "source_models": {
+    "stock_draft_q8_sha256": "85a98fafdaf1328b6876fd1360d7ed69e74c6cefc14dd07fb6306e1940386c87",
+    "target_q8_sha256": "36587fdf27bdfc69caf2637273679a0870ec155162161bde6fd16e8c70bdb757"
+  },
+  "d2t": {
+    "ggml_type": "I32",
+    "ggml_enum_value": 26,
+    "native_mode": "LLAMA_DSPARK_NATIVE_D2T=1",
+    "shortlist_graph_mode": "LLAMA_DSPARK_NATIVE_D2T=0",
+    "stock_mode": "unmodified full-vocabulary stock GGUF with either environment setting"
+  },
+  "cpu_checks": [
+    "Full tokenizer token, token-type, and merge arrays match draft and target.",
+    "BOS 124894, EOS 124900, PAD 124893, MASK 125017 are reserved in actual IDs.",
+    "All shortened output and W2 rows match their source Q8_0 bytes.",
+    "I32 d2t readback matches every actual global token ID.",
+    "A simulated frozen 8192-ID list missing all four special IDs displaced exactly four tail IDs."
+  ]
+}

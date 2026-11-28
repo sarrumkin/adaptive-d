@@ -1,0 +1,70 @@
+{
+  "teacher_articles": 96,
+  "editorial_articles": 60804,
+  "editorial_excluded": 160,
+  "corpus_sha256": "678ce0eab9b3026c9f3388c6f8b2e5a48c84590819e175a462cf15749bc0c60e",
+  "teacher_sha256": "2da0bd26bc91592673f91197c07e0ac094e2736e2e2eec8ce25dad0db307e93d",
+  "teacher_tokens": 23529,
+  "editorial_tokens": 6112037,
+  "sampled_teacher_windows": 7801,
+  "sampled_editorial_windows": 249383,
+  "models": {
+    "freq-8192": {
+      "size": 8192,
+      "id_file": "freq-8192.json",
+      "sha256": "dead0ad841ca15a7c1ea34b90724720a274f1a46aa170b30819e0df2997700d2",
+      "train_mean_prefix": 2.9980267299695647,
+      "teacher_token_coverage": 1.0,
+      "editorial_token_coverage": 0.9995232358704634
+    },
+    "prefix-8192": {
+      "size": 8192,
+      "id_file": "prefix-8192.json",
+      "sha256": "9a163d3b3c31b6ad5ded12c92c3c5371a419d2ef40079206bdc3aa7c8d038838",
+      "train_mean_prefix": 3.0,
+      "teacher_token_coverage": 0.999914998512474,
+      "editorial_token_coverage": 0.9990643054026015,
+      "objective_trace": [
+        2.9980267299695647,
+        2.9996407132803755,
+        2.9999522822325497,
+        3.0
+      ]
+    },
+    "index-8192": {
+      "size": 8192,
+      "id_file": "index-8192.json",
+      "sha256": "21467d3a84cd7b012a580ef645b53312fd37746c52bfd035cd882daabd549530",
+      "train_mean_prefix": 1.0766691664840389,
+      "teacher_token_coverage": 0.5958604275574823,
+      "editorial_token_coverage": 0.5680865479053874
+    },
+    "freq-16384": {
+      "size": 16384,
+      "id_file": "freq-16384.json",
+      "sha256": "e26a1441ce6465600e9edd854005ee02cc61bccdd3075bbcbfe8b72ef8b792a1",
+      "train_mean_prefix": 3.0,
+      "teacher_token_coverage": 1.0,
+      "editorial_token_coverage": 1.0
+    },
+    "prefix-16384": {
+      "size": 16384,
+      "id_file": "prefix-16384.json",
+      "sha256": "e26a1441ce6465600e9edd854005ee02cc61bccdd3075bbcbfe8b72ef8b792a1",
+      "train_mean_prefix": 3.0,
+      "teacher_token_coverage": 1.0,
+      "editorial_token_coverage": 1.0,
+      "objective_trace": [
+        3.0
+      ]
+    },
+    "index-16384": {
+      "size": 16384,
+      "id_file": "index-16384.json",
+      "sha256": "bd084349b74383a6c9addfca2bd51751848925d71b7fe236efa9a5dda9035a0a",
+      "train_mean_prefix": 1.4609792337826892,
+      "teacher_token_coverage": 0.7013047728335245,
+      "editorial_token_coverage": 0.6810506873567683
+    }
+  }
+}

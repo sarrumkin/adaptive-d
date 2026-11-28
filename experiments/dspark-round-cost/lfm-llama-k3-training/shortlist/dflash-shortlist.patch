@@ -1,0 +1,76 @@
+--- a/src/models/dflash.cpp
++++ b/src/models/dflash.cpp
+@@ -3,7 +3,14 @@
+ #include "llama-impl.h"
+ #include "llama-kv-cache.h"
+ #include "llama-kv-cache-iswa.h"
++#include <cstdlib>
+ 
++// Same executable supports the original native d2t graph for a paired ablation.
++static bool dspark_native_d2t() {
++    const char * value = std::getenv("LLAMA_DSPARK_NATIVE_D2T");
++    return value && value[0] == '1';
++}
++
+ void llama_model_dflash::load_arch_hparams(llama_model_loader & ml) {
+ 
+     ml.get_key(LLM_KV_EMBEDDING_SCALE, hparams.f_embedding_scale, false);
+@@ -348,7 +355,7 @@
+     for (int64_t i = i_draft_beg; i < block_drafts; ++i) {
+         ggml_tensor * w1_prev = ggml_get_rows(ctx0, w1, prev);                          // [R, n_blocks]
+         ggml_tensor * bias    = g.build_lora_mm(w2, w1_prev, model.dspark_markov_w2_s); // [n_vocab_draft, n_blocks]
+-        if (model.d2t) {
++        if (model.d2t && dspark_native_d2t()) {
+             // reduced draft vocab: scatter the bias to the target rows (base is -inf on the others)
+             const int64_t n_draft_vocab = bias->ne[0];
+             ggml_tensor * full = ggml_fill(ctx0, ggml_new_tensor_3d(ctx0, GGML_TYPE_F32, 1, n_vocab, n_blocks), 0.0f);
+@@ -382,6 +389,11 @@
+ 
+         if (i + 1 < block_drafts) {
+             prev = ggml_argmax(ctx0, col);
++            if (model.d2t && !dspark_native_d2t()) {
++                // argmax is in shortlist coordinates; W1 is indexed by global token id.
++                GGML_ASSERT(model.d2t->type == GGML_TYPE_I32);
++                prev = ggml_reshape_1d(ctx0, ggml_get_rows(ctx0, model.d2t, prev), n_blocks);
++            }
+         }
+     }
+ 
+@@ -823,12 +835,12 @@
+     }
+ 
+     // reduced-draft-vocab exports: scatter the draft logits to the target vocabulary via d2t
+-    if (model.d2t) {
++    if (model.d2t && (!model.dspark_markov_w1 || dspark_native_d2t())) {
+         const int64_t n_draft_vocab = cur->ne[0];
+         const int64_t n_outputs     = cur->ne[1];
+         const int64_t n_vocab       = (int64_t) model.vocab.n_tokens();
+ 
+-        GGML_ASSERT(model.d2t->type == GGML_TYPE_I64);
++        GGML_ASSERT(model.d2t->type == GGML_TYPE_I64 || model.d2t->type == GGML_TYPE_I32);
+         GGML_ASSERT(model.d2t->ne[0] == n_draft_vocab);
+ 
+         ggml_tensor * logits = ggml_fill(ctx0, ggml_new_tensor_3d(ctx0, GGML_TYPE_F32, 1, n_vocab, n_outputs), -INFINITY);
+@@ -845,6 +857,22 @@
+     // DSpark: bias the draft logits with the Markov head
+     if (model.dspark_markov_w1) {
+         build_dspark_markov_head(*this, model, inp_tokens);
++        if (model.d2t && !dspark_native_d2t()) {
++            // Only one full-vocabulary scatter, after both reduced matmuls and the
++            // Markov chain. The sampler still sees exact global token ids.
++            ggml_tensor * reduced = res->t_logits;
++            const int64_t n_draft_vocab = reduced->ne[0];
++            const int64_t n_outputs     = reduced->ne[1];
++            const int64_t n_vocab       = (int64_t) model.vocab.n_tokens();
++            GGML_ASSERT(model.d2t->type == GGML_TYPE_I32);
++            GGML_ASSERT(model.d2t->ne[0] == n_draft_vocab);
++            ggml_tensor * full = ggml_fill(ctx0, ggml_new_tensor_3d(ctx0, GGML_TYPE_F32, 1, n_vocab, n_outputs), -INFINITY);
++            ggml_tensor * logits = ggml_set_rows(ctx0, full,
++                    ggml_reshape_3d(ctx0, reduced,   1,             n_draft_vocab, n_outputs),
++                    ggml_reshape_3d(ctx0, model.d2t, n_draft_vocab, 1,             1));
++            res->t_logits = ggml_reshape_2d(ctx0, logits, n_vocab, n_outputs);
++            ggml_build_forward_expand(gf, res->t_logits);
++        }
+     }
+ 
+     if (model.dflash_selector_hidden) {
