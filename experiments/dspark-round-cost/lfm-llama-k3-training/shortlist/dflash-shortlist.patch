@@ -24,19 +24,20 @@
              // reduced draft vocab: scatter the bias to the target rows (base is -inf on the others)
              const int64_t n_draft_vocab = bias->ne[0];
              ggml_tensor * full = ggml_fill(ctx0, ggml_new_tensor_3d(ctx0, GGML_TYPE_F32, 1, n_vocab, n_blocks), 0.0f);
-@@ -382,6 +389,11 @@
+@@ -382,6 +389,12 @@
  
          if (i + 1 < block_drafts) {
              prev = ggml_argmax(ctx0, col);
 +            if (model.d2t && !dspark_native_d2t()) {
 +                // argmax is in shortlist coordinates; W1 is indexed by global token id.
 +                GGML_ASSERT(model.d2t->type == GGML_TYPE_I32);
-+                prev = ggml_reshape_1d(ctx0, ggml_get_rows(ctx0, model.d2t, prev), n_blocks);
++                ggml_tensor * lut = ggml_reshape_2d(ctx0, model.d2t, 1, model.d2t->ne[0]);
++                prev = ggml_reshape_1d(ctx0, ggml_get_rows(ctx0, lut, prev), n_blocks);
 +            }
          }
      }
  
-@@ -823,12 +835,12 @@
+@@ -823,12 +836,12 @@
      }
  
      // reduced-draft-vocab exports: scatter the draft logits to the target vocabulary via d2t
@@ -51,7 +52,7 @@
          GGML_ASSERT(model.d2t->ne[0] == n_draft_vocab);
  
          ggml_tensor * logits = ggml_fill(ctx0, ggml_new_tensor_3d(ctx0, GGML_TYPE_F32, 1, n_vocab, n_outputs), -INFINITY);
-@@ -845,6 +857,22 @@
+@@ -845,6 +858,22 @@
      // DSpark: bias the draft logits with the Markov head
      if (model.dspark_markov_w1) {
          build_dspark_markov_head(*this, model, inp_tokens);

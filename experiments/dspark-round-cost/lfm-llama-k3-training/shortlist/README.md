@@ -45,7 +45,9 @@ The built binaries are `tmp/lfm-shortlist-build/bin/llama-cli` and
 `tmp/lfm-shortlist-build/bin/llama-server`. For a paired run, hold target,
 command, workload and build fixed; change only the draft path and mode env.
 This artifact has passed patch, compile, header, tokenizer, ID mapping and
-tensor-row checks. Runtime acceptance and speed need the scheduled model run.
+tensor-row checks. [The CPU ggml graph smoke](ggml_smoke.cpp) also checks
+local-to-global gather and final full-vocabulary scatter with real ggml ops.
+Runtime acceptance and speed need the scheduled model run.
 
 [Build provenance](manifest.json) · [Graph patch](dflash-shortlist.patch) ·
 [CPU exporter](shortlist.py)

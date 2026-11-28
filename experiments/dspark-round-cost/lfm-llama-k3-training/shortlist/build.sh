@@ -30,4 +30,10 @@ cmake -S "$source_dir" -B "$build_dir" \
     -DLLAMA_BUILD_COMMIT=2145525a4081d66ff1a87cf43ef809f95a85ac0c
 cmake --build "$build_dir" --target llama-cli llama-server -j2
 
+c++ -std=c++17 -O2 -I "$source_dir/ggml/include" \
+    "$series/ggml_smoke.cpp" \
+    -L "$build_dir/bin" -lggml-cpu -lggml-base \
+    -Wl,-rpath,"$build_dir/bin" -o "$build_dir/ggml-smoke"
+"$build_dir/ggml-smoke"
+
 "$build_dir/bin/llama-cli" --version

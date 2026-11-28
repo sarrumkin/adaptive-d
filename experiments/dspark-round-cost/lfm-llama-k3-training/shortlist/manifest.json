@@ -7,7 +7,7 @@
   },
   "patch": {
     "path": "experiments/dspark-round-cost/lfm-llama-k3-training/shortlist/dflash-shortlist.patch",
-    "sha256": "0fc1a337dda12776575dfbf32f2ef2942fa18885e8558f8f03571a1327ed9e6b",
+    "sha256": "fbbdcc31aaefae143cbbe70f98d336396f0a699028d56b118dd1ca0a619582ea",
     "dry_run_on_clean_source": "passed"
   },
   "build": {
@@ -16,7 +16,8 @@
     "compiler": "AppleClang 21.0.0.21000101 arm64",
     "llama_cli_sha256": "0020f3a7036db64361e7e4c676c63c91caeaa68be35351824bc808fb18909709",
     "llama_server_sha256": "297054053f519c4dac79d11427b8ddb77dea9eaac4222f7c1605e7f483c3cd0c",
-    "libllama_sha256": "f5969862a470d42f55eb7aa1e106fcd7a57df536e9527f4f71232edd8997857f",
+    "libllama_sha256": "a43c988de383db84cb6c84b0cb8cbae025f023faa0c6ce4b17d39681b260b80f",
+    "ggml_cpu_smoke": "passed: 3 local IDs, two-column argmax, full-vocabulary scatter with -infinity elsewhere",
     "status": "compiled; model inference not run"
   },
   "source_models": {
@@ -35,6 +36,7 @@
     "BOS 124894, EOS 124900, PAD 124893, MASK 125017 are reserved in actual IDs.",
     "All shortened output and W2 rows match their source Q8_0 bytes.",
     "I32 d2t readback matches every actual global token ID.",
+    "A real CPU ggml graph reshapes d2t to [1,N], gathers global IDs and scatters reduced logits correctly.",
     "A simulated frozen 8192-ID list missing all four special IDs displaced exactly four tail IDs."
   ]
 }
