@@ -53,6 +53,8 @@ if __name__=='__main__':
         entry=json.loads((folder/'export.json').read_text())
         item=entry['results'][str(size)];actual=json.loads((folder/f'actual-ids-{size}.json').read_text())
         verify(draft,target,Path(item['path']),actual['ids'])
+        if cfg.get('expected_sha256') and item['sha256'] != cfg['expected_sha256']:
+            raise ValueError('Rebuilt GGUF differs from the drafter selected by native TPS')
         (out/(method+'-ids.json')).write_text(json.dumps(actual,separators=(',',':'))+'\n')
         result[method]=dict(path=item['path'],sha256=item['sha256'],size=size,all_rows_verified=True,
                             effective_ids_sha256=digest(out/(method+'-ids.json')),source_ids_sha256=digest(ids))
