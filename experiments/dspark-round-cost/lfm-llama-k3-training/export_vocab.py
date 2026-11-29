@@ -41,7 +41,7 @@ if __name__=='__main__':
     cfg=json.loads((HERE/'export-config.json').read_text())
     study=root/'experiments/dspark-round-cost/lfm-llama-k3-training'
     out=study/'data'/os.environ['ORX_RUN_ID']
-    weights=root/'tmp/lfm-trained-drafts'/os.environ['ORX_RUN_ID']
+    weights=out/'models' if cfg.get('keep_weights_in_run') else root/'tmp/lfm-trained-drafts'/os.environ['ORX_RUN_ID']
     out.mkdir(parents=True,exist_ok=True)
     target=Path(cfg['target']).expanduser();draft=Path(cfg['draft']).expanduser()
     assert digest(target)==cfg['target_sha256'] and digest(draft)==cfg['draft_sha256']
