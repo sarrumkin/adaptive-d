@@ -80,5 +80,30 @@
     "status": "done",
     "created_msk": "2026-12-04 00:51:05",
     "ended_msk": "2026-12-04 00:57:53"
+  },
+  {
+    "stage": "open-set",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "62ffe0fa-976f-4748-afe7-af3dc0856e50",
+    "run_id": "8e611dba-6078-4f53-8d4e-d835ca6a2049",
+    "command": "python3 run.py",
+    "backend": "local",
+    "commit": "dfd987a83d98c41ab76b010b4d7fb50b2d354c9f",
+    "modes": [
+      "ar",
+      "stock",
+      "open"
+    ],
+    "planned_requests": 252,
+    "measured_requests": 252,
+    "measured_queues": 18,
+    "log": "open-set/run.log",
+    "rows": "open-set/rows.jsonl",
+    "queues": "open-set/queues.jsonl",
+    "native_logs": "https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-draft-vocabulary/multidomain/open-set/server-logs.tar.gz",
+    "snapshot": "open-set/orx-runner.tar.gz",
+    "status": "done",
+    "created_msk": "2026-12-04 00:57:55",
+    "ended_msk": "2026-12-04 01:06:32"
   }
 ]
