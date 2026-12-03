@@ -9,3 +9,10 @@
 | 14:23:05 | Resident DSpark vocabulary routing on bilingual translation and reading | done · 264/264 | `401afce628` | `03088d92-a878-456c-9ee3-ffdb04bd5591` · [лог](../experiments/adaptive-draft-vocabulary/data/run.log) · [результаты](../experiments/adaptive-draft-vocabulary/results.md) |
 | 19:51:08 | Russian and Python vocabulary pruning on free generation | done · 294/294 | `4afd1a97ba` | `7a6a093c-53cb-4036-955e-dd03ae897951` · [лог](../experiments/adaptive-draft-vocabulary/free-generation/data/run.log) · [результаты](../experiments/adaptive-draft-vocabulary/free-generation/results.md) |
 | 21:08:43 | Adaptive stock, Russian and Python heads on open requests | done · 216/216 | `1aaee95401` | `fd15aafa-9a8b-42d1-bd8b-0c542f20cd77` · [лог](../experiments/adaptive-draft-vocabulary/adaptive-generation/data/run.log) · [результаты](../experiments/adaptive-draft-vocabulary/adaptive-generation/results.md) |
+
+<a id="d20261204"></a>
+## 2026-12-04 · Перенос многоязычного роутера DSpark
+
+| МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
+|---|---|---|---|---|
+| 00:15:38 | Calibrate multilingual open-set DSpark routers | done · 180/180 | `ccf0d75f96` | `10685a93-184b-4186-b93c-4610a79f7580` · [лог](../experiments/adaptive-draft-vocabulary/multidomain/calibration/run.log) · [результаты](../experiments/adaptive-draft-vocabulary/multidomain/calibration/results.md) |
