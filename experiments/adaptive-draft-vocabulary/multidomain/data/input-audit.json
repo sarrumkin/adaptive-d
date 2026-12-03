@@ -1,0 +1,1042 @@
+{
+  "unique_normalized": {
+    "train": 80,
+    "cal": 36,
+    "benchmark": 100,
+    "challenge": 36,
+    "validation": 40,
+    "confirmation": 72,
+    "open_development": 8,
+    "open_test": 84
+  },
+  "external_source_groups": {
+    "FLORES": {
+      "primary_groups": 10,
+      "confirmation_groups": 6,
+      "open_groups": 6,
+      "shared": 0
+    },
+    "XQuAD": {
+      "primary_groups": 10,
+      "confirmation_groups": 6,
+      "open_groups": 6,
+      "shared": 0
+    },
+    "MGSM": {
+      "primary_groups": 10,
+      "confirmation_groups": 6,
+      "open_groups": 6,
+      "shared": 0
+    },
+    "HumanEval": {
+      "primary_groups": 10,
+      "confirmation_groups": 6,
+      "open_groups": 6,
+      "shared": 0
+    },
+    "MultiPL-E": {
+      "primary_groups": 10,
+      "confirmation_groups": 6,
+      "open_groups": 6,
+      "shared": 0
+    }
+  },
+  "eligible_min_chars": 35,
+  "head_text_exact_matches": [],
+  "checked_against": {
+    "gazeta_teacher": 96,
+    "spanish_ud": 14186
+  },
+  "challenge": [
+    {
+      "expected": "gazeta",
+      "kind": "explanation",
+      "prompt": "Почему чай в широкой чашке остывает быстрее?",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "gazeta",
+        "centroid": "gazeta",
+        "bayes": "gazeta",
+        "hybrid": "gazeta",
+        "guarded": "gazeta"
+      }
+    },
+    {
+      "expected": "gazeta",
+      "kind": "code-explanation",
+      "prompt": "Поясни человеческим языком, почему в Python выражение x[:0] даёт пустой список.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "gazeta",
+        "centroid": "gazeta",
+        "bayes": "gazeta",
+        "hybrid": "gazeta",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "gazeta",
+      "kind": "quoted-code",
+      "prompt": "Что означает строка «return answer»? Поясни по-русски.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "gazeta",
+        "centroid": "gazeta",
+        "bayes": "gazeta",
+        "hybrid": "gazeta",
+        "guarded": "gazeta"
+      }
+    },
+    {
+      "expected": "gazeta",
+      "kind": "translation",
+      "prompt": "Переведи на русский: La puerta del museo está abierta.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "gazeta",
+        "centroid": "gazeta",
+        "bayes": "gazeta",
+        "hybrid": "gazeta",
+        "guarded": "gazeta"
+      }
+    },
+    {
+      "expected": "gazeta",
+      "kind": "free-writing",
+      "prompt": "Составь короткую заметку для жителей о начале книжного обмена.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "gazeta",
+        "centroid": "gazeta",
+        "bayes": "gazeta",
+        "hybrid": "gazeta",
+        "guarded": "gazeta"
+      }
+    },
+    {
+      "expected": "gazeta",
+      "kind": "target-language",
+      "prompt": "What makes a bell louder? Please respond in Russian.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "gazeta",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "gazeta"
+      }
+    },
+    {
+      "expected": "spanish",
+      "kind": "explanation",
+      "prompt": "¿Por qué hay que dejar espacio entre los libros de un estante?",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "spanish",
+        "centroid": "spanish",
+        "bayes": "spanish",
+        "hybrid": "spanish",
+        "guarded": "spanish"
+      }
+    },
+    {
+      "expected": "spanish",
+      "kind": "code-explanation",
+      "prompt": "Explica con palabras lo que hace el operador % en Python.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "spanish",
+        "centroid": "spanish",
+        "bayes": "spanish",
+        "hybrid": "spanish",
+        "guarded": "spanish"
+      }
+    },
+    {
+      "expected": "spanish",
+      "kind": "translation",
+      "prompt": "Please put this sentence into Spanish: The shop has just opened.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "spanish",
+        "centroid": "spanish",
+        "bayes": "spanish",
+        "hybrid": "spanish",
+        "guarded": "spanish"
+      }
+    },
+    {
+      "expected": "spanish",
+      "kind": "summary",
+      "prompt": "Resume la idea principal de la nota sobre la biblioteca.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "spanish",
+      "kind": "qa",
+      "prompt": "¿Quién llevó el cuaderno a la reunión según el relato?",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "spanish",
+        "centroid": "spanish",
+        "bayes": "spanish",
+        "hybrid": "spanish",
+        "guarded": "spanish"
+      }
+    },
+    {
+      "expected": "spanish",
+      "kind": "target-language",
+      "prompt": "Передай смысл в двух предложениях на испанском.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "spanish",
+        "centroid": "spanish",
+        "bayes": "spanish",
+        "hybrid": "spanish",
+        "guarded": "spanish"
+      }
+    },
+    {
+      "expected": "python",
+      "kind": "paraphrase",
+      "prompt": "Мне понадобится функция на Python для выбора первого непустого значения.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "python",
+        "centroid": "python",
+        "bayes": "python",
+        "hybrid": "python",
+        "guarded": "python"
+      }
+    },
+    {
+      "expected": "python",
+      "kind": "signature",
+      "prompt": "def triple(x):\n    \"\"\"Return three times x.\"\"\"",
+      "outputs": {
+        "legacy": "python",
+        "rules": "python",
+        "centroid": "python",
+        "bayes": "python",
+        "hybrid": "python",
+        "guarded": "python"
+      }
+    },
+    {
+      "expected": "python",
+      "kind": "spanish-instruction",
+      "prompt": "Escribe una función de Python para unir dos listas ordenadas.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "python",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "python"
+      }
+    },
+    {
+      "expected": "python",
+      "kind": "english-instruction",
+      "prompt": "Can you supply a Python function that returns all distinct initials?",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "python",
+        "centroid": "python",
+        "bayes": "python",
+        "hybrid": "python",
+        "guarded": "python"
+      }
+    },
+    {
+      "expected": "python",
+      "kind": "indirect",
+      "prompt": "Покажи код на питоне для подсчёта одинаковых символов.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "python",
+        "centroid": "stock",
+        "bayes": "python",
+        "hybrid": "python",
+        "guarded": "python"
+      }
+    },
+    {
+      "expected": "python",
+      "kind": "docstring",
+      "prompt": "from typing import List\n\n\ndef odds(xs: List[int]):\n    \"\"\"Keep the odd entries.\"\"\"",
+      "outputs": {
+        "legacy": "python",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "python"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "sql",
+      "prompt": "Выбери три самые длинные книги из каталога. Нужен запрос SQL.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "json",
+      "prompt": "Сколько сантиметров в метре? Упакуй ответ в JSON.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "js",
+      "prompt": "Напиши на JavaScript функцию для замены переносов пробелами.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "java",
+      "prompt": "Реализуй метод Java для поиска первого отрицательного числа.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "rust",
+      "prompt": "Necesito una función en Rust para sumar los valores pares.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "structured",
+      "prompt": "Devuelve solo CSV: dos filas con nombres de colores y códigos.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "number",
+      "prompt": "Верни только одно число: сколько часов в двух полных сутках?",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "german",
+      "prompt": "Warum wirft eine Kerze zwei Schatten, wenn daneben eine Lampe brennt?",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "japanese",
+      "prompt": "手紙をわかりやすく書く工夫を教えてください。",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "ukrainian",
+      "prompt": "Чим відрізняються календарний та навчальний роки?",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "french",
+      "prompt": "Pourquoi la lumière varie-t-elle au cours de la journée ?",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "korean",
+      "prompt": "같은 양의 물이 넓은 그릇에서 왜 더 빨리 증발하나요?",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "quote",
+      "prompt": "What does the phrase “into Russian” mean to a translator?",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "english",
+      "prompt": "How would you organize a notebook for observing clouds?",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "bulgarian",
+      "prompt": "Как се образува сянката на дървото в двора?",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "gazeta",
+        "centroid": "gazeta",
+        "bayes": "gazeta",
+        "hybrid": "gazeta",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "unsupported-target",
+      "prompt": "Поясни на португальском, как образуется радуга.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "numeric",
+      "prompt": "Запиши лишь цифрами, сколько будет девять плюс девять.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "js-raw",
+      "prompt": "function limit(x, max) {\n    // return the smaller value",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    }
+  ],
+  "validation": [
+    {
+      "expected": "gazeta",
+      "kind": "review",
+      "prompt": "Сравни две идеи для подарка: настольная игра или билет на выставку.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "gazeta",
+        "centroid": "gazeta",
+        "bayes": "gazeta",
+        "hybrid": "gazeta",
+        "guarded": "gazeta"
+      }
+    },
+    {
+      "expected": "gazeta",
+      "kind": "letter",
+      "prompt": "Вежливо попроси соседа закрывать калитку вечером.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "gazeta"
+      }
+    },
+    {
+      "expected": "gazeta",
+      "kind": "education",
+      "prompt": "Откуда у зеркала отражение? Объясни школьнику в одном абзаце.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "gazeta",
+        "centroid": "gazeta",
+        "bayes": "gazeta",
+        "hybrid": "gazeta",
+        "guarded": "gazeta"
+      }
+    },
+    {
+      "expected": "gazeta",
+      "kind": "english-input",
+      "prompt": "Write an explanation in Russian of why a zipper can get stuck.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "gazeta",
+        "centroid": "gazeta",
+        "bayes": "gazeta",
+        "hybrid": "gazeta",
+        "guarded": "gazeta"
+      }
+    },
+    {
+      "expected": "gazeta",
+      "kind": "spanish-input",
+      "prompt": "Traduce al ruso: Queda una silla libre en esta mesa.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "gazeta",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "gazeta"
+      }
+    },
+    {
+      "expected": "gazeta",
+      "kind": "code-in-prose",
+      "prompt": "Почему в учебнике Python отступы показывают точками? Ответ словами.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "gazeta",
+        "centroid": "gazeta",
+        "bayes": "gazeta",
+        "hybrid": "gazeta",
+        "guarded": "gazeta"
+      }
+    },
+    {
+      "expected": "gazeta",
+      "kind": "extraction",
+      "prompt": "В каком месяце начинается осень согласно следующей заметке?",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "gazeta",
+        "centroid": "gazeta",
+        "bayes": "gazeta",
+        "hybrid": "gazeta",
+        "guarded": "gazeta"
+      }
+    },
+    {
+      "expected": "gazeta",
+      "kind": "rewrite",
+      "prompt": "Сделай объявление мягче: «Вход после начала закрыт».",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "gazeta"
+      }
+    },
+    {
+      "expected": "spanish",
+      "kind": "travel",
+      "prompt": "Recomiéndame dos maneras de orientarme en una ciudad pequeña.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "spanish"
+      }
+    },
+    {
+      "expected": "spanish",
+      "kind": "letter",
+      "prompt": "Redacta una invitación a una tarde de juegos entre amigos.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "spanish"
+      }
+    },
+    {
+      "expected": "spanish",
+      "kind": "education",
+      "prompt": "¿Por qué vemos diferentes caras de la Luna a lo largo del mes?",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "spanish",
+        "centroid": "spanish",
+        "bayes": "spanish",
+        "hybrid": "spanish",
+        "guarded": "spanish"
+      }
+    },
+    {
+      "expected": "spanish",
+      "kind": "english-input",
+      "prompt": "For a Spanish learner, describe in Spanish what makes a clock tick.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "spanish",
+        "centroid": "spanish",
+        "bayes": "spanish",
+        "hybrid": "spanish",
+        "guarded": "spanish"
+      }
+    },
+    {
+      "expected": "spanish",
+      "kind": "russian-input",
+      "prompt": "Переведи на испанский короткое сообщение о ремонте набережной.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "spanish",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "spanish"
+      }
+    },
+    {
+      "expected": "spanish",
+      "kind": "code-in-prose",
+      "prompt": "Describe con palabras por qué un programa en Python puede repetir una acción.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "spanish",
+        "centroid": "spanish",
+        "bayes": "spanish",
+        "hybrid": "spanish",
+        "guarded": "spanish"
+      }
+    },
+    {
+      "expected": "spanish",
+      "kind": "extraction",
+      "prompt": "¿A quién va dirigida la carta del párrafo siguiente?",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "spanish",
+        "centroid": "spanish",
+        "bayes": "spanish",
+        "hybrid": "spanish",
+        "guarded": "spanish"
+      }
+    },
+    {
+      "expected": "spanish",
+      "kind": "rewrite",
+      "prompt": "Haz más amable este aviso: «Se prohíbe pasar con bicicletas».",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "spanish",
+        "centroid": "stock",
+        "bayes": "spanish",
+        "hybrid": "spanish",
+        "guarded": "spanish"
+      }
+    },
+    {
+      "expected": "python",
+      "kind": "documentation",
+      "prompt": "Devuelve una función en Python que intercambie las claves y los valores de un diccionario.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "python",
+        "centroid": "python",
+        "bayes": "python",
+        "hybrid": "python",
+        "guarded": "python"
+      }
+    },
+    {
+      "expected": "python",
+      "kind": "signature",
+      "prompt": "def clamp_low(number, minimum):\n    \"\"\"Clamp only the lower bound.\"\"\"",
+      "outputs": {
+        "legacy": "python",
+        "rules": "python",
+        "centroid": "python",
+        "bayes": "python",
+        "hybrid": "python",
+        "guarded": "python"
+      }
+    },
+    {
+      "expected": "python",
+      "kind": "example",
+      "prompt": "Покажи реализацию на Python функции, группирующей слова по длине.",
+      "outputs": {
+        "legacy": "python",
+        "rules": "python",
+        "centroid": "python",
+        "bayes": "python",
+        "hybrid": "python",
+        "guarded": "python"
+      }
+    },
+    {
+      "expected": "python",
+      "kind": "code-review-fix",
+      "prompt": "Please implement a corrected Python function selecting positive odd integers.",
+      "outputs": {
+        "legacy": "python",
+        "rules": "python",
+        "centroid": "python",
+        "bayes": "python",
+        "hybrid": "python",
+        "guarded": "python"
+      }
+    },
+    {
+      "expected": "python",
+      "kind": "indirect",
+      "prompt": "A Python implementation of fold_spaces(text) would help.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "python",
+        "centroid": "python",
+        "bayes": "python",
+        "hybrid": "python",
+        "guarded": "python"
+      }
+    },
+    {
+      "expected": "python",
+      "kind": "code-only",
+      "prompt": "Return Python code for a function to count trailing zeros in a list.",
+      "outputs": {
+        "legacy": "python",
+        "rules": "python",
+        "centroid": "python",
+        "bayes": "python",
+        "hybrid": "python",
+        "guarded": "python"
+      }
+    },
+    {
+      "expected": "python",
+      "kind": "type-hints",
+      "prompt": "from typing import Iterable\n\ndef total_ints(values: Iterable[int]) -> int:\n    \"\"\"Add the values.\"\"\"",
+      "outputs": {
+        "legacy": "python",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "python"
+      }
+    },
+    {
+      "expected": "python",
+      "kind": "spanish-instruction",
+      "prompt": "Escribe una función de Python que encuentre el mayor de tres números.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "python",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "python"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "czech",
+      "prompt": "Proč se sklenice orosí, když ji vyjmeme z lednice?",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "bulgarian",
+      "prompt": "Защо през лятото дните са по-дълги от нощите?",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "gazeta",
+        "centroid": "gazeta",
+        "bayes": "gazeta",
+        "hybrid": "gazeta",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "ukrainian",
+      "prompt": "Поясни, як правильно зберігати свіжі ягоди вдома.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "portuguese",
+      "prompt": "Por que as folhas mudam de cor ao longo do ano?",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "french",
+      "prompt": "Explique en deux phrases ce qui change avec la marée.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "japanese",
+      "prompt": "何を基準にして靴の大きさを選ぶとよいですか。",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "korean",
+      "prompt": "도서관에서 읽을 책을 어떻게 찾을 수 있나요?",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "german",
+      "prompt": "Erfinde einen kurzen Dialog über verlorene Fahrkarten.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "english",
+      "prompt": "Explain where the phrase ‘into Spanish’ appears in this English sentence.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "spanish",
+        "centroid": "spanish",
+        "bayes": "spanish",
+        "hybrid": "spanish",
+        "guarded": "spanish"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "js",
+      "prompt": "Escribe una función de JavaScript para eliminar elementos vacíos.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "sql",
+      "prompt": "Нужен запрос SQL, который посчитает выдачи книг за месяц.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "json",
+      "prompt": "Составь из сведений о городе только JSON с двумя полями.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "typescript",
+      "prompt": "Реализуй на TypeScript функцию проверки длины массива.",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "numeric",
+      "prompt": "Выведи только число: у Маши 54 марки, 17 она подарила. Сколько осталось?",
+      "outputs": {
+        "legacy": "gazeta",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "structured",
+      "prompt": "Devuelve únicamente un objeto JSON con las claves lugar y fecha.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    },
+    {
+      "expected": "stock",
+      "kind": "unsupported-target",
+      "prompt": "Переведи на французский: за домом выросла яблоня.",
+      "outputs": {
+        "legacy": "stock",
+        "rules": "stock",
+        "centroid": "stock",
+        "bayes": "stock",
+        "hybrid": "stock",
+        "guarded": "stock"
+      }
+    }
+  ]
+}

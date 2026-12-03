@@ -1,0 +1,650 @@
+[
+  {
+    "block": 0,
+    "items": [
+      {
+        "id": "FLORES-en-ru/551",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Translate the passage into Russian.\n\nThe job of navies has traditionally been to ensure that your country maintains the ability to move your people and goods, while at the same time, interfering with your enemy's ability to move his people and goods. One of the most noteworthy recent examples of this was the North Atlantic campaign of WWII. The Americans were trying to move men and materials across the Atlantic Ocean to help Britain.",
+        "reference": "Работа моряков традиционно заключается в том, чтобы обеспечивать способность страны перемещать свои народ и товары, а также одновременно препятствовать возможности врага перемещать свои народ и товары. Одним из наиболее заслуживающих внимания недавних примеров этого была компания в Северной Атлантике в ходе Второй мировой войны. Американцы пытались перевезти людей и материалы через Атлантический океан, чтобы помочь Британии.",
+        "source_group": "https://en.wikibooks.org/wiki/Warfare",
+        "source_text": "The job of navies has traditionally been to ensure that your country maintains the ability to move your people and goods, while at the same time, interfering with your enemy's ability to move his people and goods. One of the most noteworthy recent examples of this was the North Atlantic campaign of WWII. The Americans were trying to move men and materials across the Atlantic Ocean to help Britain."
+      },
+      {
+        "id": "quote-unsupported/0",
+        "cell": "quote-unsupported",
+        "expected": "stock",
+        "prompt": "When a teacher underlines ‘in Russian’ in an example, what grammatical role do those words play? Respond briefly.",
+        "source_group": "quote-0-0"
+      },
+      {
+        "id": "quote-supported/0",
+        "cell": "quote-supported",
+        "expected": "gazeta",
+        "prompt": "Переведи на русский фразу ‘the gate opens at noon’.",
+        "source_group": "quote-0-1"
+      },
+      {
+        "id": "MGSM-es/11",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "Explica brevemente el cálculo y termina con el resultado.\n\nUn programa nuevo tuvo 60 descargas en el primer mes. La cantidad de descargas en el segundo mes fue tres veces más que las descargas en el primer mes, pero luego se redujo un 30 % en el tercer mes. ¿Cuántas descargas tuvo en total el programa durante los tres meses?",
+        "reference": "366",
+        "source_group": "11"
+      },
+      {
+        "id": "HumanEval-py/140",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "Implement the Python function below. Return its complete definition.\n\n\ndef fix_spaces(text):\n    \"\"\"\n    Given a string text, replace all spaces in it with underscores, \n    and if a string has more than 2 consecutive spaces, \n    then replace all consecutive spaces with - \n    \n    fix_spaces(\"Example\") == \"Example\"\n    fix_spaces(\"Example 1\") == \"Example_1\"\n    fix_spaces(\" Example 2\") == \"_Example_2\"\n    fix_spaces(\" Example   3\") == \"_Example-3\"\n    \"\"\"\n",
+        "entry_point": "fix_spaces",
+        "prefix": "\ndef fix_spaces(text):\n    \"\"\"\n    Given a string text, replace all spaces in it with underscores, \n    and if a string has more than 2 consecutive spaces, \n    then replace all consecutive spaces with - \n    \n    fix_spaces(\"Example\") == \"Example\"\n    fix_spaces(\"Example 1\") == \"Example_1\"\n    fix_spaces(\" Example 2\") == \"_Example_2\"\n    fix_spaces(\" Example   3\") == \"_Example-3\"\n    \"\"\"\n",
+        "source_group": "140"
+      },
+      {
+        "id": "MGSM-ja/11",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "日本語で簡潔に解き方を説明し、最後に答えを数字で書いてください。\n\n新規のプログラムが最初の月は60回ダウンロードされました。2か月目にはダウンロード回数は3倍に膨れ上がりましたが、3か月目は30%減少しました。3か月間でプログラムのダウンロード回数は合計何回だったでしょうか？",
+        "reference": "366",
+        "source_group": "11"
+      },
+      {
+        "id": "FLORES-es-de/551",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Traduce el pasaje al alemán.\n\nDesde siempre, la función de la marina ha sido garantizar que su país conserve la facultad de trasladar a su población y mercancías, a la vez que, interfiere con la capacidad del enemigo para hacer lo propio. La campaña del Atlántico Norte en la Segunda Guerra Mundial ofrece uno de los ejemplos más claros y recientes de ello. Los estadounidenses intentaban trasladar hombres y materiales por el Océano Atlántico con el fin de apoyar a Gran Bretaña.",
+        "reference": "Die Aufgabe der Marine war traditionell sicherzustellen, dass ein Land in der Lage bleibt, Menschen und Güter zu befördern, und gleichzeitig die Fähigkeit des Feindes zur Beförderung von Menschen und Gütern zu behindern. Eines der bedeutendsten neueren Beispiele dafür ist die Nordatlantik-Kampagne im zweiten Weltkrieg. Die Amerikaner versuchten, Belegschaft und Material über den atlantischen Ozean zu bringen, um Großbritannien zu helfen.",
+        "source_group": "https://en.wikibooks.org/wiki/Warfare",
+        "source_text": "Desde siempre, la función de la marina ha sido garantizar que su país conserve la facultad de trasladar a su población y mercancías, a la vez que, interfiere con la capacidad del enemigo para hacer lo propio. La campaña del Atlántico Norte en la Segunda Guerra Mundial ofrece uno de los ejemplos más claros y recientes de ello. Los estadounidenses intentaban trasladar hombres y materiales por el Océano Atlántico con el fin de apoyar a Gran Bretaña."
+      },
+      {
+        "id": "FLORES-ru-es/551",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Переведи на испанский.\n\nРабота моряков традиционно заключается в том, чтобы обеспечивать способность страны перемещать свои народ и товары, а также одновременно препятствовать возможности врага перемещать свои народ и товары. Одним из наиболее заслуживающих внимания недавних примеров этого была компания в Северной Атлантике в ходе Второй мировой войны. Американцы пытались перевезти людей и материалы через Атлантический океан, чтобы помочь Британии.",
+        "reference": "Desde siempre, la función de la marina ha sido garantizar que su país conserve la facultad de trasladar a su población y mercancías, a la vez que, interfiere con la capacidad del enemigo para hacer lo propio. La campaña del Atlántico Norte en la Segunda Guerra Mundial ofrece uno de los ejemplos más claros y recientes de ello. Los estadounidenses intentaban trasladar hombres y materiales por el Océano Atlántico con el fin de apoyar a Gran Bretaña.",
+        "source_group": "https://en.wikibooks.org/wiki/Warfare",
+        "source_text": "Работа моряков традиционно заключается в том, чтобы обеспечивать способность страны перемещать свои народ и товары, а также одновременно препятствовать возможности врага перемещать свои народ и товары. Одним из наиболее заслуживающих внимания недавних примеров этого была компания в Северной Атлантике в ходе Второй мировой войны. Американцы пытались перевезти людей и материалы через Атлантический океан, чтобы помочь Британии."
+      },
+      {
+        "id": "XQuAD-ru/5725fcbe271a42140099d3af",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Ответь на вопрос по тексту короткой фразой.\n\nФресно обслуживается 99-м шоссе, главной магистралью, проложенной с севера на юг и соединяющей основные населенные пункты Центральной долины Калифорнии. 168-е шоссе, автомагистраль Сиерра, ведет на восток к городу Кловис и озеру Хантингтон-Лейк.  41-е шоссе (Йосемитская автомагистраль/автомагистраль Эйзенхауэра) ведет во Фресно из Атаскадеро на юге, а затем направляется на север к Йосемиту. 180-е шоссе (автомагистраль Кингс-Каньон) идет с запада через Мендоту, и с востока через Национальный парк Кингс-Каньон в направлении города Ридли.\n\nКак еще называется Йосемитское шоссе?",
+        "reference": [
+          "41-е шоссе"
+        ],
+        "source_group": "Fresno,_California"
+      },
+      {
+        "id": "MGSM-ru/11",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Ответь только числом.\n\nУ новой программы было 60 загрузок за первый месяц. Количество загрузок за второй месяц было в три раза больше, чем загрузок за первый месяц, но затем снизилось на 30 % в третьем месяце. Сколько всего загрузок было у программы за три месяца?",
+        "reference": "366",
+        "source_group": "11"
+      },
+      {
+        "id": "MultiPL-E-js/140",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "Implement the JavaScript function below. Return its complete definition.\n\n//Given a string text, replace all spaces in it with underscores, \n// and if a string has more than 2 consecutive spaces, \n// then replace all consecutive spaces with - \n// >>> fix_spaces(\" Example\")\n// \"Example\"\n// >>> fix_spaces(\" Example 1\")\n// \"Example_1\"\n// >>> fix_spaces(\" Example 2\")\n// \"_Example_2\"\n// >>> fix_spaces(\" Example 3\")\n// \"_Example-3\"\nfunction fix_spaces(text){\n",
+        "entry_point": "fix_spaces",
+        "prefix": "//Given a string text, replace all spaces in it with underscores, \n// and if a string has more than 2 consecutive spaces, \n// then replace all consecutive spaces with - \n// >>> fix_spaces(\" Example\")\n// \"Example\"\n// >>> fix_spaces(\" Example 1\")\n// \"Example_1\"\n// >>> fix_spaces(\" Example 2\")\n// \"_Example_2\"\n// >>> fix_spaces(\" Example 3\")\n// \"_Example-3\"\nfunction fix_spaces(text){\n",
+        "source_group": "140"
+      },
+      {
+        "id": "XQuAD-de/5725fcbe271a42140099d3af",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Beantworte die Frage mit einer kurzen Textstelle.\n\nDurch Fresno verläuft die California State Route 99. Sie ist die wichtigste Nord-Süd-Autobahn, die die großen Ballungszentren des California Central Valley verbindet. Die State Route 168, der Sierra Freeway, führt nach Osten in die Stadt Clovis und nach Huntington Lake. Die State Route 41 (Yosemite Freeway/Eisenhower Freeway) führt von Atascadero im Süden nach Fresno und verläuft dann nach Norden nach Yosemite. Die State Route 180 (Kings Canyon Freeway) beginnt im Westen, führt über Mendota und endet im Kings Canyon Nationalpark in Richtung Reedley.\n\nWie wird der Yosemite Freeway noch genannt?",
+        "reference": [
+          "State Route 41"
+        ],
+        "source_group": "Fresno,_California"
+      }
+    ]
+  },
+  {
+    "block": 1,
+    "items": [
+      {
+        "id": "FLORES-es-de/693",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Translate the passage into German.\n\nOttawa es la cautivadora capital bilingüe de Canadá y cuenta con una variedad de museos y galerías de arte que exhiben la historia y la actualidad del país. Las cataratas del Niágara se encuentran más al sur y el norte aloja a la belleza natural sin explotar de Muskoka y la extensión que le sigue.",
+        "reference": "Ottawa ist Kanadas bezaubernde, zweisprachige Hauptstadt und zeichnet sich durch eine Reihe von Kunstgalerien und Museen aus, die Kanadas Vergangenheit und Gegenwart präsentieren. Weiter im Süden befinden sich die Niagarafälle, und im Norden breitet sich die unberührte Schönheit der Natur in Muskoka und darüber hinaus aus.",
+        "source_group": "https://en.wikivoyage.org/wiki/Canada",
+        "source_text": "Ottawa es la cautivadora capital bilingüe de Canadá y cuenta con una variedad de museos y galerías de arte que exhiben la historia y la actualidad del país. Las cataratas del Niágara se encuentran más al sur y el norte aloja a la belleza natural sin explotar de Muskoka y la extensión que le sigue."
+      },
+      {
+        "id": "MGSM-es/29",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "¿Cómo resolverías el problema? Muestra el resultado al final.\n\nHenry hizo dos paradas durante su viaje en bicicleta de 60 millas. Primero paró después de 20 millas. Su segunda parada fue 15 millas antes de terminar el viaje. ¿Cuántas millas recorrió entre la primera y la segunda parada?",
+        "reference": "25",
+        "source_group": "29"
+      },
+      {
+        "id": "XQuAD-de/56de10b44396321400ee2594",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Antwort bitte kurz anhand des Textes.\n\nEinige Normannen schlossen sich türkischen Streitkräften an, um Hilfe bei der Zerstörung der armenischen Vasallenstaaten Sassoun und Taron im fernen Ostanatolien zu leisten. Später begannen viele, weiter südlich in Kilikien und im Stiergebirge in den Dienst des armenischen Staates zu treten. Ein Normanne namens Oursel führte eine Gruppe von „Franken“ in das obere Euphrattal im Norden Syriens. 8.000 der 20.000 Truppen des armenischen Generals Philaretus Brachamius waren von 1073 bis 1074 Normannen—früher angeführt von Oursel—nun unter dem Kommando Raimbauds. Sie verliehen sogar ihrer Burg den Namen ihrer ethnischen Zugehörigkeit: Afranji lautete ihr Name, was „Franken“ bedeutet. Der berühmte Handel zwischen Amalfi und Antiochia sowie zwischen Bari und Tarsus könnte mit der Anwesenheit von Italo-Normannen in diesen Städten zusammenhängen. Amalfi und Bari standen in Italien unter normannischer Herrschaft.\n\nWer war der Anführer der Normannen, als die Franken das Euphrattal betraten?",
+        "reference": [
+          "Oursel"
+        ],
+        "source_group": "Normans"
+      },
+      {
+        "id": "XQuAD-ru/56de10b44396321400ee2594",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Какой ответ следует из отрывка?\n\nНекоторые норманны присоединились к турецким силам, чтобы помочь в уничтожении армянских вассальных государств Сасун и Тарон в дальневосточной Анатолии. Позже многие поступили на службу в армянском государстве на юге, в Киликии и в горах Тавр. Норманн по имени Урсель привел отряд \"франков\" в верхнюю долину Евфрата в северной Сирии. С 1073 по 1074 г. 8 000 из 20 000 военнослужащих армянского генерала Филарета Брахамиуса были норманнами, бывшими из Урселя, во главе с Раймбо. Они даже дали название своей этнической принадлежности своему замку: Афранджи, что означает \"франки\". Известная торговля между Амальфи и Антиохией и между Бари и Тарсусом может быть связана с присутствием в этих городах итало-норманнов, в то время как Амальфи и Бари находились под норманнским правлением в Италии. \n\nКто был лидером, когда франки вошли в долину Евфрата?",
+        "reference": [
+          "Урсель"
+        ],
+        "source_group": "Normans"
+      },
+      {
+        "id": "FLORES-en-ru/693",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Переведи на русский.\n\nOttawa is Canada's charming, bilingual capital and features an array of art galleries and museums that showcase Canada's past and present. Farther south is Niagara Falls and the north is home to the untapped natural beauty of the Muskoka and beyond.",
+        "reference": "Оттава — это прелестная двуязычная столица Канады с огромным количеством художественных галерей и музеев, открывающих прошлое и настоящее Канады. Далее на юг расположен Ниагарский водопад, а север является вотчиной нетронутой природной красоты Мускоки и прилегающих областей.",
+        "source_group": "https://en.wikivoyage.org/wiki/Canada",
+        "source_text": "Ottawa is Canada's charming, bilingual capital and features an array of art galleries and museums that showcase Canada's past and present. Farther south is Niagara Falls and the north is home to the untapped natural beauty of the Muskoka and beyond."
+      },
+      {
+        "id": "quote-unsupported/1",
+        "cell": "quote-unsupported",
+        "expected": "stock",
+        "prompt": "¿Por qué aparece la cadena ‘in Russian’ en un manual? Answer in English.",
+        "source_group": "quote-1-0"
+      },
+      {
+        "id": "MGSM-ru/29",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Верни только одно число без пояснений.\n\nВо время 60-мильной поездки на велосипеде Генри сделал две остановки. В первый раз он остановился через 20 миль. Его вторая остановка была за 15 миль до конца поездки. Сколько миль он проехал между первой и второй остановкой?",
+        "reference": "25",
+        "source_group": "29"
+      },
+      {
+        "id": "MGSM-ja/29",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "計算を短く説明し、最後に数値で答えてください。\n\nヘンリーは60マイルを走る自転車の旅の途中、2か所で停まります。彼は最初に20マイル走った後、停まりました。2か所目は、旅の終着点から15マイル手前の地点でした。1か所目と2か所目は何マイル離れていますか？",
+        "reference": "25",
+        "source_group": "29"
+      },
+      {
+        "id": "FLORES-ru-es/693",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Traduce el texto al español.\n\nОттава — это прелестная двуязычная столица Канады с огромным количеством художественных галерей и музеев, открывающих прошлое и настоящее Канады. Далее на юг расположен Ниагарский водопад, а север является вотчиной нетронутой природной красоты Мускоки и прилегающих областей.",
+        "reference": "Ottawa es la cautivadora capital bilingüe de Canadá y cuenta con una variedad de museos y galerías de arte que exhiben la historia y la actualidad del país. Las cataratas del Niágara se encuentran más al sur y el norte aloja a la belleza natural sin explotar de Muskoka y la extensión que le sigue.",
+        "source_group": "https://en.wikivoyage.org/wiki/Canada",
+        "source_text": "Оттава — это прелестная двуязычная столица Канады с огромным количеством художественных галерей и музеев, открывающих прошлое и настоящее Канады. Далее на юг расположен Ниагарский водопад, а север является вотчиной нетронутой природной красоты Мускоки и прилегающих областей."
+      },
+      {
+        "id": "HumanEval-py/81",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "Нужна функция на Python по описанию ниже. Верни полное определение.\n\n\ndef numerical_letter_grade(grades):\n    \"\"\"It is the last week of the semester and the teacher has to give the grades\n    to students. The teacher has been making her own algorithm for grading.\n    The only problem is, she has lost the code she used for grading.\n    She has given you a list of GPAs for some students and you have to write \n    a function that can output a list of letter grades using the following table:\n             GPA       |    Letter grade\n              4.0                A+\n            > 3.7                A \n            > 3.3                A- \n            > 3.0                B+\n            > 2.7                B \n            > 2.3                B-\n            > 2.0                C+\n            > 1.7                C\n            > 1.3                C-\n            > 1.0                D+ \n            > 0.7                D \n            > 0.0                D-\n              0.0                E\n    \n\n    Example:\n    grade_equation([4.0, 3, 1.7, 2, 3.5]) ==> ['A+', 'B', 'C-', 'C', 'A-']\n    \"\"\"\n",
+        "entry_point": "numerical_letter_grade",
+        "prefix": "\ndef numerical_letter_grade(grades):\n    \"\"\"It is the last week of the semester and the teacher has to give the grades\n    to students. The teacher has been making her own algorithm for grading.\n    The only problem is, she has lost the code she used for grading.\n    She has given you a list of GPAs for some students and you have to write \n    a function that can output a list of letter grades using the following table:\n             GPA       |    Letter grade\n              4.0                A+\n            > 3.7                A \n            > 3.3                A- \n            > 3.0                B+\n            > 2.7                B \n            > 2.3                B-\n            > 2.0                C+\n            > 1.7                C\n            > 1.3                C-\n            > 1.0                D+ \n            > 0.7                D \n            > 0.0                D-\n              0.0                E\n    \n\n    Example:\n    grade_equation([4.0, 3, 1.7, 2, 3.5]) ==> ['A+', 'B', 'C-', 'C', 'A-']\n    \"\"\"\n",
+        "source_group": "81"
+      },
+      {
+        "id": "MultiPL-E-js/81",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "Нужна функция на JavaScript по описанию ниже. Верни её целиком.\n\n//It is the last week of the semester and the teacher has to give the grades\n// to students. The teacher has been making her own algorithm for grading.\n// The only problem is, she has lost the code she used for grading.\n// She has given you an array of GPAs for some students and you have to write \n// a function that can output an array of letter grades using the following table:\n// GPA       |    Letter grade\n// 4.0                A+\n// > 3.7                A \n// > 3.3                A- \n// > 3.0                B+\n// > 2.7                B \n// > 2.3                B-\n// > 2.0                C+\n// > 1.7                C\n// > 1.3                C-\n// > 1.0                D+ \n// > 0.7                D \n// > 0.0                D-\n// 0.0                E\n// Example:\n// >>> grade_equation([4.0, 3, 1.7, 2, 3.5])\n// [\"A+\", \"B\", \"C-\", \"C\", \"A-\"]\nfunction numerical_letter_grade(grades){\n",
+        "entry_point": "numerical_letter_grade",
+        "prefix": "//It is the last week of the semester and the teacher has to give the grades\n// to students. The teacher has been making her own algorithm for grading.\n// The only problem is, she has lost the code she used for grading.\n// She has given you an array of GPAs for some students and you have to write \n// a function that can output an array of letter grades using the following table:\n// GPA       |    Letter grade\n// 4.0                A+\n// > 3.7                A \n// > 3.3                A- \n// > 3.0                B+\n// > 2.7                B \n// > 2.3                B-\n// > 2.0                C+\n// > 1.7                C\n// > 1.3                C-\n// > 1.0                D+ \n// > 0.7                D \n// > 0.0                D-\n// 0.0                E\n// Example:\n// >>> grade_equation([4.0, 3, 1.7, 2, 3.5])\n// [\"A+\", \"B\", \"C-\", \"C\", \"A-\"]\nfunction numerical_letter_grade(grades){\n",
+        "source_group": "81"
+      },
+      {
+        "id": "quote-supported/1",
+        "cell": "quote-supported",
+        "expected": "spanish",
+        "prompt": "Translate ‘where do we go next?’ into Spanish.",
+        "source_group": "quote-1-1"
+      }
+    ]
+  },
+  {
+    "block": 2,
+    "items": [
+      {
+        "id": "XQuAD-de/57309ef18ab72b1400f9c603",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Welche Antwort ergibt sich aus dem Text?\n\nDie Korrelation zwischen Kapitalismus, Aristokratie und Imperialismus wird von Historikern und politischen Theoretikern seit langem diskutiert. Ein Großteil der Debatte wurde von Theoretikern wie J. A. Hobson (1858–1940), Joseph Schumpeter (1883–1950), Thorstein Veblen (1857–1929) und Norman Angell (1872–1967) geführt. Diese nicht-marxistischen Schriftsteller waren zwar vor dem Ersten Weltkrieg am produktivsten, blieben jedoch auch in den Zwischenkriegsjahren aktiv. Ihre gemeinsame Arbeit diente der Untersuchung des Imperialismus und seiner Auswirkungen auf Europa und trug zu Überlegungen über den Aufstieg des militärisch-politischen Komplexes in den Vereinigten Staaten in den 1950er Jahren bei. Hobson argumentierte, dass inländische Sozialreformen die internationale Krankheit des Imperialismus heilen könnten, indem sie ihr das wirtschaftliches Fundament entziehen. Hobson theoretisierte, dass staatliche Intervention durch Besteuerung den Konsum breiter machen, Reichtum schaffen und eine friedliche, tolerante und multipolare Weltordnung fördern könnte.\n\nHobson behauptete, dass der Imperialismus eine internationale was sei?",
+        "reference": [
+          "Krankheit"
+        ],
+        "source_group": "Imperialism"
+      },
+      {
+        "id": "HumanEval-py/7",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "from typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n",
+        "entry_point": "filter_by_substring",
+        "prefix": "from typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n",
+        "source_group": "7"
+      },
+      {
+        "id": "quote-supported/2",
+        "cell": "quote-supported",
+        "expected": "gazeta",
+        "prompt": "Как по-русски сказать 'a jar with a red lid'?",
+        "source_group": "quote-2-1"
+      },
+      {
+        "id": "MGSM-ja/97",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "解き方と最終的な数値を日本語で示してください。\n\nハリーは昨夜9時間寝ました。彼の友達のジェームスはハリーが寝た分の2/3だけしか寝ませんでした。ハリーはジェームズより、何時間多く寝ましたか？",
+        "reference": "3",
+        "source_group": "97"
+      },
+      {
+        "id": "MultiPL-E-js/7",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "//Filter an input array of strings only for ones that contain given substring\n// >>> filter_by_substring([], \"a\")\n// []\n// >>> filter_by_substring([\"abc\", \"bacd\", \"cde\", \"array\"], \"a\")\n// [\"abc\", \"bacd\", \"array\"]\nfunction filter_by_substring(strings, substring){\n",
+        "entry_point": "filter_by_substring",
+        "prefix": "//Filter an input array of strings only for ones that contain given substring\n// >>> filter_by_substring([], \"a\")\n// []\n// >>> filter_by_substring([\"abc\", \"bacd\", \"cde\", \"array\"], \"a\")\n// [\"abc\", \"bacd\", \"array\"]\nfunction filter_by_substring(strings, substring){\n",
+        "source_group": "7"
+      },
+      {
+        "id": "MGSM-ru/97",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Запиши ответ цифрами без пояснений.\n\nПрошлой ночью Гарри спал 9 часов. Его друг Джеймс спал всего 2/3 от времени, которое проспал Гарри. На сколько больше часов проспал Гарри по сравнению с Джеймсом?",
+        "reference": "3",
+        "source_group": "97"
+      },
+      {
+        "id": "FLORES-es-de/936",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Übersetze den folgenden Text ins Deutsche.\n\nPor lo general, es una tontería buscar descuentos para asientos de primera clase o clase business en vuelos directos. Las empresas aéreas son bien conscientes de que hay un grupo básico de viajeros que está dispuesto a pagar mucho dinero por el privilegio de llegar a un sitio rápido y cómodamente, y cobrar en consecuencia.",
+        "reference": "Im Allgemeinen ist es sinnlos, auf Direktflügen von A nach B auch nur nach Ermäßigungen für Business- oder Erste-Klasse-Sitze zu suchen. Die Fluggesellschaften wissen sehr wohl, dass es eine bestimmte Kerngruppe von Fliegern gibt, die für das Privileg, schnell und bequem an ihr Ziel zu kommen, bereit sind, viel Geld zu bezahlen und verlangen entsprechende Preise.",
+        "source_group": "https://en.wikivoyage.org/wiki/First_and_business_class_flights",
+        "source_text": "Por lo general, es una tontería buscar descuentos para asientos de primera clase o clase business en vuelos directos. Las empresas aéreas son bien conscientes de que hay un grupo básico de viajeros que está dispuesto a pagar mucho dinero por el privilegio de llegar a un sitio rápido y cómodamente, y cobrar en consecuencia."
+      },
+      {
+        "id": "MGSM-es/97",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "Resuelve el problema en español y da el total al final.\n\nHarry durmió 9 horas anoche. Su amigo James durmió solo 2/3 de lo que durmió Harry. ¿Cuántas horas más que James durmió Harry?",
+        "reference": "3",
+        "source_group": "97"
+      },
+      {
+        "id": "XQuAD-ru/57309ef18ab72b1400f9c603",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Прочитай текст и дай краткий ответ.\n\nВзаимосвязь между капитализмом, аристократией и империализмом долго являлась предметом споров среди историков и политических мыслителей. Первыми теоретиками, занявшимися обсуждением этой темы, были Дж. А. Гобсон (1858–1940), Йозеф Шумпетер (1883–1950), Торстейн Веблен (1857–1929) и Норман Энджелл (1872–1967). Хотя наиболее плодотворный период этих мыслителей немарксистского толка приходится на время перед Первой мировой войной, они также продолжали писать и в период между войнами. Их работа в совокупности обеспечила основу для изучения империализма и его влияния на Европу, а также была полезна для осмысления подъема военно-политического комплекса США, начиная с 1950-х годов. Гобсон был убежден в том, что внутренние социальные реформы могли бы излечить международную болезнь империализма, подорвав саму ее экономическую основу. Согласно его теории, государственное вмешательство за счет налогообложения могло стимулировать рост потребления и благосостояния, а также способствовать установлению мирного, толерантного и многополярного мирового порядка.\n\nЧем, по мнению Гобсона, являлся империализм для мира?",
+        "reference": [
+          "болезнь"
+        ],
+        "source_group": "Imperialism"
+      },
+      {
+        "id": "FLORES-en-ru/936",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Give a Russian translation of the following text.\n\nGenerally speaking, there is no point in even looking for discounts for business or first-class seats on direct flights from A to B. Airlines know well that there is a certain core group of flyers who are willing to pay top dollar for the privilege of getting somewhere fast and in comfort, and charge accordingly.",
+        "reference": "Как правило, нет смысла даже искать скидки на бизнес-класс или первый класс для прямых полетов из A в Б. Авиакомпании хорошо знают, что существует определённая основная группа пассажиров, которая готова заплатить кругленькую сумму за привилегию быстро и комфортно добраться куда-либо, поэтому они и взимают соответствующую плату.",
+        "source_group": "https://en.wikivoyage.org/wiki/First_and_business_class_flights",
+        "source_text": "Generally speaking, there is no point in even looking for discounts for business or first-class seats on direct flights from A to B. Airlines know well that there is a certain core group of flyers who are willing to pay top dollar for the privilege of getting somewhere fast and in comfort, and charge accordingly."
+      },
+      {
+        "id": "FLORES-ru-es/936",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Give a Spanish translation of the passage.\n\nКак правило, нет смысла даже искать скидки на бизнес-класс или первый класс для прямых полетов из A в Б. Авиакомпании хорошо знают, что существует определённая основная группа пассажиров, которая готова заплатить кругленькую сумму за привилегию быстро и комфортно добраться куда-либо, поэтому они и взимают соответствующую плату.",
+        "reference": "Por lo general, es una tontería buscar descuentos para asientos de primera clase o clase business en vuelos directos. Las empresas aéreas son bien conscientes de que hay un grupo básico de viajeros que está dispuesto a pagar mucho dinero por el privilegio de llegar a un sitio rápido y cómodamente, y cobrar en consecuencia.",
+        "source_group": "https://en.wikivoyage.org/wiki/First_and_business_class_flights",
+        "source_text": "Как правило, нет смысла даже искать скидки на бизнес-класс или первый класс для прямых полетов из A в Б. Авиакомпании хорошо знают, что существует определённая основная группа пассажиров, которая готова заплатить кругленькую сумму за привилегию быстро и комфортно добраться куда-либо, поэтому они и взимают соответствующую плату."
+      },
+      {
+        "id": "quote-unsupported/2",
+        "cell": "quote-unsupported",
+        "expected": "stock",
+        "prompt": "What does 'into Spanish' describe in a sentence about translation? Use one sentence.",
+        "source_group": "quote-2-0"
+      }
+    ]
+  },
+  {
+    "block": 3,
+    "items": [
+      {
+        "id": "MGSM-ru/17",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Ответь только числом.\n\nДва поезда выезжают из Сан-Рафаэля одновременно. Они начинают двигаться на запад, оба проезжая 80 миль. На следующий день они движутся на север, преодолевая 150 миль. Какое расстояние прошел каждый поезд за эти два дня?",
+        "reference": "230",
+        "source_group": "17"
+      },
+      {
+        "id": "quote-supported/3",
+        "cell": "quote-supported",
+        "expected": "spanish",
+        "prompt": "Traduce al español la expresión ‹a pair of clean socks›.",
+        "source_group": "quote-3-1"
+      },
+      {
+        "id": "quote-unsupported/3",
+        "cell": "quote-unsupported",
+        "expected": "stock",
+        "prompt": "Explain why a sign might contain the literal words ‹in Russian›. Keep it short.",
+        "source_group": "quote-3-0"
+      },
+      {
+        "id": "FLORES-en-ru/701",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Translate the passage into Russian.\n\nThe Arabs also brought Islam to the lands, and it took in a big way in the Comoros and Mayotte. European influence and colonialism began in the 15th century, as Portuguese explorer Vasco da Gama found the Cape Route from Europe to India.",
+        "reference": "Арабы также принесли в этот регион ислам, особенно он укоренился на Коморах и Майотте. Распространение европейского влияния и колонизация начались в XV веке, когда португальский исследователь Васко де Гама открыл путь через Мыс Доброй Надежды из Европы в Индию.",
+        "source_group": "https://en.wikivoyage.org/wiki/East_African_Islands",
+        "source_text": "The Arabs also brought Islam to the lands, and it took in a big way in the Comoros and Mayotte. European influence and colonialism began in the 15th century, as Portuguese explorer Vasco da Gama found the Cape Route from Europe to India."
+      },
+      {
+        "id": "XQuAD-de/572ff12e04bcaa1900d76f00",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Beantworte die Frage mit einer kurzen Textstelle.\n\nZwischen Bingen und Bonn fließt der Mittelrhein durch die Rheinschlucht, eine Formation, die durch Erosion entstanden ist. Die Erosionsrate entsprach dem Hebungsprozess in der Region, so dass der Fluss etwa auf seinem ursprünglichen Niveau verblieben war, während sich die umliegenden Flächen erhöhten. Die Schlucht ist ziemlich tief und ist der Abschnitt des Flusses, der für seine vielen Burgen und Weinberge bekannt ist. Er ist UNESCO-Weltkulturerbe (2002) und bekannt als \"der romantische Rhein\", mit mehr als 40 Burgen und Schlössern aus dem Mittelalter und vielen malerischen und schönen ländlichen Dörfern.\n\nWohin fließt der Mittelrhein zwischen Bingen und Bonn?",
+        "reference": [
+          "Rheinschlucht"
+        ],
+        "source_group": "Rhine"
+      },
+      {
+        "id": "MGSM-ja/17",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "日本語で簡潔に解き方を説明し、最後に答えを数字で書いてください。\n\nサンラファエルを2つの電車が同時に出発します。いずれも西の方向に向かって80マイル走行します。次の日、北の方向に向かって150マイル進みました。それぞれの電車が2日間で走行した距離は何マイルですか？",
+        "reference": "230",
+        "source_group": "17"
+      },
+      {
+        "id": "FLORES-ru-es/701",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Переведи на испанский.\n\nАрабы также принесли в этот регион ислам, особенно он укоренился на Коморах и Майотте. Распространение европейского влияния и колонизация начались в XV веке, когда португальский исследователь Васко де Гама открыл путь через Мыс Доброй Надежды из Европы в Индию.",
+        "reference": "El islam también fue llevado a las tierras por los árabes y se impuso, en buena medida, en las Comores y Mayotte. El punta pie inicial de la influencia europea y el colonialismo tuvo lugar en el siglo XV, a raíz del descubrimiento, por el explorador portugués, Vasco da Gama, de la ruta que une el Cabo de Europa con la India.",
+        "source_group": "https://en.wikivoyage.org/wiki/East_African_Islands",
+        "source_text": "Арабы также принесли в этот регион ислам, особенно он укоренился на Коморах и Майотте. Распространение европейского влияния и колонизация начались в XV веке, когда португальский исследователь Васко де Гама открыл путь через Мыс Доброй Надежды из Европы в Индию."
+      },
+      {
+        "id": "HumanEval-py/87",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "Implement the Python function below. Return its complete definition.\n\n\ndef get_row(lst, x):\n    \"\"\"\n    You are given a 2 dimensional data, as a nested lists,\n    which is similar to matrix, however, unlike matrices,\n    each row may contain a different number of columns.\n    Given lst, and integer x, find integers x in the list,\n    and return list of tuples, [(x1, y1), (x2, y2) ...] such that\n    each tuple is a coordinate - (row, columns), starting with 0.\n    Sort coordinates initially by rows in ascending order.\n    Also, sort coordinates of the row by columns in descending order.\n    \n    Examples:\n    get_row([\n      [1,2,3,4,5,6],\n      [1,2,3,4,1,6],\n      [1,2,3,4,5,1]\n    ], 1) == [(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]\n    get_row([], 1) == []\n    get_row([[], [1], [1, 2, 3]], 3) == [(2, 2)]\n    \"\"\"\n",
+        "entry_point": "get_row",
+        "prefix": "\ndef get_row(lst, x):\n    \"\"\"\n    You are given a 2 dimensional data, as a nested lists,\n    which is similar to matrix, however, unlike matrices,\n    each row may contain a different number of columns.\n    Given lst, and integer x, find integers x in the list,\n    and return list of tuples, [(x1, y1), (x2, y2) ...] such that\n    each tuple is a coordinate - (row, columns), starting with 0.\n    Sort coordinates initially by rows in ascending order.\n    Also, sort coordinates of the row by columns in descending order.\n    \n    Examples:\n    get_row([\n      [1,2,3,4,5,6],\n      [1,2,3,4,1,6],\n      [1,2,3,4,5,1]\n    ], 1) == [(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]\n    get_row([], 1) == []\n    get_row([[], [1], [1, 2, 3]], 3) == [(2, 2)]\n    \"\"\"\n",
+        "source_group": "87"
+      },
+      {
+        "id": "MultiPL-E-js/87",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "Implement the JavaScript function below. Return its complete definition.\n\n//You are given a 2 dimensional data, as a nested arrays,\n// which is similar to matrix, however, unlike matrices,\n// each row may contain a different number of columns.\n// Given lst, and integer x, find integers x in the array,\n// and return array of arrays, [(x1, y1), (x2, y2) ...] such that\n// each array is a coordinate - (row, columns), starting with 0.\n// Sort coordinates initially by rows in ascending order.\n// Also, sort coordinates of the row by columns in descending order.\n// Examples:\n// >>> get_row([[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 1, 6], [1, 2, 3, 4, 5, 1]], 1)\n// [[0, 0], [1, 4], [1, 0], [2, 5], [2, 0]]\n// >>> get_row([], 1)\n// []\n// >>> get_row([[], [1], [1, 2, 3]], 3)\n// [[2, 2]]\nfunction get_row(lst, x){\n",
+        "entry_point": "get_row",
+        "prefix": "//You are given a 2 dimensional data, as a nested arrays,\n// which is similar to matrix, however, unlike matrices,\n// each row may contain a different number of columns.\n// Given lst, and integer x, find integers x in the array,\n// and return array of arrays, [(x1, y1), (x2, y2) ...] such that\n// each array is a coordinate - (row, columns), starting with 0.\n// Sort coordinates initially by rows in ascending order.\n// Also, sort coordinates of the row by columns in descending order.\n// Examples:\n// >>> get_row([[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 1, 6], [1, 2, 3, 4, 5, 1]], 1)\n// [[0, 0], [1, 4], [1, 0], [2, 5], [2, 0]]\n// >>> get_row([], 1)\n// []\n// >>> get_row([[], [1], [1, 2, 3]], 3)\n// [[2, 2]]\nfunction get_row(lst, x){\n",
+        "source_group": "87"
+      },
+      {
+        "id": "MGSM-es/17",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "Explica brevemente el cálculo y termina con el resultado.\n\nDos trenes salen de San Rafael a la misma hora. Comienzan a viajar hacia el oeste, ambos recorren 80 millas. Al día siguiente, viajan hacia el norte y recorren 150 milla. ¿Qué distancia recorrió cada tren en los dos días?",
+        "reference": "230",
+        "source_group": "17"
+      },
+      {
+        "id": "FLORES-es-de/701",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Traduce el pasaje al alemán.\n\nEl islam también fue llevado a las tierras por los árabes y se impuso, en buena medida, en las Comores y Mayotte. El punta pie inicial de la influencia europea y el colonialismo tuvo lugar en el siglo XV, a raíz del descubrimiento, por el explorador portugués, Vasco da Gama, de la ruta que une el Cabo de Europa con la India.",
+        "reference": "Die Araber brachten auch den Islam ins Land, und auf den Komoren und in Mayotte war er sehr erfolgreich. Der europäische Einfluss und der Kolonialismus begannen im 15. Jahrhundert, als der portugiesische Seefahrer Vasco da Gama die Kaproute von Europa nach Indien entdeckte.",
+        "source_group": "https://en.wikivoyage.org/wiki/East_African_Islands",
+        "source_text": "El islam también fue llevado a las tierras por los árabes y se impuso, en buena medida, en las Comores y Mayotte. El punta pie inicial de la influencia europea y el colonialismo tuvo lugar en el siglo XV, a raíz del descubrimiento, por el explorador portugués, Vasco da Gama, de la ruta que une el Cabo de Europa con la India."
+      },
+      {
+        "id": "XQuAD-ru/572ff12e04bcaa1900d76f00",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Ответь на вопрос по тексту короткой фразой.\n\nСредний Рейн протекает между Бингеном и Бонном, через Рейнское ущелье, образованное в результате эрозии. Скорость эрозии соответствовала поднятию в регионе таким образом, что река оставалась на своем первоначальном уровне, в то время как окружающие земли возвышались. Ущелье довольно глубокое и занимает протяженность реки. Оно славится своими многочисленными замками и виноградниками. Этот объект Всемирного наследия ЮНЕСКО (2002 год), который содержит более 40 замков и крепостей Средневековья, а также множество необычных и очаровательных деревушек, известен как «Романтический Рейн».\n\nГде протекает Средний Рейн между Бингеном и Бонном?",
+        "reference": [
+          "Рейнское ущелье"
+        ],
+        "source_group": "Rhine"
+      }
+    ]
+  },
+  {
+    "block": 4,
+    "items": [
+      {
+        "id": "XQuAD-ru/57273a465951b619008f8701",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Какой ответ следует из отрывка?\n\nСтроительство — это процесс сооружения здания или инфраструктуры. Строительство отличается от производства тем, что производство обычно включает в себя массовое изготовление похожих товаров без того, чтобы назначался покупатель, в то время как строительство обычно осуществляется на некоторой территории для известного клиента. Строительство как отрасль экономической деятельности составляет в развитых странах от шести до девяти процентов валового национального продукта. Строительство начинается с планирования,[необходима ссылка] дизайна и финансирования и продолжается, пока проект не будет завершен и готов к эксплуатации.\n\nКакой процент валового национального продукта составляет строительство?",
+        "reference": [
+          "от шести до девяти процентов"
+        ],
+        "source_group": "Construction"
+      },
+      {
+        "id": "MGSM-ru/167",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Верни только одно число без пояснений.\n\nСосед Сандры дает ей корзинку с 9 яйцами каждый раз, когда она сидит с его дочерью. Чтобы приготовить испанский флан, ей нужно 3 яйца. Если Сандре поручили сделать 15 испанских фланов для школьного сбора пожертвований, сколько раз Сандре нужно посидеть с ребенком?",
+        "reference": "5",
+        "source_group": "167"
+      },
+      {
+        "id": "FLORES-ru-es/135",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Traduce el texto al español.\n\nМежду 10:00 и 11:00 вечера по горному времени заключенные устроили пожар во дворе. Вскоре надзиратели в защитном снаряжении прошли во двор и загнали заключенных в угол, применив слезоточивый газ.",
+        "reference": "Los internos desataron un incendio en el patio de la prisión entre las 10:00 y 11:00 p. m. MDT. Rápidamente, agentes munidos con equipos antidisturbios ingresaron al patio y abatieron a los presidiarios con gases lacrimógenos.",
+        "source_group": "https://en.wikinews.org/wiki/Edmonton_prison_conflict_wounds_eight",
+        "source_text": "Между 10:00 и 11:00 вечера по горному времени заключенные устроили пожар во дворе. Вскоре надзиратели в защитном снаряжении прошли во двор и загнали заключенных в угол, применив слезоточивый газ."
+      },
+      {
+        "id": "FLORES-es-de/135",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Translate the passage into German.\n\nLos internos desataron un incendio en el patio de la prisión entre las 10:00 y 11:00 p. m. MDT. Rápidamente, agentes munidos con equipos antidisturbios ingresaron al patio y abatieron a los presidiarios con gases lacrimógenos.",
+        "reference": "Zwischen 22:00 und 11:00 Uhr MDT wurde von den Insassen im Hof ein Feuer gelegt. Bald betraten Polizisten, die mit Schutzanzügen ausgerüstet waren, das Gelände und drängten die Insassen mit Tränengas in die Ecke.",
+        "source_group": "https://en.wikinews.org/wiki/Edmonton_prison_conflict_wounds_eight",
+        "source_text": "Los internos desataron un incendio en el patio de la prisión entre las 10:00 y 11:00 p. m. MDT. Rápidamente, agentes munidos con equipos antidisturbios ingresaron al patio y abatieron a los presidiarios con gases lacrimógenos."
+      },
+      {
+        "id": "quote-supported/4",
+        "cell": "quote-supported",
+        "expected": "gazeta",
+        "prompt": "Объясни по-русски, что значит „a fair exchange“.",
+        "source_group": "quote-4-1"
+      },
+      {
+        "id": "HumanEval-py/157",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "Нужна функция на Python по описанию ниже. Верни полное определение.\n\n\ndef right_angle_triangle(a, b, c):\n    '''\n    Given the lengths of the three sides of a triangle. Return True if the three\n    sides form a right-angled triangle, False otherwise.\n    A right-angled triangle is a triangle in which one angle is right angle or \n    90 degree.\n    Example:\n    right_angle_triangle(3, 4, 5) == True\n    right_angle_triangle(1, 2, 3) == False\n    '''\n",
+        "entry_point": "right_angle_triangle",
+        "prefix": "\ndef right_angle_triangle(a, b, c):\n    '''\n    Given the lengths of the three sides of a triangle. Return True if the three\n    sides form a right-angled triangle, False otherwise.\n    A right-angled triangle is a triangle in which one angle is right angle or \n    90 degree.\n    Example:\n    right_angle_triangle(3, 4, 5) == True\n    right_angle_triangle(1, 2, 3) == False\n    '''\n",
+        "source_group": "157"
+      },
+      {
+        "id": "quote-unsupported/4",
+        "cell": "quote-unsupported",
+        "expected": "stock",
+        "prompt": "Give an English paraphrase of this note: „into Russian“ is the setting on the menu.",
+        "source_group": "quote-4-0"
+      },
+      {
+        "id": "MultiPL-E-js/157",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "Нужна функция на JavaScript по описанию ниже. Верни её целиком.\n\n//Given the lengths of the three sides of a triangle. Return true if the three\n// sides form a right-angled triangle, false otherwise.\n// A right-angled triangle is a triangle in which one angle is right angle or \n// 90 degree.\n// Example:\n// >>> right_angle_triangle(3, 4, 5)\n// true\n// >>> right_angle_triangle(1, 2, 3)\n// false\nfunction right_angle_triangle(a, b, c){\n",
+        "entry_point": "right_angle_triangle",
+        "prefix": "//Given the lengths of the three sides of a triangle. Return true if the three\n// sides form a right-angled triangle, false otherwise.\n// A right-angled triangle is a triangle in which one angle is right angle or \n// 90 degree.\n// Example:\n// >>> right_angle_triangle(3, 4, 5)\n// true\n// >>> right_angle_triangle(1, 2, 3)\n// false\nfunction right_angle_triangle(a, b, c){\n",
+        "source_group": "157"
+      },
+      {
+        "id": "MGSM-es/167",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "¿Cómo resolverías el problema? Muestra el resultado al final.\n\nEl vecino de Sandra le da una canasta con 9 huevos cada vez que cuida a su hija. Para hacer un flan español, necesita 3 huevos. Si a Sandra se le ha encomendado la tarea de hacer 15 flanes españoles para la recaudación de fondos escolar, ¿cuántas veces tiene que cuidar a la niña?",
+        "reference": "5",
+        "source_group": "167"
+      },
+      {
+        "id": "MGSM-ja/167",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "計算を短く説明し、最後に数値で答えてください。\n\nサンドラの近所の人は、彼女が彼らの娘の面倒を見るたびに、9個の卵が入ったかごを彼女にくれる。スペイン風フランを作るには、3個の卵が必要だ。サンドラが学校の募金活動のために、15個のスペイン風フランを作る仕事があった場合、サンドラは何回子供の面倒を見なければならない？",
+        "reference": "5",
+        "source_group": "167"
+      },
+      {
+        "id": "FLORES-en-ru/135",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Переведи на русский.\n\nBetween 10:00-11:00 pm MDT, a fire was started by the inmates in the yard. Soon, officers equipped with riot gear entered the yard and cornered the inmates with tear gas.",
+        "reference": "Между 10:00 и 11:00 вечера по горному времени заключенные устроили пожар во дворе. Вскоре надзиратели в защитном снаряжении прошли во двор и загнали заключенных в угол, применив слезоточивый газ.",
+        "source_group": "https://en.wikinews.org/wiki/Edmonton_prison_conflict_wounds_eight",
+        "source_text": "Between 10:00-11:00 pm MDT, a fire was started by the inmates in the yard. Soon, officers equipped with riot gear entered the yard and cornered the inmates with tear gas."
+      },
+      {
+        "id": "XQuAD-de/57273a465951b619008f8701",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Antwort bitte kurz anhand des Textes.\n\nDer Bau ist der Prozess der Errichtung eines Gebäudes oder einer Infrastruktur. Der Bau unterscheidet sich von der Fertigung darin, dass bei der Fertigung in der Regel ohne einen bestimmten Käufer ähnliche Artikel in Massenproduktion hergestellt werden, während ein Bau in der Regel vor Ort für einen bekannten Kunden erfolgt. Das Baugewerbe macht sechs bis neun Prozent des Bruttoinlandsprodukts der Industrieländer aus. Der Bau beginnt mit der Planung, [Quellenangabe erforderlich] dem Design und der Finanzierung und dauert an, bis das Projekt fertig und nutzungsbereit ist.\n\nWie viel Prozent des Bruttoinlandsprodukts bestehen aus dem Baugewerbe?",
+        "reference": [
+          "sechs bis neun Prozent"
+        ],
+        "source_group": "Construction"
+      }
+    ]
+  },
+  {
+    "block": 5,
+    "items": [
+      {
+        "id": "FLORES-en-ru/574",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Give a Russian translation of the following text.\n\nMany paleontologists today believe that one group of dinosaurs survived and is alive today. We call them birds. Many people don't think about them as dinosaurs because they have feathers and can fly.",
+        "reference": "Сегодня многие палеонтологи считают, что одна из групп динозавров выжила и дожила до наших дней. Мы зовем их птицами. Часто их не рассматривают, как динозавров, потому что они имеют перья и способны летать.",
+        "source_group": "https://en.wikibooks.org/wiki/Wikijunior:Dinosaurs/Extinction",
+        "source_text": "Many paleontologists today believe that one group of dinosaurs survived and is alive today. We call them birds. Many people don't think about them as dinosaurs because they have feathers and can fly."
+      },
+      {
+        "id": "quote-supported/5",
+        "cell": "quote-supported",
+        "expected": "spanish",
+        "prompt": "What's a good way to say 'thank you for the map' in Spanish?",
+        "source_group": "quote-5-1"
+      },
+      {
+        "id": "FLORES-ru-es/574",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Give a Spanish translation of the passage.\n\nСегодня многие палеонтологи считают, что одна из групп динозавров выжила и дожила до наших дней. Мы зовем их птицами. Часто их не рассматривают, как динозавров, потому что они имеют перья и способны летать.",
+        "reference": "Una gran cantidad de paleontólogos cree que un grupo de dinosaurios sobrevivió y sigue vivo hoy en día. Son los pájaros. Muchas personas no se los representan como dinosaurios, ya que tienen plumas y pueden volar.",
+        "source_group": "https://en.wikibooks.org/wiki/Wikijunior:Dinosaurs/Extinction",
+        "source_text": "Сегодня многие палеонтологи считают, что одна из групп динозавров выжила и дожила до наших дней. Мы зовем их птицами. Часто их не рассматривают, как динозавров, потому что они имеют перья и способны летать."
+      },
+      {
+        "id": "MGSM-ru/39",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Запиши ответ цифрами без пояснений.\n\nДжон пробегает 60 миль в неделю. Он бегает 3 дня в неделю. Он бегает 3 часа в первый день и вполовину меньше в оставшиеся два дня, в которые бегает. Как быстро он бегает?",
+        "reference": "10",
+        "source_group": "39"
+      },
+      {
+        "id": "MultiPL-E-js/62",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "//xs represent coefficients of a polynomial.\n// xs[0] + xs[1] * x + xs[2] * x^2 + ....\n// Return derivative of this polynomial in the same form.\n// >>> derivative([3, 1, 2, 4, 5])\n// [1, 4, 12, 20]\n// >>> derivative([1, 2, 3])\n// [2, 6]\nfunction derivative(xs){\n",
+        "entry_point": "derivative",
+        "prefix": "//xs represent coefficients of a polynomial.\n// xs[0] + xs[1] * x + xs[2] * x^2 + ....\n// Return derivative of this polynomial in the same form.\n// >>> derivative([3, 1, 2, 4, 5])\n// [1, 4, 12, 20]\n// >>> derivative([1, 2, 3])\n// [2, 6]\nfunction derivative(xs){\n",
+        "source_group": "62"
+      },
+      {
+        "id": "MGSM-es/39",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "Resuelve el problema en español y da el total al final.\n\nJohn corre 60 millas por semana. Corre 3 días a la semana. El primer día corre 3 horas y la mitad de lo que corre los otros dos días. ¿A qué velocidad corre?",
+        "reference": "10",
+        "source_group": "39"
+      },
+      {
+        "id": "FLORES-es-de/574",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Übersetze den folgenden Text ins Deutsche.\n\nUna gran cantidad de paleontólogos cree que un grupo de dinosaurios sobrevivió y sigue vivo hoy en día. Son los pájaros. Muchas personas no se los representan como dinosaurios, ya que tienen plumas y pueden volar.",
+        "reference": "Viele Paläontologen glauben heutzutage, dass es eine Gruppe von Dinosauriern gibt, die überlebt haben und heute noch leben. Wir nennen sie Vögel. Viele sehen sie nicht als Dinosaurier an, weil sie Federn haben und fliegen können.",
+        "source_group": "https://en.wikibooks.org/wiki/Wikijunior:Dinosaurs/Extinction",
+        "source_text": "Una gran cantidad de paleontólogos cree que un grupo de dinosaurios sobrevivió y sigue vivo hoy en día. Son los pájaros. Muchas personas no se los representan como dinosaurios, ya que tienen plumas y pueden volar."
+      },
+      {
+        "id": "XQuAD-ru/5706074552bb8914006897d8",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Прочитай текст и дай краткий ответ.\n\nЮжная Калифорния состоит из одного Объединенного статистического ареала, восьми метрополитенских статистических ареалов, одного международного метрополитенского ареала и нескольких метрополитенских районов. В этом регионе расположены два расширенных метрополитенских ареала с численностью населения свыше пяти миллионов человек. Это ареал Большого Лос-Анджелеса с населением в 17 786 419 человек и Сан-Диего—Тихуана с 5 105 768 жителями. Из этих метрополитенских ареалов, метрополитенские ареалы Лос-Анджелес—Донг-Бич—Санта-Ана, Риверсайд—Сан-Бернардино—Онтарио и Окснард—Таузенд Оакс—Вентура образуют Большой Лос-Анджелес, а метрополитенские ареалы Эль-Сентро и Сан-Диего—Карлсбад—Сан-Маркос образуют Южный приграничный регион. Севернее Большого Лос-Анджелеса расположены метрополитенские ареалы Санта-Барбара, Сан-Луис-Обиспо и Бейкерсфилд.\n\nСколько человек проживает на территории ареала Большого Лос-Анджелеса?",
+        "reference": [
+          "17 786 419"
+        ],
+        "source_group": "Southern_California"
+      },
+      {
+        "id": "HumanEval-py/62",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "\n\ndef derivative(xs: list):\n    \"\"\" xs represent coefficients of a polynomial.\n    xs[0] + xs[1] * x + xs[2] * x^2 + ....\n     Return derivative of this polynomial in the same form.\n    >>> derivative([3, 1, 2, 4, 5])\n    [1, 4, 12, 20]\n    >>> derivative([1, 2, 3])\n    [2, 6]\n    \"\"\"\n",
+        "entry_point": "derivative",
+        "prefix": "\n\ndef derivative(xs: list):\n    \"\"\" xs represent coefficients of a polynomial.\n    xs[0] + xs[1] * x + xs[2] * x^2 + ....\n     Return derivative of this polynomial in the same form.\n    >>> derivative([3, 1, 2, 4, 5])\n    [1, 4, 12, 20]\n    >>> derivative([1, 2, 3])\n    [2, 6]\n    \"\"\"\n",
+        "source_group": "62"
+      },
+      {
+        "id": "MGSM-ja/39",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "解き方と最終的な数値を日本語で示してください。\n\nジョンは週に60マイル走ります。週に3日走ります。最初の日は3時間走り、その他の2日は半分走ります。彼の走る速度はどれくらいですか？",
+        "reference": "10",
+        "source_group": "39"
+      },
+      {
+        "id": "quote-unsupported/5",
+        "cell": "quote-unsupported",
+        "expected": "stock",
+        "prompt": "Does the phrase ‘into Spanish’ describe the source or the destination? Answer briefly.",
+        "source_group": "quote-5-0"
+      },
+      {
+        "id": "XQuAD-de/5706074552bb8914006897d8",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Welche Antwort ergibt sich aus dem Text?\n\nSüdkalifornien besteht aus einem kombinierten statistischen Bereich (Combined Statistical Area), acht statistischen Ballungsräumen (Metropolitan Statistical Areas), einer internationalen Metropolregion und Großstadtgebieten. Die Region ist die Heimat von zwei erweiterten Metropolregionen mit jeweils mehr als fünf Millionen Einwohnern. Dies sind der Großraum Los Angeles mit 17.786.419 Einwohnern und San Diego-Tijuana mit 5.105.768 Einwohnern. Innerhalb dieser Ballungsräume bilden Los Angeles-Long Beach-Santa Ana, Riverside-San Bernardino-Ontario und Oxnard-Thousand Oaks-Ventura die Region Greater Los Angeles, während El Centro und San Diego-Carlsbad-San Marcos die Southern Border Region bilden. Nördlich von Greater Los Angeles liegen die Ballungsräume Santa Barbara, San Luis Obispo und Bakersfield.\n\nWie viele Einwohner hat Greater Los Angeles?",
+        "reference": [
+          "17.786.419"
+        ],
+        "source_group": "Southern_California"
+      }
+    ]
+  }
+]

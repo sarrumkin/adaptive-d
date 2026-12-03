@@ -1,0 +1,9 @@
+{
+  "policy": "guarded",
+  "primary": "centroid",
+  "guarded_replay_tps": 53.0850094277682,
+  "cal_correct": 36,
+  "cal_false": 0,
+  "development_probe_false": 0,
+  "development_probe_correct": 34
+}

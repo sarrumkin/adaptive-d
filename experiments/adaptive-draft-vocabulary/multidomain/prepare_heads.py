@@ -37,7 +37,7 @@ def prepare():
     prior=json.loads((HERE.parent/"adaptive-generation/heads.json").read_bytes())
     for name in prior: assert digest(dest/f"{prior[name]['id']}.bin")==prior[name]["sha256"]
     prior["spanish"] = dict(id=3,sha256=digest(dest/"3.bin"),source_gguf_sha256=info["sha256"],bytes=(dest/"3.bin").stat().st_size,
-        training_url=json.loads((cache/"UD_Spanish-GSD.sources").read_bytes())[corpus.name],training_sha256=digest(corpus),
+        training_url=json.loads((HERE/"sources.json").read_bytes())[corpus.name]["url"],training_sha256=digest(corpus),
         sentences=len(texts),tokens=int(freq.sum()),rows=8192,copied_exact=info["all_copied_rows_exact"])
     print(json.dumps(prior,indent=2))
 if __name__=="__main__": prepare()
