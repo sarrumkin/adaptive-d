@@ -15,3 +15,5 @@ flowchart LR
 ```
 
 [Результаты и примеры ответов](results.md) · [Протокол и критерии](protocol.md) · [Входы и эталоны](inputs.json) · [Код переключателя llama.cpp](resident-vocab.patch) · [Реестр ORX](runs.json) · [Воспроизведение](reproduce.md)
+
+[Свободные ответы без контекста и генерация Python](free-generation/README.md)
