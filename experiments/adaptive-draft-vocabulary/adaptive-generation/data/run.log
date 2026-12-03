@@ -1,0 +1,108 @@
+QUEUE {"block": 0, "mode": "gazeta", "n": 3, "tps": 51.6639, "full_s": 7.6766}
+::orx:: {"phase": "measure", "step": 1, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 0, "mode": "gazeta", "n": 3, "tps": 51.6639, "full_s": 7.6766}}
+QUEUE {"block": 0, "mode": "ar", "n": 3, "tps": 49.2109, "full_s": 6.8587}
+::orx:: {"phase": "measure", "step": 2, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 0, "mode": "ar", "n": 3, "tps": 49.2109, "full_s": 6.8587}}
+QUEUE {"block": 0, "mode": "stock", "n": 3, "tps": 59.8807, "full_s": 6.5711}
+::orx:: {"phase": "measure", "step": 3, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 0, "mode": "stock", "n": 3, "tps": 59.8807, "full_s": 6.5711}}
+QUEUE {"block": 0, "mode": "adaptive", "n": 3, "tps": 63.5673, "full_s": 6.3041}
+::orx:: {"phase": "measure", "step": 4, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 0, "mode": "adaptive", "n": 3, "tps": 63.5673, "full_s": 6.3041}}
+QUEUE {"block": 0, "mode": "locked", "n": 3, "tps": 60.0122, "full_s": 6.5}
+::orx:: {"phase": "measure", "step": 5, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 0, "mode": "locked", "n": 3, "tps": 60.0122, "full_s": 6.5}}
+QUEUE {"block": 0, "mode": "python", "n": 3, "tps": 44.1062, "full_s": 7.956}
+::orx:: {"phase": "measure", "step": 6, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 0, "mode": "python", "n": 3, "tps": 44.1062, "full_s": 7.956}}
+QUEUE {"block": 1, "mode": "ar", "n": 6, "tps": 49.6185, "full_s": 18.8396}
+::orx:: {"phase": "measure", "step": 7, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 1, "mode": "ar", "n": 6, "tps": 49.6185, "full_s": 18.8396}}
+QUEUE {"block": 1, "mode": "stock", "n": 6, "tps": 63.4937, "full_s": 15.8847}
+::orx:: {"phase": "measure", "step": 8, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 1, "mode": "stock", "n": 6, "tps": 63.4937, "full_s": 15.8847}}
+QUEUE {"block": 1, "mode": "adaptive", "n": 6, "tps": 66.3148, "full_s": 15.4861}
+::orx:: {"phase": "measure", "step": 9, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 1, "mode": "adaptive", "n": 6, "tps": 66.3148, "full_s": 15.4861}}
+QUEUE {"block": 1, "mode": "locked", "n": 6, "tps": 63.2412, "full_s": 15.8505}
+::orx:: {"phase": "measure", "step": 10, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 1, "mode": "locked", "n": 6, "tps": 63.2412, "full_s": 15.8505}}
+QUEUE {"block": 1, "mode": "python", "n": 6, "tps": 49.4305, "full_s": 19.8191}
+::orx:: {"phase": "measure", "step": 11, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 1, "mode": "python", "n": 6, "tps": 49.4305, "full_s": 19.8191}}
+QUEUE {"block": 1, "mode": "gazeta", "n": 6, "tps": 51.9273, "full_s": 18.6812}
+::orx:: {"phase": "measure", "step": 12, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 1, "mode": "gazeta", "n": 6, "tps": 51.9273, "full_s": 18.6812}}
+QUEUE {"block": 2, "mode": "stock", "n": 3, "tps": 64.2302, "full_s": 9.4072}
+::orx:: {"phase": "measure", "step": 13, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 2, "mode": "stock", "n": 3, "tps": 64.2302, "full_s": 9.4072}}
+QUEUE {"block": 2, "mode": "adaptive", "n": 3, "tps": 65.8546, "full_s": 9.2964}
+::orx:: {"phase": "measure", "step": 14, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 2, "mode": "adaptive", "n": 3, "tps": 65.8546, "full_s": 9.2964}}
+QUEUE {"block": 2, "mode": "locked", "n": 3, "tps": 63.7342, "full_s": 9.6295}
+::orx:: {"phase": "measure", "step": 15, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 2, "mode": "locked", "n": 3, "tps": 63.7342, "full_s": 9.6295}}
+QUEUE {"block": 2, "mode": "python", "n": 3, "tps": 48.3083, "full_s": 11.8223}
+::orx:: {"phase": "measure", "step": 16, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 2, "mode": "python", "n": 3, "tps": 48.3083, "full_s": 11.8223}}
+QUEUE {"block": 2, "mode": "gazeta", "n": 3, "tps": 54.3065, "full_s": 10.7385}
+::orx:: {"phase": "measure", "step": 17, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 2, "mode": "gazeta", "n": 3, "tps": 54.3065, "full_s": 10.7385}}
+QUEUE {"block": 2, "mode": "ar", "n": 3, "tps": 48.9584, "full_s": 11.2988}
+::orx:: {"phase": "measure", "step": 18, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 2, "mode": "ar", "n": 3, "tps": 48.9584, "full_s": 11.2988}}
+QUEUE {"block": 3, "mode": "adaptive", "n": 6, "tps": 57.1424, "full_s": 11.6204}
+::orx:: {"phase": "measure", "step": 19, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 3, "mode": "adaptive", "n": 6, "tps": 57.1424, "full_s": 11.6204}}
+QUEUE {"block": 3, "mode": "locked", "n": 6, "tps": 53.247, "full_s": 12.1722}
+::orx:: {"phase": "measure", "step": 20, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 3, "mode": "locked", "n": 6, "tps": 53.247, "full_s": 12.1722}}
+QUEUE {"block": 3, "mode": "python", "n": 6, "tps": 40.9572, "full_s": 14.9814}
+::orx:: {"phase": "measure", "step": 21, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 3, "mode": "python", "n": 6, "tps": 40.9572, "full_s": 14.9814}}
+QUEUE {"block": 3, "mode": "gazeta", "n": 6, "tps": 50.8979, "full_s": 12.5742}
+::orx:: {"phase": "measure", "step": 22, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 3, "mode": "gazeta", "n": 6, "tps": 50.8979, "full_s": 12.5742}}
+QUEUE {"block": 3, "mode": "ar", "n": 6, "tps": 48.2801, "full_s": 12.7236}
+::orx:: {"phase": "measure", "step": 23, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 3, "mode": "ar", "n": 6, "tps": 48.2801, "full_s": 12.7236}}
+QUEUE {"block": 3, "mode": "stock", "n": 6, "tps": 52.6204, "full_s": 12.2822}
+::orx:: {"phase": "measure", "step": 24, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 3, "mode": "stock", "n": 6, "tps": 52.6204, "full_s": 12.2822}}
+QUEUE {"block": 4, "mode": "locked", "n": 6, "tps": 62.1776, "full_s": 13.8785}
+::orx:: {"phase": "measure", "step": 25, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 4, "mode": "locked", "n": 6, "tps": 62.1776, "full_s": 13.8785}}
+QUEUE {"block": 4, "mode": "python", "n": 6, "tps": 47.6146, "full_s": 17.359}
+::orx:: {"phase": "measure", "step": 26, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 4, "mode": "python", "n": 6, "tps": 47.6146, "full_s": 17.359}}
+QUEUE {"block": 4, "mode": "gazeta", "n": 6, "tps": 52.5965, "full_s": 15.8831}
+::orx:: {"phase": "measure", "step": 27, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 4, "mode": "gazeta", "n": 6, "tps": 52.5965, "full_s": 15.8831}}
+QUEUE {"block": 4, "mode": "ar", "n": 6, "tps": 48.0999, "full_s": 16.6048}
+::orx:: {"phase": "measure", "step": 28, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 4, "mode": "ar", "n": 6, "tps": 48.0999, "full_s": 16.6048}}
+QUEUE {"block": 4, "mode": "stock", "n": 6, "tps": 59.2468, "full_s": 14.5419}
+::orx:: {"phase": "measure", "step": 29, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 4, "mode": "stock", "n": 6, "tps": 59.2468, "full_s": 14.5419}}
+QUEUE {"block": 4, "mode": "adaptive", "n": 6, "tps": 63.9945, "full_s": 13.9201}
+::orx:: {"phase": "measure", "step": 30, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 4, "mode": "adaptive", "n": 6, "tps": 63.9945, "full_s": 13.9201}}
+QUEUE {"block": 5, "mode": "python", "n": 3, "tps": 42.7393, "full_s": 9.7706}
+::orx:: {"phase": "measure", "step": 31, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 5, "mode": "python", "n": 3, "tps": 42.7393, "full_s": 9.7706}}
+QUEUE {"block": 5, "mode": "gazeta", "n": 3, "tps": 51.4405, "full_s": 8.2546}
+::orx:: {"phase": "measure", "step": 32, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 5, "mode": "gazeta", "n": 3, "tps": 51.4405, "full_s": 8.2546}}
+QUEUE {"block": 5, "mode": "ar", "n": 3, "tps": 48.3432, "full_s": 8.2744}
+::orx:: {"phase": "measure", "step": 33, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 5, "mode": "ar", "n": 3, "tps": 48.3432, "full_s": 8.2744}}
+QUEUE {"block": 5, "mode": "stock", "n": 3, "tps": 55.6524, "full_s": 8.0718}
+::orx:: {"phase": "measure", "step": 34, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 5, "mode": "stock", "n": 3, "tps": 55.6524, "full_s": 8.0718}}
+QUEUE {"block": 5, "mode": "adaptive", "n": 3, "tps": 60.2999, "full_s": 7.6002}
+::orx:: {"phase": "measure", "step": 35, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 5, "mode": "adaptive", "n": 3, "tps": 60.2999, "full_s": 7.6002}}
+QUEUE {"block": 5, "mode": "locked", "n": 3, "tps": 55.8051, "full_s": 7.7835}
+::orx:: {"phase": "measure", "step": 36, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 5, "mode": "locked", "n": 3, "tps": 55.8051, "full_s": 7.7835}}
+QUEUE {"block": 6, "mode": "gazeta", "n": 6, "tps": 52.1705, "full_s": 17.6387}
+::orx:: {"phase": "measure", "step": 37, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 6, "mode": "gazeta", "n": 6, "tps": 52.1705, "full_s": 17.6387}}
+QUEUE {"block": 6, "mode": "ar", "n": 6, "tps": 49.2887, "full_s": 18.188}
+::orx:: {"phase": "measure", "step": 38, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 6, "mode": "ar", "n": 6, "tps": 49.2887, "full_s": 18.188}}
+QUEUE {"block": 6, "mode": "stock", "n": 6, "tps": 59.9421, "full_s": 15.7835}
+::orx:: {"phase": "measure", "step": 39, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 6, "mode": "stock", "n": 6, "tps": 59.9421, "full_s": 15.7835}}
+QUEUE {"block": 6, "mode": "adaptive", "n": 6, "tps": 62.7866, "full_s": 15.3897}
+::orx:: {"phase": "measure", "step": 40, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 6, "mode": "adaptive", "n": 6, "tps": 62.7866, "full_s": 15.3897}}
+QUEUE {"block": 6, "mode": "locked", "n": 6, "tps": 59.7736, "full_s": 15.9409}
+::orx:: {"phase": "measure", "step": 41, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 6, "mode": "locked", "n": 6, "tps": 59.7736, "full_s": 15.9409}}
+QUEUE {"block": 6, "mode": "python", "n": 6, "tps": 47.2256, "full_s": 19.2464}
+::orx:: {"phase": "measure", "step": 42, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 6, "mode": "python", "n": 6, "tps": 47.2256, "full_s": 19.2464}}
+QUEUE {"block": 7, "mode": "ar", "n": 3, "tps": 48.6091, "full_s": 11.094}
+::orx:: {"phase": "measure", "step": 43, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 7, "mode": "ar", "n": 3, "tps": 48.6091, "full_s": 11.094}}
+QUEUE {"block": 7, "mode": "stock", "n": 3, "tps": 61.925, "full_s": 9.6711}
+::orx:: {"phase": "measure", "step": 44, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 7, "mode": "stock", "n": 3, "tps": 61.925, "full_s": 9.6711}}
+QUEUE {"block": 7, "mode": "adaptive", "n": 3, "tps": 64.2624, "full_s": 9.3992}
+::orx:: {"phase": "measure", "step": 45, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 7, "mode": "adaptive", "n": 3, "tps": 64.2624, "full_s": 9.3992}}
+QUEUE {"block": 7, "mode": "locked", "n": 3, "tps": 61.8851, "full_s": 9.7272}
+::orx:: {"phase": "measure", "step": 46, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 7, "mode": "locked", "n": 3, "tps": 61.8851, "full_s": 9.7272}}
+QUEUE {"block": 7, "mode": "python", "n": 3, "tps": 47.0843, "full_s": 12.0323}
+::orx:: {"phase": "measure", "step": 47, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 7, "mode": "python", "n": 3, "tps": 47.0843, "full_s": 12.0323}}
+QUEUE {"block": 7, "mode": "gazeta", "n": 3, "tps": 52.6209, "full_s": 10.9304}
+::orx:: {"phase": "measure", "step": 48, "of": 48, "unit": "queues", "row": "queues", "m": {"block": 7, "mode": "gazeta", "n": 3, "tps": 52.6209, "full_s": 10.9304}}
+RESULT {"mode": "ar", "n": 36, "tps": 48.858969}
+::orx:: {"row": "results", "m": {"mode": "ar", "n": 36, "tps": 48.858969}}
+RESULT {"mode": "stock", "n": 36, "tps": 59.813635}
+::orx:: {"row": "results", "m": {"mode": "stock", "n": 36, "tps": 59.813635}}
+RESULT {"mode": "gazeta", "n": 36, "tps": 52.222428}
+::orx:: {"row": "results", "m": {"mode": "gazeta", "n": 36, "tps": 52.222428}}
+RESULT {"mode": "python", "n": 36, "tps": 46.447114}
+::orx:: {"row": "results", "m": {"mode": "python", "n": 36, "tps": 46.447114}}
+RESULT {"mode": "locked", "n": 36, "tps": 60.272998}
+::orx:: {"row": "results", "m": {"mode": "locked", "n": 36, "tps": 60.272998}}
+RESULT {"mode": "adaptive", "n": 36, "tps": 63.24131}
+::orx:: {"row": "results", "m": {"mode": "adaptive", "n": 36, "tps": 63.24131}}

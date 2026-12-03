@@ -17,3 +17,5 @@ flowchart LR
 [Результаты и примеры ответов](results.md) · [Протокол и критерии](protocol.md) · [Входы и эталоны](inputs.json) · [Код переключателя llama.cpp](resident-vocab.patch) · [Реестр ORX](runs.json) · [Воспроизведение](reproduce.md)
 
 [Свободные ответы без контекста и генерация Python](free-generation/README.md)
+
+[Адаптивный DSpark для свободной генерации](adaptive-generation/README.md) автоматически выбирает между штатной, русской и Python-головами в одном сервере. В комплекте клиент командной строки, патч llama.cpp и проверка на новой смешанной очереди.

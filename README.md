@@ -1,1 +1,1 @@
-The [resident vocabulary pilot](experiments/adaptive-draft-vocabulary/README.md) tests live vocabulary changes against a fixed bilingual DSpark on translation and reading comprehension.
+The [adaptive DSpark client](experiments/adaptive-draft-vocabulary/adaptive-generation/README.md) selects the stock, Russian or Python output head for each request in one running server. The [vocabulary routing study](experiments/adaptive-draft-vocabulary/README.md) also covers translation and reading comprehension.
