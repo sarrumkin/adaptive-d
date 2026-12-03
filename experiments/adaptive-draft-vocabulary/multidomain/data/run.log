@@ -1,0 +1,168 @@
+QUEUE {"mode": "rules", "block": 0, "tps": 62.171879575568255, "full_s": 19.990099624999857}
+::orx:: {"phase": "measure", "step": 1, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "rules", "block": 0, "tps": 62.172, "full_s": 19.99}}
+QUEUE {"mode": "ar", "block": 0, "tps": 44.94704597447742, "full_s": 23.595813500003715}
+::orx:: {"phase": "measure", "step": 2, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "ar", "block": 0, "tps": 44.947, "full_s": 23.596}}
+QUEUE {"mode": "hybrid", "block": 0, "tps": 62.63601494567031, "full_s": 19.067174167001212}
+::orx:: {"phase": "measure", "step": 3, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "hybrid", "block": 0, "tps": 62.636, "full_s": 19.067}}
+QUEUE {"mode": "stock", "block": 0, "tps": 61.726659315605474, "full_s": 19.143907249999756}
+::orx:: {"phase": "measure", "step": 4, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "stock", "block": 0, "tps": 61.727, "full_s": 19.144}}
+QUEUE {"mode": "legacy", "block": 0, "tps": 63.64537941909986, "full_s": 18.781321957998443}
+::orx:: {"phase": "measure", "step": 5, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "legacy", "block": 0, "tps": 63.645, "full_s": 18.781}}
+QUEUE {"mode": "guarded", "block": 0, "tps": 63.023953785095074, "full_s": 19.03562999999849}
+::orx:: {"phase": "measure", "step": 6, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "guarded", "block": 0, "tps": 63.024, "full_s": 19.036}}
+QUEUE {"mode": "bayes", "block": 0, "tps": 63.20679886511076, "full_s": 18.912244125000143}
+::orx:: {"phase": "measure", "step": 7, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "bayes", "block": 0, "tps": 63.207, "full_s": 18.912}}
+QUEUE {"mode": "centroid", "block": 0, "tps": 62.98960318621514, "full_s": 18.9026014580013}
+::orx:: {"phase": "measure", "step": 8, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "centroid", "block": 0, "tps": 62.99, "full_s": 18.903}}
+QUEUE {"mode": "ar", "block": 1, "tps": 45.96752667560797, "full_s": 21.33256275000167}
+::orx:: {"phase": "measure", "step": 9, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "ar", "block": 1, "tps": 45.968, "full_s": 21.333}}
+QUEUE {"mode": "hybrid", "block": 1, "tps": 67.01629854493126, "full_s": 16.8198715000035}
+::orx:: {"phase": "measure", "step": 10, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "hybrid", "block": 1, "tps": 67.016, "full_s": 16.82}}
+QUEUE {"mode": "stock", "block": 1, "tps": 65.44695360792693, "full_s": 16.526315374998376}
+::orx:: {"phase": "measure", "step": 11, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "stock", "block": 1, "tps": 65.447, "full_s": 16.526}}
+QUEUE {"mode": "legacy", "block": 1, "tps": 65.15259662592311, "full_s": 16.70874858299794}
+::orx:: {"phase": "measure", "step": 12, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "legacy", "block": 1, "tps": 65.153, "full_s": 16.709}}
+QUEUE {"mode": "guarded", "block": 1, "tps": 67.3726838363827, "full_s": 16.207677165999485}
+::orx:: {"phase": "measure", "step": 13, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "guarded", "block": 1, "tps": 67.373, "full_s": 16.208}}
+QUEUE {"mode": "bayes", "block": 1, "tps": 67.19830820086337, "full_s": 16.19193933399947}
+::orx:: {"phase": "measure", "step": 14, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "bayes", "block": 1, "tps": 67.198, "full_s": 16.192}}
+QUEUE {"mode": "centroid", "block": 1, "tps": 67.2389916368324, "full_s": 16.215445666995947}
+::orx:: {"phase": "measure", "step": 15, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "centroid", "block": 1, "tps": 67.239, "full_s": 16.215}}
+QUEUE {"mode": "rules", "block": 1, "tps": 67.25808335366982, "full_s": 16.235703208003542}
+::orx:: {"phase": "measure", "step": 16, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "rules", "block": 1, "tps": 67.258, "full_s": 16.236}}
+QUEUE {"mode": "hybrid", "block": 2, "tps": 61.49403074419269, "full_s": 20.458369041996775}
+::orx:: {"phase": "measure", "step": 17, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "hybrid", "block": 2, "tps": 61.494, "full_s": 20.458}}
+QUEUE {"mode": "stock", "block": 2, "tps": 60.71144658922098, "full_s": 20.712818749998405}
+::orx:: {"phase": "measure", "step": 18, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "stock", "block": 2, "tps": 60.711, "full_s": 20.713}}
+QUEUE {"mode": "legacy", "block": 2, "tps": 58.91652700015653, "full_s": 21.35406795900053}
+::orx:: {"phase": "measure", "step": 19, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "legacy", "block": 2, "tps": 58.917, "full_s": 21.354}}
+QUEUE {"mode": "guarded", "block": 2, "tps": 60.905243621972936, "full_s": 20.892666291998466}
+::orx:: {"phase": "measure", "step": 20, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "guarded", "block": 2, "tps": 60.905, "full_s": 20.893}}
+QUEUE {"mode": "bayes", "block": 2, "tps": 58.671609359679856, "full_s": 21.6531998749997}
+::orx:: {"phase": "measure", "step": 21, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "bayes", "block": 2, "tps": 58.672, "full_s": 21.653}}
+QUEUE {"mode": "centroid", "block": 2, "tps": 58.56545736357897, "full_s": 21.60455808400002}
+::orx:: {"phase": "measure", "step": 22, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "centroid", "block": 2, "tps": 58.565, "full_s": 21.605}}
+QUEUE {"mode": "rules", "block": 2, "tps": 59.09002905162893, "full_s": 21.76957837500231}
+::orx:: {"phase": "measure", "step": 23, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "rules", "block": 2, "tps": 59.09, "full_s": 21.77}}
+QUEUE {"mode": "ar", "block": 2, "tps": 41.3487351873805, "full_s": 30.325091499995324}
+::orx:: {"phase": "measure", "step": 24, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "ar", "block": 2, "tps": 41.349, "full_s": 30.325}}
+QUEUE {"mode": "stock", "block": 3, "tps": 57.45155115266505, "full_s": 21.613956833003613}
+::orx:: {"phase": "measure", "step": 25, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "stock", "block": 3, "tps": 57.452, "full_s": 21.614}}
+QUEUE {"mode": "legacy", "block": 3, "tps": 66.81968044076967, "full_s": 18.985539625005913}
+::orx:: {"phase": "measure", "step": 26, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "legacy", "block": 3, "tps": 66.82, "full_s": 18.986}}
+QUEUE {"mode": "guarded", "block": 3, "tps": 67.04316092257797, "full_s": 18.508813332999125}
+::orx:: {"phase": "measure", "step": 27, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "guarded", "block": 3, "tps": 67.043, "full_s": 18.509}}
+QUEUE {"mode": "bayes", "block": 3, "tps": 65.73620397876788, "full_s": 19.004209999999148}
+::orx:: {"phase": "measure", "step": 28, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "bayes", "block": 3, "tps": 65.736, "full_s": 19.004}}
+QUEUE {"mode": "centroid", "block": 3, "tps": 66.25147068466636, "full_s": 18.431190499999502}
+::orx:: {"phase": "measure", "step": 29, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "centroid", "block": 3, "tps": 66.251, "full_s": 18.431}}
+QUEUE {"mode": "rules", "block": 3, "tps": 66.9775420263122, "full_s": 18.257456041006662}
+::orx:: {"phase": "measure", "step": 30, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "rules", "block": 3, "tps": 66.978, "full_s": 18.257}}
+QUEUE {"mode": "ar", "block": 3, "tps": 52.233824984953806, "full_s": 21.257619290998264}
+::orx:: {"phase": "measure", "step": 31, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "ar", "block": 3, "tps": 52.234, "full_s": 21.258}}
+QUEUE {"mode": "hybrid", "block": 3, "tps": 65.83887945373056, "full_s": 18.612436957999307}
+::orx:: {"phase": "measure", "step": 32, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "hybrid", "block": 3, "tps": 65.839, "full_s": 18.612}}
+QUEUE {"mode": "legacy", "block": 4, "tps": 65.41369056681047, "full_s": 18.294488708001154}
+::orx:: {"phase": "measure", "step": 33, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "legacy", "block": 4, "tps": 65.414, "full_s": 18.294}}
+QUEUE {"mode": "guarded", "block": 4, "tps": 67.08494962023228, "full_s": 17.51653658300347}
+::orx:: {"phase": "measure", "step": 34, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "guarded", "block": 4, "tps": 67.085, "full_s": 17.517}}
+QUEUE {"mode": "bayes", "block": 4, "tps": 67.63705953851631, "full_s": 17.661638792000304}
+::orx:: {"phase": "measure", "step": 35, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "bayes", "block": 4, "tps": 67.637, "full_s": 17.662}}
+QUEUE {"mode": "centroid", "block": 4, "tps": 62.757042050348, "full_s": 18.34929362499679}
+::orx:: {"phase": "measure", "step": 36, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "centroid", "block": 4, "tps": 62.757, "full_s": 18.349}}
+QUEUE {"mode": "rules", "block": 4, "tps": 57.66350997047805, "full_s": 19.83957475000352}
+::orx:: {"phase": "measure", "step": 37, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "rules", "block": 4, "tps": 57.664, "full_s": 19.84}}
+QUEUE {"mode": "ar", "block": 4, "tps": 52.05024032967105, "full_s": 20.261743584000214}
+::orx:: {"phase": "measure", "step": 38, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "ar", "block": 4, "tps": 52.05, "full_s": 20.262}}
+QUEUE {"mode": "hybrid", "block": 4, "tps": 67.76517305119451, "full_s": 17.270799582998734}
+::orx:: {"phase": "measure", "step": 39, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "hybrid", "block": 4, "tps": 67.765, "full_s": 17.271}}
+QUEUE {"mode": "stock", "block": 4, "tps": 65.5956182798044, "full_s": 17.656138999998802}
+::orx:: {"phase": "measure", "step": 40, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "stock", "block": 4, "tps": 65.596, "full_s": 17.656}}
+QUEUE {"mode": "guarded", "block": 5, "tps": 67.50364948921198, "full_s": 18.265816958999494}
+::orx:: {"phase": "measure", "step": 41, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "guarded", "block": 5, "tps": 67.504, "full_s": 18.266}}
+QUEUE {"mode": "bayes", "block": 5, "tps": 67.85293468649081, "full_s": 18.205070332995092}
+::orx:: {"phase": "measure", "step": 42, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "bayes", "block": 5, "tps": 67.853, "full_s": 18.205}}
+QUEUE {"mode": "centroid", "block": 5, "tps": 64.03196949679828, "full_s": 19.382220999999845}
+::orx:: {"phase": "measure", "step": 43, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "centroid", "block": 5, "tps": 64.032, "full_s": 19.382}}
+QUEUE {"mode": "rules", "block": 5, "tps": 67.00662133868849, "full_s": 18.456427666998934}
+::orx:: {"phase": "measure", "step": 44, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "rules", "block": 5, "tps": 67.007, "full_s": 18.456}}
+QUEUE {"mode": "ar", "block": 5, "tps": 49.71134375509147, "full_s": 22.336176666998654}
+::orx:: {"phase": "measure", "step": 45, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "ar", "block": 5, "tps": 49.711, "full_s": 22.336}}
+QUEUE {"mode": "hybrid", "block": 5, "tps": 65.64687098553257, "full_s": 18.9287664999938}
+::orx:: {"phase": "measure", "step": 46, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "hybrid", "block": 5, "tps": 65.647, "full_s": 18.929}}
+QUEUE {"mode": "stock", "block": 5, "tps": 65.06616928532297, "full_s": 18.753499874997942}
+::orx:: {"phase": "measure", "step": 47, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "stock", "block": 5, "tps": 65.066, "full_s": 18.753}}
+QUEUE {"mode": "legacy", "block": 5, "tps": 61.463863156570845, "full_s": 19.83655487500073}
+::orx:: {"phase": "measure", "step": 48, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "legacy", "block": 5, "tps": 61.464, "full_s": 19.837}}
+QUEUE {"mode": "bayes", "block": 6, "tps": 65.33108388342575, "full_s": 19.855642833004822}
+::orx:: {"phase": "measure", "step": 49, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "bayes", "block": 6, "tps": 65.331, "full_s": 19.856}}
+QUEUE {"mode": "centroid", "block": 6, "tps": 67.33440189891702, "full_s": 20.745871791994432}
+::orx:: {"phase": "measure", "step": 50, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "centroid", "block": 6, "tps": 67.334, "full_s": 20.746}}
+QUEUE {"mode": "rules", "block": 6, "tps": 69.29801926142171, "full_s": 18.59593408300134}
+::orx:: {"phase": "measure", "step": 51, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "rules", "block": 6, "tps": 69.298, "full_s": 18.596}}
+QUEUE {"mode": "ar", "block": 6, "tps": 38.78926766863655, "full_s": 30.068508624994138}
+::orx:: {"phase": "measure", "step": 52, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "ar", "block": 6, "tps": 38.789, "full_s": 30.069}}
+QUEUE {"mode": "hybrid", "block": 6, "tps": 66.19097890977478, "full_s": 20.029082792003464}
+::orx:: {"phase": "measure", "step": 53, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "hybrid", "block": 6, "tps": 66.191, "full_s": 20.029}}
+QUEUE {"mode": "stock", "block": 6, "tps": 66.92073519551433, "full_s": 19.968566458002897}
+::orx:: {"phase": "measure", "step": 54, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "stock", "block": 6, "tps": 66.921, "full_s": 19.969}}
+QUEUE {"mode": "legacy", "block": 6, "tps": 68.44806308173494, "full_s": 19.62577075000445}
+::orx:: {"phase": "measure", "step": 55, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "legacy", "block": 6, "tps": 68.448, "full_s": 19.626}}
+QUEUE {"mode": "guarded", "block": 6, "tps": 67.5114012601112, "full_s": 20.554764666005212}
+::orx:: {"phase": "measure", "step": 56, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "guarded", "block": 6, "tps": 67.511, "full_s": 20.555}}
+QUEUE {"mode": "centroid", "block": 7, "tps": 66.88271811366414, "full_s": 15.334762124999543}
+::orx:: {"phase": "measure", "step": 57, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "centroid", "block": 7, "tps": 66.883, "full_s": 15.335}}
+QUEUE {"mode": "rules", "block": 7, "tps": 66.08207807109419, "full_s": 15.255358624999644}
+::orx:: {"phase": "measure", "step": 58, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "rules", "block": 7, "tps": 66.082, "full_s": 15.255}}
+QUEUE {"mode": "ar", "block": 7, "tps": 52.50989073019926, "full_s": 17.95094433399936}
+::orx:: {"phase": "measure", "step": 59, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "ar", "block": 7, "tps": 52.51, "full_s": 17.951}}
+QUEUE {"mode": "hybrid", "block": 7, "tps": 66.95952582003068, "full_s": 14.965931874998205}
+::orx:: {"phase": "measure", "step": 60, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "hybrid", "block": 7, "tps": 66.96, "full_s": 14.966}}
+QUEUE {"mode": "stock", "block": 7, "tps": 69.17848777004913, "full_s": 14.516750250004407}
+::orx:: {"phase": "measure", "step": 61, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "stock", "block": 7, "tps": 69.178, "full_s": 14.517}}
+QUEUE {"mode": "legacy", "block": 7, "tps": 65.95408771069239, "full_s": 15.012216250004712}
+::orx:: {"phase": "measure", "step": 62, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "legacy", "block": 7, "tps": 65.954, "full_s": 15.012}}
+QUEUE {"mode": "guarded", "block": 7, "tps": 59.18626784426041, "full_s": 16.984722041997884}
+::orx:: {"phase": "measure", "step": 63, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "guarded", "block": 7, "tps": 59.186, "full_s": 16.985}}
+QUEUE {"mode": "bayes", "block": 7, "tps": 67.0860241991868, "full_s": 15.189076375005243}
+::orx:: {"phase": "measure", "step": 64, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "bayes", "block": 7, "tps": 67.086, "full_s": 15.189}}
+QUEUE {"mode": "rules", "block": 8, "tps": 68.25232363955635, "full_s": 18.399566375002905}
+::orx:: {"phase": "measure", "step": 65, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "rules", "block": 8, "tps": 68.252, "full_s": 18.4}}
+QUEUE {"mode": "ar", "block": 8, "tps": 52.533212476151434, "full_s": 21.456123915995704}
+::orx:: {"phase": "measure", "step": 66, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "ar", "block": 8, "tps": 52.533, "full_s": 21.456}}
+QUEUE {"mode": "hybrid", "block": 8, "tps": 68.51558062777782, "full_s": 18.191763582995918}
+::orx:: {"phase": "measure", "step": 67, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "hybrid", "block": 8, "tps": 68.516, "full_s": 18.192}}
+QUEUE {"mode": "stock", "block": 8, "tps": 68.73139649386079, "full_s": 18.346092833999137}
+::orx:: {"phase": "measure", "step": 68, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "stock", "block": 8, "tps": 68.731, "full_s": 18.346}}
+QUEUE {"mode": "legacy", "block": 8, "tps": 58.58716870947921, "full_s": 21.35614550000173}
+::orx:: {"phase": "measure", "step": 69, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "legacy", "block": 8, "tps": 58.587, "full_s": 21.356}}
+QUEUE {"mode": "guarded", "block": 8, "tps": 60.460464916167275, "full_s": 20.68342820899852}
+::orx:: {"phase": "measure", "step": 70, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "guarded", "block": 8, "tps": 60.46, "full_s": 20.683}}
+QUEUE {"mode": "bayes", "block": 8, "tps": 60.93543101709164, "full_s": 20.361336791000213}
+::orx:: {"phase": "measure", "step": 71, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "bayes", "block": 8, "tps": 60.935, "full_s": 20.361}}
+QUEUE {"mode": "centroid", "block": 8, "tps": 61.19723164673142, "full_s": 20.23997762500221}
+::orx:: {"phase": "measure", "step": 72, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "centroid", "block": 8, "tps": 61.197, "full_s": 20.24}}
+QUEUE {"mode": "ar", "block": 9, "tps": 45.82180923028295, "full_s": 29.51342379199923}
+::orx:: {"phase": "measure", "step": 73, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "ar", "block": 9, "tps": 45.822, "full_s": 29.513}}
+QUEUE {"mode": "hybrid", "block": 9, "tps": 59.35125783789631, "full_s": 25.126363041999866}
+::orx:: {"phase": "measure", "step": 74, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "hybrid", "block": 9, "tps": 59.351, "full_s": 25.126}}
+QUEUE {"mode": "stock", "block": 9, "tps": 60.916912872522865, "full_s": 24.09919216700655}
+::orx:: {"phase": "measure", "step": 75, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "stock", "block": 9, "tps": 60.917, "full_s": 24.099}}
+QUEUE {"mode": "legacy", "block": 9, "tps": 61.04994436973987, "full_s": 24.079738375003217}
+::orx:: {"phase": "measure", "step": 76, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "legacy", "block": 9, "tps": 61.05, "full_s": 24.08}}
+QUEUE {"mode": "guarded", "block": 9, "tps": 61.29426962175953, "full_s": 24.280477917003736}
+::orx:: {"phase": "measure", "step": 77, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "guarded", "block": 9, "tps": 61.294, "full_s": 24.28}}
+QUEUE {"mode": "bayes", "block": 9, "tps": 60.12333350004383, "full_s": 24.260680250001315}
+::orx:: {"phase": "measure", "step": 78, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "bayes", "block": 9, "tps": 60.123, "full_s": 24.261}}
+QUEUE {"mode": "centroid", "block": 9, "tps": 60.547466072297794, "full_s": 24.330094625001948}
+::orx:: {"phase": "measure", "step": 79, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "centroid", "block": 9, "tps": 60.547, "full_s": 24.33}}
+QUEUE {"mode": "rules", "block": 9, "tps": 62.36942447748871, "full_s": 24.215619292001065}
+::orx:: {"phase": "measure", "step": 80, "of": 80, "unit": "queues", "row": "queues", "m": {"mode": "rules", "block": 9, "tps": 62.369, "full_s": 24.216}}
+RESULT {"mode": "rules", "n": 100, "tps": 64.33510236053391}
+RESULT {"mode": "ar", "n": 100, "tps": 46.837095103393665}
+RESULT {"mode": "hybrid", "n": 100, "tps": 64.74006491607484}
+RESULT {"mode": "stock", "n": 100, "tps": 63.74073984684701}
+RESULT {"mode": "legacy", "n": 100, "tps": 63.23830695821297}
+RESULT {"mode": "guarded", "n": 100, "tps": 63.92881495630335}
+RESULT {"mode": "bayes", "n": 100, "tps": 63.944656483020125}
+RESULT {"mode": "centroid", "n": 100, "tps": 63.454189985884895}

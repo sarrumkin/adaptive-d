@@ -1,0 +1,59 @@
+[
+  {
+    "stage": "calibration",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "8ef6bbb8-3e22-4c26-a61b-9163e8cfd59a",
+    "run_id": "10685a93-184b-4186-b93c-4610a79f7580",
+    "command": "python3 run.py",
+    "backend": "local",
+    "commit": "ccf0d75f96f45114cfa3ab0ec0cdd127b39dba79",
+    "modes": [
+      "ar",
+      "stock",
+      "gazeta",
+      "python",
+      "spanish"
+    ],
+    "planned_requests": 180,
+    "measured_requests": 180,
+    "measured_queues": 30,
+    "log": "calibration/run.log",
+    "rows": "calibration/rows.jsonl",
+    "queues": "calibration/queues.jsonl",
+    "native_logs": "https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-draft-vocabulary/multidomain/calibration/server-logs.tar.gz",
+    "snapshot": "calibration/orx-runner.tar.gz",
+    "status": "done",
+    "created_msk": "2026-12-04 00:15:38",
+    "ended_msk": "2026-12-04 00:23:03"
+  },
+  {
+    "stage": "external",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "5b9998a0-3e1b-4e93-99a2-b538f0ccac60",
+    "run_id": "7217f764-8c07-416f-ada1-f8f23e8608b5",
+    "command": "python3 run.py",
+    "backend": "local",
+    "commit": "3e55aebb221f27dd8a67d40da6429462e401c699",
+    "modes": [
+      "ar",
+      "stock",
+      "legacy",
+      "rules",
+      "centroid",
+      "bayes",
+      "hybrid",
+      "guarded"
+    ],
+    "planned_requests": 800,
+    "measured_requests": 800,
+    "measured_queues": 80,
+    "log": "data/run.log",
+    "rows": "data/rows.jsonl",
+    "queues": "data/queues.jsonl",
+    "native_logs": "https://github.com/sarrumkin/universal-speculative-decoding/blob/d575dab2dcb851569f1c1cd6b19b1e341d117355/experiments/adaptive-draft-vocabulary/multidomain/data/server-logs.tar.gz",
+    "snapshot": "orx-runner.tar.gz",
+    "status": "done",
+    "created_msk": "2026-12-04 00:24:38",
+    "ended_msk": "2026-12-04 00:51:03"
+  }
+]
