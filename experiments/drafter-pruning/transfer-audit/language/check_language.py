@@ -63,7 +63,7 @@ def fit(rows, tokenizer, column, mandatory):
     order = sorted(range(tokenizer.get_vocab_size()), key=lambda i: (-counts[i], i))
     chosen = (mandatory + [i for i in order if i not in mandatory])[:8192]
     assert len(set(chosen)) == 8192
-    return set(chosen), {
+    return chosen, {
         "tokens": counts.total(),
         "distinct_ids": len(counts),
         "zero_frequency_nonmandatory": sum(
@@ -133,9 +133,10 @@ def run(archive, ru_ids=None):
     panels = {}
     for language, column in [("en", 2), ("ru", 3)]:
         key = "tatoeba_" + language
-        vocabs[key], n_train[language] = fit(train, tokenizer, column, mandatory)
-    if ru_ids is not None:
-        ru_ids.write_text(json.dumps(sorted(vocabs["tatoeba_ru"])) + "\n")
+        ranked, n_train[language] = fit(train, tokenizer, column, mandatory)
+        vocabs[key] = set(ranked)
+        if language == "ru" and ru_ids is not None:
+            ru_ids.write_text(json.dumps(ranked) + "\n")
     for language, column in [("en", 2), ("ru", 3)]:
         panels["tatoeba_" + language] = scores(
             encoded(tokenizer, (r[column] for r in test)), vocabs
