@@ -17,3 +17,4 @@
 |---|---|---|---|---|
 | 00:15:38 | Calibrate multilingual open-set DSpark routers | done · 180/180 | `ccf0d75f96` | `10685a93-184b-4186-b93c-4610a79f7580` · [лог](../experiments/adaptive-draft-vocabulary/multidomain/calibration/run.log) · [результаты](../experiments/adaptive-draft-vocabulary/multidomain/calibration/results.md) |
 | 00:24:38 | Пять бенчмарков и сравнение шести классификаторов | done · 800/800 | `3e55aebb22` | `7217f764-8c07-416f-ada1-f8f23e8608b5` · [лог](../experiments/adaptive-draft-vocabulary/multidomain/data/run.log) · [результаты](../experiments/adaptive-draft-vocabulary/multidomain/results.md) |
+| 00:51:05 | Новые задачи и обработка цитат | done · 216/216 | `5181889734` | `8ed86763-145a-45a2-9284-80107b2b86d7` · [лог](../experiments/adaptive-draft-vocabulary/multidomain/confirmation/run.log) · [результаты](../experiments/adaptive-draft-vocabulary/multidomain/confirmation/results.md) |

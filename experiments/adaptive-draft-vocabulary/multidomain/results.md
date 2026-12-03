@@ -28,7 +28,7 @@
 | Центроид или Байес + правила | 30/40 | 2/16 |
 | Правила + распознавание языка | 39/40 | 1/16 |
 
-В английском вопросе фраза ‘into Spanish’ в одинарных кавычках заставила языковой вариант выбрать испанскую голову. После этой находки был заморожен вариант с обработкой цитат, а затем вариант с отдельной проверкой запрошенного результата. Каждый проверен на своих новых входах. [Проверка цитат](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-draft-vocabulary/multidomain/confirmation/results.md) · [Неподдерживаемые языки](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-draft-vocabulary/multidomain/open-set/results.md)
+В английском вопросе фраза ‘into Spanish’ в одинарных кавычках заставила языковой вариант выбрать испанскую голову. После этой находки был заморожен вариант с обработкой цитат, а затем вариант с отдельной проверкой запрошенного результата. Каждый проверен на своих новых входах. [Проверка цитат](confirmation/results.md) · [Неподдерживаемые языки](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-draft-vocabulary/multidomain/open-set/results.md)
 
 ## На каких заданиях меняется скорость
 
