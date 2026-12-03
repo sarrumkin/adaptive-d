@@ -1,4 +1,26 @@
 {
+  "route_diagnostics": {
+    "fastest_observed_fixed_head": {
+      "ru": {
+        "matched": 12,
+        "total": 12
+      },
+      "en": {
+        "matched": 9,
+        "total": 12
+      },
+      "python": {
+        "matched": 10,
+        "total": 12
+      }
+    },
+    "wording_probes": {
+      "Напиши функцию на Python, которая считает пустые строки.": "python",
+      "Нужна функция на Python, которая считает пустые строки.": "gazeta",
+      "Объясни по-русски, что делает функция len в Python.": "gazeta",
+      "Объясни по-русски, что делает def size(xs): return len(xs).": "python"
+    }
+  },
   "stats": {
     "all": {
       "ar": {

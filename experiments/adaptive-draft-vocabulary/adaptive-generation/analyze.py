@@ -51,6 +51,26 @@ def verify(panel, rows, queues):
             assert q["switches"]==transitions
             assert [(a,b) for a,b,_ in transitions]==[(a,b) for a,b in zip(expected,expected[1:]) if a!=b]
 
+def route_diagnostics(rows, reference):
+    # Compare independently timed fixed heads on the same tokens, excluding router overhead.
+    counts = {task: {"matched": 0, "total": 0} for task in TASKS}
+    for row in rows:
+        if row["mode"] != "adaptive":
+            continue
+        fixed = {head: reference[head, row["task"], row["id"]] for head in HEADS}
+        assert all((r["tokens"], r["native_stop"]) == (row["tokens"], row["native_stop"]) for r in fixed.values())
+        times = {head: r["timings"]["predicted_ms"] for head, r in fixed.items()}
+        group = counts[row["task"]]
+        group["total"] += 1
+        group["matched"] += times[row["head"]] == min(times.values())
+    probes = [
+        "Напиши функцию на Python, которая считает пустые строки.",
+        "Нужна функция на Python, которая считает пустые строки.",
+        "Объясни по-русски, что делает функция len в Python.",
+        "Объясни по-русски, что делает def size(xs): return len(xs).",
+    ]
+    return {"fastest_observed_fixed_head": counts, "wording_probes": {p: choose_head(p) for p in probes}}
+
 def analyze():
     rows=read_rows(HERE/"data/rows.jsonl"); qs=read_rows(HERE/"data/queues.jsonl")
     panel=read_json(HERE/"inputs.json")
@@ -117,7 +137,7 @@ def analyze():
     prior=read_json(HERE.parent/"free-generation/summary.json")["stats"]
     calibration={m:sum(t[m]["counted_tokens"] for t in prior.values())/sum(t[m]["decode_s"] for t in prior.values()) for m in prior["ru"]}
     assert max(calibration,key=calibration.get)=="stock"
-    return dict(stats=stats,adaptive_over=contrasts,calibration=calibration,head_choices=decisions,exact_mismatches=exact,
+    return dict(route_diagnostics=route_diagnostics(rows,reference),stats=stats,adaptive_over=contrasts,calibration=calibration,head_choices=decisions,exact_mismatches=exact,
                 ar_pairs=180,adaptive_vs_fixed_count_mismatches=fidelity,draft_count_pairs=72,
                 first_switch_us=initial,resident_switch_us=repeat)
 
