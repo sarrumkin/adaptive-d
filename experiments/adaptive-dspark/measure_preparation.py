@@ -12,7 +12,7 @@ import time
 from importlib.metadata import version
 
 ROOT = Path(__file__).resolve().parents[2]
-SERIES = ROOT / "experiments/adaptive-draft-vocabulary"
+SERIES = ROOT / "experiments/adaptive-dspark/benchmarks"
 STUDY = SERIES / "multidomain"
 BASE = ROOT / "experiments/drafter-pruning"
 MODELS = BASE / "local-assets/models"
