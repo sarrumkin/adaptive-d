@@ -36,9 +36,10 @@
 
 | МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
 |---|---|---|---|---|
-| 00:08:48 | Официальные оценщики BigCodeBench Hard и PolyMath | запущен · ожидает входные данные | `35aed0b9ca` | `ae1cae51-258d-4efd-94fb-ea16c54bd20f` · [манифест](adaptive-dspark/benchmarks/intent-routing/headroom/quality/runs.json) |
+| 00:08:48 | Официальные оценщики BigCodeBench Hard и PolyMath | сбой сборки psutil · 0 оценок | `35aed0b9ca` | `ae1cae51-258d-4efd-94fb-ea16c54bd20f` · [манифест](adaptive-dspark/benchmarks/intent-routing/headroom/quality/runs.json) |
 | 00:26:37 | Замороженный MiniLM и линейный классификатор пяти действий | завершён · 324/324 · p95 22,62 мс | `b51120103f` | `851e262e-cc7f-4a85-b883-e6c8f234b56b` · [манифест](adaptive-dspark/benchmarks/intent-routing/actions/runs.json) |
 | 00:26:39 | SetFit MiniLM для пяти действий | завершён · 324/324 · p95 22,18 мс | `56e4f7b1f2` | `bed10a2c-96db-4162-9a33-91dfbf1f263d` · [манифест](adaptive-dspark/benchmarks/intent-routing/actions/runs.json) |
 | 00:26:39 | Прежние правила трёх действий на новой панели | завершён · 324/324 · p95 0,06 мс | `d7812e003d` | `cb3ff9c3-85bb-4356-a14a-ccc31e1a3436` · [манифест](adaptive-dspark/benchmarks/intent-routing/actions/runs.json) |
 | 00:26:40 | S1 mmBERT на новой панели действий | завершён · 324/324 · p95 46,60 мс | `545f743543` | `20ba69dd-a546-44fa-abc1-fd1c10614d12` · [манифест](adaptive-dspark/benchmarks/intent-routing/actions/runs.json) |
 | 00:26:40 | MiniLM XNLI на новой панели действий | завершён · 324/324 · p95 67,03 мс | `345cd34bfb` | `8c43ba8f-5512-4f22-8cfd-6493e23404e4` · [манифест](adaptive-dspark/benchmarks/intent-routing/actions/runs.json) |
+| 01:42:20 | Оценщики BigCodeBench и PolyMath, сборка psutil для ARM64 | завершён · 48 эталонов, 480 оценённых генераций | `956176f4c7` | `ae2d677d-7365-43a2-996c-f392858d7a40` · [манифест](adaptive-dspark/benchmarks/intent-routing/headroom/quality/runs.json) |

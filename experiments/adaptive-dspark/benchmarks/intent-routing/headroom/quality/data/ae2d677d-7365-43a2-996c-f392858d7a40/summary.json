@@ -1,0 +1,286 @@
+{
+  "n": 480,
+  "unique": 49,
+  "by_condition": {
+    "A/ar/bcb": {
+      "n": 16,
+      "correct": 0,
+      "stop": {
+        "eos": 15,
+        "limit": 1
+      }
+    },
+    "A/ar/ru": {
+      "n": 16,
+      "correct": 2,
+      "stop": {
+        "limit": 12,
+        "eos": 4
+      },
+      "language_correct": 0,
+      "no_box": 12
+    },
+    "A/ar/es": {
+      "n": 16,
+      "correct": 5,
+      "stop": {
+        "eos": 10,
+        "limit": 6
+      },
+      "language_correct": 14,
+      "no_box": 6
+    },
+    "A/gazeta/bcb": {
+      "n": 16,
+      "correct": 0,
+      "stop": {
+        "eos": 15,
+        "limit": 1
+      }
+    },
+    "A/gazeta/ru": {
+      "n": 16,
+      "correct": 2,
+      "stop": {
+        "limit": 12,
+        "eos": 4
+      },
+      "language_correct": 0,
+      "no_box": 12
+    },
+    "A/gazeta/es": {
+      "n": 16,
+      "correct": 5,
+      "stop": {
+        "eos": 10,
+        "limit": 6
+      },
+      "language_correct": 14,
+      "no_box": 6
+    },
+    "A/python/bcb": {
+      "n": 16,
+      "correct": 0,
+      "stop": {
+        "eos": 15,
+        "limit": 1
+      }
+    },
+    "A/python/ru": {
+      "n": 16,
+      "correct": 2,
+      "stop": {
+        "limit": 12,
+        "eos": 4
+      },
+      "language_correct": 0,
+      "no_box": 12
+    },
+    "A/python/es": {
+      "n": 16,
+      "correct": 5,
+      "stop": {
+        "eos": 10,
+        "limit": 6
+      },
+      "language_correct": 14,
+      "no_box": 6
+    },
+    "A/spanish/bcb": {
+      "n": 16,
+      "correct": 0,
+      "stop": {
+        "eos": 15,
+        "limit": 1
+      }
+    },
+    "A/spanish/ru": {
+      "n": 16,
+      "correct": 2,
+      "stop": {
+        "limit": 12,
+        "eos": 4
+      },
+      "language_correct": 0,
+      "no_box": 12
+    },
+    "A/spanish/es": {
+      "n": 16,
+      "correct": 5,
+      "stop": {
+        "eos": 10,
+        "limit": 6
+      },
+      "language_correct": 14,
+      "no_box": 6
+    },
+    "A/stock/bcb": {
+      "n": 16,
+      "correct": 0,
+      "stop": {
+        "eos": 15,
+        "limit": 1
+      }
+    },
+    "A/stock/ru": {
+      "n": 16,
+      "correct": 2,
+      "stop": {
+        "limit": 12,
+        "eos": 4
+      },
+      "language_correct": 0,
+      "no_box": 12
+    },
+    "A/stock/es": {
+      "n": 16,
+      "correct": 5,
+      "stop": {
+        "eos": 10,
+        "limit": 6
+      },
+      "language_correct": 14,
+      "no_box": 6
+    },
+    "B/ar/bcb": {
+      "n": 16,
+      "correct": 0,
+      "stop": {
+        "eos": 15,
+        "limit": 1
+      }
+    },
+    "B/ar/ru": {
+      "n": 16,
+      "correct": 2,
+      "stop": {
+        "limit": 12,
+        "eos": 4
+      },
+      "language_correct": 0,
+      "no_box": 12
+    },
+    "B/ar/es": {
+      "n": 16,
+      "correct": 5,
+      "stop": {
+        "eos": 10,
+        "limit": 6
+      },
+      "language_correct": 14,
+      "no_box": 6
+    },
+    "B/gazeta/bcb": {
+      "n": 16,
+      "correct": 0,
+      "stop": {
+        "eos": 15,
+        "limit": 1
+      }
+    },
+    "B/gazeta/ru": {
+      "n": 16,
+      "correct": 2,
+      "stop": {
+        "limit": 12,
+        "eos": 4
+      },
+      "language_correct": 0,
+      "no_box": 12
+    },
+    "B/gazeta/es": {
+      "n": 16,
+      "correct": 5,
+      "stop": {
+        "eos": 10,
+        "limit": 6
+      },
+      "language_correct": 14,
+      "no_box": 6
+    },
+    "B/python/bcb": {
+      "n": 16,
+      "correct": 0,
+      "stop": {
+        "eos": 15,
+        "limit": 1
+      }
+    },
+    "B/python/ru": {
+      "n": 16,
+      "correct": 2,
+      "stop": {
+        "limit": 12,
+        "eos": 4
+      },
+      "language_correct": 0,
+      "no_box": 12
+    },
+    "B/python/es": {
+      "n": 16,
+      "correct": 5,
+      "stop": {
+        "eos": 10,
+        "limit": 6
+      },
+      "language_correct": 14,
+      "no_box": 6
+    },
+    "B/spanish/bcb": {
+      "n": 16,
+      "correct": 0,
+      "stop": {
+        "eos": 15,
+        "limit": 1
+      }
+    },
+    "B/spanish/ru": {
+      "n": 16,
+      "correct": 2,
+      "stop": {
+        "limit": 12,
+        "eos": 4
+      },
+      "language_correct": 0,
+      "no_box": 12
+    },
+    "B/spanish/es": {
+      "n": 16,
+      "correct": 5,
+      "stop": {
+        "eos": 10,
+        "limit": 6
+      },
+      "language_correct": 14,
+      "no_box": 6
+    },
+    "B/stock/bcb": {
+      "n": 16,
+      "correct": 0,
+      "stop": {
+        "eos": 15,
+        "limit": 1
+      }
+    },
+    "B/stock/ru": {
+      "n": 16,
+      "correct": 2,
+      "stop": {
+        "limit": 12,
+        "eos": 4
+      },
+      "language_correct": 0,
+      "no_box": 12
+    },
+    "B/stock/es": {
+      "n": 16,
+      "correct": 5,
+      "stop": {
+        "eos": 10,
+        "limit": 6
+      },
+      "language_correct": 14,
+      "no_box": 6
+    }
+  }
+}

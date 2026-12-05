@@ -1,0 +1,723 @@
+CONFIG {"stage": "official hard-panel grading", "generation_run": "c71d9c8f-45ae-4387-9518-1a1a14e0c3d5", "baseline_run": "8368bbc5-ae8e-42f0-8513-4a479bfc5beb", "sources": {"BigCodeBench": {"repository": "https://github.com/bigcode-project/bigcodebench", "revision": "09dd993f46c3fbf3a799465bb96d524edcb0b199"}, "PolyMath": {"repository": "https://github.com/QwenLM/PolyMath", "revision": "fbf4e41cae78687d6be7447dbea897357c06aaa7"}}}
+::orx:: {"phase": "inputs"}
+::orx:: {"phase": "image"}
+time="2026-12-06T01:42:21+03:00" level=info msg="starting colima"
+time="2026-12-06T01:42:21+03:00" level=info msg="runtime: docker"
+time="2026-12-06T01:42:21+03:00" level=info msg="starting ..." context=vm
+time="2026-12-06T01:42:21+03:00" level=info msg="Using the existing instance `colima`"
+time="2026-12-06T01:42:22+03:00" level=info msg="Starting the instance `colima` with internal VM driver `vz`"
+time="2026-12-06T01:42:23+03:00" level=info msg="[hostagent] hostagent socket created at ~/.colima/_lima/colima/ha.sock"
+time="2026-12-06T01:42:23+03:00" level=info msg="[hostagent] Starting VZ (hint: to watch the boot progress, see `~/.colima/_lima/colima/serial*.log`)"
+time="2026-12-06T01:42:23+03:00" level=info msg="[hostagent] Mounting disk `colima` on `/mnt/lima-colima`"
+time="2026-12-06T01:42:23+03:00" level=info msg="[hostagent] Converting `~/.colima/_lima/_disks/colima/datadisk` (raw) to a raw disk `~/.colima/_lima/_disks/colima/datadisk`"
+time="2026-12-06T01:42:23+03:00" level=info msg="[hostagent] [VZ] - vm state change: running"
+time="2026-12-06T01:42:29+03:00" level=info msg="[hostagent] SSH server does not seem to be running on vsock port, using usernet forwarder"
+time="2026-12-06T01:42:29+03:00" level=info msg="SSH Local Port: 64861"
+time="2026-12-06T01:42:29+03:00" level=info msg="[hostagent] Waiting for the essential requirement 1 of 3: `ssh`"
+time="2026-12-06T01:42:29+03:00" level=info msg="[hostagent] The essential requirement 1 of 3 is satisfied"
+time="2026-12-06T01:42:29+03:00" level=info msg="[hostagent] Waiting for the essential requirement 2 of 3: `user session is ready for ssh`"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] The essential requirement 2 of 3 is satisfied"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] Waiting for the essential requirement 3 of 3: `Explicitly start ssh ControlMaster`"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] The essential requirement 3 of 3 is satisfied"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] Waiting for the guest agent to be running"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] Forwarding `/var/run/docker.sock` (guest) to `~/.colima/default/docker.sock` (host)"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] Forwarding `/var/run/containerd/containerd.sock` (guest) to `~/.colima/default/containerd.sock` (host)"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] Forwarding `/var/run/docker.sock` (guest) to `~/.colima/docker.sock` (host)"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] Guest agent is running"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] Waiting for the final requirement 1 of 1: `boot scripts must have finished`"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] Not forwarding TCP <local-dns>:53"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] Time sync: guest agent is alive, starting time synchronization"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] Forwarding TCP from 127.0.0.1:53 to 127.0.0.1:53"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] Forwarding `127.0.0.1:53` (guest) to `/tmp/lima-psl-127.0.0.1-53-1501272973/sock` (host)"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] Not forwarding TCP 0.0.0.0:22"
+time="2026-12-06T01:42:30+03:00" level=info msg="[hostagent] Forwarding TCP from [::1]:53 to 127.0.0.1:53"
+time="2026-12-06T01:42:31+03:00" level=info msg="[hostagent] Forwarding `[::1]:53` (guest) to `/tmp/lima-psl-127.0.0.1-53-2489791381/sock` (host)"
+time="2026-12-06T01:42:31+03:00" level=info msg="[hostagent] Stopping forwarding `[::1]:53` (guest) to `/tmp/lima-psl-127.0.0.1-53-2489791381/sock` (host)"
+time="2026-12-06T01:42:31+03:00" level=warning msg="[hostagent] failed to set up forwarding tcp port 53 (negligible if already forwarded)" error="listen tcp 0.0.0.0:53: bind: address already in use"
+time="2026-12-06T01:42:31+03:00" level=info msg="[hostagent] Not forwarding TCP [::]:22"
+time="2026-12-06T01:42:31+03:00" level=info msg="[hostagent] Not forwarding TCP [fe80::5055:55ff:fe20:d1a9]:53"
+time="2026-12-06T01:42:33+03:00" level=info msg="[hostagent] The final requirement 1 of 1 is satisfied"
+time="2026-12-06T01:42:33+03:00" level=info msg="READY. Run `limactl shell colima` to open the shell."
+installing: 386 OK
+installing: amd64 OK
+{
+  "supported": [
+    "linux/arm64",
+    "linux/amd64",
+    "linux/386"
+  ],
+  "emulators": [
+    "python3.12",
+    "qemu-i386",
+    "qemu-x86_64"
+  ]
+}
+time="2026-12-06T01:42:34+03:00" level=info msg="provisioning ..." context=docker
+colima
+Successfully created context "colima"
+time="2026-12-06T01:42:36+03:00" level=info msg="starting ..." context=docker
+time="2026-12-06T01:42:37+03:00" level=info msg=done
+DOCKER 29.5.2 started_by_run True
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.24kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim-bookworm@sha256:5be5aaecb962a41567bc8041f1e9e3432cb085b037fe057f9a562630b2e4b370
+#2 DONE 1.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [python-base 1/1] FROM docker.io/library/python:3.10-slim-bookworm@sha256:5be5aaecb962a41567bc8041f1e9e3432cb085b037fe057f9a562630b2e4b370
+#4 resolve docker.io/library/python:3.10-slim-bookworm@sha256:5be5aaecb962a41567bc8041f1e9e3432cb085b037fe057f9a562630b2e4b370 done
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 623.13kB 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-2 1/9] RUN apt-get update && apt-get install -y --no-install-recommends libsndfile1 libgomp1 procps     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [stage-2 2/9] COPY requirements-code.txt /opt/requirements-code.txt
+#7 CACHED
+
+#8 [stage-2 3/9] COPY requirements-math.txt /opt/requirements-math.txt
+#8 CACHED
+
+#9 [psutil-wheel 1/1] RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev     && python -m pip wheel --no-cache-dir --no-deps --wheel-dir=/wheels psutil==5.9.5
+#9 0.354 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#9 0.507 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#9 0.587 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#9 0.739 Get:4 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
+#9 3.083 Get:5 http://deb.debian.org/debian bookworm-updates/main arm64 Packages [6936 B]
+#9 3.154 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 Packages [385 kB]
+#9 3.818 Fetched 9323 kB in 4s (2577 kB/s)
+#9 3.818 Reading package lists...
+#9 4.141 Reading package lists...
+#9 4.439 Building dependency tree...
+#9 4.514 Reading state information...
+#9 4.605 The following additional packages will be installed:
+#9 4.606   binutils binutils-aarch64-linux-gnu binutils-common cpp cpp-12 gcc-12
+#9 4.606   libasan8 libatomic1 libbinutils libc-dev-bin libcc1-0 libcrypt-dev
+#9 4.606   libctf-nobfd0 libctf0 libgcc-12-dev libgomp1 libgprofng0 libhwasan0 libisl23
+#9 4.606   libitm1 libjansson4 liblsan0 libmpc3 libmpfr6 libnsl-dev libtirpc-dev
+#9 4.606   libtsan2 libubsan1 linux-libc-dev rpcsvc-proto
+#9 4.606 Suggested packages:
+#9 4.606   binutils-doc cpp-doc gcc-12-locales cpp-12-doc gcc-multilib make
+#9 4.606   manpages-dev autoconf automake libtool flex bison gdb gcc-doc gcc-12-doc
+#9 4.606   glibc-doc
+#9 4.606 Recommended packages:
+#9 4.606   manpages manpages-dev libc-devtools
+#9 4.687 The following NEW packages will be installed:
+#9 4.687   binutils binutils-aarch64-linux-gnu binutils-common cpp cpp-12 gcc gcc-12
+#9 4.687   libasan8 libatomic1 libbinutils libc-dev-bin libc6-dev libcc1-0 libcrypt-dev
+#9 4.687   libctf-nobfd0 libctf0 libgcc-12-dev libgomp1 libgprofng0 libhwasan0 libisl23
+#9 4.687   libitm1 libjansson4 liblsan0 libmpc3 libmpfr6 libnsl-dev libtirpc-dev
+#9 4.687   libtsan2 libubsan1 linux-libc-dev rpcsvc-proto
+#9 4.762 0 upgraded, 32 newly installed, 0 to remove and 12 not upgraded.
+#9 4.762 Need to get 45.1 MB of archives.
+#9 4.762 After this operation, 187 MB of additional disk space will be used.
+#9 4.762 Get:1 http://deb.debian.org/debian bookworm/main arm64 binutils-common arm64 2.40-2 [2487 kB]
+#9 5.499 Get:2 http://deb.debian.org/debian bookworm/main arm64 libbinutils arm64 2.40-2 [645 kB]
+#9 5.630 Get:3 http://deb.debian.org/debian bookworm/main arm64 libctf-nobfd0 arm64 2.40-2 [144 kB]
+#9 5.670 Get:4 http://deb.debian.org/debian bookworm/main arm64 libctf0 arm64 2.40-2 [79.2 kB]
+#9 5.681 Get:5 http://deb.debian.org/debian bookworm/main arm64 libgprofng0 arm64 2.40-2 [680 kB]
+#9 5.857 Get:6 http://deb.debian.org/debian bookworm/main arm64 libjansson4 arm64 2.14-2 [40.2 kB]
+#9 5.857 Get:7 http://deb.debian.org/debian bookworm/main arm64 binutils-aarch64-linux-gnu arm64 2.40-2 [2637 kB]
+#9 6.415 Get:8 http://deb.debian.org/debian bookworm/main arm64 binutils arm64 2.40-2 [64.9 kB]
+#9 6.418 Get:9 http://deb.debian.org/debian bookworm/main arm64 libisl23 arm64 0.25-1.1 [610 kB]
+#9 6.556 Get:10 http://deb.debian.org/debian bookworm/main arm64 libmpfr6 arm64 4.2.0-1 [600 kB]
+#9 6.764 Get:11 http://deb.debian.org/debian bookworm/main arm64 libmpc3 arm64 1.3.1-1 [49.2 kB]
+#9 6.766 Get:12 http://deb.debian.org/debian bookworm/main arm64 cpp-12 arm64 12.2.0-14+deb12u1 [8228 kB]
+#9 8.431 Get:13 http://deb.debian.org/debian bookworm/main arm64 cpp arm64 4:12.2.0-3 [6832 B]
+#9 8.434 Get:14 http://deb.debian.org/debian bookworm/main arm64 libcc1-0 arm64 12.2.0-14+deb12u1 [37.7 kB]
+#9 8.434 Get:15 http://deb.debian.org/debian bookworm/main arm64 libgomp1 arm64 12.2.0-14+deb12u1 [104 kB]
+#9 8.434 Get:16 http://deb.debian.org/debian bookworm/main arm64 libitm1 arm64 12.2.0-14+deb12u1 [24.0 kB]
+#9 8.435 Get:17 http://deb.debian.org/debian bookworm/main arm64 libatomic1 arm64 12.2.0-14+deb12u1 [9568 B]
+#9 8.435 Get:18 http://deb.debian.org/debian bookworm/main arm64 libasan8 arm64 12.2.0-14+deb12u1 [2096 kB]
+#9 8.820 Get:19 http://deb.debian.org/debian bookworm/main arm64 liblsan0 arm64 12.2.0-14+deb12u1 [926 kB]
+#9 9.014 Get:20 http://deb.debian.org/debian bookworm/main arm64 libtsan2 arm64 12.2.0-14+deb12u1 [2178 kB]
+#9 9.546 Get:21 http://deb.debian.org/debian bookworm/main arm64 libubsan1 arm64 12.2.0-14+deb12u1 [862 kB]
+#9 9.637 Get:22 http://deb.debian.org/debian bookworm/main arm64 libhwasan0 arm64 12.2.0-14+deb12u1 [999 kB]
+#9 9.899 Get:23 http://deb.debian.org/debian bookworm/main arm64 libgcc-12-dev arm64 12.2.0-14+deb12u1 [956 kB]
+#9 10.11 Get:24 http://deb.debian.org/debian bookworm/main arm64 gcc-12 arm64 12.2.0-14+deb12u1 [16.3 MB]
+#9 13.74 Get:25 http://deb.debian.org/debian bookworm/main arm64 gcc arm64 4:12.2.0-3 [5244 B]
+#9 13.75 Get:26 http://deb.debian.org/debian bookworm/main arm64 libc-dev-bin arm64 2.36-9+deb12u14 [47.2 kB]
+#9 13.75 Get:27 http://deb.debian.org/debian-security bookworm-security/main arm64 linux-libc-dev arm64 6.1.192-3 [2434 kB]
+#9 14.14 Get:28 http://deb.debian.org/debian bookworm/main arm64 libcrypt-dev arm64 1:4.4.33-2 [121 kB]
+#9 14.16 Get:29 http://deb.debian.org/debian bookworm/main arm64 libtirpc-dev arm64 1.3.3+ds-1 [194 kB]
+#9 14.20 Get:30 http://deb.debian.org/debian bookworm/main arm64 libnsl-dev arm64 1.3.0-2 [66.1 kB]
+#9 14.22 Get:31 http://deb.debian.org/debian bookworm/main arm64 rpcsvc-proto arm64 1.4.3-1 [59.7 kB]
+#9 14.25 Get:32 http://deb.debian.org/debian bookworm/main arm64 libc6-dev arm64 2.36-9+deb12u14 [1436 kB]
+#9 14.76 debconf: delaying package configuration, since apt-utils is not installed
+#9 14.78 Fetched 45.1 MB in 10s (4559 kB/s)
+#9 14.80 Selecting previously unselected package binutils-common:arm64.
+#9 14.80 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6698 files and directories currently installed.)
+#9 14.83 Preparing to unpack .../00-binutils-common_2.40-2_arm64.deb ...
+#9 14.83 Unpacking binutils-common:arm64 (2.40-2) ...
+#9 14.99 Selecting previously unselected package libbinutils:arm64.
+#9 14.99 Preparing to unpack .../01-libbinutils_2.40-2_arm64.deb ...
+#9 14.99 Unpacking libbinutils:arm64 (2.40-2) ...
+#9 15.04 Selecting previously unselected package libctf-nobfd0:arm64.
+#9 15.04 Preparing to unpack .../02-libctf-nobfd0_2.40-2_arm64.deb ...
+#9 15.04 Unpacking libctf-nobfd0:arm64 (2.40-2) ...
+#9 15.06 Selecting previously unselected package libctf0:arm64.
+#9 15.06 Preparing to unpack .../03-libctf0_2.40-2_arm64.deb ...
+#9 15.06 Unpacking libctf0:arm64 (2.40-2) ...
+#9 15.08 Selecting previously unselected package libgprofng0:arm64.
+#9 15.08 Preparing to unpack .../04-libgprofng0_2.40-2_arm64.deb ...
+#9 15.08 Unpacking libgprofng0:arm64 (2.40-2) ...
+#9 15.13 Selecting previously unselected package libjansson4:arm64.
+#9 15.13 Preparing to unpack .../05-libjansson4_2.14-2_arm64.deb ...
+#9 15.14 Unpacking libjansson4:arm64 (2.14-2) ...
+#9 15.17 Selecting previously unselected package binutils-aarch64-linux-gnu.
+#9 15.17 Preparing to unpack .../06-binutils-aarch64-linux-gnu_2.40-2_arm64.deb ...
+#9 15.17 Unpacking binutils-aarch64-linux-gnu (2.40-2) ...
+#9 15.36 Selecting previously unselected package binutils.
+#9 15.36 Preparing to unpack .../07-binutils_2.40-2_arm64.deb ...
+#9 15.37 Unpacking binutils (2.40-2) ...
+#9 15.42 Selecting previously unselected package libisl23:arm64.
+#9 15.42 Preparing to unpack .../08-libisl23_0.25-1.1_arm64.deb ...
+#9 15.42 Unpacking libisl23:arm64 (0.25-1.1) ...
+#9 15.47 Selecting previously unselected package libmpfr6:arm64.
+#9 15.47 Preparing to unpack .../09-libmpfr6_4.2.0-1_arm64.deb ...
+#9 15.47 Unpacking libmpfr6:arm64 (4.2.0-1) ...
+#9 15.50 Selecting previously unselected package libmpc3:arm64.
+#9 15.50 Preparing to unpack .../10-libmpc3_1.3.1-1_arm64.deb ...
+#9 15.51 Unpacking libmpc3:arm64 (1.3.1-1) ...
+#9 15.53 Selecting previously unselected package cpp-12.
+#9 15.53 Preparing to unpack .../11-cpp-12_12.2.0-14+deb12u1_arm64.deb ...
+#9 15.53 Unpacking cpp-12 (12.2.0-14+deb12u1) ...
+#9 15.96 Selecting previously unselected package cpp.
+#9 15.96 Preparing to unpack .../12-cpp_4%3a12.2.0-3_arm64.deb ...
+#9 15.96 Unpacking cpp (4:12.2.0-3) ...
+#9 15.98 Selecting previously unselected package libcc1-0:arm64.
+#9 15.98 Preparing to unpack .../13-libcc1-0_12.2.0-14+deb12u1_arm64.deb ...
+#9 15.98 Unpacking libcc1-0:arm64 (12.2.0-14+deb12u1) ...
+#9 15.99 Selecting previously unselected package libgomp1:arm64.
+#9 15.99 Preparing to unpack .../14-libgomp1_12.2.0-14+deb12u1_arm64.deb ...
+#9 15.99 Unpacking libgomp1:arm64 (12.2.0-14+deb12u1) ...
+#9 16.01 Selecting previously unselected package libitm1:arm64.
+#9 16.01 Preparing to unpack .../15-libitm1_12.2.0-14+deb12u1_arm64.deb ...
+#9 16.02 Unpacking libitm1:arm64 (12.2.0-14+deb12u1) ...
+#9 16.03 Selecting previously unselected package libatomic1:arm64.
+#9 16.03 Preparing to unpack .../16-libatomic1_12.2.0-14+deb12u1_arm64.deb ...
+#9 16.03 Unpacking libatomic1:arm64 (12.2.0-14+deb12u1) ...
+#9 16.04 Selecting previously unselected package libasan8:arm64.
+#9 16.04 Preparing to unpack .../17-libasan8_12.2.0-14+deb12u1_arm64.deb ...
+#9 16.05 Unpacking libasan8:arm64 (12.2.0-14+deb12u1) ...
+#9 16.18 Selecting previously unselected package liblsan0:arm64.
+#9 16.18 Preparing to unpack .../18-liblsan0_12.2.0-14+deb12u1_arm64.deb ...
+#9 16.18 Unpacking liblsan0:arm64 (12.2.0-14+deb12u1) ...
+#9 16.24 Selecting previously unselected package libtsan2:arm64.
+#9 16.24 Preparing to unpack .../19-libtsan2_12.2.0-14+deb12u1_arm64.deb ...
+#9 16.24 Unpacking libtsan2:arm64 (12.2.0-14+deb12u1) ...
+#9 16.38 Selecting previously unselected package libubsan1:arm64.
+#9 16.38 Preparing to unpack .../20-libubsan1_12.2.0-14+deb12u1_arm64.deb ...
+#9 16.38 Unpacking libubsan1:arm64 (12.2.0-14+deb12u1) ...
+#9 16.47 Selecting previously unselected package libhwasan0:arm64.
+#9 16.47 Preparing to unpack .../21-libhwasan0_12.2.0-14+deb12u1_arm64.deb ...
+#9 16.47 Unpacking libhwasan0:arm64 (12.2.0-14+deb12u1) ...
+#9 16.54 Selecting previously unselected package libgcc-12-dev:arm64.
+#9 16.54 Preparing to unpack .../22-libgcc-12-dev_12.2.0-14+deb12u1_arm64.deb ...
+#9 16.54 Unpacking libgcc-12-dev:arm64 (12.2.0-14+deb12u1) ...
+#9 16.62 Selecting previously unselected package gcc-12.
+#9 16.62 Preparing to unpack .../23-gcc-12_12.2.0-14+deb12u1_arm64.deb ...
+#9 16.62 Unpacking gcc-12 (12.2.0-14+deb12u1) ...
+#9 17.19 Selecting previously unselected package gcc.
+#9 17.19 Preparing to unpack .../24-gcc_4%3a12.2.0-3_arm64.deb ...
+#9 17.20 Unpacking gcc (4:12.2.0-3) ...
+#9 17.22 Selecting previously unselected package libc-dev-bin.
+#9 17.22 Preparing to unpack .../25-libc-dev-bin_2.36-9+deb12u14_arm64.deb ...
+#9 17.22 Unpacking libc-dev-bin (2.36-9+deb12u14) ...
+#9 17.24 Selecting previously unselected package linux-libc-dev:arm64.
+#9 17.24 Preparing to unpack .../26-linux-libc-dev_6.1.192-3_arm64.deb ...
+#9 17.24 Unpacking linux-libc-dev:arm64 (6.1.192-3) ...
+#9 17.33 Selecting previously unselected package libcrypt-dev:arm64.
+#9 17.33 Preparing to unpack .../27-libcrypt-dev_1%3a4.4.33-2_arm64.deb ...
+#9 17.33 Unpacking libcrypt-dev:arm64 (1:4.4.33-2) ...
+#9 17.35 Selecting previously unselected package libtirpc-dev:arm64.
+#9 17.35 Preparing to unpack .../28-libtirpc-dev_1.3.3+ds-1_arm64.deb ...
+#9 17.35 Unpacking libtirpc-dev:arm64 (1.3.3+ds-1) ...
+#9 17.38 Selecting previously unselected package libnsl-dev:arm64.
+#9 17.38 Preparing to unpack .../29-libnsl-dev_1.3.0-2_arm64.deb ...
+#9 17.38 Unpacking libnsl-dev:arm64 (1.3.0-2) ...
+#9 17.40 Selecting previously unselected package rpcsvc-proto.
+#9 17.40 Preparing to unpack .../30-rpcsvc-proto_1.4.3-1_arm64.deb ...
+#9 17.40 Unpacking rpcsvc-proto (1.4.3-1) ...
+#9 17.42 Selecting previously unselected package libc6-dev:arm64.
+#9 17.42 Preparing to unpack .../31-libc6-dev_2.36-9+deb12u14_arm64.deb ...
+#9 17.42 Unpacking libc6-dev:arm64 (2.36-9+deb12u14) ...
+#9 17.54 Setting up binutils-common:arm64 (2.40-2) ...
+#9 17.55 Setting up linux-libc-dev:arm64 (6.1.192-3) ...
+#9 17.55 Setting up libctf-nobfd0:arm64 (2.40-2) ...
+#9 17.55 Setting up libgomp1:arm64 (12.2.0-14+deb12u1) ...
+#9 17.56 Setting up libjansson4:arm64 (2.14-2) ...
+#9 17.56 Setting up libtirpc-dev:arm64 (1.3.3+ds-1) ...
+#9 17.56 Setting up rpcsvc-proto (1.4.3-1) ...
+#9 17.57 Setting up libmpfr6:arm64 (4.2.0-1) ...
+#9 17.57 Setting up libmpc3:arm64 (1.3.1-1) ...
+#9 17.58 Setting up libatomic1:arm64 (12.2.0-14+deb12u1) ...
+#9 17.58 Setting up libubsan1:arm64 (12.2.0-14+deb12u1) ...
+#9 17.58 Setting up libnsl-dev:arm64 (1.3.0-2) ...
+#9 17.59 Setting up libhwasan0:arm64 (12.2.0-14+deb12u1) ...
+#9 17.59 Setting up libcrypt-dev:arm64 (1:4.4.33-2) ...
+#9 17.60 Setting up libasan8:arm64 (12.2.0-14+deb12u1) ...
+#9 17.60 Setting up libtsan2:arm64 (12.2.0-14+deb12u1) ...
+#9 17.62 Setting up libbinutils:arm64 (2.40-2) ...
+#9 17.65 Setting up libisl23:arm64 (0.25-1.1) ...
+#9 17.65 Setting up libc-dev-bin (2.36-9+deb12u14) ...
+#9 17.66 Setting up libcc1-0:arm64 (12.2.0-14+deb12u1) ...
+#9 17.66 Setting up liblsan0:arm64 (12.2.0-14+deb12u1) ...
+#9 17.66 Setting up libitm1:arm64 (12.2.0-14+deb12u1) ...
+#9 17.67 Setting up libctf0:arm64 (2.40-2) ...
+#9 17.67 Setting up cpp-12 (12.2.0-14+deb12u1) ...
+#9 17.67 Setting up libgprofng0:arm64 (2.40-2) ...
+#9 17.68 Setting up libgcc-12-dev:arm64 (12.2.0-14+deb12u1) ...
+#9 17.68 Setting up cpp (4:12.2.0-3) ...
+#9 17.69 Setting up libc6-dev:arm64 (2.36-9+deb12u14) ...
+#9 17.69 Setting up binutils-aarch64-linux-gnu (2.40-2) ...
+#9 17.70 Setting up binutils (2.40-2) ...
+#9 17.70 Setting up gcc-12 (12.2.0-14+deb12u1) ...
+#9 17.71 Setting up gcc (4:12.2.0-3) ...
+#9 17.72 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#9 19.16 Collecting psutil==5.9.5
+#9 19.37   Downloading psutil-5.9.5.tar.gz (493 kB)
+#9 19.50      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 493.5/493.5 kB 4.0 MB/s eta 0:00:00
+#9 19.54   Installing build dependencies: started
+#9 21.48   Installing build dependencies: finished with status 'done'
+#9 21.48   Getting requirements to build wheel: started
+#9 21.64   Getting requirements to build wheel: finished with status 'done'
+#9 21.64   Preparing metadata (pyproject.toml): started
+#9 21.82   Preparing metadata (pyproject.toml): finished with status 'done'
+#9 21.82 Building wheels for collected packages: psutil
+#9 21.83   Building wheel for psutil (pyproject.toml): started
+#9 22.48   Building wheel for psutil (pyproject.toml): finished with status 'done'
+#9 22.48   Created wheel for psutil: filename=psutil-5.9.5-cp310-abi3-linux_aarch64.whl size=283706 sha256=88ac2780091e354781733bcca557cf024c662653df1de009327fe6f9c9f018e3
+#9 22.48   Stored in directory: /tmp/pip-ephem-wheel-cache-w1abiz5u/wheels/1f/3a/db/ba9717f3efd7f8da8910eca12dc9cd15d404035397af627e7c
+#9 22.48 Successfully built psutil
+#9 22.67 
+#9 22.67 [notice] A new release of pip is available: 23.0.1 -> 26.3
+#9 22.67 [notice] To update, run: pip install --upgrade pip
+#9 DONE 24.3s
+
+#10 [stage-2 4/9] COPY --from=psutil-wheel /wheels /opt/wheels
+#10 DONE 0.0s
+
+#11 [stage-2 5/9] RUN pip install --no-cache-dir --find-links=/opt/wheels -r /opt/requirements-code.txt     && python -m venv /opt/math     && /opt/math/bin/pip install --no-cache-dir -r /opt/requirements-math.txt
+#11 0.804 Looking in links: /opt/wheels
+#11 0.999 Collecting aiohappyeyeballs==2.7.1
+#11 1.148   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+#11 2.490 Collecting aiohttp==3.14.5
+#11 2.570   Downloading aiohttp-3.14.5-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (1.8 MB)
+#11 3.277      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 2.6 MB/s eta 0:00:00
+#11 3.408 Collecting aiosignal==1.4.0
+#11 3.481   Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+#11 3.561 Collecting appdirs==1.4.4
+#11 3.639   Downloading appdirs-1.4.4-py2.py3-none-any.whl (9.6 kB)
+#11 3.723 Collecting async-timeout==5.0.1
+#11 3.784   Downloading async_timeout-5.0.1-py3-none-any.whl (6.2 kB)
+#11 3.873 Collecting attrs==26.1.0
+#11 3.934   Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#11 4.051      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 529.2 kB/s eta 0:00:00
+#11 4.219 Collecting audioread==3.1.0
+#11 4.274   Downloading audioread-3.1.0-py3-none-any.whl (23 kB)
+#11 4.449 Collecting bounded-pool-executor==0.0.3
+#11 4.506   Downloading bounded_pool_executor-0.0.3-py3-none-any.whl (3.4 kB)
+#11 4.592 Collecting certifi==2026.11.20
+#11 4.652   Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#11 4.678      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 5.1 MB/s eta 0:00:00
+#11 5.113 Collecting cffi==2.1.1
+#11 5.182   Downloading cffi-2.1.1-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (218 kB)
+#11 5.339      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.7/218.7 kB 1.4 MB/s eta 0:00:00
+#11 5.790 Collecting charset-normalizer==3.5.3
+#11 5.848   Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (246 kB)
+#11 5.919      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 246.4/246.4 kB 3.5 MB/s eta 0:00:00
+#11 6.003 Collecting cloudpickle==3.1.3
+#11 6.081   Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#11 6.393 Collecting contourpy==1.3.2
+#11 6.451   Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (312 kB)
+#11 6.542      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 312.1/312.1 kB 3.5 MB/s eta 0:00:00
+#11 6.608 Collecting cycler==0.12.1
+#11 6.666   Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#11 6.770 Collecting datasets==2.17.0
+#11 6.844   Downloading datasets-2.17.0-py3-none-any.whl (536 kB)
+#11 7.016      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.6/536.6 kB 3.2 MB/s eta 0:00:00
+#11 7.106 Collecting decorator==5.3.2
+#11 7.165   Downloading decorator-5.3.2-py3-none-any.whl (11 kB)
+#11 7.250 Collecting dill==0.3.8
+#11 7.329   Downloading dill-0.3.8-py3-none-any.whl (116 kB)
+#11 7.373      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 116.3/116.3 kB 2.7 MB/s eta 0:00:00
+#11 7.604 Collecting et-xmlfile==2.0.0
+#11 7.668   Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+#11 7.790 Collecting filelock==4.1.0
+#11 7.849   Downloading filelock-4.1.0-py3-none-any.whl (133 kB)
+#11 7.883      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.0/133.0 kB 3.9 MB/s eta 0:00:00
+#11 8.457 Collecting fonttools==4.65.0
+#11 8.513   Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (5.3 MB)
+#11 9.761      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 4.3 MB/s eta 0:00:00
+#11 10.06 Collecting frozenlist==1.8.0
+#11 10.12   Downloading frozenlist-1.8.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (221 kB)
+#11 10.17      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.6/221.6 kB 4.8 MB/s eta 0:00:00
+#11 10.26 Collecting fsspec==2023.10.0
+#11 10.32   Downloading fsspec-2023.10.0-py3-none-any.whl (166 kB)
+#11 10.35      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 166.4/166.4 kB 6.4 MB/s eta 0:00:00
+#11 10.52 Collecting huggingface-hub==0.25.2
+#11 10.60   Downloading huggingface_hub-0.25.2-py3-none-any.whl (436 kB)
+#11 10.69      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 436.6/436.6 kB 5.8 MB/s eta 0:00:00
+#11 10.76 Collecting idna==3.21
+#11 10.84   Downloading idna-3.21-py3-none-any.whl (69 kB)
+#11 10.85      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.8/69.8 kB 7.1 MB/s eta 0:00:00
+#11 11.11 Collecting joblib==1.6.0
+#11 11.18   Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#11 11.25      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 4.6 MB/s eta 0:00:00
+#11 11.47 Collecting kiwisolver==1.5.1
+#11 11.53   Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (1.2 MB)
+#11 11.85      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 4.0 MB/s eta 0:00:00
+#11 11.94 Collecting lazy-loader==0.6
+#11 12.00   Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+#11 12.29 Collecting levenshtein==0.25.0
+#11 12.34   Downloading Levenshtein-0.25.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (169 kB)
+#11 12.37      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 169.4/169.4 kB 5.3 MB/s eta 0:00:00
+#11 12.45 Collecting librosa==0.10.1
+#11 12.50   Downloading librosa-0.10.1-py3-none-any.whl (253 kB)
+#11 12.58      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 253.7/253.7 kB 3.5 MB/s eta 0:00:00
+#11 12.75 Collecting llvmlite==0.42.0
+#11 12.83   Downloading llvmlite-0.42.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (42.8 MB)
+#11 22.76      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.8/42.8 MB 4.3 MB/s eta 0:00:00
+#11 23.20 Collecting matplotlib==3.7.0
+#11 23.26   Downloading matplotlib-3.7.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (11.3 MB)
+#11 25.71      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.3/11.3 MB 4.7 MB/s eta 0:00:00
+#11 25.93 Collecting msgpack==1.2.4
+#11 25.99   Downloading msgpack-1.2.4-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (451 kB)
+#11 26.09      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 451.1/451.1 kB 4.5 MB/s eta 0:00:00
+#11 26.77 Collecting multidict==7.1.0
+#11 26.83   Downloading multidict-7.1.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (455 kB)
+#11 26.92      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 455.8/455.8 kB 5.4 MB/s eta 0:00:00
+#11 27.01 Collecting multiprocess==0.70.16
+#11 27.06   Downloading multiprocess-0.70.16-py310-none-any.whl (134 kB)
+#11 27.10      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.8/134.8 kB 3.7 MB/s eta 0:00:00
+#11 27.35 Collecting numba==0.59.1
+#11 27.41   Downloading numba-0.59.1-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (3.4 MB)
+#11 28.16      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 4.5 MB/s eta 0:00:00
+#11 28.75 Collecting numpy==1.24.4
+#11 28.91   Downloading numpy-1.24.4-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (14.0 MB)
+#11 31.92      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.0/14.0 MB 4.9 MB/s eta 0:00:00
+#11 32.02 Collecting openpyxl==3.1.2
+#11 32.08   Downloading openpyxl-3.1.2-py2.py3-none-any.whl (249 kB)
+#11 32.14      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.0/250.0 kB 6.3 MB/s eta 0:00:00
+#11 32.24 Collecting packaging==26.4
+#11 32.30   Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#11 32.33      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 4.2 MB/s eta 0:00:00
+#11 32.63 Collecting pandas==2.0.3
+#11 32.69   Downloading pandas-2.0.3-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (11.6 MB)
+#11 35.26      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 4.5 MB/s eta 0:00:00
+#11 35.64 Collecting pillow==10.3.0
+#11 35.70   Downloading pillow-10.3.0-cp310-cp310-manylinux_2_28_aarch64.whl (4.3 MB)
+#11 36.60      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 4.9 MB/s eta 0:00:00
+#11 36.70 Collecting platformdirs==4.12.4
+#11 36.76   Downloading platformdirs-4.12.4-py3-none-any.whl (32 kB)
+#11 36.88 Collecting pooch==1.9.0
+#11 36.93   Downloading pooch-1.9.0-py3-none-any.whl (67 kB)
+#11 36.95      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.2/67.2 kB 4.3 MB/s eta 0:00:00
+#11 37.11 Collecting pqdm==0.2.0
+#11 37.17   Downloading pqdm-0.2.0-py2.py3-none-any.whl (6.8 kB)
+#11 37.35 Collecting propcache==0.5.4
+#11 37.40   Downloading propcache-0.5.4-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (226 kB)
+#11 37.59      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.8/226.8 kB 1.2 MB/s eta 0:00:00
+#11 37.88 Processing /opt/wheels/psutil-5.9.5-cp310-abi3-linux_aarch64.whl
+#11 38.24 Collecting pyarrow==14.0.1
+#11 38.32   Downloading pyarrow-14.0.1-cp310-cp310-manylinux_2_28_aarch64.whl (35.4 MB)
+#11 46.24      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.4/35.4 MB 4.7 MB/s eta 0:00:00
+#11 46.35 Collecting pyarrow-hotfix==0.7
+#11 46.40   Downloading pyarrow_hotfix-0.7-py3-none-any.whl (7.9 kB)
+#11 46.49 Collecting pycparser==3.11
+#11 46.55   Downloading pycparser-3.11-py3-none-any.whl (51 kB)
+#11 46.55      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.2/51.2 kB 24.0 MB/s eta 0:00:00
+#11 46.66 Collecting pyparsing==3.3.3
+#11 46.75   Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#11 46.80      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 2.6 MB/s eta 0:00:00
+#11 46.90 Collecting python-dateutil==3.0.0
+#11 46.98   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+#11 46.99      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 13.8 MB/s eta 0:00:00
+#11 47.21 Collecting pytz==2026.6
+#11 47.27   Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#11 47.39      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 4.2 MB/s eta 0:00:00
+#11 47.52 Collecting pyyaml==6.0.4
+#11 47.58   Downloading pyyaml-6.0.4-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (782 kB)
+#11 47.88      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 782.2/782.2 kB 2.7 MB/s eta 0:00:00
+#11 48.96 Collecting rapidfuzz==3.14.5
+#11 49.02   Downloading rapidfuzz-3.14.5-cp310-cp310-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl (1.4 MB)
+#11 49.52      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 2.8 MB/s eta 0:00:00
+#11 49.61 Collecting requests==2.34.2
+#11 49.66   Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#11 49.68      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 4.3 MB/s eta 0:00:00
+#11 50.07 Collecting scikit-learn==1.3.1
+#11 50.12   Downloading scikit_learn-1.3.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (10.3 MB)
+#11 52.57      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.3/10.3 MB 4.3 MB/s eta 0:00:00
+#11 52.86 Collecting scipy==1.10.1
+#11 52.91   Downloading scipy-1.10.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (30.9 MB)
+#11 60.04      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 30.9/30.9 MB 4.2 MB/s eta 0:00:00
+#11 60.15 Collecting seaborn==0.13.2
+#11 60.24   Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+#11 60.30      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 294.9/294.9 kB 5.4 MB/s eta 0:00:00
+#11 60.39 Collecting six==1.17.0
+#11 60.45   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#11 60.54 Collecting soundfile==0.12.1
+#11 60.60   Downloading soundfile-0.12.1-py2.py3-none-any.whl (24 kB)
+#11 60.77 Collecting soxr==1.2.0
+#11 60.83   Downloading soxr-1.2.0-cp310-cp310-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl (225 kB)
+#11 60.86      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 225.6/225.6 kB 7.0 MB/s eta 0:00:00
+#11 61.13 Collecting tempdir==0.7.1
+#11 61.20   Downloading tempdir-0.7.1.tar.gz (5.9 kB)
+#11 61.20   Preparing metadata (setup.py): started
+#11 61.59   Preparing metadata (setup.py): finished with status 'done'
+#11 61.65 Collecting termcolor==2.5.0
+#11 61.71   Downloading termcolor-2.5.0-py3-none-any.whl (7.8 kB)
+#11 61.79 Collecting threadpoolctl==3.8.0
+#11 61.85   Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#11 62.02 Collecting tqdm==4.70.1
+#11 62.07   Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+#11 62.11      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 2.1 MB/s eta 0:00:00
+#11 62.37 Collecting tree-sitter==0.23.2
+#11 62.43   Downloading tree_sitter-0.23.2-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (552 kB)
+#11 62.54      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 552.9/552.9 kB 5.3 MB/s eta 0:00:00
+#11 62.61 Collecting tree-sitter-python==0.23.6
+#11 62.67   Downloading tree_sitter_python-0.23.6-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (112 kB)
+#11 62.70      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 112.1/112.1 kB 3.7 MB/s eta 0:00:00
+#11 62.79 Collecting typing-extensions==4.16.0
+#11 62.85   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#11 62.86      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 4.8 MB/s eta 0:00:00
+#11 62.96 Collecting tzdata==2026.6
+#11 63.03   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#11 63.20      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 2.0 MB/s eta 0:00:00
+#11 63.33 Collecting urllib3==2.8.0
+#11 63.38   Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#11 63.43      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 3.0 MB/s eta 0:00:00
+#11 63.50 Collecting wget==3.2
+#11 63.57   Downloading wget-3.2.zip (10 kB)
+#11 63.57   Preparing metadata (setup.py): started
+#11 63.92   Preparing metadata (setup.py): finished with status 'done'
+#11 63.99 Collecting xlrd==2.0.1
+#11 64.05   Downloading xlrd-2.0.1-py2.py3-none-any.whl (96 kB)
+#11 64.08      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 96.5/96.5 kB 3.4 MB/s eta 0:00:00
+#11 64.14 Collecting xlwt==1.3.0
+#11 64.20   Downloading xlwt-1.3.0-py2.py3-none-any.whl (99 kB)
+#11 64.22      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0/100.0 kB 7.9 MB/s eta 0:00:00
+#11 64.63 Collecting xxhash==4.1.0
+#11 64.69   Downloading xxhash-4.1.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (263 kB)
+#11 64.74      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.9/263.9 kB 5.5 MB/s eta 0:00:00
+#11 65.57 Collecting yarl==1.25.1
+#11 65.64   Downloading yarl-1.25.1-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (116 kB)
+#11 65.67      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 116.8/116.8 kB 4.4 MB/s eta 0:00:00
+#11 66.42 Building wheels for collected packages: tempdir, wget
+#11 66.42   Building wheel for tempdir (setup.py): started
+#11 66.80   Building wheel for tempdir (setup.py): finished with status 'done'
+#11 66.80   Created wheel for tempdir: filename=tempdir-0.7.1-py3-none-any.whl size=2244 sha256=aa1ec2b50c54054bff05e6d1a450c479b41dc93005fbb56f2d548fd8844e06b9
+#11 66.80   Stored in directory: /tmp/pip-ephem-wheel-cache-yf5_o285/wheels/c6/9a/9d/44903aa5aac6c6bc5f0c331ed86214bbedce17e8556d002f1a
+#11 66.80   Building wheel for wget (setup.py): started
+#11 67.16   Building wheel for wget (setup.py): finished with status 'done'
+#11 67.16   Created wheel for wget: filename=wget-3.2-py3-none-any.whl size=9687 sha256=cdcba9ca7bf2b5feaacf52b6b6ee89d602eddb07c498e70bad91ae03fcb95e18
+#11 67.16   Stored in directory: /tmp/pip-ephem-wheel-cache-yf5_o285/wheels/8b/f1/7f/5c94f0a7a505ca1c81cd1d9208ae2064675d97582078e6c769
+#11 67.17 Successfully built tempdir wget
+#11 67.50 Installing collected packages: xlwt, wget, tempdir, pytz, bounded-pool-executor, appdirs, xxhash, xlrd, urllib3, tzdata, typing-extensions, tree-sitter-python, tree-sitter, tqdm, threadpoolctl, termcolor, six, rapidfuzz, pyyaml, pyparsing, pycparser, pyarrow-hotfix, psutil, propcache, platformdirs, pillow, packaging, numpy, msgpack, llvmlite, kiwisolver, idna, fsspec, frozenlist, fonttools, filelock, et-xmlfile, dill, decorator, cycler, cloudpickle, charset-normalizer, certifi, audioread, attrs, async-timeout, aiohappyeyeballs, soxr, scipy, requests, python-dateutil, pyarrow, pqdm, openpyxl, numba, multiprocess, multidict, levenshtein, lazy-loader, joblib, contourpy, cffi, aiosignal, yarl, soundfile, scikit-learn, pooch, pandas, matplotlib, huggingface-hub, seaborn, librosa, aiohttp, datasets
+#11 68.26   Attempting uninstall: packaging
+#11 68.26     Found existing installation: packaging 26.3
+#11 68.26     Uninstalling packaging-26.3:
+#11 68.27       Successfully uninstalled packaging-26.3
+#11 82.56 Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 appdirs-1.4.4 async-timeout-5.0.1 attrs-26.1.0 audioread-3.1.0 bounded-pool-executor-0.0.3 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 cloudpickle-3.1.3 contourpy-1.3.2 cycler-0.12.1 datasets-2.17.0 decorator-5.3.2 dill-0.3.8 et-xmlfile-2.0.0 filelock-4.1.0 fonttools-4.65.0 frozenlist-1.8.0 fsspec-2023.10.0 huggingface-hub-0.25.2 idna-3.21 joblib-1.6.0 kiwisolver-1.5.1 lazy-loader-0.6 levenshtein-0.25.0 librosa-0.10.1 llvmlite-0.42.0 matplotlib-3.7.0 msgpack-1.2.4 multidict-7.1.0 multiprocess-0.70.16 numba-0.59.1 numpy-1.24.4 openpyxl-3.1.2 packaging-26.4 pandas-2.0.3 pillow-10.3.0 platformdirs-4.12.4 pooch-1.9.0 pqdm-0.2.0 propcache-0.5.4 psutil-5.9.5 pyarrow-14.0.1 pyarrow-hotfix-0.7 pycparser-3.11 pyparsing-3.3.3 python-dateutil-3.0.0 pytz-2026.6 pyyaml-6.0.4 rapidfuzz-3.14.5 requests-2.34.2 scikit-learn-1.3.1 scipy-1.10.1 seaborn-0.13.2 six-1.17.0 soundfile-0.12.1 soxr-1.2.0 tempdir-0.7.1 termcolor-2.5.0 threadpoolctl-3.8.0 tqdm-4.70.1 tree-sitter-0.23.2 tree-sitter-python-0.23.6 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 wget-3.2 xlrd-2.0.1 xlwt-1.3.0 xxhash-4.1.0 yarl-1.25.1
+#11 82.56 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#11 91.56 Collecting antlr4-python3-runtime==4.11.0
+#11 91.80   Downloading antlr4_python3_runtime-4.11.0-py3-none-any.whl (144 kB)
+#11 91.85      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.2/144.2 kB 4.3 MB/s eta 0:00:00
+#11 91.91 Collecting langdetect==1.0.9
+#11 92.02   Downloading langdetect-1.0.9.tar.gz (981 kB)
+#11 92.57      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 981.5/981.5 kB 1.8 MB/s eta 0:00:00
+#11 92.59   Preparing metadata (setup.py): started
+#11 92.88   Preparing metadata (setup.py): finished with status 'done'
+#11 92.95 Collecting mpmath==1.3.0
+#11 93.01   Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+#11 93.31      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 2.1 MB/s eta 0:00:00
+#11 93.84 Collecting numpy==2.2.5
+#11 93.91   Downloading numpy-2.2.5-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (14.4 MB)
+#11 97.49      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.4/14.4 MB 4.5 MB/s eta 0:00:00
+#11 97.60 Collecting pebble==5.1.0
+#11 97.66   Downloading Pebble-5.1.0-py3-none-any.whl (36 kB)
+#11 98.47 Collecting regex==2024.5.15
+#11 98.53   Downloading regex-2024.5.15-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (775 kB)
+#11 98.72      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 775.2/775.2 kB 4.1 MB/s eta 0:00:00
+#11 98.79 Collecting six==1.17.0
+#11 98.85   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#11 98.94 Collecting sympy==1.12.1
+#11 99.01   Downloading sympy-1.12.1-py3-none-any.whl (5.7 MB)
+#11 100.3      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.7/5.7 MB 4.3 MB/s eta 0:00:00
+#11 100.5 Collecting tqdm==4.67.1
+#11 100.6   Downloading tqdm-4.67.1-py3-none-any.whl (78 kB)
+#11 100.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.5/78.5 kB 628.4 kB/s eta 0:00:00
+#11 100.8 Collecting word2number==1.1
+#11 100.8   Downloading word2number-1.1.zip (9.7 kB)
+#11 100.8   Preparing metadata (setup.py): started
+#11 101.1   Preparing metadata (setup.py): finished with status 'done'
+#11 101.2 Installing collected packages: word2number, mpmath, antlr4-python3-runtime, tqdm, sympy, six, regex, pebble, numpy, langdetect
+#11 101.2   DEPRECATION: word2number is being installed using the legacy 'setup.py install' method, because it does not have a 'pyproject.toml' and the 'wheel' package is not installed. pip 23.1 will enforce this behaviour change. A possible replacement is to enable the '--use-pep517' option. Discussion can be found at https://github.com/pypa/pip/issues/8559
+#11 101.2   Running setup.py install for word2number: started
+#11 101.5   Running setup.py install for word2number: finished with status 'done'
+#11 105.2   DEPRECATION: langdetect is being installed using the legacy 'setup.py install' method, because it does not have a 'pyproject.toml' and the 'wheel' package is not installed. pip 23.1 will enforce this behaviour change. A possible replacement is to enable the '--use-pep517' option. Discussion can be found at https://github.com/pypa/pip/issues/8559
+#11 105.2   Running setup.py install for langdetect: started
+#11 105.5   Running setup.py install for langdetect: finished with status 'done'
+#11 105.5 Successfully installed antlr4-python3-runtime-4.11.0 langdetect-1.0.9 mpmath-1.3.0 numpy-2.2.5 pebble-5.1.0 regex-2024.5.15 six-1.17.0 sympy-1.12.1 tqdm-4.67.1 word2number-1.1
+#11 105.7 
+#11 105.7 [notice] A new release of pip is available: 23.0.1 -> 26.3
+#11 105.7 [notice] To update, run: python -m pip install --upgrade pip
+#11 DONE 108.3s
+
+#12 [stage-2 6/9] COPY bigcodebench/bigcodebench /opt/code/bigcodebench
+#12 DONE 0.1s
+
+#13 [stage-2 7/9] COPY polymath/eval /opt/polymath
+#13 DONE 0.0s
+
+#14 [stage-2 8/9] COPY worker.py /opt/worker.py
+#14 DONE 0.0s
+
+#15 [stage-2 9/9] WORKDIR /tmp
+#15 DONE 0.0s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 18.7s done
+#16 exporting manifest sha256:0635ebd5eddef801f14886c9bbe15d41714a99fb6fc09ecf3481d366445b5fb0
+#16 exporting manifest sha256:0635ebd5eddef801f14886c9bbe15d41714a99fb6fc09ecf3481d366445b5fb0 done
+#16 exporting config sha256:ddcd34c02e9d9cc01791e0d3370d11e7ecba3c91ad67184066ace4631cb17e24 done
+#16 exporting attestation manifest sha256:7126712ab0c58a8ee6e7b4ef3ce5bbc5256e3d9993c10372c80e8cdef518c5e1 done
+#16 exporting manifest list sha256:08bd73d0763b991a775177dcac4046a397892cfd8f950fa70cab9baf5c36d445 done
+#16 naming to docker.io/library/dspark-intent-grade:b24fdfb42e18e10e done
+#16 unpacking to docker.io/library/dspark-intent-grade:b24fdfb42e18e10e
+#16 unpacking to docker.io/library/dspark-intent-grade:b24fdfb42e18e10e 7.7s done
+#16 DONE 26.5s
+INPUTS c71d9c8f-45ae-4387-9518-1a1a14e0c3d5 e6de4a04727935dc924b60e63e17c86dd1342a21513c1868b7a1ee3f38d8f5b4 image dspark-intent-grade:b24fdfb42e18e10e
+WARN `--no-project` was provided, but no project was found
+::orx:: {"phase": "references", "step": 0, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 1, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 2, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 3, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 4, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 5, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 6, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 7, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 8, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 9, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 10, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 11, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 12, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 13, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 14, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 15, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 16, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 17, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 18, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 19, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 20, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 21, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 22, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 23, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 24, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 25, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 26, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 27, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 28, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 29, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 30, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 31, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 32, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 33, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 34, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 35, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 36, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 37, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 38, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 39, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 40, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 41, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 42, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 43, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 44, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 45, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 46, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 47, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "references", "step": 48, "of": 48, "unit": "tasks"}
+::orx:: {"phase": "answers", "step": 0, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 1, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 2, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 3, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 4, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 5, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 6, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 7, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 8, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 9, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 10, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 11, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 12, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 13, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 14, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 15, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 16, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 17, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 18, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 19, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 20, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 21, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 22, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 23, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 24, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 25, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 26, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 27, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 28, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 29, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 30, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 31, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 32, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 33, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 34, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 35, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 36, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 37, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 38, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 39, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 40, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 41, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 42, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 43, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 44, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 45, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 46, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 47, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 48, "of": 49, "unit": "unique answers"}
+::orx:: {"phase": "answers", "step": 49, "of": 49, "unit": "unique answers"}
+time="2026-12-06T01:47:09+03:00" level=info msg="stopping colima"
+time="2026-12-06T01:47:09+03:00" level=info msg="stopping ..." context=docker
+Stopping 'docker.service', but its triggering units are still active:
+docker.socket
+colima
+time="2026-12-06T01:47:09+03:00" level=info msg="stopping ..." context=vm
+time="2026-12-06T01:47:09+03:00" level=info msg="Sending SIGINT to hostagent process 7181"
+time="2026-12-06T01:47:09+03:00" level=info msg="Waiting for the host agent and the driver processes to shut down"
+time="2026-12-06T01:47:09+03:00" level=info msg="[hostagent] Received SIGINT, shutting down the host agent"
+time="2026-12-06T01:47:09+03:00" level=info msg="[hostagent] Shutting down the host agent"
+time="2026-12-06T01:47:09+03:00" level=info msg="[hostagent] Stopping forwarding `/var/run/docker.sock` (guest) to `~/.colima/default/docker.sock` (host)"
+time="2026-12-06T01:47:09+03:00" level=info msg="[hostagent] Stopping forwarding `/var/run/containerd/containerd.sock` (guest) to `~/.colima/default/containerd.sock` (host)"
+time="2026-12-06T01:47:09+03:00" level=info msg="[hostagent] Stopping forwarding `/var/run/docker.sock` (guest) to `~/.colima/docker.sock` (host)"
+time="2026-12-06T01:47:09+03:00" level=info msg="[hostagent] Unmounting disk `colima`"
+time="2026-12-06T01:47:09+03:00" level=info msg="[hostagent] Shutting down VZ"
+time="2026-12-06T01:47:10+03:00" level=info msg="[hostagent] [VZ] - vm state change: stopped"
+time="2026-12-06T01:47:10+03:00" level=info msg="Waiting for the instance to shut down"
+time="2026-12-06T01:47:10+03:00" level=info msg="The instance colima has shut down"
+time="2026-12-06T01:47:11+03:00" level=info msg=done
+RESULT {"n": 480, "unique": 49, "python_pass_at_1": 0.0, "math_ru": 0.125, "math_es": 0.3125}
+::orx:: {"phase": "summary", "step": 1, "of": 1, "m": {"python_pass_at_1": 0.0, "math_ru": 0.125, "math_es": 0.3125}}
