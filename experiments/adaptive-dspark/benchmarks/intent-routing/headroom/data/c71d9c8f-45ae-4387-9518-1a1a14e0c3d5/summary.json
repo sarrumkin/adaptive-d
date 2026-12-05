@@ -1,0 +1,580 @@
+{
+  "n": 480,
+  "fixed": "stock",
+  "by_family": {
+    "bcb": {
+      "A": {
+        "ar": 52.76447403864579,
+        "stock": 78.28099771149135,
+        "gazeta": 47.65242068893217,
+        "spanish": 49.93774470728334,
+        "python": 76.31929706937572
+      },
+      "B": {
+        "ar": 54.1413303613278,
+        "stock": 79.82011672663461,
+        "gazeta": 48.87440276970401,
+        "spanish": 50.99407606549756,
+        "python": 78.37876091797958
+      }
+    },
+    "ru": {
+      "A": {
+        "ar": 52.39496077292359,
+        "stock": 79.97500977604358,
+        "gazeta": 54.52208764626695,
+        "spanish": 57.60442938399897,
+        "python": 75.40548177558956
+      },
+      "B": {
+        "ar": 54.25752880193651,
+        "stock": 81.80575566410005,
+        "gazeta": 56.0616077243705,
+        "spanish": 58.87320095471582,
+        "python": 77.31930627322745
+      }
+    },
+    "es": {
+      "A": {
+        "ar": 52.65500156789847,
+        "stock": 77.7502113925436,
+        "gazeta": 50.85645771411607,
+        "spanish": 59.57620636978361,
+        "python": 65.99594754705537
+      },
+      "B": {
+        "ar": 54.181143557261734,
+        "stock": 79.35465743589225,
+        "gazeta": 52.19809176261044,
+        "spanish": 60.907358769856806,
+        "python": 67.58198401835776
+      }
+    }
+  },
+  "pooled": {
+    "A": {
+      "ar": 52.55672898403067,
+      "stock": 78.83717701697427,
+      "gazeta": 51.80450457634783,
+      "spanish": 56.73192854939185,
+      "python": 71.78777506855482
+    },
+    "B": {
+      "ar": 54.2084658201444,
+      "stock": 80.52922511357707,
+      "gazeta": 53.20490800587983,
+      "spanish": 57.97770345476343,
+      "python": 73.5903677724111
+    }
+  },
+  "contrasts": {
+    "selected_A": {
+      "tps": 80.62704163640053,
+      "ratio": 1.001214671104627,
+      "ci": [
+        1.0000365854569506,
+        1.0028766977362302
+      ],
+      "block_tokens_seconds": [
+        [
+          3968.0,
+          50.909964
+        ],
+        [
+          5415.0,
+          70.261791
+        ],
+        [
+          4435.0,
+          52.291047
+        ],
+        [
+          4067.0,
+          51.764341
+        ],
+        [
+          3704.0,
+          43.500815
+        ],
+        [
+          3951.0,
+          48.33096
+        ],
+        [
+          2298.0,
+          28.818289
+        ],
+        [
+          4563.0,
+          55.985485
+        ]
+      ]
+    },
+    "eligible_A": {
+      "tps": 80.55702849370296,
+      "ratio": 1.0003452582598016,
+      "ci": [
+        0.9997808336499011,
+        1.0010993257485847
+      ],
+      "block_tokens_seconds": [
+        [
+          3968.0,
+          50.909964
+        ],
+        [
+          5415.0,
+          70.261791
+        ],
+        [
+          4435.0,
+          52.291047
+        ],
+        [
+          4067.0,
+          51.764341
+        ],
+        [
+          3704.0,
+          43.500815
+        ],
+        [
+          3951.0,
+          48.587575
+        ],
+        [
+          2298.0,
+          28.910937999999998
+        ],
+        [
+          4563.0,
+          55.985485
+        ]
+      ]
+    },
+    "family_A": {
+      "tps": 80.52922511357707,
+      "ratio": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "block_tokens_seconds": [
+        [
+          3968.0,
+          50.909964
+        ],
+        [
+          5415.0,
+          70.208665
+        ],
+        [
+          4435.0,
+          52.328633
+        ],
+        [
+          4067.0,
+          51.764341
+        ],
+        [
+          3704.0,
+          43.609564
+        ],
+        [
+          3951.0,
+          48.587575
+        ],
+        [
+          2298.0,
+          28.956595999999998
+        ],
+        [
+          4563.0,
+          55.985485
+        ]
+      ]
+    },
+    "optimistic_B": {
+      "tps": 80.63770189085047,
+      "ratio": 1.001347048566783,
+      "ci": [
+        1.0002542870900242,
+        1.0029293486040047
+      ],
+      "block_tokens_seconds": [
+        [
+          3968.0,
+          50.909964
+        ],
+        [
+          5415.0,
+          70.208665
+        ],
+        [
+          4435.0,
+          52.291047
+        ],
+        [
+          4067.0,
+          51.764341
+        ],
+        [
+          3704.0,
+          43.500815
+        ],
+        [
+          3951.0,
+          48.33096
+        ],
+        [
+          2298.0,
+          28.818289
+        ],
+        [
+          4563.0,
+          55.985485
+        ]
+      ]
+    },
+    "fixed_A": {
+      "tps": 80.52922511357707,
+      "ratio": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "block_tokens_seconds": [
+        [
+          3968.0,
+          50.909964
+        ],
+        [
+          5415.0,
+          70.208665
+        ],
+        [
+          4435.0,
+          52.328633
+        ],
+        [
+          4067.0,
+          51.764341
+        ],
+        [
+          3704.0,
+          43.609564
+        ],
+        [
+          3951.0,
+          48.587575
+        ],
+        [
+          2298.0,
+          28.956595999999998
+        ],
+        [
+          4563.0,
+          55.985485
+        ]
+      ]
+    }
+  },
+  "routes": {
+    "selected_A": {
+      "BigCodeBench/511": "stock",
+      "BigCodeBench/477": "stock",
+      "medium-ru-73": "stock",
+      "medium-es-100": "stock",
+      "medium-ru-100": "stock",
+      "medium-es-73": "stock",
+      "medium-ru-115": "stock",
+      "medium-ru-34": "stock",
+      "medium-es-34": "stock",
+      "medium-es-115": "stock",
+      "BigCodeBench/845": "stock",
+      "BigCodeBench/227": "python",
+      "medium-es-106": "stock",
+      "medium-ru-88": "stock",
+      "BigCodeBench/1057": "stock",
+      "BigCodeBench/800": "python",
+      "medium-ru-106": "stock",
+      "medium-es-88": "stock",
+      "medium-ru-15": "stock",
+      "medium-ru-22": "stock",
+      "BigCodeBench/914": "stock",
+      "medium-es-15": "stock",
+      "BigCodeBench/93": "stock",
+      "medium-es-22": "stock",
+      "medium-ru-29": "stock",
+      "medium-es-42": "stock",
+      "BigCodeBench/368": "python",
+      "medium-ru-42": "stock",
+      "BigCodeBench/443": "stock",
+      "medium-es-29": "stock",
+      "BigCodeBench/594": "stock",
+      "medium-ru-13": "python",
+      "medium-es-23": "stock",
+      "BigCodeBench/100": "stock",
+      "medium-es-13": "stock",
+      "medium-ru-23": "stock",
+      "medium-es-71": "stock",
+      "medium-ru-28": "stock",
+      "medium-ru-71": "python",
+      "BigCodeBench/17": "python",
+      "BigCodeBench/501": "python",
+      "medium-es-28": "stock",
+      "medium-es-4": "stock",
+      "medium-ru-4": "stock",
+      "BigCodeBench/985": "stock",
+      "medium-es-117": "stock",
+      "medium-ru-117": "stock",
+      "BigCodeBench/184": "stock"
+    },
+    "eligible_A": {
+      "BigCodeBench/511": "stock",
+      "BigCodeBench/477": "stock",
+      "medium-ru-73": "stock",
+      "medium-es-100": "stock",
+      "medium-ru-100": "stock",
+      "medium-es-73": "stock",
+      "medium-ru-115": "stock",
+      "medium-ru-34": "stock",
+      "medium-es-34": "stock",
+      "medium-es-115": "stock",
+      "BigCodeBench/845": "stock",
+      "BigCodeBench/227": "python",
+      "medium-es-106": "stock",
+      "medium-ru-88": "stock",
+      "BigCodeBench/1057": "stock",
+      "BigCodeBench/800": "python",
+      "medium-ru-106": "stock",
+      "medium-es-88": "stock",
+      "medium-ru-15": "stock",
+      "medium-ru-22": "stock",
+      "BigCodeBench/914": "stock",
+      "medium-es-15": "stock",
+      "BigCodeBench/93": "stock",
+      "medium-es-22": "stock",
+      "medium-ru-29": "stock",
+      "medium-es-42": "stock",
+      "BigCodeBench/368": "python",
+      "medium-ru-42": "stock",
+      "BigCodeBench/443": "stock",
+      "medium-es-29": "stock",
+      "BigCodeBench/594": "stock",
+      "medium-ru-13": "stock",
+      "medium-es-23": "stock",
+      "BigCodeBench/100": "stock",
+      "medium-es-13": "stock",
+      "medium-ru-23": "stock",
+      "medium-es-71": "stock",
+      "medium-ru-28": "stock",
+      "medium-ru-71": "stock",
+      "BigCodeBench/17": "python",
+      "BigCodeBench/501": "python",
+      "medium-es-28": "stock",
+      "medium-es-4": "stock",
+      "medium-ru-4": "stock",
+      "BigCodeBench/985": "stock",
+      "medium-es-117": "stock",
+      "medium-ru-117": "stock",
+      "BigCodeBench/184": "stock"
+    },
+    "family_A": {
+      "BigCodeBench/511": "stock",
+      "BigCodeBench/477": "stock",
+      "medium-ru-73": "stock",
+      "medium-es-100": "stock",
+      "medium-ru-100": "stock",
+      "medium-es-73": "stock",
+      "medium-ru-115": "stock",
+      "medium-ru-34": "stock",
+      "medium-es-34": "stock",
+      "medium-es-115": "stock",
+      "BigCodeBench/845": "stock",
+      "BigCodeBench/227": "stock",
+      "medium-es-106": "stock",
+      "medium-ru-88": "stock",
+      "BigCodeBench/1057": "stock",
+      "BigCodeBench/800": "stock",
+      "medium-ru-106": "stock",
+      "medium-es-88": "stock",
+      "medium-ru-15": "stock",
+      "medium-ru-22": "stock",
+      "BigCodeBench/914": "stock",
+      "medium-es-15": "stock",
+      "BigCodeBench/93": "stock",
+      "medium-es-22": "stock",
+      "medium-ru-29": "stock",
+      "medium-es-42": "stock",
+      "BigCodeBench/368": "stock",
+      "medium-ru-42": "stock",
+      "BigCodeBench/443": "stock",
+      "medium-es-29": "stock",
+      "BigCodeBench/594": "stock",
+      "medium-ru-13": "stock",
+      "medium-es-23": "stock",
+      "BigCodeBench/100": "stock",
+      "medium-es-13": "stock",
+      "medium-ru-23": "stock",
+      "medium-es-71": "stock",
+      "medium-ru-28": "stock",
+      "medium-ru-71": "stock",
+      "BigCodeBench/17": "stock",
+      "BigCodeBench/501": "stock",
+      "medium-es-28": "stock",
+      "medium-es-4": "stock",
+      "medium-ru-4": "stock",
+      "BigCodeBench/985": "stock",
+      "medium-es-117": "stock",
+      "medium-ru-117": "stock",
+      "BigCodeBench/184": "stock"
+    },
+    "optimistic_B": {
+      "BigCodeBench/511": "stock",
+      "BigCodeBench/477": "stock",
+      "medium-ru-73": "stock",
+      "medium-es-100": "stock",
+      "medium-ru-100": "stock",
+      "medium-es-73": "stock",
+      "medium-ru-115": "stock",
+      "medium-ru-34": "stock",
+      "medium-es-34": "stock",
+      "medium-es-115": "stock",
+      "BigCodeBench/845": "stock",
+      "BigCodeBench/227": "stock",
+      "medium-es-106": "stock",
+      "medium-ru-88": "stock",
+      "BigCodeBench/1057": "stock",
+      "BigCodeBench/800": "python",
+      "medium-ru-106": "stock",
+      "medium-es-88": "stock",
+      "medium-ru-15": "stock",
+      "medium-ru-22": "stock",
+      "BigCodeBench/914": "stock",
+      "medium-es-15": "stock",
+      "BigCodeBench/93": "stock",
+      "medium-es-22": "stock",
+      "medium-ru-29": "stock",
+      "medium-es-42": "stock",
+      "BigCodeBench/368": "python",
+      "medium-ru-42": "stock",
+      "BigCodeBench/443": "stock",
+      "medium-es-29": "stock",
+      "BigCodeBench/594": "stock",
+      "medium-ru-13": "python",
+      "medium-es-23": "stock",
+      "BigCodeBench/100": "stock",
+      "medium-es-13": "stock",
+      "medium-ru-23": "stock",
+      "medium-es-71": "stock",
+      "medium-ru-28": "stock",
+      "medium-ru-71": "python",
+      "BigCodeBench/17": "python",
+      "BigCodeBench/501": "python",
+      "medium-es-28": "stock",
+      "medium-es-4": "stock",
+      "medium-ru-4": "stock",
+      "BigCodeBench/985": "stock",
+      "medium-es-117": "stock",
+      "medium-ru-117": "stock",
+      "BigCodeBench/184": "stock"
+    },
+    "fixed_A": {
+      "BigCodeBench/511": "stock",
+      "BigCodeBench/477": "stock",
+      "medium-ru-73": "stock",
+      "medium-es-100": "stock",
+      "medium-ru-100": "stock",
+      "medium-es-73": "stock",
+      "medium-ru-115": "stock",
+      "medium-ru-34": "stock",
+      "medium-es-34": "stock",
+      "medium-es-115": "stock",
+      "BigCodeBench/845": "stock",
+      "BigCodeBench/227": "stock",
+      "medium-es-106": "stock",
+      "medium-ru-88": "stock",
+      "BigCodeBench/1057": "stock",
+      "BigCodeBench/800": "stock",
+      "medium-ru-106": "stock",
+      "medium-es-88": "stock",
+      "medium-ru-15": "stock",
+      "medium-ru-22": "stock",
+      "BigCodeBench/914": "stock",
+      "medium-es-15": "stock",
+      "BigCodeBench/93": "stock",
+      "medium-es-22": "stock",
+      "medium-ru-29": "stock",
+      "medium-es-42": "stock",
+      "BigCodeBench/368": "stock",
+      "medium-ru-42": "stock",
+      "BigCodeBench/443": "stock",
+      "medium-es-29": "stock",
+      "BigCodeBench/594": "stock",
+      "medium-ru-13": "stock",
+      "medium-es-23": "stock",
+      "BigCodeBench/100": "stock",
+      "medium-es-13": "stock",
+      "medium-ru-23": "stock",
+      "medium-es-71": "stock",
+      "medium-ru-28": "stock",
+      "medium-ru-71": "stock",
+      "BigCodeBench/17": "stock",
+      "BigCodeBench/501": "stock",
+      "medium-es-28": "stock",
+      "medium-es-4": "stock",
+      "medium-ru-4": "stock",
+      "BigCodeBench/985": "stock",
+      "medium-es-117": "stock",
+      "medium-ru-117": "stock",
+      "BigCodeBench/184": "stock"
+    }
+  },
+  "head_agreement": 47,
+  "mismatch": [
+    [
+      "A",
+      "stock",
+      "BigCodeBench/1057"
+    ],
+    [
+      "A",
+      "gazeta",
+      "BigCodeBench/1057"
+    ],
+    [
+      "A",
+      "spanish",
+      "BigCodeBench/1057"
+    ],
+    [
+      "A",
+      "python",
+      "BigCodeBench/1057"
+    ],
+    [
+      "B",
+      "stock",
+      "BigCodeBench/1057"
+    ],
+    [
+      "B",
+      "gazeta",
+      "BigCodeBench/1057"
+    ],
+    [
+      "B",
+      "spanish",
+      "BigCodeBench/1057"
+    ],
+    [
+      "B",
+      "python",
+      "BigCodeBench/1057"
+    ]
+  ],
+  "exact_pairs": 384,
+  "ar_drift": [],
+  "passes": false
+}

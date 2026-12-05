@@ -22,6 +22,17 @@
     "orx_log_command": "orx logs c71d9c8f-45ae-4387-9518-1a1a14e0c3d5",
     "pass_A_rows": "data/pass-A-rows.jsonl.gz",
     "pass_A_selection": "selection-A.json",
-    "pass_A_rows_sha256": "bea1f839bb784ea8cec7340f6cabc3fec5ec908ea0b91888f4af9935f86b2f03"
+    "pass_A_rows_sha256": "bea1f839bb784ea8cec7340f6cabc3fec5ec908ea0b91888f4af9935f86b2f03",
+    "status": "done",
+    "answered": true,
+    "completed": 480,
+    "ended_msk": "2026-12-06 01:18:10+03:00",
+    "log": "data/c71d9c8f-45ae-4387-9518-1a1a14e0c3d5/run.log",
+    "rows": "data/c71d9c8f-45ae-4387-9518-1a1a14e0c3d5/rows.jsonl",
+    "native_logs": "data/c71d9c8f-45ae-4387-9518-1a1a14e0c3d5/native-evidence.tar.gz",
+    "runner_snapshot": "data/c71d9c8f-45ae-4387-9518-1a1a14e0c3d5/runner.tar.gz",
+    "summary": "summary.json",
+    "timing": "timing.json",
+    "row_sha256": "e6de4a04727935dc924b60e63e17c86dd1342a21513c1868b7a1ee3f38d8f5b4"
   }
 ]
