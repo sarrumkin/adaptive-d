@@ -66,6 +66,10 @@ def summarize(rows, items):
                 contrasts=contrasts, routes={k:dict(zip(ids,v)) for k,v in routes.items()},
                 head_agreement=sum(a==b for a,b in zip(routes["selected_A"],routes["optimistic_B"])),
                 mismatch=failures,exact_pairs=len(HEADS)*2*len(ids),ar_drift=ar_drift,
+                # The speed gate in section 2 governs admission to the live routing test.
+                # Preserve the measured runner's stricter joint flag for provenance.
+                section2_speed_gate=effect["ratio"]>=1.03 and effect["ci"][0]>1,
+                exact_to_ar=not failures, ar_repeatable=not ar_drift,
                 passes=not failures and not ar_drift and effect["ratio"]>=1.03 and effect["ci"][0]>1)
 
 
