@@ -1,0 +1,213 @@
+{
+  "by_cell": {
+    "MGSM-es": {
+      "passed": 1,
+      "n": 6
+    },
+    "HumanEval-py": {
+      "passed": 0,
+      "n": 6
+    },
+    "MGSM-ja": {
+      "passed": 3,
+      "n": 6
+    },
+    "XQuAD-ru": {
+      "passed": 0,
+      "n": 6
+    },
+    "MGSM-ru": {
+      "passed": 4,
+      "n": 6
+    },
+    "MultiPL-E-js": {
+      "passed": 1,
+      "n": 6
+    },
+    "XQuAD-de": {
+      "passed": 0,
+      "n": 6
+    }
+  },
+  "corpus_chrf2": {
+    "FLORES-en-ru": 52.736961143227994,
+    "FLORES-es-de": 53.99453220121719,
+    "FLORES-ru-es": 49.424682441184025
+  },
+  "items": {
+    "MGSM-es/11": {
+      "passed": false,
+      "last_number": "60",
+      "reference": "366"
+    },
+    "HumanEval-py/140": {
+      "passed": false,
+      "detail": "syntax"
+    },
+    "MGSM-ja/11": {
+      "passed": true,
+      "last_number": "366",
+      "reference": "366"
+    },
+    "XQuAD-ru/5725fcbe271a42140099d3af": {
+      "passed": false
+    },
+    "MGSM-ru/11": {
+      "passed": true,
+      "last_number": "366",
+      "reference": "366"
+    },
+    "MultiPL-E-js/140": {
+      "passed": false,
+      "detail": "SyntaxError: Unexpected identifier 'solve'"
+    },
+    "XQuAD-de/5725fcbe271a42140099d3af": {
+      "passed": false
+    },
+    "MGSM-es/29": {
+      "passed": false,
+      "last_number": "40",
+      "reference": "25"
+    },
+    "XQuAD-de/56de10b44396321400ee2594": {
+      "passed": false
+    },
+    "XQuAD-ru/56de10b44396321400ee2594": {
+      "passed": false
+    },
+    "MGSM-ru/29": {
+      "passed": true,
+      "last_number": "25",
+      "reference": "25"
+    },
+    "MGSM-ja/29": {
+      "passed": false,
+      "last_number": "15",
+      "reference": "25"
+    },
+    "HumanEval-py/81": {
+      "passed": false,
+      "detail": "syntax"
+    },
+    "MultiPL-E-js/81": {
+      "passed": false,
+      "detail": "SyntaxError: Unexpected end of input"
+    },
+    "XQuAD-de/57309ef18ab72b1400f9c603": {
+      "passed": false
+    },
+    "HumanEval-py/7": {
+      "passed": false,
+      "detail": "syntax"
+    },
+    "MGSM-ja/97": {
+      "passed": true,
+      "last_number": "3",
+      "reference": "3"
+    },
+    "MultiPL-E-js/7": {
+      "passed": false,
+      "detail": "SyntaxError: Unexpected identifier 'solve'"
+    },
+    "MGSM-ru/97": {
+      "passed": false,
+      "last_number": "7",
+      "reference": "3"
+    },
+    "MGSM-es/97": {
+      "passed": true,
+      "last_number": "3",
+      "reference": "3"
+    },
+    "XQuAD-ru/57309ef18ab72b1400f9c603": {
+      "passed": false
+    },
+    "MGSM-ru/17": {
+      "passed": true,
+      "last_number": "230",
+      "reference": "230"
+    },
+    "XQuAD-de/572ff12e04bcaa1900d76f00": {
+      "passed": false
+    },
+    "MGSM-ja/17": {
+      "passed": false,
+      "last_number": "130",
+      "reference": "230"
+    },
+    "HumanEval-py/87": {
+      "passed": false,
+      "detail": "syntax"
+    },
+    "MultiPL-E-js/87": {
+      "passed": false,
+      "detail": "SyntaxError: Unexpected identifier 'solve'"
+    },
+    "MGSM-es/17": {
+      "passed": false,
+      "last_number": "300",
+      "reference": "230"
+    },
+    "XQuAD-ru/572ff12e04bcaa1900d76f00": {
+      "passed": false
+    },
+    "XQuAD-ru/57273a465951b619008f8701": {
+      "passed": false
+    },
+    "MGSM-ru/167": {
+      "passed": true,
+      "last_number": "5",
+      "reference": "5"
+    },
+    "HumanEval-py/157": {
+      "passed": false,
+      "detail": "syntax"
+    },
+    "MultiPL-E-js/157": {
+      "passed": true,
+      "detail": ""
+    },
+    "MGSM-es/167": {
+      "passed": false,
+      "last_number": "4",
+      "reference": "5"
+    },
+    "MGSM-ja/167": {
+      "passed": true,
+      "last_number": "5",
+      "reference": "5"
+    },
+    "XQuAD-de/57273a465951b619008f8701": {
+      "passed": false
+    },
+    "MGSM-ru/39": {
+      "passed": false,
+      "last_number": "5.4",
+      "reference": "10"
+    },
+    "MultiPL-E-js/62": {
+      "passed": false,
+      "detail": "SyntaxError: Unexpected identifier 'compute'"
+    },
+    "MGSM-es/39": {
+      "passed": false,
+      "last_number": "60",
+      "reference": "10"
+    },
+    "XQuAD-ru/5706074552bb8914006897d8": {
+      "passed": false
+    },
+    "HumanEval-py/62": {
+      "passed": false,
+      "detail": "syntax"
+    },
+    "MGSM-ja/39": {
+      "passed": false,
+      "last_number": "1",
+      "reference": "10"
+    },
+    "XQuAD-de/5706074552bb8914006897d8": {
+      "passed": false
+    }
+  }
+}

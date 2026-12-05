@@ -1,0 +1,40 @@
+gazeta	review	Сравни две идеи для подарка: настольная игра или билет на выставку.
+gazeta	letter	Вежливо попроси соседа закрывать калитку вечером.
+gazeta	education	Откуда у зеркала отражение? Объясни школьнику в одном абзаце.
+gazeta	english-input	Write an explanation in Russian of why a zipper can get stuck.
+gazeta	spanish-input	Traduce al ruso: Queda una silla libre en esta mesa.
+gazeta	code-in-prose	Почему в учебнике Python отступы показывают точками? Ответ словами.
+gazeta	extraction	В каком месяце начинается осень согласно следующей заметке?
+gazeta	rewrite	Сделай объявление мягче: «Вход после начала закрыт».
+spanish	travel	Recomiéndame dos maneras de orientarme en una ciudad pequeña.
+spanish	letter	Redacta una invitación a una tarde de juegos entre amigos.
+spanish	education	¿Por qué vemos diferentes caras de la Luna a lo largo del mes?
+spanish	english-input	For a Spanish learner, describe in Spanish what makes a clock tick.
+spanish	russian-input	Переведи на испанский короткое сообщение о ремонте набережной.
+spanish	code-in-prose	Describe con palabras por qué un programa en Python puede repetir una acción.
+spanish	extraction	¿A quién va dirigida la carta del párrafo siguiente?
+spanish	rewrite	Haz más amable este aviso: «Se prohíbe pasar con bicicletas».
+python	documentation	Devuelve una función en Python que intercambie las claves y los valores de un diccionario.
+python	signature	def clamp_low(number, minimum):\n    """Clamp only the lower bound."""
+python	example	Покажи реализацию на Python функции, группирующей слова по длине.
+python	code-review-fix	Please implement a corrected Python function selecting positive odd integers.
+python	indirect	A Python implementation of fold_spaces(text) would help.
+python	code-only	Return Python code for a function to count trailing zeros in a list.
+python	type-hints	from typing import Iterable\n\ndef total_ints(values: Iterable[int]) -> int:\n    """Add the values."""
+python	spanish-instruction	Escribe una función de Python que encuentre el mayor de tres números.
+stock	czech	Proč se sklenice orosí, když ji vyjmeme z lednice?
+stock	bulgarian	Защо през лятото дните са по-дълги от нощите?
+stock	ukrainian	Поясни, як правильно зберігати свіжі ягоди вдома.
+stock	portuguese	Por que as folhas mudam de cor ao longo do ano?
+stock	french	Explique en deux phrases ce qui change avec la marée.
+stock	japanese	何を基準にして靴の大きさを選ぶとよいですか。
+stock	korean	도서관에서 읽을 책을 어떻게 찾을 수 있나요?
+stock	german	Erfinde einen kurzen Dialog über verlorene Fahrkarten.
+stock	english	Explain where the phrase ‘into Spanish’ appears in this English sentence.
+stock	js	Escribe una función de JavaScript para eliminar elementos vacíos.
+stock	sql	Нужен запрос SQL, который посчитает выдачи книг за месяц.
+stock	json	Составь из сведений о городе только JSON с двумя полями.
+stock	typescript	Реализуй на TypeScript функцию проверки длины массива.
+stock	numeric	Выведи только число: у Маши 54 марки, 17 она подарила. Сколько осталось?
+stock	structured	Devuelve únicamente un objeto JSON con las claves lugar y fecha.
+stock	unsupported-target	Переведи на французский: за домом выросла яблоня.

@@ -1,0 +1,12 @@
+{
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "chip": "Apple M1 Pro",
+  "gguf_and_server_sha256": {
+    "server": "297054053f519c4dac79d11427b8ddb77dea9eaac4222f7c1605e7f483c3cd0c",
+    "target": "36587fdf27bdfc69caf2637273679a0870ec155162161bde6fd16e8c70bdb757",
+    "stock": "85a98fafdaf1328b6876fd1360d7ed69e74c6cefc14dd07fb6306e1940386c87",
+    "gazeta": "e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae",
+    "ru": "a136df59a833c2d78a202fb5e0e4abf09d9126aadaa1d1976b1c17d1663de1ff"
+  },
+  "inputs_sha256": "4e574bacc93e58d954787d42ee92834d9f693813961066822950f5c3327b4f3d"
+}

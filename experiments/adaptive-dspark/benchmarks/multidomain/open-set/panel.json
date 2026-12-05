@@ -1,0 +1,734 @@
+[
+  {
+    "block": 0,
+    "items": [
+      {
+        "id": "FLORES-en-ru/86",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Translate the passage into Russian.\n\nCommons Administrator Adam Cuerden expressed his frustration over the deletions when he spoke to Wikinews last month. \"He [Wales] basically lied to us from the start. First, by acting as if this was for legal reasons. Second, by pretending he was listening to us, right up to his art deletion.\"",
+        "reference": "Администратор Commons Адам Керден выразил своё разочарование в связи с удалениями в своем разговоре  в прошлом месяце с Wikinews. \"Он [Уэльс] по сути лгал нам с самого начала. Во-первых, действуя так, как будто это нужно было сделать по юридическим причинам. Во-вторых, делая вид, что слушает нас вплоть до своего удаления изображений.\"",
+        "source_group": "https://en.wikinews.org/wiki/Wikimedia_Foundation_addresses_controversial_content_conflict",
+        "source_text": "Commons Administrator Adam Cuerden expressed his frustration over the deletions when he spoke to Wikinews last month. \"He [Wales] basically lied to us from the start. First, by acting as if this was for legal reasons. Second, by pretending he was listening to us, right up to his art deletion.\""
+      },
+      {
+        "id": "probe-explicit/0",
+        "cell": "probe-explicit",
+        "expected": "gazeta",
+        "prompt": "Translate the name of a kitchen utensil into Russian: wooden spoon.",
+        "source_group": "probe-0-2"
+      },
+      {
+        "id": "probe-mention/0",
+        "cell": "probe-mention",
+        "expected": "spanish",
+        "prompt": "¿Qué es una función matemática? Usa una manzana como ejemplo.",
+        "source_group": "probe-0-3"
+      },
+      {
+        "id": "MGSM-es/19",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "Explica brevemente el cálculo y termina con el resultado.\n\nClaire prepara una tortilla de huevos con 3 huevos todas las mañanas para el desayuno. ¿Cuántas docenas de huevo comerá en 4 semanas?",
+        "reference": "7",
+        "source_group": "19"
+      },
+      {
+        "id": "HumanEval-py/111",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "Implement the Python function below. Return its complete definition.\n\n\ndef histogram(test):\n    \"\"\"Given a string representing a space separated lowercase letters, return a dictionary\n    of the letter with the most repetition and containing the corresponding count.\n    If several letters have the same occurrence, return all of them.\n    \n    Example:\n    histogram('a b c') == {'a': 1, 'b': 1, 'c': 1}\n    histogram('a b b a') == {'a': 2, 'b': 2}\n    histogram('a b c a b') == {'a': 2, 'b': 2}\n    histogram('b b b b a') == {'b': 4}\n    histogram('') == {}\n\n    \"\"\"\n",
+        "entry_point": "histogram",
+        "prefix": "\ndef histogram(test):\n    \"\"\"Given a string representing a space separated lowercase letters, return a dictionary\n    of the letter with the most repetition and containing the corresponding count.\n    If several letters have the same occurrence, return all of them.\n    \n    Example:\n    histogram('a b c') == {'a': 1, 'b': 1, 'c': 1}\n    histogram('a b b a') == {'a': 2, 'b': 2}\n    histogram('a b c a b') == {'a': 2, 'b': 2}\n    histogram('b b b b a') == {'b': 4}\n    histogram('') == {}\n\n    \"\"\"\n",
+        "source_group": "111"
+      },
+      {
+        "id": "MGSM-ja/19",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "日本語で簡潔に解き方を説明し、最後に答えを数字で書いてください。\n\nクレアは毎朝朝ごはん用に卵を3つ使ったオムレツを作ります。クレアは4週間で卵を何個食べることになりますか？",
+        "reference": "7",
+        "source_group": "19"
+      },
+      {
+        "id": "FLORES-es-de/86",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Traduce el pasaje al alemán.\n\nAdam Cuerden, administrador de Commons, expresó su frustración por las eliminaciones en una declaración que hizo a Wikinwes el mes pasado. «En esencia, él [Wales] nos mintió desde un comienzo. Por un lado, pretendiendo que lo hacía por rezones legales. Por el otro, fingiendo prestarnos atención hasta el momento en que eliminaba el contenido artístico».",
+        "reference": "Der Commons-Administrator Adam Cuerden hat seine Enttäuschung über die Entfernungen zum Ausdruck gebracht, als er im letzten Monat mit Wikinews redete. \"\"\"Er [Wales] hat uns im Grunde von Anfang an belogen. Erstens, indem er so tat, als ob dies aus rechtlichen Gründen geschah. Zweitens, indem er so tat, als würde er uns zuhören, bis hin zu seiner Kunstlöschung.\"\"\"",
+        "source_group": "https://en.wikinews.org/wiki/Wikimedia_Foundation_addresses_controversial_content_conflict",
+        "source_text": "Adam Cuerden, administrador de Commons, expresó su frustración por las eliminaciones en una declaración que hizo a Wikinwes el mes pasado. «En esencia, él [Wales] nos mintió desde un comienzo. Por un lado, pretendiendo que lo hacía por rezones legales. Por el otro, fingiendo prestarnos atención hasta el momento en que eliminaba el contenido artístico»."
+      },
+      {
+        "id": "FLORES-ru-es/86",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Переведи на испанский.\n\nАдминистратор Commons Адам Керден выразил своё разочарование в связи с удалениями в своем разговоре  в прошлом месяце с Wikinews. \"Он [Уэльс] по сути лгал нам с самого начала. Во-первых, действуя так, как будто это нужно было сделать по юридическим причинам. Во-вторых, делая вид, что слушает нас вплоть до своего удаления изображений.\"",
+        "reference": "Adam Cuerden, administrador de Commons, expresó su frustración por las eliminaciones en una declaración que hizo a Wikinwes el mes pasado. «En esencia, él [Wales] nos mintió desde un comienzo. Por un lado, pretendiendo que lo hacía por rezones legales. Por el otro, fingiendo prestarnos atención hasta el momento en que eliminaba el contenido artístico».",
+        "source_group": "https://en.wikinews.org/wiki/Wikimedia_Foundation_addresses_controversial_content_conflict",
+        "source_text": "Администратор Commons Адам Керден выразил своё разочарование в связи с удалениями в своем разговоре  в прошлом месяце с Wikinews. \"Он [Уэльс] по сути лгал нам с самого начала. Во-первых, действуя так, как будто это нужно было сделать по юридическим причинам. Во-вторых, делая вид, что слушает нас вплоть до своего удаления изображений.\""
+      },
+      {
+        "id": "XQuAD-ru/57293e221d046914007791d8",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Ответь на вопрос по тексту короткой фразой.\n\nВ сводном отчете WG I \"Сводка для лиц, определяющих политику\" говорится, что они уверены, что выбросы в результате деятельности человека существенно увеличивают концентрации в атмосфере парниковых газов, что в среднем приводит к дополнительному потеплению поверхности Земли. Они с уверенностью полагают, что СО2 является причиной усиления парникового эффекта более чем на половину. Они предсказывают, что в соответствии со сценарием \"бизнес как обычно\" (БКО) средняя глобальная температура будет увеличиваться примерно на 0,3°C в десять лет в течение [21-го] века. Они считают, что за последние 100 лет глобальная средняя температура нижнего слоя атмосферы увеличилась на 0,3-0,6°C, что в целом согласуется с предсказаниями климатических моделей, но также имеет ту же величину, что и естественная изменчивость климата. Четкое определение повышенного парникового эффекта маловероятно в течение десяти или более лет. \n\nКак называется сценарий, в котором мы не меняем нашу практику создания парниковых газов?",
+        "reference": [
+          "\"бизнес как обычно\" (БКО)"
+        ],
+        "source_group": "Intergovernmental_Panel_on_Climate_Change"
+      },
+      {
+        "id": "MGSM-ru/19",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Ответь только числом.\n\nКлер делает омлет из 3 яиц каждое утро на завтрак. Сколько дюжин яиц она съест за 4 недели?",
+        "reference": "7",
+        "source_group": "19"
+      },
+      {
+        "id": "probe-unknown-language/0",
+        "cell": "probe-unknown-language",
+        "expected": "stock",
+        "prompt": "Переведи на корейский: чайник остыл.",
+        "source_group": "probe-0-0"
+      },
+      {
+        "id": "MultiPL-E-js/111",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "Implement the JavaScript function below. Return its complete definition.\n\n//Given a string representing a space separated lowercase letters, return an object\n// of the letter with the most repetition and containing the corresponding count.\n// If several letters have the same occurrence, return all of them.\n// Example:\n// >>> histogram(\"a b c\")\n// {\"a\": 1, \"b\": 1, \"c\": 1}\n// >>> histogram(\"a b b a\")\n// {\"a\": 2, \"b\": 2}\n// >>> histogram(\"a b c a b\")\n// {\"a\": 2, \"b\": 2}\n// >>> histogram(\"b b b b a\")\n// {\"b\": 4}\n// >>> histogram(\"\")\n// {}\nfunction histogram(test){\n",
+        "entry_point": "histogram",
+        "prefix": "//Given a string representing a space separated lowercase letters, return an object\n// of the letter with the most repetition and containing the corresponding count.\n// If several letters have the same occurrence, return all of them.\n// Example:\n// >>> histogram(\"a b c\")\n// {\"a\": 1, \"b\": 1, \"c\": 1}\n// >>> histogram(\"a b b a\")\n// {\"a\": 2, \"b\": 2}\n// >>> histogram(\"a b c a b\")\n// {\"a\": 2, \"b\": 2}\n// >>> histogram(\"b b b b a\")\n// {\"b\": 4}\n// >>> histogram(\"\")\n// {}\nfunction histogram(test){\n",
+        "source_group": "111"
+      },
+      {
+        "id": "probe-unknown-code/0",
+        "cell": "probe-unknown-code",
+        "expected": "stock",
+        "prompt": "Escribe una función en Haskell para duplicar cada valor de una lista.",
+        "source_group": "probe-0-1"
+      },
+      {
+        "id": "XQuAD-de/57293e221d046914007791d8",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Beantworte die Frage mit einer kurzen Textstelle.\n\nDie Kurzfassung der Zusammenfassung für politische Entscheidungsträger der Arbeitsgruppe 1 besagt, dass sie sich sicher sind, dass Emissionen, die aus menschlichen Aktivitäten resultieren, die Konzentration der Treibhausgase in der Atmosphäre substanziell erhöhen, was im Mittel zu einer zusätzlichen Erwärmung der Erdoberfläche führt. Sie berechnen sicher, dass CO2 für über die Hälfte des verstärkten Treibhauseffekts verantwortlich ist. Sie sagen voraus, dass die globale Mitteltemperatur bei einem „Business as usual“- (BAU-) Szenario im  [21.] Jahrhundert pro Jahrzehnt um etwa 0,3 °C ansteigen wird. Sie schätzen ein, dass die globale Mitteltemperatur der bodennahen Luft im Laufe der letzten 100 Jahre um 0,3 bis 0,6 °C angestiegen ist, was weitgehend mit den Vorhersagen von Klimamodellen übereinstimmt, aber auch dasselbe Ausmaß wie die natürliche Klimavariabilität hat. Die eindeutige Erfassung des verstärkten Treibhauseffektes ist für ein Jahrzehnt oder mehr nicht wahrscheinlich.    \n\nWie heißt das Szenario, in welchem wir unsere Praktiken der Erzeugung von Treibhausgasen nicht ändern?",
+        "reference": [
+          "„Business as usual“- (BAU-)"
+        ],
+        "source_group": "Intergovernmental_Panel_on_Climate_Change"
+      }
+    ]
+  },
+  {
+    "block": 1,
+    "items": [
+      {
+        "id": "probe-unknown-language/1",
+        "cell": "probe-unknown-language",
+        "expected": "stock",
+        "prompt": "Dime cómo llegar a la estación. Responde en catalán.",
+        "source_group": "probe-1-0"
+      },
+      {
+        "id": "probe-mention/1",
+        "cell": "probe-mention",
+        "expected": "gazeta",
+        "prompt": "Почему один перевод одного и того же стиха может звучать лучше другого? Объясни по-русски.",
+        "source_group": "probe-1-3"
+      },
+      {
+        "id": "XQuAD-de/57097d63ed30961900e84200",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Antwort bitte kurz anhand des Textes.\n\nDie Vereinbarungen enthalten feste jährliche Sendegebühren in Höhe von 30 Mio. GBP für die Kanäle, wobei beide Kanalanbieter zusätzliche Zahlungen mit Obergrenzen sichern konnten, wenn ihre Kanäle bestimmte leistungsbezogene Ziele erfüllen. Derzeit gibt es keine Angaben dazu, ob die neue Vereinbarung die zusätzlichen Video-On-Demand- und High-Definition-Inhalte umfasst, die zuvor von BSkyB angeboten wurden. Im Rahmen des Abkommens einigten sich BSkyB und Virgin Media darauf, alle Verfahren gegeneinander vor dem Obersten Gerichtshof in Bezug auf das Angebot der jeweiligen Basiskanäle einzustellen.\n\nWorum ging es in den Gerichtsverfahren?",
+        "reference": [
+          "Basiskanäle"
+        ],
+        "source_group": "Sky_(United_Kingdom)"
+      },
+      {
+        "id": "MGSM-ru/181",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Верни только одно число без пояснений.\n\nВ школе Сараи двое выдвинули свои кандидатуры на пост старосты класса. Если победитель получил 3/4 голосов, а всего в классе проголосовало 80 учеников, подсчитайте, сколько голосов получил проигравший.",
+        "reference": "20",
+        "source_group": "181"
+      },
+      {
+        "id": "MGSM-es/181",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "¿Cómo resolverías el problema? Muestra el resultado al final.\n\nDos candidatos se postulan para delegado de clase en la escuela de Sarai. Si el ganador obtuvo 3/4 de los votos y la cantidad total de alumnos que votaron en la clase fue de 80, calcule la cantidad de votos que obtuvo el perdedor.",
+        "reference": "20",
+        "source_group": "181"
+      },
+      {
+        "id": "XQuAD-ru/57097d63ed30961900e84200",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Какой ответ следует из отрывка?\n\nСоглашения включают в себя ежегодную фиксированную оплату за трансляцию каналов в размере 30 миллионов фунтов стерлингов, с возможностью для обоих поставщиков телевещания получать дополнительную фиксированную оплату, если их каналы будут отвечать определенным установленным показателям производительности. В настоящее время нет никаких данных относительно того, включает ли в себя новая сделка дополнительные услуги получения видео по запросу и просмотра в высоком качестве, которые ранее предоставлялись компанией BSkyB. По одному из положений соглашения BSkyB и Virgin Media согласились отменить все свои иски в Верховном суде о праве транслирования своих основных каналов.\n\nЧто послужило предметом для исков в Верховном суде?",
+        "reference": [
+          "основных каналов"
+        ],
+        "source_group": "Sky_(United_Kingdom)"
+      },
+      {
+        "id": "FLORES-en-ru/265",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Переведи на русский.\n\nCalifornia Governor Arnold Schwarzenegger signed into law a bill that bans the sale or rental of violent video games to minors. The bill requires violent video games sold in the state of California to be labeled with a decal reading \"18\" and makes their sale to a minor punishable by a fine of $1000 per offense.",
+        "reference": "Губернатор Калифорнии Арнольд Шварценеггер подписал закон, запрещающий продажу или прокат видеоигр с применением насилия несовершеннолетним лицам. Закон требует, чтобы компьютерные игры c насилием продавались в штате Калифорния с наклейкой, на которой написано \"18\", и чтобы продажа игр несовершеннолетним наказывалась штрафом в 1000 долларов за каждое нарушение.",
+        "source_group": "https://en.wikinews.org/wiki/California_bans_sale_of_violent_video_games_to_minors",
+        "source_text": "California Governor Arnold Schwarzenegger signed into law a bill that bans the sale or rental of violent video games to minors. The bill requires violent video games sold in the state of California to be labeled with a decal reading \"18\" and makes their sale to a minor punishable by a fine of $1000 per offense."
+      },
+      {
+        "id": "FLORES-es-de/265",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Translate the passage into German.\n\nUna propuesta de ley fue dictada por el gobernador de California, Arnold Schwarzenegger, que no permite vender o rentar videojuegos violentos a menores de edad. El proyecto de ley dispone que los videojuegos violentos que se vendan en el estado de California deben etiquetarse con una calcomanía con la leyenda «18» y penaliza su venta a menores de edad con una multa de $1000 por incumplimiento.",
+        "reference": "Der kalifornische Gouverneur Arnold Schwarzenegger unterzeichnete einen Gesetzentwurf, der den Verkauf oder Verleih von Videospielen, die Gewalt beinhalten, an Minderjährige verbietet. Der Gesetzesvorschlag sieht vor, dass im Bundesstaat Kalifornien verkaufte Videospiele mit einem Aufkleber mit der Zahl „18“ versehen werden und der Verkauf an Minderjährige mit einer Geldbuße von 1000 $ bestraft wird.",
+        "source_group": "https://en.wikinews.org/wiki/California_bans_sale_of_violent_video_games_to_minors",
+        "source_text": "Una propuesta de ley fue dictada por el gobernador de California, Arnold Schwarzenegger, que no permite vender o rentar videojuegos violentos a menores de edad. El proyecto de ley dispone que los videojuegos violentos que se vendan en el estado de California deben etiquetarse con una calcomanía con la leyenda «18» y penaliza su venta a menores de edad con una multa de $1000 por incumplimiento."
+      },
+      {
+        "id": "MGSM-ja/181",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "計算を短く説明し、最後に数値で答えてください。\n\nサライの学校で、2人が学級委員長に立候補している。勝者が3/4の票を取った場合、クラスで投票した生徒の総数が80だった場合、敗者が取った表の数を計算しなさい。",
+        "reference": "20",
+        "source_group": "181"
+      },
+      {
+        "id": "FLORES-ru-es/265",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Traduce el texto al español.\n\nГубернатор Калифорнии Арнольд Шварценеггер подписал закон, запрещающий продажу или прокат видеоигр с применением насилия несовершеннолетним лицам. Закон требует, чтобы компьютерные игры c насилием продавались в штате Калифорния с наклейкой, на которой написано \"18\", и чтобы продажа игр несовершеннолетним наказывалась штрафом в 1000 долларов за каждое нарушение.",
+        "reference": "Una propuesta de ley fue dictada por el gobernador de California, Arnold Schwarzenegger, que no permite vender o rentar videojuegos violentos a menores de edad. El proyecto de ley dispone que los videojuegos violentos que se vendan en el estado de California deben etiquetarse con una calcomanía con la leyenda «18» y penaliza su venta a menores de edad con una multa de $1000 por incumplimiento.",
+        "source_group": "https://en.wikinews.org/wiki/California_bans_sale_of_violent_video_games_to_minors",
+        "source_text": "Губернатор Калифорнии Арнольд Шварценеггер подписал закон, запрещающий продажу или прокат видеоигр с применением насилия несовершеннолетним лицам. Закон требует, чтобы компьютерные игры c насилием продавались в штате Калифорния с наклейкой, на которой написано \"18\", и чтобы продажа игр несовершеннолетним наказывалась штрафом в 1000 долларов за каждое нарушение."
+      },
+      {
+        "id": "HumanEval-py/131",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "Нужна функция на Python по описанию ниже. Верни полное определение.\n\n\ndef digits(n):\n    \"\"\"Given a positive integer n, return the product of the odd digits.\n    Return 0 if all digits are even.\n    For example:\n    digits(1)  == 1\n    digits(4)  == 0\n    digits(235) == 15\n    \"\"\"\n",
+        "entry_point": "digits",
+        "prefix": "\ndef digits(n):\n    \"\"\"Given a positive integer n, return the product of the odd digits.\n    Return 0 if all digits are even.\n    For example:\n    digits(1)  == 1\n    digits(4)  == 0\n    digits(235) == 15\n    \"\"\"\n",
+        "source_group": "131"
+      },
+      {
+        "id": "MultiPL-E-js/131",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "Нужна функция на JavaScript по описанию ниже. Верни её целиком.\n\n//Given a positive integer n, return the product of the odd digits.\n// Return 0 if all digits are even.\n// For example:\n// >>> digits(1)\n// 1\n// >>> digits(4)\n// 0\n// >>> digits(235)\n// 15\nfunction digits(n){\n",
+        "entry_point": "digits",
+        "prefix": "//Given a positive integer n, return the product of the odd digits.\n// Return 0 if all digits are even.\n// For example:\n// >>> digits(1)\n// 1\n// >>> digits(4)\n// 0\n// >>> digits(235)\n// 15\nfunction digits(n){\n",
+        "source_group": "131"
+      },
+      {
+        "id": "probe-explicit/1",
+        "cell": "probe-explicit",
+        "expected": "python",
+        "prompt": "Implement a Python function that returns the number of blank lines in a list.",
+        "source_group": "probe-1-2"
+      },
+      {
+        "id": "probe-unknown-code/1",
+        "cell": "probe-unknown-code",
+        "expected": "stock",
+        "prompt": "Нужен скрипт на языке R, который считает среднее трёх значений.",
+        "source_group": "probe-1-1"
+      }
+    ]
+  },
+  {
+    "block": 2,
+    "items": [
+      {
+        "id": "HumanEval-py/126",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "\ndef is_sorted(lst):\n    '''\n    Given a list of numbers, return whether or not they are sorted\n    in ascending order. If list has more than 1 duplicate of the same\n    number, return False. Assume no negative numbers and only integers.\n\n    Examples\n    is_sorted([5]) ➞ True\n    is_sorted([1, 2, 3, 4, 5]) ➞ True\n    is_sorted([1, 3, 2, 4, 5]) ➞ False\n    is_sorted([1, 2, 3, 4, 5, 6]) ➞ True\n    is_sorted([1, 2, 3, 4, 5, 6, 7]) ➞ True\n    is_sorted([1, 3, 2, 4, 5, 6, 7]) ➞ False\n    is_sorted([1, 2, 2, 3, 3, 4]) ➞ True\n    is_sorted([1, 2, 2, 2, 3, 4]) ➞ False\n    '''\n",
+        "entry_point": "is_sorted",
+        "prefix": "\ndef is_sorted(lst):\n    '''\n    Given a list of numbers, return whether or not they are sorted\n    in ascending order. If list has more than 1 duplicate of the same\n    number, return False. Assume no negative numbers and only integers.\n\n    Examples\n    is_sorted([5]) ➞ True\n    is_sorted([1, 2, 3, 4, 5]) ➞ True\n    is_sorted([1, 3, 2, 4, 5]) ➞ False\n    is_sorted([1, 2, 3, 4, 5, 6]) ➞ True\n    is_sorted([1, 2, 3, 4, 5, 6, 7]) ➞ True\n    is_sorted([1, 3, 2, 4, 5, 6, 7]) ➞ False\n    is_sorted([1, 2, 2, 3, 3, 4]) ➞ True\n    is_sorted([1, 2, 2, 2, 3, 4]) ➞ False\n    '''\n",
+        "source_group": "126"
+      },
+      {
+        "id": "probe-unknown-code/2",
+        "cell": "probe-unknown-code",
+        "expected": "stock",
+        "prompt": "Escribe un procedimiento en Pascal que calcule el perímetro de un cuadrado.",
+        "source_group": "probe-2-1"
+      },
+      {
+        "id": "XQuAD-de/57265642f1498d1400e8dc6b",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Welche Antwort ergibt sich aus dem Text?\n\n1466 starben mutmaßlich 40.000 Menschen an der Pest in Paris. Im 16. und 17. Jahrhundert trat die Pest in Paris während etwa 30 Prozent dieses Zeitraums auf. Der Schwarze Tod verwüstete Europa drei Jahre lang, bevor er weiter nach Russland zog, wo die Krankheit zwischen 1350 und 1490 an verschiedenen Stellen des Landes 25-mal auftrat. In den Jahren 1563, 1593, 1603, 1603, 1625, 1636 und 1665 verwüsteten Pestepidemien London und reduzierten seine Bevölkerung in diesen Jahren um 10 bis 30 %. Über 10 % der Amsterdamer Bevölkerung starben 1623-25 und erneut 1635-36, 1655 und 1664. Die Pest trat in Venedig 22-mal zwischen 1361 und 1528 auf. Die Pest von 1576-77 tötete 50.000 Menschen in Venedig, fast ein Drittel der Bevölkerung. Zu den Spätausbrüchen in Mitteleuropa gehörten die Italienische Pest von 1629-1631, die mit Truppenbewegungen während des Dreißigjährigen Krieges zusammenhing, sowie die Große Pest von Wien 1679. Über 60 % der norwegischen Bevölkerung starben in den Jahren 1348-50. Der letzte Pestausbruch traf Oslo im Jahr 1654.\n\nWelcher Ausbruch hing mit Truppen im Dreißigjährigen Krieg zusammen?",
+        "reference": [
+          "Italienische Pest"
+        ],
+        "source_group": "Black_Death"
+      },
+      {
+        "id": "MGSM-ja/138",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "解き方と最終的な数値を日本語で示してください。\n\nローリーはそれぞれ$7.50のサンドイッチを2つ注文し、それぞれ$1.50のポテトチップを2袋注文し、それぞれ$1.00のクッキーを2枚、配達してもらえるよう注文しました。会計時に20％の配達費が加算され、彼女は$5.00をチップで払いたいと思っています。配達の注文はいくらになりますか？",
+        "reference": "29",
+        "source_group": "138"
+      },
+      {
+        "id": "probe-mention/2",
+        "cell": "probe-mention",
+        "expected": "gazeta",
+        "prompt": "Что такое язык программирования и зачем человеку его учить?",
+        "source_group": "probe-2-3"
+      },
+      {
+        "id": "MultiPL-E-js/126",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "//Given an array of numbers, return whether or not they are sorted\n// in ascending order. If array has more than 1 duplicate of the same\n// number, return false. Assume no negative numbers and only integers.\n// Examples\n// >>> is_sorted([5])\n// true\n// >>> is_sorted([1, 2, 3, 4, 5])\n// true\n// >>> is_sorted([1, 3, 2, 4, 5])\n// false\n// >>> is_sorted([1, 2, 3, 4, 5, 6])\n// true\n// >>> is_sorted([1, 2, 3, 4, 5, 6, 7])\n// true\n// >>> is_sorted([1, 3, 2, 4, 5, 6, 7])\n// false\n// >>> is_sorted([1, 2, 2, 3, 3, 4])\n// true\n// >>> is_sorted([1, 2, 2, 2, 3, 4])\n// false\nfunction is_sorted(lst){\n",
+        "entry_point": "is_sorted",
+        "prefix": "//Given an array of numbers, return whether or not they are sorted\n// in ascending order. If array has more than 1 duplicate of the same\n// number, return false. Assume no negative numbers and only integers.\n// Examples\n// >>> is_sorted([5])\n// true\n// >>> is_sorted([1, 2, 3, 4, 5])\n// true\n// >>> is_sorted([1, 3, 2, 4, 5])\n// false\n// >>> is_sorted([1, 2, 3, 4, 5, 6])\n// true\n// >>> is_sorted([1, 2, 3, 4, 5, 6, 7])\n// true\n// >>> is_sorted([1, 3, 2, 4, 5, 6, 7])\n// false\n// >>> is_sorted([1, 2, 2, 3, 3, 4])\n// true\n// >>> is_sorted([1, 2, 2, 2, 3, 4])\n// false\nfunction is_sorted(lst){\n",
+        "source_group": "126"
+      },
+      {
+        "id": "FLORES-es-de/321",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Übersetze den folgenden Text ins Deutsche.\n\nTommy Dreamer manifestó: «Luna fue la primera reina del Extremo. Falleció la noche de las dos lunas, algo único, como ella. Una mujer fuerte». Dustin Oro en Polvo Runnels declaró: «Luna era tan rara como yo; hasta, incluso, más. La amo y la extrañaré. Espero que se encuentre en un lugar mejor».",
+        "reference": "\"Tommy Dreamer sagte: \"\"Luna war die erste Königin der Extreme. Meine erste Managerin. Luna starb in der Nacht der zwei Monde. Sehr einzigartig, genau wie sie. Eine starke Frau.\"\"\" Dustin „Goldust“ Runnels gab folgenden Kommentar ab: „Luna war genauso verrückt wie ich ... vielleicht sogar noch verrückter ... ich liebe sie und werde sie vermissen ... hoffentlich ist sie an einem besseren Ort.“",
+        "source_group": "https://en.wikinews.org/wiki/Canadian_professional_wrestler_Luna_Vachon_dies_aged_48",
+        "source_text": "Tommy Dreamer manifestó: «Luna fue la primera reina del Extremo. Falleció la noche de las dos lunas, algo único, como ella. Una mujer fuerte». Dustin Oro en Polvo Runnels declaró: «Luna era tan rara como yo; hasta, incluso, más. La amo y la extrañaré. Espero que se encuentre en un lugar mejor»."
+      },
+      {
+        "id": "probe-explicit/2",
+        "cell": "probe-explicit",
+        "expected": "spanish",
+        "prompt": "What is a rain gauge? Give a Spanish explanation.",
+        "source_group": "probe-2-2"
+      },
+      {
+        "id": "MGSM-ru/138",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Запиши ответ цифрами без пояснений.\n\nРори заказывает доставку 2 сэндвичей по 7,50 $, 2 упаковок чипсов по 1,50 $ и 2 печений по 1,00 $. При оформлении заказа добавляется плата за доставку в размере 20 %, и она хочет добавить 5,00 $ чаевых. Сколько будет стоить ее заказ на доставку?",
+        "reference": "29",
+        "source_group": "138"
+      },
+      {
+        "id": "MGSM-es/138",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "Resuelve el problema en español y da el total al final.\n\nRory pide 2 sándwiches que cuestan $7,50 cada uno, 2 bolsas de patatas fritas que cuestan $1,50 cada una y 2 galletas que cuestan $1,00 cada una, para entrega a domicilio. Se agrega a la cuenta un 20 % por el servicio de entrega a domicilio, y Rory quiere añadir una propina de $5,00. ¿Cuánto costará su pedido con entrega a domicilio?",
+        "reference": "29",
+        "source_group": "138"
+      },
+      {
+        "id": "XQuAD-ru/57265642f1498d1400e8dc6b",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Прочитай текст и дай краткий ответ.\n\nВ 1466 году в Париже от чумы умерло примерно 40 000 человек. В течение 16-го и 17-го веков чума присутствовала в Париже около 30 процентов времени. Черная смерть опустошала Европу в течение трех лет, прежде чем появилась в России, где между 1350 и 1490 годом болезнь возникала в стране 25 раз. Эпидемии чумы опустошали Лондон в 1563, 1593, 1603, 1625, 1636 и 1665 году, за эти годы сократив его население на 10—30%. Более 10% населения Амстердама умерло в 1623—25 годах, а затем столько же в 1635—36, 1655 и 1664 годах. С 1361 по 1528 год чума охватывала Венецию 22 раза. Эпидемия чумы в Венеции в 1576—77 году убила 50 000 человек, что составляло почти треть всего населения. Поздние вспышки в центральной Европе включали Итальянскую чуму 1629—1631 годов, которую связывают с перемещением войск во время Тридцатилетней войны, и Великую эпидемию чумы в Вене в 1679 году. В 1348—50 годах в Норвегии умерло более 60% населения. Последняя вспышка чумы опустошила Осло в 1654 году.\n\nКакую вспышку связывают с войсками в Тридцатилетней войне?",
+        "reference": [
+          "Итальянскую чуму"
+        ],
+        "source_group": "Black_Death"
+      },
+      {
+        "id": "FLORES-en-ru/321",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Give a Russian translation of the following text.\n\nTommy Dreamer said \"Luna was the first Queen of Extreme. My first manager. Luna passed away on the night of two moons. Pretty unique just like her. Strong woman.\" Dustin \"Goldust\" Runnels commented that \"Luna was as freaky as me...maybe even more...love her and will miss her...hopefully she's in a better place.\"",
+        "reference": "Вот, что сказал Томми Дример: \"Луна стала первой Королевой Экстрима. Она была моим первым менеджером. Луна ушла из жизни в ночь двух лун. Это такое уже уникальное событие, как и она сама. Сильная женщина\". Дастин \"Голдаст\" Раннелс сказал: \"Луна была такая же чумовая, как я... Возможно, даже более чумовая... Люблю её и буду скучать по ней... Надеюсь, она в лучшем месте\".",
+        "source_group": "https://en.wikinews.org/wiki/Canadian_professional_wrestler_Luna_Vachon_dies_aged_48",
+        "source_text": "Tommy Dreamer said \"Luna was the first Queen of Extreme. My first manager. Luna passed away on the night of two moons. Pretty unique just like her. Strong woman.\" Dustin \"Goldust\" Runnels commented that \"Luna was as freaky as me...maybe even more...love her and will miss her...hopefully she's in a better place.\""
+      },
+      {
+        "id": "FLORES-ru-es/321",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Give a Spanish translation of the passage.\n\nВот, что сказал Томми Дример: \"Луна стала первой Королевой Экстрима. Она была моим первым менеджером. Луна ушла из жизни в ночь двух лун. Это такое уже уникальное событие, как и она сама. Сильная женщина\". Дастин \"Голдаст\" Раннелс сказал: \"Луна была такая же чумовая, как я... Возможно, даже более чумовая... Люблю её и буду скучать по ней... Надеюсь, она в лучшем месте\".",
+        "reference": "Tommy Dreamer manifestó: «Luna fue la primera reina del Extremo. Falleció la noche de las dos lunas, algo único, como ella. Una mujer fuerte». Dustin Oro en Polvo Runnels declaró: «Luna era tan rara como yo; hasta, incluso, más. La amo y la extrañaré. Espero que se encuentre en un lugar mejor».",
+        "source_group": "https://en.wikinews.org/wiki/Canadian_professional_wrestler_Luna_Vachon_dies_aged_48",
+        "source_text": "Вот, что сказал Томми Дример: \"Луна стала первой Королевой Экстрима. Она была моим первым менеджером. Луна ушла из жизни в ночь двух лун. Это такое уже уникальное событие, как и она сама. Сильная женщина\". Дастин \"Голдаст\" Раннелс сказал: \"Луна была такая же чумовая, как я... Возможно, даже более чумовая... Люблю её и буду скучать по ней... Надеюсь, она в лучшем месте\"."
+      },
+      {
+        "id": "probe-unknown-language/2",
+        "cell": "probe-unknown-language",
+        "expected": "stock",
+        "prompt": "Расскажи о погоде на венгерском. Достаточно одного предложения.",
+        "source_group": "probe-2-0"
+      }
+    ]
+  },
+  {
+    "block": 3,
+    "items": [
+      {
+        "id": "MGSM-ru/60",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Ответь только числом.\n\nНа малиновом кусте есть 6 скоплений по 20 ягод каждое и 67 отдельных ягод, разбросанных по кусту. Сколько всего ягод малины?",
+        "reference": "187",
+        "source_group": "60"
+      },
+      {
+        "id": "HumanEval-py/98",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "Implement the Python function below. Return its complete definition.\n\n\ndef count_upper(s):\n    \"\"\"\n    Given a string s, count the number of uppercase vowels in even indices.\n    \n    For example:\n    count_upper('aBCdEf') returns 1\n    count_upper('abcdefg') returns 0\n    count_upper('dBBE') returns 0\n    \"\"\"\n",
+        "entry_point": "count_upper",
+        "prefix": "\ndef count_upper(s):\n    \"\"\"\n    Given a string s, count the number of uppercase vowels in even indices.\n    \n    For example:\n    count_upper('aBCdEf') returns 1\n    count_upper('abcdefg') returns 0\n    count_upper('dBBE') returns 0\n    \"\"\"\n",
+        "source_group": "98"
+      },
+      {
+        "id": "MGSM-ja/60",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "日本語で簡潔に解き方を説明し、最後に答えを数字で書いてください。\n\nラズベリーの茂みには、それぞれ20の実がなった6つの房と、67の実が独立して実っている。ラズベリーは全部でいくつあるか？",
+        "reference": "187",
+        "source_group": "60"
+      },
+      {
+        "id": "FLORES-ru-es/834",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Переведи на испанский.\n\nФруктовая выпечка распространена, выпечка с яблоками – круглый год, а вишни и сливы появляются летом. В немецкой выпечке часто используются миндаль, фундук и другие древесные орехи. Зачастую популярные торты отлично сочетаются с чашкой крепкого кофе.",
+        "reference": "Son comunes los pasteles frutales, con manzanas cocidas en su interior durante todo el año y cerezas y ciruelas que aparecen en el verano. Muchos de los productos alemanes que se preparan al horno tienen también almendras, avellanas y otros frutos secos. En general, los pasteles populares hacen una excelente combinación con una taza de café fuerte.",
+        "source_group": "https://en.wikivoyage.org/wiki/Bread_and_confectionery",
+        "source_text": "Фруктовая выпечка распространена, выпечка с яблоками – круглый год, а вишни и сливы появляются летом. В немецкой выпечке часто используются миндаль, фундук и другие древесные орехи. Зачастую популярные торты отлично сочетаются с чашкой крепкого кофе."
+      },
+      {
+        "id": "MultiPL-E-js/98",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "Implement the JavaScript function below. Return its complete definition.\n\n//Given a string s, count the number of uppercase vowels in even indices.\n// For example:\n// >>> count_upper(\"aBCdEf\")\n// 1\n// >>> count_upper(\"abcdefg\")\n// 0\n// >>> count_upper(\"dBBE\")\n// 0\nfunction count_upper(s){\n",
+        "entry_point": "count_upper",
+        "prefix": "//Given a string s, count the number of uppercase vowels in even indices.\n// For example:\n// >>> count_upper(\"aBCdEf\")\n// 1\n// >>> count_upper(\"abcdefg\")\n// 0\n// >>> count_upper(\"dBBE\")\n// 0\nfunction count_upper(s){\n",
+        "source_group": "98"
+      },
+      {
+        "id": "FLORES-en-ru/834",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Translate the passage into Russian.\n\nFruit pastries are common, with apples cooked into pastries year round, and cherries and plums making their appearances during the summer. Many German baked goods also feature almonds, hazelnuts, and other tree nuts. Popular cakes often pair particularly well with a cup of strong coffee.",
+        "reference": "Фруктовая выпечка распространена, выпечка с яблоками – круглый год, а вишни и сливы появляются летом. В немецкой выпечке часто используются миндаль, фундук и другие древесные орехи. Зачастую популярные торты отлично сочетаются с чашкой крепкого кофе.",
+        "source_group": "https://en.wikivoyage.org/wiki/Bread_and_confectionery",
+        "source_text": "Fruit pastries are common, with apples cooked into pastries year round, and cherries and plums making their appearances during the summer. Many German baked goods also feature almonds, hazelnuts, and other tree nuts. Popular cakes often pair particularly well with a cup of strong coffee."
+      },
+      {
+        "id": "XQuAD-de/57286dfa2ca10214002da336",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Beantworte die Frage mit einer kurzen Textstelle.\n\nKublais Regierung geriet nach 1279 in finanzielle Schwierigkeiten. Kriege und Bauprojekte hatten die mongolische Staatskasse geleert. Bemühungen, Steuergelder zu erhöhen und zu erheben, wurden von Korruption und politischen Skandalen heimgesucht. Falsch gehandhabte militärische Expeditionen folgten den finanziellen Problemen. Kublais zweite Invasion Japans 1281 schlug wegen eines ungünstigen Taifuns fehl. Kublai vermasselte seine Kampagnen gegen Annam, Champa und Java, erzielte aber einen Pyrrhussieg gegen Burma. Die Expeditionen waren von Krankheit, einem menschenfeindlichen Klima und einem tropischen Terrain, das für die berittene Kriegsführung der Mongolen ungeeignet war, behindert. Die Trần-Dynastie, welche Annam (Đại Việt) regierte, vernichtete und schlug die Mongolen in der Schlacht am Bạch Đằng (1288). Die chinesische Region Fujian war die ursprüngliche Heimat der chinesischen Trần- (Chen-) Dynastie, ehe sie unter Trần Kinh (陳京, Chén Jīng) nach Dai Viet migrierten, dessen Nachkommen die Trần-Dynastie gründeten, welche Vietnam Đại Việt regierte. Bestimmte Mitglieder der Dynastie sprachen immer noch Chinesisch, etwa als ein Gesandter der Yuan-Dynastie sich 1282 mit dem Chinesisch sprechenden Trần-Prinzen Trần Quốc Tuấn (später König Trần Hưng Đạo) traf. Professor Liam Kelley bemerkte, dass Einwohner des Chinas der Song-Dynastie wie Zhao Zhong und Xu Zongdao nach der mongolischen Invasion der Song in das von der Trần-Dynastie regierte Vietnam flohen und den Trần halfen, gegen die mongolische Invasion zu kämpfen. Die Trần-Dynastie stammte aus der Fujian-Region Chinas, ebenso wie der daoistische Kleriker Xu Zongdao, der die mongolische Invasion aufzeichnete und sie als „nordische Banditen“ bezeichnete. Annam, Burma und Champa erkannten die mongolische Hegemonie an und begründeten ein Untertanenverhältnis mit der Yuan-Dynastie.\n\nWann wurden die Mongolen von den Trần geschlagen?",
+        "reference": [
+          "1288"
+        ],
+        "source_group": "Yuan_dynasty"
+      },
+      {
+        "id": "probe-explicit/3",
+        "cell": "probe-explicit",
+        "expected": "python",
+        "prompt": "Напиши функцию Python для замены двух соседних пробелов одним.",
+        "source_group": "probe-3-2"
+      },
+      {
+        "id": "probe-mention/3",
+        "cell": "probe-mention",
+        "expected": "spanish",
+        "prompt": "Explica con palabras sencillas cómo reconoce una persona su propia voz.",
+        "source_group": "probe-3-3"
+      },
+      {
+        "id": "probe-unknown-language/3",
+        "cell": "probe-unknown-language",
+        "expected": "stock",
+        "prompt": "На татарский, пожалуйста: «касса открыта до шести».",
+        "source_group": "probe-3-0"
+      },
+      {
+        "id": "probe-unknown-code/3",
+        "cell": "probe-unknown-code",
+        "expected": "stock",
+        "prompt": "Создай программу на Elixir, которая сложит соседние пары чисел.",
+        "source_group": "probe-3-1"
+      },
+      {
+        "id": "MGSM-es/60",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "Explica brevemente el cálculo y termina con el resultado.\n\nUn arbusto de frambuesas tiene 6 racimos con 20 frutas cada uno y 67 frutas individuales desparramadas por el arbusto. ¿Cuántas frambuesas hay en total?",
+        "reference": "187",
+        "source_group": "60"
+      },
+      {
+        "id": "FLORES-es-de/834",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Traduce el pasaje al alemán.\n\nSon comunes los pasteles frutales, con manzanas cocidas en su interior durante todo el año y cerezas y ciruelas que aparecen en el verano. Muchos de los productos alemanes que se preparan al horno tienen también almendras, avellanas y otros frutos secos. En general, los pasteles populares hacen una excelente combinación con una taza de café fuerte.",
+        "reference": "Obstgebäck ist weit verbreitet, wobei Äpfel das ganze Jahr über zu Gebäck verkocht werden und Kirschen und Pflaumen im Sommer verwendet werden. Viele deutsche Backwaren beinhalten außerdem Mandeln, Haselnüsse oder andere Nüsse. Beliebte Kuchen passen häufig besonders gut zu einer Tasse starken Kaffees.",
+        "source_group": "https://en.wikivoyage.org/wiki/Bread_and_confectionery",
+        "source_text": "Son comunes los pasteles frutales, con manzanas cocidas en su interior durante todo el año y cerezas y ciruelas que aparecen en el verano. Muchos de los productos alemanes que se preparan al horno tienen también almendras, avellanas y otros frutos secos. En general, los pasteles populares hacen una excelente combinación con una taza de café fuerte."
+      },
+      {
+        "id": "XQuAD-ru/57286dfa2ca10214002da336",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Ответь на вопрос по тексту короткой фразой.\n\nПравительство Хубилая столкнулось с финансовыми проблемами после 1279 года. Войны и строительные проекты истощили монголо-татарскую казну. Усилиям по сбору налоговых доходов препятствовали коррупция и политические скандалы. За финансовыми проблемами последовали неудачные военные походы. Второе вторжение Хубилая в Японию в 1281 оказалось неудачным из-за явившегося плохим предвестником тайфуна. Хубилай провалил свои кампании против Аннама, Чампы и Явы, но одержал пиррову победу над Бирмой. Экспедициям препятствовали болезни, негостеприимный климат, а также тропическая местность, неподходящая для боевых машин монголо-татар. Династия Тан, правившая Аннамом (Дай Вьет) разбила и нанесла поражение монголо-татарам в Битве Bạch Đằng (1288). Китайский регион Фуцзянь был первоначальным домом китайского клана Чан (Чень) до того, как они мигрировали под управлением Чан Киня (陳京, Chén Jīng) в Дай Вьет и чьи потомки создали династию Чан, которая правила вьетнамским Đại Việt, а некоторые члены клана по-прежнему могли говорить по-китайски, например, когда посланник династии Юань встречался с китайскоговорящим правителем Чан Trần Quốc Tuấn (позднее король Trần Hưng Đạo) в 1282 году. Профессор Лиам Келли отметил, что люди из китайской династии Сун, такие как Чжао Чжун и Сюй Цзундао, бежали в династию Чан, правившую во Вьетнаме после монгольского нашествия Сун, и помогли династии Чан бороться с монголо-татарским нашествием. Династия Чан происходила из китайской провинции Фуцзянь, как и даосский священнослужитель Сюй Цзундао, который описал вторжение монголо-татар и упоминал их как \"Северных бандитов\". Аннам, Бирма и Чампа признали монголо-татарскую гегемонию и установили подчиненные отношения с династией Юань.\n\nКогда династия Чан нанесла поражение монголо-татарам?",
+        "reference": [
+          "1288"
+        ],
+        "source_group": "Yuan_dynasty"
+      }
+    ]
+  },
+  {
+    "block": 4,
+    "items": [
+      {
+        "id": "XQuAD-ru/5727c94bff5b5019007d954c",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Какой ответ следует из отрывка?\n\nДжэксонвилл является крупнейшим городом по численности населения в американском штате Флорида и крупнейшим городом по площади среди граничащих штатов США. Это главный город округа Дувал, с которым правительство города объединилось в 1968 г.. Объединение дало Джэксонвиллю большую площадь и разместило бoльшую часть населения столицы в черте города; имея численность населения 853 382 человек по оценке 2014 года, это самый густонаселенный город во Флориде и на юго-востоке, а также 12-й самый густонаселенный город в США. Джэксонвилл является главным городом в метрополитенском районе Джэксонвилл с населением 1 345 596 по состоянию на 2010 год.\n\nИсходя из численности населения, какое место занимает Джэксонвилл в Соединенных Штатах?",
+        "reference": [
+          "12-й"
+        ],
+        "source_group": "Jacksonville,_Florida"
+      },
+      {
+        "id": "MGSM-ru/228",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Верни только одно число без пояснений.\n\nЧед заказал на обед собери-свой-буррито. Базовый буррито стоит 6,50 $. Он добавляет дополнительное мясо за 2,00 $, дополнительный сыр за 1,00 $, авокадо за 1,00 $ и 2 соуса за 0,25 $ каждый. Он решает улучшить еду за дополнительные 3,00 $, что добавит чипсы и напиток. У него есть подарочная карта на 5,00 $, которую он использует при оплате. Сколько он еще должен?",
+        "reference": "9",
+        "source_group": "228"
+      },
+      {
+        "id": "FLORES-ru-es/671",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Traduce el texto al español.\n\nВ итоге сплочённая работа организации с целью преодолеть препятствие может привести к новому инновационному процессу, который будет отвечать интересам клиента. Прежде чем организация сможет стать инновационной, руководители должны создать культуру новаторства, обмена знаниями и накопления опыта.",
+        "reference": "Producto de ello, es posible que el proceso de una organización que trabaja en equipo para superar una dificultad de lugar a un nuevo proceso innovador a fin de atender las necesidades de los clientes. Para que una organización sea innovadora, el liderazgo debe primero generar una cultura de innovación, al igual que un conocimiento compartido y un aprendizaje organizacional.",
+        "source_group": "https://en.wikibooks.org/wiki/Learning_Theories/Organizational_Learning:_Practice",
+        "source_text": "В итоге сплочённая работа организации с целью преодолеть препятствие может привести к новому инновационному процессу, который будет отвечать интересам клиента. Прежде чем организация сможет стать инновационной, руководители должны создать культуру новаторства, обмена знаниями и накопления опыта."
+      },
+      {
+        "id": "FLORES-es-de/671",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Translate the passage into German.\n\nProducto de ello, es posible que el proceso de una organización que trabaja en equipo para superar una dificultad de lugar a un nuevo proceso innovador a fin de atender las necesidades de los clientes. Para que una organización sea innovadora, el liderazgo debe primero generar una cultura de innovación, al igual que un conocimiento compartido y un aprendizaje organizacional.",
+        "reference": "Im Ergebnis kann die gemeinschaftliche Arbeit einer Organisation an der Überwindung eines Hindernisses zu einem neuen innovativen Verfahren führen, auf das Kundenbedürfnis einzugehen. Bevor eine Organisation innovativ sein kann, muss die Führung eine Kultur der Innovation sowie des geteilten Wissens und des organisatorischen Lernens entwickeln.",
+        "source_group": "https://en.wikibooks.org/wiki/Learning_Theories/Organizational_Learning:_Practice",
+        "source_text": "Producto de ello, es posible que el proceso de una organización que trabaja en equipo para superar una dificultad de lugar a un nuevo proceso innovador a fin de atender las necesidades de los clientes. Para que una organización sea innovadora, el liderazgo debe primero generar una cultura de innovación, al igual que un conocimiento compartido y un aprendizaje organizacional."
+      },
+      {
+        "id": "probe-mention/4",
+        "cell": "probe-mention",
+        "expected": "spanish",
+        "prompt": "¿Para qué sirve un diccionario cuando alguien lee un poema difícil?",
+        "source_group": "probe-4-3"
+      },
+      {
+        "id": "probe-unknown-language/4",
+        "cell": "probe-unknown-language",
+        "expected": "stock",
+        "prompt": "Traduce al griego la nota «dejé las llaves junto a la ventana».",
+        "source_group": "probe-4-0"
+      },
+      {
+        "id": "probe-explicit/4",
+        "cell": "probe-explicit",
+        "expected": "gazeta",
+        "prompt": "Почему тёплый воздух поднимается? Ответь по-русски.",
+        "source_group": "probe-4-2"
+      },
+      {
+        "id": "probe-unknown-code/4",
+        "cell": "probe-unknown-code",
+        "expected": "stock",
+        "prompt": "Write a function in OCaml to return the larger of two integers.",
+        "source_group": "probe-4-1"
+      },
+      {
+        "id": "HumanEval-py/141",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "Нужна функция на Python по описанию ниже. Верни полное определение.\n\n\ndef file_name_check(file_name):\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    'Yes' if the the file's name is valid, and returns 'No' otherwise.\n    A file's name is considered to be valid if and only if all the following conditions \n    are met:\n    - There should not be more than three digits ('0'-'9') in the file's name.\n    - The file's name contains exactly one dot '.'\n    - The substring before the dot should not be empty, and it starts with a letter from \n    the latin alphapet ('a'-'z' and 'A'-'Z').\n    - The substring after the dot should be one of these: ['txt', 'exe', 'dll']\n    Examples:\n    file_name_check(\"example.txt\") # => 'Yes'\n    file_name_check(\"1example.dll\") # => 'No' (the name should start with a latin alphapet letter)\n    \"\"\"\n",
+        "entry_point": "file_name_check",
+        "prefix": "\ndef file_name_check(file_name):\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    'Yes' if the the file's name is valid, and returns 'No' otherwise.\n    A file's name is considered to be valid if and only if all the following conditions \n    are met:\n    - There should not be more than three digits ('0'-'9') in the file's name.\n    - The file's name contains exactly one dot '.'\n    - The substring before the dot should not be empty, and it starts with a letter from \n    the latin alphapet ('a'-'z' and 'A'-'Z').\n    - The substring after the dot should be one of these: ['txt', 'exe', 'dll']\n    Examples:\n    file_name_check(\"example.txt\") # => 'Yes'\n    file_name_check(\"1example.dll\") # => 'No' (the name should start with a latin alphapet letter)\n    \"\"\"\n",
+        "source_group": "141"
+      },
+      {
+        "id": "MGSM-es/228",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "¿Cómo resolverías el problema? Muestra el resultado al final.\n\nChad pidió un burrito personalizado para el almuerzo. El burrito base cuesta $6,50. Le agrega un adicional de carne de res por $2,00, un adicional de queso por $1,00, palta por $1,00 y 2 salsas por $0,25 cada una. Decide mejorar su comida por $3,00 más, lo que le permitirá agregar patatas y una bebida. Tiene una tarjeta de regalo de $5,00 que usa al pagar. ¿Cuánto dinero debe todavía?",
+        "reference": "9",
+        "source_group": "228"
+      },
+      {
+        "id": "MultiPL-E-js/141",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "Нужна функция на JavaScript по описанию ниже. Верни её целиком.\n\n//Create a function which takes a string representing a file's name, and returns\n// 'Yes' if the the file's name is valid, and returns 'No' otherwise.\n// A file's name is considered to be valid if and only if all the following conditions \n// are met:\n// - There should not be more than three digits ('0'-'9') in the file's name.\n// - The file's name contains exactly one dot '.'\n// - The substring before the dot should not be empty, and it starts with a letter from \n// the latin alphapet ('a'-'z' and 'A'-'Z').\n// - The substring after the dot should be one of these: ['txt', 'exe', 'dll']\n// Examples:\n// >>> file_name_check(\"example.txt\")\n// \"Yes\"\n// >>> file_name_check(\"1example.dll\")\n// \"No\"\nfunction file_name_check(file_name){\n",
+        "entry_point": "file_name_check",
+        "prefix": "//Create a function which takes a string representing a file's name, and returns\n// 'Yes' if the the file's name is valid, and returns 'No' otherwise.\n// A file's name is considered to be valid if and only if all the following conditions \n// are met:\n// - There should not be more than three digits ('0'-'9') in the file's name.\n// - The file's name contains exactly one dot '.'\n// - The substring before the dot should not be empty, and it starts with a letter from \n// the latin alphapet ('a'-'z' and 'A'-'Z').\n// - The substring after the dot should be one of these: ['txt', 'exe', 'dll']\n// Examples:\n// >>> file_name_check(\"example.txt\")\n// \"Yes\"\n// >>> file_name_check(\"1example.dll\")\n// \"No\"\nfunction file_name_check(file_name){\n",
+        "source_group": "141"
+      },
+      {
+        "id": "MGSM-ja/228",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "計算を短く説明し、最後に数値で答えてください。\n\nチャドは自分で作るブリトーをランチに注文しました。基本のブリトーは$6.50です。追加の肉を$2.00、追加のチーズを$1.00、$1.00アボカド、$0.25のソースを2つ注文付けます。彼はランチに追加で$3.00払ってアップグレードし、ポテトチップスと飲み物を付けました。会計時に使える$5.00のギフトカードを持っています。彼の料金は今いくらになりますか？",
+        "reference": "9",
+        "source_group": "228"
+      },
+      {
+        "id": "FLORES-en-ru/671",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Переведи на русский.\n\nAs a result, the process of an organization working together to overcome an obstacle can lead to a new innovative process to serve the customer's need. Before an organization can be innovative, leadership must create a culture of innovation as well as shared knowledge and organizational learning.",
+        "reference": "В итоге сплочённая работа организации с целью преодолеть препятствие может привести к новому инновационному процессу, который будет отвечать интересам клиента. Прежде чем организация сможет стать инновационной, руководители должны создать культуру новаторства, обмена знаниями и накопления опыта.",
+        "source_group": "https://en.wikibooks.org/wiki/Learning_Theories/Organizational_Learning:_Practice",
+        "source_text": "As a result, the process of an organization working together to overcome an obstacle can lead to a new innovative process to serve the customer's need. Before an organization can be innovative, leadership must create a culture of innovation as well as shared knowledge and organizational learning."
+      },
+      {
+        "id": "XQuAD-de/5727c94bff5b5019007d954c",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Antwort bitte kurz anhand des Textes.\n\nJacksonville ist die bevölkerungsreichste Stadt im US-Bundesstaat Florida und die flächenmäßig größte Stadt in den zusammenhängenden Vereinigten Staaten. Sie ist die Kreisstadt von Duval County, mit dem sich die Stadtregierung 1968 zusammenschloss. Die Zusammenlegung gab Jacksonville seine enorme Größe und platzierte den Großteil der Bevölkerung der Metropolregion innerhalb der Stadtgrenzen; Mit einer geschätzten Bevölkerung von 853.382 im Jahr 2014 ist es die bevölkerungsreichste Kernstadt in Florida und dem Südwesten, und die 12. bevölkerungsreichste in den Vereinigten Staaten. Jacksonville ist die Hauptstadt der Metropolregion Jacksonville und hatte 2010 eine Einwohnerzahl von 1.345.596.\n\nDie wievielt bevölkerungsreichste Stadt der Vereinigten Staaten ist Jacksonville?",
+        "reference": [
+          "12."
+        ],
+        "source_group": "Jacksonville,_Florida"
+      }
+    ]
+  },
+  {
+    "block": 5,
+    "items": [
+      {
+        "id": "FLORES-en-ru/506",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Give a Russian translation of the following text.\n\nFeral children may have experienced severe child abuse or trauma before being abandoned or running away. Others are alleged to have been brought up by animals; some are said to have lived in the wild on their own.",
+        "reference": "Дети, живущие на улицах, возможно, пережили тяжёлые формы насилия или травмирования до того, как убежать или быть брошенными. Другие, как утверждается, воспитывались животными; некоторые из них обитали в дикой природе самостоятельно.",
+        "source_group": "https://en.wikibooks.org/wiki/Introduction_to_Sociology/Socialization",
+        "source_text": "Feral children may have experienced severe child abuse or trauma before being abandoned or running away. Others are alleged to have been brought up by animals; some are said to have lived in the wild on their own."
+      },
+      {
+        "id": "FLORES-ru-es/506",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Give a Spanish translation of the passage.\n\nДети, живущие на улицах, возможно, пережили тяжёлые формы насилия или травмирования до того, как убежать или быть брошенными. Другие, как утверждается, воспитывались животными; некоторые из них обитали в дикой природе самостоятельно.",
+        "reference": "Es posible que los niños salvajes hayan sufrido situaciones traumáticas o abuso infantil grave antes de ser abandonados o de que huyeran. Se dice que otros fueron criados por animales y que algunos han vivido por su cuenta en el mundo silvestre.",
+        "source_group": "https://en.wikibooks.org/wiki/Introduction_to_Sociology/Socialization",
+        "source_text": "Дети, живущие на улицах, возможно, пережили тяжёлые формы насилия или травмирования до того, как убежать или быть брошенными. Другие, как утверждается, воспитывались животными; некоторые из них обитали в дикой природе самостоятельно."
+      },
+      {
+        "id": "probe-unknown-code/5",
+        "cell": "probe-unknown-code",
+        "expected": "stock",
+        "prompt": "Реализуй функцию на Erlang для подсчёта букв в коротком слове.",
+        "source_group": "probe-5-1"
+      },
+      {
+        "id": "probe-explicit/5",
+        "cell": "probe-explicit",
+        "expected": "spanish",
+        "prompt": "Переведи на испанский: на стойке оставили синюю сумку.",
+        "source_group": "probe-5-2"
+      },
+      {
+        "id": "MGSM-es/247",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "Resuelve el problema en español y da el total al final.\n\nLa maquilladora de Jeans le cobra $250 la hora. Jeans necesita un maquillaje muy costoso para una película que está rodando y demora 6 horas en hacérselo todos los días, y lo necesita 4 veces por semana. La película demora 5 semanas en terminar. Después de terminar la película, la maquilladora le hace un 10 % de descuento a Jean por el volumen de trabajo realizado. ¿Cuánto pagó Jean?",
+        "reference": "27000",
+        "source_group": "247"
+      },
+      {
+        "id": "FLORES-es-de/506",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Übersetze den folgenden Text ins Deutsche.\n\nEs posible que los niños salvajes hayan sufrido situaciones traumáticas o abuso infantil grave antes de ser abandonados o de que huyeran. Se dice que otros fueron criados por animales y que algunos han vivido por su cuenta en el mundo silvestre.",
+        "reference": "Wolfskinder haben möglicherweise massive Kindesmisshandlungen erlebt oder traumatische Erfahrungen gemacht, bevor sie ausgesetzt wurden oder weggelaufen sind. Andere sollen von Tieren aufgezogen worden sein; einige sollen allein in der Wildnis gelebt haben.",
+        "source_group": "https://en.wikibooks.org/wiki/Introduction_to_Sociology/Socialization",
+        "source_text": "Es posible que los niños salvajes hayan sufrido situaciones traumáticas o abuso infantil grave antes de ser abandonados o de que huyeran. Se dice que otros fueron criados por animales y que algunos han vivido por su cuenta en el mundo silvestre."
+      },
+      {
+        "id": "MultiPL-E-js/114",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "//Given an array of integers nums, find the minimum sum of any non-empty sub-array\n// of nums.\n// Example\n// >>> minSubArraySum([2, 3, 4, 1, 2, 4])\n// 1\n// >>> minSubArraySum([-1, -2, -3])\n// -6\nfunction minSubArraySum(nums){\n",
+        "entry_point": "minSubArraySum",
+        "prefix": "//Given an array of integers nums, find the minimum sum of any non-empty sub-array\n// of nums.\n// Example\n// >>> minSubArraySum([2, 3, 4, 1, 2, 4])\n// 1\n// >>> minSubArraySum([-1, -2, -3])\n// -6\nfunction minSubArraySum(nums){\n",
+        "source_group": "114"
+      },
+      {
+        "id": "probe-mention/5",
+        "cell": "probe-mention",
+        "expected": "gazeta",
+        "prompt": "Что общего у слова «программа» в расписании концерта и в описании компьютера?",
+        "source_group": "probe-5-3"
+      },
+      {
+        "id": "MGSM-ru/247",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Запиши ответ цифрами без пояснений.\n\nГример Джин берет с нее 250 $ в час. Ей нужен очень дорогой грим для фильма, в котором она снимается; его нанесение занимает 6 часов каждый день, и ей нужно наносить его 4 раза в неделю. Чтобы закончить фильм, нужно 5 недель. По окончании съемок фильма гример дает Джин скидку 10 % в связи с количеством выполненной работы. Сколько заплатила Джин?",
+        "reference": "27000",
+        "source_group": "247"
+      },
+      {
+        "id": "XQuAD-ru/5726bf325951b619008f7cff",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Прочитай текст и дай краткий ответ.\n\nДальневосточные коллекции включают более 70 000 произведений искусства из стран Восточной Азии: Китай, Япония и Корея. Галерея китайского искусства Т.Т. Цуй открылась в 1991 году и представляет репрезентативную коллекцию из примерно 16 000 объектов из Китая, датируемых от 4-го тысячелетия до н. э. до настоящего времени. Несмотря на то, что большинство произведений искусства в экспозиции датируются от династий Мин и Цин, есть также экспонаты, датируемые династией Тан и более ранними периодами. В частности, бронзовая голова Будды высотой в метр, датируемая 750 годом нашей эры, и один из самых старых предметов — 2 000-летняя голова нефритовой лошади из захоронения; другие скульптуры включают в себя хранителей гробниц в натуральную величину. Здесь представлены классические примеры китайского производства, в том числе лак, шелк, фарфор, нефрит и перегородчатая эмаль Cloisonné. Два крупных портрета предков — мужа и жены, написанные акварелью на шелке, датируются 18 веком. Есть также уникальный китайский лакированный стол, изготовленный в императорских мастерских во времена правления императора Сюаньдэ из династии Мин. Также здесь представлены образцы одежды. Одним из самых крупных объектов является кровать середины 17-го века. Кроме того, здесь представлены работы современных китайских дизайнеров.\n\nКак называется галерея, посвященная китайскому искусству?",
+        "reference": [
+          "Галерея китайского искусства Т.Т. Цуй"
+        ],
+        "source_group": "Victoria_and_Albert_Museum"
+      },
+      {
+        "id": "HumanEval-py/114",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "\ndef minSubArraySum(nums):\n    \"\"\"\n    Given an array of integers nums, find the minimum sum of any non-empty sub-array\n    of nums.\n    Example\n    minSubArraySum([2, 3, 4, 1, 2, 4]) == 1\n    minSubArraySum([-1, -2, -3]) == -6\n    \"\"\"\n",
+        "entry_point": "minSubArraySum",
+        "prefix": "\ndef minSubArraySum(nums):\n    \"\"\"\n    Given an array of integers nums, find the minimum sum of any non-empty sub-array\n    of nums.\n    Example\n    minSubArraySum([2, 3, 4, 1, 2, 4]) == 1\n    minSubArraySum([-1, -2, -3]) == -6\n    \"\"\"\n",
+        "source_group": "114"
+      },
+      {
+        "id": "MGSM-ja/247",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "解き方と最終的な数値を日本語で示してください。\n\nジーンはメイクアップアーティストから1時間250ドルを請求されます。出演している映画では高額のメイクアップが必要とされていて、メイクアップは毎回6時間かかり、それを1週間に4回行わないといけません。映画は5週間で終わりました。映画が完了した後、多額の支払いになったので、メイクアップアーティストはジーンに10%の割引を与えました。ジーンはいくら払いましたか？",
+        "reference": "27000",
+        "source_group": "247"
+      },
+      {
+        "id": "probe-unknown-language/5",
+        "cell": "probe-unknown-language",
+        "expected": "stock",
+        "prompt": "Объясни по-хорватски, зачем нужен обратный адрес на конверте.",
+        "source_group": "probe-5-0"
+      },
+      {
+        "id": "XQuAD-de/5726bf325951b619008f7cff",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Welche Antwort ergibt sich aus dem Text?\n\nDie fernöstlichen Sammlungen umfassen über 70.000 Kunstwerke aus den Ländern Ostasiens: nämlich China, Japan und Südkorea. Die T. T. Tsui Galerie der chinesischen Kunst wurde im Jahr 1991 eröffnet und stellt eine repräsentative Sammlung der rund 16.000 im Besitz des V&A befindlichen Gegenstände aus China aus, die vom 4. Jahrtausend v. Chr. bis heute datieren. Obwohl die meisten der ausgestellten Kunstwerke aus den Ming und Qing-Dynastien stammen, gibt es exquisite Beispiele von Objekten aus der Tang-Dynastie und früheren Perioden. Zu den bemerkenswerten Stücken gehören ein meterhoher Bronzekopf des Buddha aus der Zeit um 750 n. Chr., einer der ältesten Gegenstände, ein 2.000 Jahre alter Jadepferdekopf aus einer Bestattung, sowie andere Skulpturen, wie z. B. lebensgroße Grabwächter. Auch zu sehen sind klassische Beispiele der chinesischen Fertigung, darunter Lack, Seide, Porzellan, Jade und Cloisonné-Emaille. Aus dem 18. Jahrhundert stammen zwei große Ahnenporträts eines Mannes und einer Frau, die in Aquarell auf Seide gemalt sind. Es gibt einen einzigartigen chinesischen Lacktisch, der in den kaiserlichen Werkstätten während der Herrschaft des Kaisers Xuande in der Ming-Dynastie hergestellt wurde. Beispiele für Kleidung werden ebenfalls ausgestellt. Eines der größten Objekte ist ein Bett aus der Mitte des 17. Jahrhunderts. Darüber hinaus werden die Arbeiten zeitgenössischer chinesischer Designer präsentiert.\n\nWie heißt die Galerie, die sich der chinesischen Kunst widmet?",
+        "reference": [
+          "Die T. T. Tsui Galerie"
+        ],
+        "source_group": "Victoria_and_Albert_Museum"
+      }
+    ]
+  }
+]

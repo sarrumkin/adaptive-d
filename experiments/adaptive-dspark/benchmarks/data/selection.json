@@ -1,0 +1,9 @@
+{
+  "fixed": "mix",
+  "map": {
+    "qa:en": "mix",
+    "qa:ru": "ru",
+    "translate:en": "en",
+    "translate:ru": "mix"
+  }
+}

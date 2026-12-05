@@ -1,0 +1,8 @@
+{
+  "chip": "Apple M1 Pro",
+  "ram_bytes": 17179869184,
+  "os": "26.5.2",
+  "architecture": "arm64",
+  "power_source": "Now drawing from 'AC Power'",
+  "benchmark_python": "Python 3.12.7"
+}

@@ -1,0 +1,615 @@
+{
+  "stats": {
+    "ru": {
+      "ar": {
+        "n": 14,
+        "counted_tokens": 1814,
+        "decode_s": 43.901104000000004,
+        "tps": 41.32014538859888,
+        "mean_request_s": 3.2718082141434155,
+        "accepted": 0,
+        "proposed": 0,
+        "eos": 14
+      },
+      "stock": {
+        "n": 14,
+        "counted_tokens": 1814,
+        "decode_s": 36.607757,
+        "tps": 49.55233941265509,
+        "mean_request_s": 2.756143172499963,
+        "accepted": 879,
+        "proposed": 1890,
+        "eos": 14
+      },
+      "gazeta": {
+        "n": 14,
+        "counted_tokens": 1814,
+        "decode_s": 32.993337000000004,
+        "tps": 54.98079809265731,
+        "mean_request_s": 2.498240693642791,
+        "accepted": 879,
+        "proposed": 1890,
+        "eos": 14
+      },
+      "ru": {
+        "n": 14,
+        "counted_tokens": 1814,
+        "decode_s": 33.241995,
+        "tps": 54.569528694051,
+        "mean_request_s": 2.5205043780713043,
+        "accepted": 879,
+        "proposed": 1890,
+        "eos": 14
+      },
+      "en": {
+        "n": 14,
+        "counted_tokens": 1814,
+        "decode_s": 62.30082,
+        "tps": 29.116791721200457,
+        "mean_request_s": 4.603944110000157,
+        "accepted": 149,
+        "proposed": 3354,
+        "eos": 14
+      },
+      "python": {
+        "n": 14,
+        "counted_tokens": 1814,
+        "decode_s": 55.410375,
+        "tps": 32.73755140621228,
+        "mean_request_s": 4.097863199357432,
+        "accepted": 149,
+        "proposed": 3354,
+        "eos": 14
+      },
+      "py_en": {
+        "n": 14,
+        "counted_tokens": 1814,
+        "decode_s": 57.957542,
+        "tps": 31.29877385069229,
+        "mean_request_s": 4.284929842285627,
+        "accepted": 149,
+        "proposed": 3354,
+        "eos": 14
+      }
+    },
+    "en": {
+      "ar": {
+        "n": 14,
+        "counted_tokens": 1245,
+        "decode_s": 29.689068,
+        "tps": 41.93462725067692,
+        "mean_request_s": 2.2554972410006093,
+        "accepted": 0,
+        "proposed": 0,
+        "eos": 14
+      },
+      "stock": {
+        "n": 14,
+        "counted_tokens": 1245,
+        "decode_s": 24.382377,
+        "tps": 51.061469519563246,
+        "mean_request_s": 1.8801063184291706,
+        "accepted": 626,
+        "proposed": 1254,
+        "eos": 14
+      },
+      "gazeta": {
+        "n": 14,
+        "counted_tokens": 1245,
+        "decode_s": 31.287664,
+        "tps": 39.79204072250329,
+        "mean_request_s": 2.377969482071681,
+        "accepted": 365,
+        "proposed": 1782,
+        "eos": 14
+      },
+      "ru": {
+        "n": 14,
+        "counted_tokens": 1245,
+        "decode_s": 27.480304999999998,
+        "tps": 45.30517401462612,
+        "mean_request_s": 2.1078825536431913,
+        "accepted": 493,
+        "proposed": 1526,
+        "eos": 14
+      },
+      "en": {
+        "n": 14,
+        "counted_tokens": 1245,
+        "decode_s": 24.937311,
+        "tps": 49.92519041046567,
+        "mean_request_s": 1.9258717855713516,
+        "accepted": 574,
+        "proposed": 1364,
+        "eos": 14
+      },
+      "python": {
+        "n": 14,
+        "counted_tokens": 1245,
+        "decode_s": 25.072718999999996,
+        "tps": 49.655563882002596,
+        "mean_request_s": 1.9250020358571678,
+        "accepted": 525,
+        "proposed": 1462,
+        "eos": 14
+      },
+      "py_en": {
+        "n": 14,
+        "counted_tokens": 1245,
+        "decode_s": 25.174621000000002,
+        "tps": 49.45456775694855,
+        "mean_request_s": 1.9408804941420905,
+        "accepted": 562,
+        "proposed": 1388,
+        "eos": 14
+      }
+    },
+    "python": {
+      "ar": {
+        "n": 14,
+        "counted_tokens": 684,
+        "decode_s": 15.856752000000002,
+        "tps": 43.13619838413314,
+        "mean_request_s": 1.2670366307138465,
+        "accepted": 0,
+        "proposed": 0,
+        "eos": 14
+      },
+      "stock": {
+        "n": 14,
+        "counted_tokens": 684,
+        "decode_s": 9.723673000000002,
+        "tps": 70.34378881313675,
+        "mean_request_s": 0.8349959433570413,
+        "accepted": 431,
+        "proposed": 510,
+        "eos": 14
+      },
+      "gazeta": {
+        "n": 14,
+        "counted_tokens": 684,
+        "decode_s": 18.089425,
+        "tps": 37.81214715227267,
+        "mean_request_s": 1.4350384433569812,
+        "accepted": 170,
+        "proposed": 1036,
+        "eos": 14
+      },
+      "ru": {
+        "n": 14,
+        "counted_tokens": 684,
+        "decode_s": 13.595592,
+        "tps": 50.3104241433547,
+        "mean_request_s": 1.1176686995001677,
+        "accepted": 318,
+        "proposed": 740,
+        "eos": 14
+      },
+      "en": {
+        "n": 14,
+        "counted_tokens": 684,
+        "decode_s": 17.260442,
+        "tps": 39.628185651329204,
+        "mean_request_s": 1.3847203125005763,
+        "accepted": 225,
+        "proposed": 930,
+        "eos": 14
+      },
+      "python": {
+        "n": 14,
+        "counted_tokens": 684,
+        "decode_s": 9.066187,
+        "tps": 75.44516785281398,
+        "mean_request_s": 0.7877737470004961,
+        "accepted": 421,
+        "proposed": 532,
+        "eos": 14
+      },
+      "py_en": {
+        "n": 14,
+        "counted_tokens": 684,
+        "decode_s": 9.80443,
+        "tps": 69.76438201914848,
+        "mean_request_s": 0.8470606995711673,
+        "accepted": 418,
+        "proposed": 538,
+        "eos": 14
+      }
+    }
+  },
+  "comparisons": {
+    "ru": {
+      "ar/stock": {
+        "faster_prompts": 1,
+        "ratio": 0.8338687109098668,
+        "ci95": [
+          0.7980365498125733,
+          0.8951046349738928
+        ]
+      },
+      "gazeta/stock": {
+        "faster_prompts": 14,
+        "ratio": 1.1095499979283694,
+        "ci95": [
+          1.0617005252286325,
+          1.1539561989339273
+        ]
+      },
+      "ru/stock": {
+        "faster_prompts": 11,
+        "ratio": 1.1012503010123187,
+        "ci95": [
+          1.0193536169606283,
+          1.1662130098350045
+        ]
+      },
+      "en/stock": {
+        "faster_prompts": 0,
+        "ratio": 0.5875967122102084,
+        "ci95": [
+          0.5098849500518028,
+          0.6691976441965212
+        ]
+      },
+      "python/stock": {
+        "faster_prompts": 0,
+        "ratio": 0.660666111716443,
+        "ci95": [
+          0.6297482472790141,
+          0.6933281118842956
+        ]
+      },
+      "py_en/stock": {
+        "faster_prompts": 0,
+        "ratio": 0.6316305995171431,
+        "ci95": [
+          0.6046719502188489,
+          0.6653841657191621
+        ]
+      },
+      "py_en/python": {
+        "faster_prompts": 3,
+        "ratio": 0.9560511555165677,
+        "ci95": [
+          0.9276572258306076,
+          0.9860569812100732
+        ]
+      },
+      "py_en/en": {
+        "faster_prompts": 6,
+        "ratio": 1.0749389613520879,
+        "ci95": [
+          0.9677308347933922,
+          1.2201017612590357
+        ]
+      }
+    },
+    "en": {
+      "ar/stock": {
+        "faster_prompts": 0,
+        "ratio": 0.8212577437594202,
+        "ci95": [
+          0.7552166950718215,
+          0.8784455725875112
+        ]
+      },
+      "gazeta/stock": {
+        "faster_prompts": 1,
+        "ratio": 0.7792968180686165,
+        "ci95": [
+          0.700204135178133,
+          0.8460130370550878
+        ]
+      },
+      "ru/stock": {
+        "faster_prompts": 2,
+        "ratio": 0.8872673356427451,
+        "ci95": [
+          0.8012372547454853,
+          0.9719639798803181
+        ]
+      },
+      "en/stock": {
+        "faster_prompts": 6,
+        "ratio": 0.97774683886326,
+        "ci95": [
+          0.874343572568432,
+          1.0854520713749685
+        ]
+      },
+      "python/stock": {
+        "faster_prompts": 3,
+        "ratio": 0.9724664086092939,
+        "ci95": [
+          0.9252322793989486,
+          1.0252475424022585
+        ]
+      },
+      "py_en/stock": {
+        "faster_prompts": 7,
+        "ratio": 0.9685300525477623,
+        "ci95": [
+          0.9092660011870444,
+          1.0147861992866407
+        ]
+      },
+      "py_en/python": {
+        "faster_prompts": 7,
+        "ratio": 0.9959521932822739,
+        "ci95": [
+          0.9399907258155314,
+          1.0527015188832587
+        ]
+      },
+      "py_en/en": {
+        "faster_prompts": 6,
+        "ratio": 0.9905734429924485,
+        "ci95": [
+          0.8992852079092428,
+          1.1156930757416126
+        ]
+      }
+    },
+    "python": {
+      "ar/stock": {
+        "faster_prompts": 0,
+        "ratio": 0.6132197186409928,
+        "ci95": [
+          0.5909963400532462,
+          0.6399103469799678
+        ]
+      },
+      "gazeta/stock": {
+        "faster_prompts": 0,
+        "ratio": 0.5375335589716093,
+        "ci95": [
+          0.516491641058988,
+          0.5585893933751321
+        ]
+      },
+      "ru/stock": {
+        "faster_prompts": 0,
+        "ratio": 0.7152077673410618,
+        "ci95": [
+          0.6343059355529932,
+          0.7833685442390836
+        ]
+      },
+      "en/stock": {
+        "faster_prompts": 0,
+        "ratio": 0.5633501737672767,
+        "ci95": [
+          0.5220866263710994,
+          0.6184215480208236
+        ]
+      },
+      "python/stock": {
+        "faster_prompts": 14,
+        "ratio": 1.0725206748989407,
+        "ci95": [
+          1.0508825777254136,
+          1.0970183046172597
+        ]
+      },
+      "py_en/stock": {
+        "faster_prompts": 9,
+        "ratio": 0.9917632131597657,
+        "ci95": [
+          0.9342907930570507,
+          1.062537162954391
+        ]
+      },
+      "py_en/python": {
+        "faster_prompts": 3,
+        "ratio": 0.924703118896254,
+        "ci95": [
+          0.8717854823631294,
+          0.9872435181381933
+        ]
+      },
+      "py_en/en": {
+        "faster_prompts": 14,
+        "ratio": 1.760473785829467,
+        "ci95": [
+          1.566995972369154,
+          1.9703363816959243
+        ]
+      }
+    }
+  },
+  "language_interaction": {
+    "ru": {
+      "ratio": 1.2411707912300889,
+      "ci95": [
+        1.178115630684571,
+        1.3149403855410606
+      ]
+    },
+    "gazeta": {
+      "ratio": 1.423783560002518,
+      "ci95": [
+        1.341589696377358,
+        1.5241354628981685
+      ]
+    }
+  },
+  "coverage": {
+    "ru": {
+      "positions": 1814,
+      "covered": {
+        "english": 159,
+        "python": 158,
+        "py_en": 161,
+        "gazeta": 1810,
+        "ru": 1811
+      }
+    },
+    "en": {
+      "positions": 1245,
+      "covered": {
+        "english": 990,
+        "python": 859,
+        "py_en": 954,
+        "gazeta": 440,
+        "ru": 685
+      }
+    },
+    "python": {
+      "positions": 684,
+      "covered": {
+        "english": 262,
+        "python": 649,
+        "py_en": 643,
+        "gazeta": 203,
+        "ru": 427
+      }
+    }
+  },
+  "script_check": {
+    "en/exhibit": {
+      "cyrillic": 0,
+      "latin": 506,
+      "target_script_share": 1.0
+    },
+    "ru/sign": {
+      "cyrillic": 310,
+      "latin": 0,
+      "target_script_share": 1.0
+    },
+    "en/sign": {
+      "cyrillic": 0,
+      "latin": 379,
+      "target_script_share": 1.0
+    },
+    "ru/exhibit": {
+      "cyrillic": 402,
+      "latin": 0,
+      "target_script_share": 1.0
+    },
+    "ru/bag": {
+      "cyrillic": 352,
+      "latin": 0,
+      "target_script_share": 1.0
+    },
+    "ru/shelf": {
+      "cyrillic": 316,
+      "latin": 0,
+      "target_script_share": 1.0
+    },
+    "en/bag": {
+      "cyrillic": 0,
+      "latin": 358,
+      "target_script_share": 1.0
+    },
+    "en/shelf": {
+      "cyrillic": 0,
+      "latin": 312,
+      "target_script_share": 1.0
+    },
+    "en/glossary": {
+      "cyrillic": 0,
+      "latin": 355,
+      "target_script_share": 1.0
+    },
+    "ru/pause": {
+      "cyrillic": 317,
+      "latin": 0,
+      "target_script_share": 1.0
+    },
+    "en/pause": {
+      "cyrillic": 0,
+      "latin": 363,
+      "target_script_share": 1.0
+    },
+    "ru/glossary": {
+      "cyrillic": 413,
+      "latin": 0,
+      "target_script_share": 1.0
+    },
+    "en/bread": {
+      "cyrillic": 0,
+      "latin": 426,
+      "target_script_share": 1.0
+    },
+    "ru/bread": {
+      "cyrillic": 318,
+      "latin": 0,
+      "target_script_share": 1.0
+    },
+    "ru/spoon": {
+      "cyrillic": 278,
+      "latin": 0,
+      "target_script_share": 1.0
+    },
+    "en/spoon": {
+      "cyrillic": 0,
+      "latin": 298,
+      "target_script_share": 1.0
+    },
+    "en/leaves": {
+      "cyrillic": 0,
+      "latin": 333,
+      "target_script_share": 1.0
+    },
+    "ru/leaves": {
+      "cyrillic": 349,
+      "latin": 0,
+      "target_script_share": 1.0
+    },
+    "ru/pond": {
+      "cyrillic": 299,
+      "latin": 0,
+      "target_script_share": 1.0
+    },
+    "en/pond": {
+      "cyrillic": 0,
+      "latin": 256,
+      "target_script_share": 1.0
+    },
+    "en/scale": {
+      "cyrillic": 0,
+      "latin": 347,
+      "target_script_share": 1.0
+    },
+    "en/queue": {
+      "cyrillic": 0,
+      "latin": 499,
+      "target_script_share": 1.0
+    },
+    "ru/queue": {
+      "cyrillic": 374,
+      "latin": 0,
+      "target_script_share": 1.0
+    },
+    "ru/scale": {
+      "cyrillic": 384,
+      "latin": 0,
+      "target_script_share": 1.0
+    },
+    "en/move": {
+      "cyrillic": 0,
+      "latin": 380,
+      "target_script_share": 1.0
+    },
+    "en/picnic": {
+      "cyrillic": 0,
+      "latin": 445,
+      "target_script_share": 1.0
+    },
+    "ru/move": {
+      "cyrillic": 314,
+      "latin": 0,
+      "target_script_share": 1.0
+    },
+    "ru/picnic": {
+      "cyrillic": 409,
+      "latin": 0,
+      "target_script_share": 1.0
+    }
+  },
+  "ar_comparisons": 252,
+  "mismatches": [],
+  "bootstrap_unit": "block",
+  "draws": 20000,
+  "seed": 20261203
+}

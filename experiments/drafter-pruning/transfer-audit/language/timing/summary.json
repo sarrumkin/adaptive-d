@@ -1,0 +1,103 @@
+{
+  "modes": {
+    "ar": {
+      "n": 12,
+      "counted_tokens": 2922,
+      "decode_s": 80.30006700000001,
+      "decode_tps": 36.388512602361835,
+      "mean_client_s": 7.966453124833303,
+      "proposed": 0,
+      "accepted": 0,
+      "acceptance": null,
+      "ar_mismatch_articles": [],
+      "eos": 4,
+      "length_limit": 8,
+      "covered_ar_positions": 2930,
+      "ar_content_tokens": 2930
+    },
+    "stock": {
+      "n": 12,
+      "counted_tokens": 2922,
+      "decode_s": 59.74537300000001,
+      "decode_tps": 48.90755305854396,
+      "mean_client_s": 6.300787010333427,
+      "proposed": 2633,
+      "accepted": 1602,
+      "acceptance": 0.60843144701861,
+      "ar_mismatch_articles": [],
+      "eos": 4,
+      "length_limit": 8,
+      "covered_ar_positions": 2930,
+      "ar_content_tokens": 2930
+    },
+    "gazeta": {
+      "n": 12,
+      "counted_tokens": 2922,
+      "decode_s": 54.252801999999996,
+      "decode_tps": 53.858969348716776,
+      "mean_client_s": 5.84650485091682,
+      "proposed": 2643,
+      "accepted": 1597,
+      "acceptance": 0.6042376087779039,
+      "ar_mismatch_articles": [],
+      "eos": 4,
+      "length_limit": 8,
+      "covered_ar_positions": 2919,
+      "ar_content_tokens": 2930
+    },
+    "ru": {
+      "n": 12,
+      "counted_tokens": 2922,
+      "decode_s": 53.17789,
+      "decode_tps": 54.94764835535972,
+      "mean_client_s": 5.758390086833515,
+      "proposed": 2662,
+      "accepted": 1588,
+      "acceptance": 0.5965439519158527,
+      "ar_mismatch_articles": [],
+      "eos": 4,
+      "length_limit": 8,
+      "covered_ar_positions": 2881,
+      "ar_content_tokens": 2930
+    }
+  },
+  "contrasts": {
+    "ru/gazeta": {
+      "ratio": 1.020213513548582,
+      "interval95": [
+        0.9877696865822044,
+        1.0565991864309592
+      ],
+      "articles_faster": 5
+    },
+    "ru/stock": {
+      "ratio": 1.1235002554633138,
+      "interval95": [
+        1.090344373151802,
+        1.1660042944292999
+      ],
+      "articles_faster": 12
+    },
+    "gazeta/stock": {
+      "ratio": 1.1012403193479299,
+      "interval95": [
+        1.0576430876791714,
+        1.1430681280793151
+      ],
+      "articles_faster": 11
+    },
+    "stock/ar": {
+      "ratio": 1.344038257155077,
+      "interval95": [
+        1.2841897499609993,
+        1.407456628479605
+      ],
+      "articles_faster": 12
+    }
+  },
+  "bootstrap_unit": "article",
+  "draws": 20000,
+  "seed": 20261203,
+  "shared_ids": 5896,
+  "shared_ar_positions": 2876
+}

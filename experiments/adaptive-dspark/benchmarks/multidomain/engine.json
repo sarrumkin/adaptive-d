@@ -1,0 +1,19 @@
+{
+  "stock": "85a98fafdaf1328b6876fd1360d7ed69e74c6cefc14dd07fb6306e1940386c87",
+  "target": "36587fdf27bdfc69caf2637273679a0870ec155162161bde6fd16e8c70bdb757",
+  "base_source": "2145525a4081d66ff1a87cf43ef809f95a85ac0c",
+  "parent_patch": "af25c85724e9fc26467e8dc4dbce04ea4a687ea481a2e5693f7ce63fa1df1168",
+  "patch": "8cb19a21cd4a0b9cbb4d951f405f5497ef5aa6aec2daba94832b4a0644ccb1c8",
+  "bin": {
+    "libggml-base.0.25.3.dylib": "e107197e6f3ba9b249973cd7d7240ab21c2a51e4a09aaf4f4801077eebf872cb",
+    "libggml-blas.0.25.3.dylib": "7018a975f23d46d3ca205699124fc85c5168927de30de4d2cde0ce4c260855b5",
+    "libggml-cpu.0.25.3.dylib": "2b9350d908cdf7812a7d3efaff8fda87c85e8a75c273bc8085ad3ae36e02b306",
+    "libggml-metal.0.25.3.dylib": "090416c315146f895af6cc8f3b247f4c921884b79c19fc6b36920135ac979c33",
+    "libggml.0.25.3.dylib": "eb74c10fbc788139a14e6b3b40ec004524beaa6f42fd39a809568212eb4482c4",
+    "libllama-common.0.5.0.dylib": "5ad5170966f76c54918505d508c75a9ea767c99e3c40455cf73e6e7726906ec0",
+    "libllama-server-impl.dylib": "2a55d7c4c4f10b9649c6b206ed0cb36b49cf5cb01f8c0b85ed0e54202ed21b48",
+    "libllama.0.5.0.dylib": "b3f3e024aab69c0ee871061f5340b97ed15b5d88a5b1baf179ad142da0c41a8c",
+    "libmtmd.0.5.0.dylib": "28256f660718c638c60cd4d78abf05403ba564864d78be42fef695c0a06d6646",
+    "llama-server": "9b0239860a530d76743ffbd3b599179600e5dc0f9bae7cfda0b39e49056a7b59"
+  }
+}

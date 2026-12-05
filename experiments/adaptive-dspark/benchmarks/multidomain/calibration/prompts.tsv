@@ -1,0 +1,36 @@
+gazeta	Зачем перед походом проверяют прогноз? Дай короткий ответ.
+spanish	¿Por qué cambia la sombra durante el día? Explícalo brevemente.
+python	Нужна функция на Python wrap_word(s), которая заключает строку в скобки. Только код.
+stock	Warum fühlen sich Fliesen kühl an? Erkläre es kurz.
+stock	Напиши SQL для выбора всех названий из таблицы books(title).
+stock	Сколько получится при сложении 13 и 16? Верни только число.
+gazeta	Explain in Russian why a quilt has layers.
+spanish	Переведи на испанский: на соседней улице открылся книжный магазин.
+python	Supply a Python implementation of double_each(xs). Return a list of twice each integer.
+stock	Що таке веселка і чому в ній кілька кольорів?
+stock	Please write a JavaScript function for finding the last zero in an array.
+stock	Why do two waves sometimes cancel? Use two sentences.
+gazeta	Объясни по-русски, что делает фрагмент `def f(x): return x+1`.
+spanish	¿Qué ventaja tiene separar el papel de los residuos húmedos?
+python	def mean_pair(a, b):\n    """Return the arithmetic mean of two numbers."""
+stock	古い時計が遅れる理由を日本語で簡単に説明してください。
+stock	Return one JSON object with the keys month and days for March.
+stock	Переведи на немецкий: я оставил ключ на столе.
+gazeta	Как отличить спелую грушу? Назови два признака.
+spanish	Escribe un mensaje corto invitando a los vecinos a leer juntos.
+python	Реализуй на питоне функцию even_words(words), оставляющую слова чётной длины.
+stock	Составь функцию на JavaScript для объединения двух массивов.
+stock	Give the meaning of the phrase “in Russian” in one English sentence.
+stock	Намалюй словами картину ранку. Відповідай українською.
+gazeta	Подскажи, почему нити для ткани переплетают в двух направлениях.
+spanish	Please explain why a pencil leaves a mark, in Spanish.
+python	Escribe una función en Python que devuelva la última letra de cada palabra.
+stock	Расскажи на английском, почему деревья теряют листья.
+stock	Wie kann man einen Rucksack sinnvoll packen?
+stock	Devuelve solo un número: hay 17 cosas y quito cinco.
+gazeta	Переведи на русский: The footpath follows the coast until the old beacon.
+spanish	Explica con palabras qué significa `def increment(x): return x+1`.
+python	Complete this Python function: def unwrap_pair(pair): return a list of its two values.
+stock	表に書いた月ごとの売上はどのように比較しますか。
+stock	Return a SQL query that counts the rows of the table flowers.
+stock	Identifica la forma de una ventana y devuelve solo JSON con la clave forma.

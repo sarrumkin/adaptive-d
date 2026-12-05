@@ -1,0 +1,18 @@
+{
+  "hardware": "Apple M1 Pro",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.5.2\nBuildVersion:\t\t25F84\n",
+  "power_start": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=31391843)\t98%; charging; 0:21 remaining present: true\n",
+  "config": {
+    "stage": "calibration",
+    "modes": [
+      "ar",
+      "stock",
+      "gazeta",
+      "python",
+      "spanish"
+    ],
+    "panel_sha": "67580b1725aa18ebb09a0b16759715b36f95a68f33f514f4bbdf41cedafcd26e",
+    "training_sha": "dddfb3333aff8200718b3812be88ab9dd708c5a715463f2f2f4209c53c9ec04c"
+  },
+  "power_end": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=31391843)\t100%; finishing charge; 0:15 remaining present: true\n"
+}

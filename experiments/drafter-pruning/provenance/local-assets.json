@@ -1,0 +1,42 @@
+[
+  {
+    "file": "local-assets/Gazeta/gazeta_test.jsonl",
+    "bytes": 61115756,
+    "sha256": "3963ca7e2313c4bb75a4140abd614e17d98199c9f03f03490ab6afb19bfbf6cf"
+  },
+  {
+    "file": "local-assets/Gazeta/gazeta_train.jsonl",
+    "bytes": 549801555,
+    "sha256": "678ce0eab9b3026c9f3388c6f8b2e5a48c84590819e175a462cf15749bc0c60e"
+  },
+  {
+    "file": "local-assets/Gazeta/gazeta_val.jsonl",
+    "bytes": 56064530,
+    "sha256": "bb1e1edd75b9de85af193de473e301655f59e345be3c29ce9087326adada24fd"
+  },
+  {
+    "file": "local-assets/Tatoeba/en-ru.txt.zip",
+    "bytes": 12669062,
+    "sha256": "79938819b473fd4cf3f522b884601c36a19bbe6f28cd27b2c607cea708da18ec"
+  },
+  {
+    "file": "local-assets/models/LFM2.5-2.6B-DSpark-Q8_0.gguf",
+    "bytes": 356491776,
+    "sha256": "85a98fafdaf1328b6876fd1360d7ed69e74c6cefc14dd07fb6306e1940386c87"
+  },
+  {
+    "file": "local-assets/models/LFM2.5-2.6B-Q8_0.gguf",
+    "bytes": 2874779456,
+    "sha256": "36587fdf27bdfc69caf2637273679a0870ec155162161bde6fd16e8c70bdb757"
+  },
+  {
+    "file": "local-assets/tokenizer.json",
+    "bytes": 17905598,
+    "sha256": "695be7802a0e4b8a81048f0ff5ebb7fc811a0ba5a6be63dbb24deb5a81096f41"
+  },
+  {
+    "file": "weights/LFM2.5-2.6B-DSpark-shortlist-8192.gguf",
+    "bytes": 341762656,
+    "sha256": "e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae"
+  }
+]

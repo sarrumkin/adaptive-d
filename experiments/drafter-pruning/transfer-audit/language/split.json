@@ -1,0 +1,775 @@
+{
+  "source_sha256": {
+    "test": "3963ca7e2313c4bb75a4140abd614e17d98199c9f03f03490ab6afb19bfbf6cf",
+    "validation": "bb1e1edd75b9de85af193de473e301655f59e345be3c29ce9087326adada24fd",
+    "train": "678ce0eab9b3026c9f3388c6f8b2e5a48c84590819e175a462cf15749bc0c60e"
+  },
+  "weight_sha256": "e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae",
+  "counts": {
+    "test": 6793,
+    "test_rows_verified": 30,
+    "validation": 6369,
+    "calibration_rows_verified": 8,
+    "selection_rows_verified": 8,
+    "train": 60964,
+    "editorial_fit": 60804,
+    "teacher_fit": 96
+  },
+  "measured_requests_per_mode": 60,
+  "date_ranges": {
+    "test": [
+      "2020-09-01",
+      "2021-09-03"
+    ],
+    "validation": [
+      "2020-01-01",
+      "2020-08-31"
+    ],
+    "train": [
+      "2010-06-01",
+      "2019-12-31"
+    ],
+    "test_panel": [
+      "2020-09-01",
+      "2021-08-28"
+    ],
+    "calibration_panel": [
+      "2020-01-17",
+      "2020-07-29"
+    ],
+    "selection_panel": [
+      "2020-01-28",
+      "2020-08-17"
+    ]
+  },
+  "matching_test_lines_by_source": {
+    "validation": {
+      "url": [],
+      "excerpt": [],
+      "article": [],
+      "summary": []
+    },
+    "calibration": {
+      "url": [],
+      "excerpt": [],
+      "article": [],
+      "summary": []
+    },
+    "selection": {
+      "url": [],
+      "excerpt": [],
+      "article": [],
+      "summary": []
+    },
+    "train": {
+      "url": [],
+      "excerpt": [],
+      "article": [],
+      "summary": []
+    },
+    "editorial_fit": {
+      "url": [],
+      "excerpt": [],
+      "article": [],
+      "summary": []
+    },
+    "teacher_fit": {
+      "url": [],
+      "excerpt": [],
+      "article": [],
+      "summary": []
+    }
+  },
+  "nearest_by_excerpt_5gram_containment": [
+    {
+      "test_line": 34,
+      "url": "https://www.gazeta.ru/social/2020/09/01/13225034.shtml",
+      "date": "2020-09-01",
+      "nearest": {
+        "validation": {
+          "line": 4810,
+          "url": "https://www.gazeta.ru/politics/2020/06/22_a_13126609.shtml",
+          "date": "2020-06-22",
+          "shared_5grams": 3,
+          "of": 264,
+          "fraction": 0.011363636363636364
+        },
+        "train": {
+          "line": 11460,
+          "url": "https://www.gazeta.ru/social/2011/10/04/3789886.shtml",
+          "date": "2011-10-04",
+          "shared_5grams": 2,
+          "of": 264,
+          "fraction": 0.007575757575757576
+        }
+      }
+    },
+    {
+      "test_line": 802,
+      "url": "https://www.gazeta.ru/army/2020/09/30/13274011.shtml",
+      "date": "2020-09-30",
+      "nearest": {
+        "validation": {
+          "line": 413,
+          "url": "https://www.gazeta.ru/army/2020/01/16/12913466.shtml",
+          "date": "2020-01-16",
+          "shared_5grams": 4,
+          "of": 263,
+          "fraction": 0.015209125475285171
+        },
+        "train": {
+          "line": 37370,
+          "url": "https://www.gazeta.ru/army/2018/03/05/11671669.shtml",
+          "date": "2018-03-05",
+          "shared_5grams": 4,
+          "of": 263,
+          "fraction": 0.015209125475285171
+        }
+      }
+    },
+    {
+      "test_line": 850,
+      "url": "https://www.gazeta.ru/business/2020/10/02/13276081.shtml",
+      "date": "2020-10-02",
+      "nearest": {
+        "validation": {
+          "line": 2965,
+          "url": "https://www.gazeta.ru/social/2020/04/10/13043707.shtml",
+          "date": "2020-04-10",
+          "shared_5grams": 3,
+          "of": 258,
+          "fraction": 0.011627906976744186
+        },
+        "train": {
+          "line": 3837,
+          "url": "https://www.gazeta.ru/business/2010/11/13/3437409.shtml",
+          "date": "2010-11-13",
+          "shared_5grams": 2,
+          "of": 258,
+          "fraction": 0.007751937984496124
+        }
+      }
+    },
+    {
+      "test_line": 893,
+      "url": "https://www.gazeta.ru/army/2020/10/03/13279477.shtml",
+      "date": "2020-10-03",
+      "nearest": {
+        "validation": {
+          "line": 5373,
+          "url": "https://www.gazeta.ru/army/2020/07/13/13151425.shtml",
+          "date": "2020-07-13",
+          "shared_5grams": 2,
+          "of": 267,
+          "fraction": 0.00749063670411985
+        },
+        "train": {
+          "line": 43804,
+          "url": "https://www.gazeta.ru/politics/2018/10/27_a_12037453.shtml",
+          "date": "2018-10-27",
+          "shared_5grams": 4,
+          "of": 267,
+          "fraction": 0.0149812734082397
+        }
+      }
+    },
+    {
+      "test_line": 1040,
+      "url": "https://www.gazeta.ru/culture/2020/10/08/a_13312213.shtml",
+      "date": "2020-10-08",
+      "nearest": {
+        "validation": {
+          "line": 1432,
+          "url": "https://www.gazeta.ru/culture/2020/02/13/a_12958885.shtml",
+          "date": "2020-02-13",
+          "shared_5grams": 1,
+          "of": 264,
+          "fraction": 0.003787878787878788
+        },
+        "train": {
+          "line": 2392,
+          "url": "https://www.gazeta.ru/culture/2010/09/21/a_3421604.shtml",
+          "date": "2010-09-21",
+          "shared_5grams": 1,
+          "of": 264,
+          "fraction": 0.003787878787878788
+        }
+      }
+    },
+    {
+      "test_line": 1299,
+      "url": "https://www.gazeta.ru/culture/2020/10/20/a_13324957.shtml",
+      "date": "2020-10-20",
+      "nearest": {
+        "validation": {
+          "line": 635,
+          "url": "https://www.gazeta.ru/culture/2020/01/23/a_12924062.shtml",
+          "date": "2020-01-23",
+          "shared_5grams": 2,
+          "of": 289,
+          "fraction": 0.006920415224913495
+        },
+        "train": {
+          "line": 47095,
+          "url": "https://www.gazeta.ru/culture/2019/01/25/a_12143233.shtml",
+          "date": "2019-01-25",
+          "shared_5grams": 25,
+          "of": 289,
+          "fraction": 0.08650519031141868
+        }
+      }
+    },
+    {
+      "test_line": 1304,
+      "url": "https://www.gazeta.ru/culture/2020/10/20/a_13325125.shtml",
+      "date": "2020-10-20",
+      "nearest": {
+        "validation": {
+          "line": 1730,
+          "url": "https://www.gazeta.ru/culture/2020/02/21/a_12970681.shtml",
+          "date": "2020-02-21",
+          "shared_5grams": 3,
+          "of": 274,
+          "fraction": 0.010948905109489052
+        },
+        "train": {
+          "line": 37172,
+          "url": "https://www.gazeta.ru/culture/2018/02/22/a_11660299.shtml",
+          "date": "2018-02-22",
+          "shared_5grams": 5,
+          "of": 274,
+          "fraction": 0.01824817518248175
+        }
+      }
+    },
+    {
+      "test_line": 1471,
+      "url": "https://www.gazeta.ru/politics/2020/10/26_a_13334257.shtml",
+      "date": "2020-10-26",
+      "nearest": {
+        "validation": {
+          "line": 3578,
+          "url": "https://www.gazeta.ru/science/2020/05/04_a_13072267.shtml",
+          "date": "2020-05-04",
+          "shared_5grams": 1,
+          "of": 265,
+          "fraction": 0.0037735849056603774
+        },
+        "train": {
+          "line": 8776,
+          "url": "https://www.gazeta.ru/politics/2011/06/08_a_3657097.shtml",
+          "date": "2011-06-08",
+          "shared_5grams": 1,
+          "of": 265,
+          "fraction": 0.0037735849056603774
+        }
+      }
+    },
+    {
+      "test_line": 1483,
+      "url": "https://www.gazeta.ru/business/2020/10/27/13335529.shtml",
+      "date": "2020-10-27",
+      "nearest": {
+        "validation": {
+          "line": 503,
+          "url": "https://www.gazeta.ru/tech/2020/01/20/12918842/igtv_vsyo.shtml",
+          "date": "2020-01-20",
+          "shared_5grams": 1,
+          "of": 244,
+          "fraction": 0.004098360655737705
+        },
+        "train": {
+          "line": 4693,
+          "url": "https://www.gazeta.ru/auto/2010/12/15_a_3466633.shtml",
+          "date": "2010-12-15",
+          "shared_5grams": 2,
+          "of": 244,
+          "fraction": 0.00819672131147541
+        }
+      }
+    },
+    {
+      "test_line": 1516,
+      "url": "https://www.gazeta.ru/social/2020/10/28/13337407.shtml",
+      "date": "2020-10-28",
+      "nearest": {
+        "validation": {
+          "line": 4155,
+          "url": "https://www.gazeta.ru/social/2020/05/28/13099579.shtml",
+          "date": "2020-05-28",
+          "shared_5grams": 6,
+          "of": 275,
+          "fraction": 0.02181818181818182
+        },
+        "train": {
+          "line": 5841,
+          "url": "https://www.gazeta.ru/culture/2011/02/09/a_3518642.shtml",
+          "date": "2011-02-09",
+          "shared_5grams": 1,
+          "of": 275,
+          "fraction": 0.0036363636363636364
+        }
+      }
+    },
+    {
+      "test_line": 2247,
+      "url": "https://www.gazeta.ru/science/2020/11/29_a_13379899.shtml",
+      "date": "2020-11-29",
+      "nearest": {
+        "validation": {
+          "line": 2305,
+          "url": "https://www.gazeta.ru/social/2020/03/10/12997885.shtml",
+          "date": "2020-03-10",
+          "shared_5grams": 12,
+          "of": 267,
+          "fraction": 0.0449438202247191
+        },
+        "train": {
+          "line": 23136,
+          "url": "https://www.gazeta.ru/business/2013/01/29/4944813.shtml",
+          "date": "2013-01-29",
+          "shared_5grams": 1,
+          "of": 267,
+          "fraction": 0.003745318352059925
+        }
+      }
+    },
+    {
+      "test_line": 2272,
+      "url": "https://www.gazeta.ru/politics/2020/11/30_a_13380697.shtml",
+      "date": "2020-11-30",
+      "nearest": {
+        "validation": {
+          "line": 4757,
+          "url": "https://www.gazeta.ru/politics/2020/06/20_a_13124575.shtml",
+          "date": "2020-06-20",
+          "shared_5grams": 2,
+          "of": 264,
+          "fraction": 0.007575757575757576
+        },
+        "train": {
+          "line": 39177,
+          "url": "https://www.gazeta.ru/business/2018/05/19/11757481.shtml",
+          "date": "2018-05-20",
+          "shared_5grams": 2,
+          "of": 264,
+          "fraction": 0.007575757575757576
+        }
+      }
+    },
+    {
+      "test_line": 3246,
+      "url": "https://www.gazeta.ru/business/2021/01/21/13449542.shtml",
+      "date": "2021-01-21",
+      "nearest": {
+        "validation": {
+          "line": 4118,
+          "url": "https://www.gazeta.ru/politics/2020/05/27_a_13097965.shtml",
+          "date": "2020-05-27",
+          "shared_5grams": 7,
+          "of": 250,
+          "fraction": 0.028
+        },
+        "train": {
+          "line": 5001,
+          "url": "https://www.gazeta.ru/politics/2010/12/27_a_3479474.shtml",
+          "date": "2010-12-27",
+          "shared_5grams": 4,
+          "of": 250,
+          "fraction": 0.016
+        }
+      }
+    },
+    {
+      "test_line": 3389,
+      "url": "https://www.gazeta.ru/science/2021/01/27_a_13458164.shtml",
+      "date": "2021-01-28",
+      "nearest": {
+        "validation": {
+          "line": 1,
+          "url": "https://www.gazeta.ru/business/2019/12/26/12885080.shtml",
+          "date": "2020-01-01",
+          "shared_5grams": 0,
+          "of": 263,
+          "fraction": 0.0
+        },
+        "train": {
+          "line": 17961,
+          "url": "https://www.gazeta.ru/auto/2012/07/13_a_4679933.shtml",
+          "date": "2012-07-13",
+          "shared_5grams": 1,
+          "of": 263,
+          "fraction": 0.0038022813688212928
+        }
+      }
+    },
+    {
+      "test_line": 3470,
+      "url": "https://www.gazeta.ru/culture/2021/02/02/a_13464236.shtml",
+      "date": "2021-02-02",
+      "nearest": {
+        "validation": {
+          "line": 232,
+          "url": "https://www.gazeta.ru/culture/2020/01/12/a_12906512.shtml",
+          "date": "2020-01-12",
+          "shared_5grams": 1,
+          "of": 286,
+          "fraction": 0.0034965034965034965
+        },
+        "train": {
+          "line": 6280,
+          "url": "https://www.gazeta.ru/politics/2011/02/26_a_3539145.shtml",
+          "date": "2011-02-26",
+          "shared_5grams": 2,
+          "of": 286,
+          "fraction": 0.006993006993006993
+        }
+      }
+    },
+    {
+      "test_line": 3800,
+      "url": "https://www.gazeta.ru/social/2021/02/19/13484954.shtml",
+      "date": "2021-02-19",
+      "nearest": {
+        "validation": {
+          "line": 2021,
+          "url": "https://www.gazeta.ru/army/2020/03/01/12984301.shtml",
+          "date": "2020-03-01",
+          "shared_5grams": 2,
+          "of": 271,
+          "fraction": 0.007380073800738007
+        },
+        "train": {
+          "line": 8674,
+          "url": "https://www.gazeta.ru/social/2011/06/04/3653865.shtml",
+          "date": "2011-06-04",
+          "shared_5grams": 3,
+          "of": 271,
+          "fraction": 0.01107011070110701
+        }
+      }
+    },
+    {
+      "test_line": 4077,
+      "url": "https://www.gazeta.ru/politics/2021/03/09_a_13505336.shtml",
+      "date": "2021-03-09",
+      "nearest": {
+        "validation": {
+          "line": 5551,
+          "url": "https://www.gazeta.ru/politics/2020/07/30_a_13170853.shtml",
+          "date": "2020-07-30",
+          "shared_5grams": 3,
+          "of": 282,
+          "fraction": 0.010638297872340425
+        },
+        "train": {
+          "line": 56672,
+          "url": "https://www.gazeta.ru/politics/2019/09/05_a_12629581.shtml",
+          "date": "2019-09-06",
+          "shared_5grams": 6,
+          "of": 282,
+          "fraction": 0.02127659574468085
+        }
+      }
+    },
+    {
+      "test_line": 4159,
+      "url": "https://www.gazeta.ru/politics/2021/03/14_a_13510952.shtml",
+      "date": "2021-03-14",
+      "nearest": {
+        "validation": {
+          "line": 5552,
+          "url": "https://www.gazeta.ru/politics/2020/07/30_a_13170691.shtml",
+          "date": "2020-07-31",
+          "shared_5grams": 12,
+          "of": 266,
+          "fraction": 0.045112781954887216
+        },
+        "train": {
+          "line": 41024,
+          "url": "https://www.gazeta.ru/politics/2018/08/02_a_11881051.shtml",
+          "date": "2018-08-02",
+          "shared_5grams": 10,
+          "of": 266,
+          "fraction": 0.03759398496240601
+        }
+      }
+    },
+    {
+      "test_line": 4271,
+      "url": "https://www.gazeta.ru/science/2021/03/20_a_13518338.shtml",
+      "date": "2021-03-20",
+      "nearest": {
+        "validation": {
+          "line": 6010,
+          "url": "https://www.gazeta.ru/social/2020/08/17/13197739.shtml",
+          "date": "2020-08-17",
+          "shared_5grams": 1,
+          "of": 277,
+          "fraction": 0.0036101083032490976
+        },
+        "train": {
+          "line": 41010,
+          "url": "https://www.gazeta.ru/culture/2018/08/02/a_11880199.shtml",
+          "date": "2018-08-02",
+          "shared_5grams": 2,
+          "of": 277,
+          "fraction": 0.007220216606498195
+        }
+      }
+    },
+    {
+      "test_line": 4335,
+      "url": "https://www.gazeta.ru/auto/2021/03/23_a_13523408.shtml",
+      "date": "2021-03-23",
+      "nearest": {
+        "validation": {
+          "line": 493,
+          "url": "https://www.gazeta.ru/auto/2020/01/20_a_12918560.shtml",
+          "date": "2020-01-20",
+          "shared_5grams": 1,
+          "of": 265,
+          "fraction": 0.0037735849056603774
+        },
+        "train": {
+          "line": 44955,
+          "url": "https://www.gazeta.ru/business/2018/11/29/12076399.shtml",
+          "date": "2018-11-29",
+          "shared_5grams": 3,
+          "of": 265,
+          "fraction": 0.011320754716981131
+        }
+      }
+    },
+    {
+      "test_line": 4353,
+      "url": "https://www.gazeta.ru/social/2021/03/23/13522832.shtml",
+      "date": "2021-03-24",
+      "nearest": {
+        "validation": {
+          "line": 1,
+          "url": "https://www.gazeta.ru/business/2019/12/26/12885080.shtml",
+          "date": "2020-01-01",
+          "shared_5grams": 0,
+          "of": 268,
+          "fraction": 0.0
+        },
+        "train": {
+          "line": 38628,
+          "url": "https://www.gazeta.ru/science/2018/04/27_a_11731849.shtml",
+          "date": "2018-04-27",
+          "shared_5grams": 2,
+          "of": 268,
+          "fraction": 0.007462686567164179
+        }
+      }
+    },
+    {
+      "test_line": 5251,
+      "url": "https://www.gazeta.ru/social/2021/05/19/13599284.shtml",
+      "date": "2021-05-19",
+      "nearest": {
+        "validation": {
+          "line": 548,
+          "url": "https://www.gazeta.ru/social/2020/01/21/12919994.shtml",
+          "date": "2020-01-21",
+          "shared_5grams": 1,
+          "of": 271,
+          "fraction": 0.0036900369003690036
+        },
+        "train": {
+          "line": 2792,
+          "url": "https://www.gazeta.ru/social/2010/10/05/3425993.shtml",
+          "date": "2010-10-05",
+          "shared_5grams": 3,
+          "of": 271,
+          "fraction": 0.01107011070110701
+        }
+      }
+    },
+    {
+      "test_line": 5391,
+      "url": "https://www.gazeta.ru/business/2021/05/28/13611284.shtml",
+      "date": "2021-05-28",
+      "nearest": {
+        "validation": {
+          "line": 231,
+          "url": "https://www.gazeta.ru/business/2020/01/12/12906602.shtml",
+          "date": "2020-01-12",
+          "shared_5grams": 1,
+          "of": 272,
+          "fraction": 0.003676470588235294
+        },
+        "train": {
+          "line": 41984,
+          "url": "https://www.gazeta.ru/business/2018/09/05/11949067.shtml",
+          "date": "2018-09-05",
+          "shared_5grams": 4,
+          "of": 272,
+          "fraction": 0.014705882352941176
+        }
+      }
+    },
+    {
+      "test_line": 5425,
+      "url": "https://www.gazeta.ru/business/2021/05/31/13614728.shtml",
+      "date": "2021-05-31",
+      "nearest": {
+        "validation": {
+          "line": 445,
+          "url": "https://www.gazeta.ru/social/2020/01/17/12914312.shtml",
+          "date": "2020-01-17",
+          "shared_5grams": 2,
+          "of": 266,
+          "fraction": 0.007518796992481203
+        },
+        "train": {
+          "line": 58436,
+          "url": "https://www.gazeta.ru/business/2019/10/22/12770702.shtml",
+          "date": "2019-10-22",
+          "shared_5grams": 8,
+          "of": 266,
+          "fraction": 0.03007518796992481
+        }
+      }
+    },
+    {
+      "test_line": 5649,
+      "url": "https://www.gazeta.ru/social/2021/06/16/13645400.shtml",
+      "date": "2021-06-16",
+      "nearest": {
+        "validation": {
+          "line": 836,
+          "url": "https://www.gazeta.ru/social/2020/01/29/12934730.shtml",
+          "date": "2020-01-29",
+          "shared_5grams": 2,
+          "of": 238,
+          "fraction": 0.008403361344537815
+        },
+        "train": {
+          "line": 5075,
+          "url": "https://www.gazeta.ru/social/2010/12/29/3482514.shtml",
+          "date": "2010-12-31",
+          "shared_5grams": 1,
+          "of": 238,
+          "fraction": 0.004201680672268907
+        }
+      }
+    },
+    {
+      "test_line": 6006,
+      "url": "https://www.gazeta.ru/tech/2021/07/13/13727252/musk_earth.shtml",
+      "date": "2021-07-13",
+      "nearest": {
+        "validation": {
+          "line": 1,
+          "url": "https://www.gazeta.ru/business/2019/12/26/12885080.shtml",
+          "date": "2020-01-01",
+          "shared_5grams": 0,
+          "of": 285,
+          "fraction": 0.0
+        },
+        "train": {
+          "line": 2052,
+          "url": "https://www.gazeta.ru/business/2010/09/06/3416480.shtml",
+          "date": "2010-09-06",
+          "shared_5grams": 2,
+          "of": 285,
+          "fraction": 0.007017543859649123
+        }
+      }
+    },
+    {
+      "test_line": 6065,
+      "url": "https://www.gazeta.ru/business/2021/07/16/13751096.shtml",
+      "date": "2021-07-16",
+      "nearest": {
+        "validation": {
+          "line": 2440,
+          "url": "https://www.gazeta.ru/politics/2020/03/22_a_13016935.shtml",
+          "date": "2020-03-22",
+          "shared_5grams": 2,
+          "of": 290,
+          "fraction": 0.006896551724137931
+        },
+        "train": {
+          "line": 20933,
+          "url": "https://www.gazeta.ru/business/2012/11/08/4845205.shtml",
+          "date": "2012-11-08",
+          "shared_5grams": 2,
+          "of": 290,
+          "fraction": 0.006896551724137931
+        }
+      }
+    },
+    {
+      "test_line": 6169,
+      "url": "https://www.gazeta.ru/politics/2021/07/23_a_13794986.shtml",
+      "date": "2021-07-23",
+      "nearest": {
+        "validation": {
+          "line": 611,
+          "url": "https://www.gazeta.ru/politics/2020/01/22_a_12922916.shtml",
+          "date": "2020-01-22",
+          "shared_5grams": 1,
+          "of": 255,
+          "fraction": 0.00392156862745098
+        },
+        "train": {
+          "line": 8707,
+          "url": "https://www.gazeta.ru/social/2011/06/06/3654681.shtml",
+          "date": "2011-06-06",
+          "shared_5grams": 3,
+          "of": 255,
+          "fraction": 0.011764705882352941
+        }
+      }
+    },
+    {
+      "test_line": 6544,
+      "url": "https://www.gazeta.ru/social/2021/08/16/13883882.shtml",
+      "date": "2021-08-16",
+      "nearest": {
+        "validation": {
+          "line": 2723,
+          "url": "https://www.gazeta.ru/social/2020/04/02/13032841.shtml",
+          "date": "2020-04-02",
+          "shared_5grams": 2,
+          "of": 288,
+          "fraction": 0.006944444444444444
+        },
+        "train": {
+          "line": 31574,
+          "url": "https://www.gazeta.ru/culture/2015/11/03/a_7869329.shtml",
+          "date": "2015-11-03",
+          "shared_5grams": 4,
+          "of": 288,
+          "fraction": 0.013888888888888888
+        }
+      }
+    },
+    {
+      "test_line": 6710,
+      "url": "https://www.gazeta.ru/politics/2021/08/28_a_13927484.shtml",
+      "date": "2021-08-28",
+      "nearest": {
+        "validation": {
+          "line": 5400,
+          "url": "https://www.gazeta.ru/politics/2020/07/14_a_13152265.shtml",
+          "date": "2020-07-14",
+          "shared_5grams": 5,
+          "of": 271,
+          "fraction": 0.01845018450184502
+        },
+        "train": {
+          "line": 11126,
+          "url": "https://www.gazeta.ru/politics/2011/09/20_a_3775285.shtml",
+          "date": "2011-09-20",
+          "shared_5grams": 3,
+          "of": 271,
+          "fraction": 0.01107011070110701
+        }
+      }
+    }
+  ]
+}

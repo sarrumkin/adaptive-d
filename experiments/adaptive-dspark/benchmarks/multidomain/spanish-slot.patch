@@ -1,0 +1,44 @@
+--- a/tools/server/server-schema.cpp
++++ b/tools/server/server-schema.cpp
+@@ -32,8 +32,8 @@
+         ->set_desc("Re-use KV cache from a previous request if possible. This way the common prefix does not have to be re-processed, only the suffix that differs between the requests"));
+
+     add((new field_num("draft_vocab", params.draft_vocab))
+-        ->set_hard_limits(-1, 2)
+-        ->set_desc("Resident DSpark head ID. DSPARK_ADAPTIVE_DIR uses 0 stock, 1 Russian, 2 Python."));
++        ->set_hard_limits(-1, 3)
++        ->set_desc("Resident DSpark head ID. DSPARK_ADAPTIVE_DIR uses 0 stock, 1 Russian, 2 Python, 3 Spanish."));
+
+     add((new field_bool("return_tokens", params.return_tokens))
+         ->set_desc("Return the raw generated token ids in the `tokens` field"));
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -1711,7 +1711,7 @@
+     bool launch_slot_with_task(server_slot & slot, server_task && task) {
+         if (const char * dir = std::getenv("DSPARK_ADAPTIVE_DIR")) {
+             int id = task.params.draft_vocab < 0 ? 0 : task.params.draft_vocab;
+-            if (slots.size() != 1 || !ctx_dft || task.params.cache_prompt || id > 2 ||
++            if (slots.size() != 1 || !ctx_dft || task.params.cache_prompt || id > 3 ||
+                 std::getenv("DSPARK_VOCAB_DIR")) {
+                 send_error(task, "Adaptive DSpark requires one uncached slot", ERROR_TYPE_INVALID_REQUEST);
+                 return false;
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -1192,7 +1192,7 @@
+         ggml_tensor * out = nullptr;
+         ggml_tensor * ids = nullptr;
+     };
+-    compact_head specialist[2];
++    compact_head specialist[3];
+     ggml_tensor * stock_w2 = nullptr;
+
+     impl() = default;
+@@ -2888,7 +2888,7 @@
+ }
+
+ bool llama_model::activate_dspark_head(int head, const char * directory) {
+-    if (head < 0 || head > 2 || !directory || !dspark_markov_w2 || !dspark_markov_w1) {
++    if (head < 0 || head > 3 || !directory || !dspark_markov_w2 || !dspark_markov_w1) {
+         return false;
+     }
+     if (!pimpl->stock_w2) {

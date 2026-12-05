@@ -1,0 +1,36 @@
+gazeta	explanation	Почему чай в широкой чашке остывает быстрее?
+gazeta	code-explanation	Поясни человеческим языком, почему в Python выражение x[:0] даёт пустой список.
+gazeta	quoted-code	Что означает строка «return answer»? Поясни по-русски.
+gazeta	translation	Переведи на русский: La puerta del museo está abierta.
+gazeta	free-writing	Составь короткую заметку для жителей о начале книжного обмена.
+gazeta	target-language	What makes a bell louder? Please respond in Russian.
+spanish	explanation	¿Por qué hay que dejar espacio entre los libros de un estante?
+spanish	code-explanation	Explica con palabras lo que hace el operador % en Python.
+spanish	translation	Please put this sentence into Spanish: The shop has just opened.
+spanish	summary	Resume la idea principal de la nota sobre la biblioteca.
+spanish	qa	¿Quién llevó el cuaderno a la reunión según el relato?
+spanish	target-language	Передай смысл в двух предложениях на испанском.
+python	paraphrase	Мне понадобится функция на Python для выбора первого непустого значения.
+python	signature	def triple(x):\n    """Return three times x."""
+python	spanish-instruction	Escribe una función de Python para unir dos listas ordenadas.
+python	english-instruction	Can you supply a Python function that returns all distinct initials?
+python	indirect	Покажи код на питоне для подсчёта одинаковых символов.
+python	docstring	from typing import List\n\n\ndef odds(xs: List[int]):\n    """Keep the odd entries."""
+stock	sql	Выбери три самые длинные книги из каталога. Нужен запрос SQL.
+stock	json	Сколько сантиметров в метре? Упакуй ответ в JSON.
+stock	js	Напиши на JavaScript функцию для замены переносов пробелами.
+stock	java	Реализуй метод Java для поиска первого отрицательного числа.
+stock	rust	Necesito una función en Rust para sumar los valores pares.
+stock	structured	Devuelve solo CSV: dos filas con nombres de colores y códigos.
+stock	number	Верни только одно число: сколько часов в двух полных сутках?
+stock	german	Warum wirft eine Kerze zwei Schatten, wenn daneben eine Lampe brennt?
+stock	japanese	手紙をわかりやすく書く工夫を教えてください。
+stock	ukrainian	Чим відрізняються календарний та навчальний роки?
+stock	french	Pourquoi la lumière varie-t-elle au cours de la journée ?
+stock	korean	같은 양의 물이 넓은 그릇에서 왜 더 빨리 증발하나요?
+stock	quote	What does the phrase “into Russian” mean to a translator?
+stock	english	How would you organize a notebook for observing clouds?
+stock	bulgarian	Как се образува сянката на дървото в двора?
+stock	unsupported-target	Поясни на португальском, как образуется радуга.
+stock	numeric	Запиши лишь цифрами, сколько будет девять плюс девять.
+stock	js-raw	function limit(x, max) {\n    // return the smaller value
