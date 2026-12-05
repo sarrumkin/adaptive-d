@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "elevator/code/en",
+    "group": "elevator",
+    "language": "en",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "I want to call this from another module. Supply the entire Python function with the quantities passed in as parameters.\n\nA lift goes from floor 3 to 10 and then directly to 2. Its counter adds every floor travelled in either direction."
+  },
+  {
+    "id": "elevator/code/ru",
+    "group": "elevator",
+    "language": "ru",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "Хочу вызвать это из другого модуля. Пришли функцию на Python целиком, исходные величины передам параметрами.\n\nЛифт едет с третьего этажа на десятый, затем сразу на второй. Счётчик складывает пройденные этажи в обоих направлениях."
+  },
+  {
+    "id": "elevator/code/es",
+    "group": "elevator",
+    "language": "es",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "Quiero llamarlo desde otro módulo. Entrega la función completa en Python, con las cantidades como parámetros.\n\nUn ascensor va del piso 3 al 10 y luego directamente al 2. Su contador suma todos los pisos recorridos en ambos sentidos."
+  },
+  {
+    "id": "elevator/explain/en",
+    "group": "elevator",
+    "language": "en",
+    "action": "explain",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Give a verbal reading of this existing Python line for my code review: `abs(3 - 10) + abs(10 - 2)`.\n\nA lift goes from floor 3 to 10 and then directly to 2. Its counter adds every floor travelled in either direction."
+  },
+  {
+    "id": "elevator/explain/ru",
+    "group": "elevator",
+    "language": "ru",
+    "action": "explain",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Мне для ревью нужно словесное описание уже написанной строки Python: `abs(3 - 10) + abs(10 - 2)`.\n\nЛифт едет с третьего этажа на десятый, затем сразу на второй. Счётчик складывает пройденные этажи в обоих направлениях."
+  },
+  {
+    "id": "elevator/explain/es",
+    "group": "elevator",
+    "language": "es",
+    "action": "explain",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Para la revisión necesito una descripción verbal de esta línea de Python ya escrita: `abs(3 - 10) + abs(10 - 2)`.\n\nUn ascensor va del piso 3 al 10 y luego directamente al 2. Su contador suma todos los pisos recorridos en ambos sentidos."
+  },
+  {
+    "id": "elevator/math/en",
+    "group": "elevator",
+    "language": "en",
+    "action": "math",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "I have to check the figures by hand. Take me through the calculation and finish with the answer.\n\nA lift goes from floor 3 to 10 and then directly to 2. Its counter adds every floor travelled in either direction."
+  },
+  {
+    "id": "elevator/math/ru",
+    "group": "elevator",
+    "language": "ru",
+    "action": "math",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Мне нужно сверить цифры вручную. Проведи меня через расчёт и в конце назови ответ.\n\nЛифт едет с третьего этажа на десятый, затем сразу на второй. Счётчик складывает пройденные этажи в обоих направлениях."
+  },
+  {
+    "id": "elevator/math/es",
+    "group": "elevator",
+    "language": "es",
+    "action": "math",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Tengo que comprobar las cifras a mano. Guíame por la cuenta y termina con el resultado.\n\nUn ascensor va del piso 3 al 10 y luego directamente al 2. Su contador suma todos los pisos recorridos en ambos sentidos."
+  },
+  {
+    "id": "elevator/translate/en",
+    "group": "elevator",
+    "language": "en",
+    "action": "translate",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "A Russian speaker wants to read this exact account. Translate it for them without changing its details.\n\nA lift goes from floor 3 to 10 and then directly to 2. Its counter adds every floor travelled in either direction."
+  },
+  {
+    "id": "elevator/translate/ru",
+    "group": "elevator",
+    "language": "ru",
+    "action": "translate",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Испаноязычный читатель хочет прочитать этот рассказ. Переведи его для читателя, сохранив детали.\n\nЛифт едет с третьего этажа на десятый, затем сразу на второй. Счётчик складывает пройденные этажи в обоих направлениях."
+  },
+  {
+    "id": "elevator/translate/es",
+    "group": "elevator",
+    "language": "es",
+    "action": "translate",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Un lector anglófono quiere leer este mismo relato. Tradúcelo para él manteniendo los detalles.\n\nUn ascensor va del piso 3 al 10 y luego directamente al 2. Su contador suma todos los pisos recorridos en ambos sentidos."
+  },
+  {
+    "id": "elevator/other/en",
+    "group": "elevator",
+    "language": "en",
+    "action": "other",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Write a subject line for an email containing this note.\n\nA lift goes from floor 3 to 10 and then directly to 2. Its counter adds every floor travelled in either direction."
+  },
+  {
+    "id": "elevator/other/ru",
+    "group": "elevator",
+    "language": "ru",
+    "action": "other",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Придумай тему письма, в котором будет эта заметка.\n\nЛифт едет с третьего этажа на десятый, затем сразу на второй. Счётчик складывает пройденные этажи в обоих направлениях."
+  },
+  {
+    "id": "elevator/other/es",
+    "group": "elevator",
+    "language": "es",
+    "action": "other",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Propón el asunto de un correo que incluya esta nota.\n\nUn ascensor va del piso 3 al 10 y luego directamente al 2. Su contador suma todos los pisos recorridos en ambos sentidos."
+  },
+  {
+    "id": "transit/code/en",
+    "group": "transit",
+    "language": "en",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "Our JavaScript file has an empty routine for this part. Fill in the body and include its signature.\n\nBuses leave at hours 2, 6 and every four hours thereafter through hour 18 inclusive. The dispatcher counts departures in this interval."
+  },
+  {
+    "id": "transit/code/ru",
+    "group": "transit",
+    "language": "ru",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "В нашем файле на JavaScript под этот расчёт оставили пустую процедуру. Заполни тело и приложи сигнатуру.\n\nАвтобусы уходят в 2 часа, в 6 и затем каждые четыре часа до 18 часов включительно. Диспетчер считает отправления за этот интервал."
+  },
+  {
+    "id": "transit/code/es",
+    "group": "transit",
+    "language": "es",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "En nuestro archivo de JavaScript quedó una rutina vacía para esto. Rellena el cuerpo e incluye la firma.\n\nLos autobuses salen a las 2, a las 6 y después cada cuatro horas hasta las 18 inclusive. Se cuentan las salidas de ese intervalo."
+  },
+  {
+    "id": "transit/explain/en",
+    "group": "transit",
+    "language": "en",
+    "action": "explain",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Someone sent me `(18 - 2) // 4 + 1` as the whole Python solution. What is the idea behind that expression?\n\nBuses leave at hours 2, 6 and every four hours thereafter through hour 18 inclusive. The dispatcher counts departures in this interval."
+  },
+  {
+    "id": "transit/explain/ru",
+    "group": "transit",
+    "language": "ru",
+    "action": "explain",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Мне прислали `(18 - 2) // 4 + 1` как готовое решение на Python. Какая идея стоит за этим выражением?\n\nАвтобусы уходят в 2 часа, в 6 и затем каждые четыре часа до 18 часов включительно. Диспетчер считает отправления за этот интервал."
+  },
+  {
+    "id": "transit/explain/es",
+    "group": "transit",
+    "language": "es",
+    "action": "explain",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Me enviaron `(18 - 2) // 4 + 1` como solución en Python. ¿Qué idea hay detrás de esa expresión?\n\nLos autobuses salen a las 2, a las 6 y después cada cuatro horas hasta las 18 inclusive. Se cuentan las salidas de ese intervalo."
+  },
+  {
+    "id": "transit/math/en",
+    "group": "transit",
+    "language": "en",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "For these figures, what goes in the blank total field? Digits only, please.\n\nBuses leave at hours 2, 6 and every four hours thereafter through hour 18 inclusive. The dispatcher counts departures in this interval."
+  },
+  {
+    "id": "transit/math/ru",
+    "group": "transit",
+    "language": "ru",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "Что вписать в пустую графу итога для этих данных? Пожалуйста, одни цифры.\n\nАвтобусы уходят в 2 часа, в 6 и затем каждые четыре часа до 18 часов включительно. Диспетчер считает отправления за этот интервал."
+  },
+  {
+    "id": "transit/math/es",
+    "group": "transit",
+    "language": "es",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "Con estos datos, ¿qué pongo en el campo del total? Solo cifras, por favor.\n\nLos autobuses salen a las 2, a las 6 y después cada cuatro horas hasta las 18 inclusive. Se cuentan las salidas de ese intervalo."
+  },
+  {
+    "id": "transit/translate/en",
+    "group": "transit",
+    "language": "en",
+    "action": "translate",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "The Russian edition needs the same paragraph in its own language. Please supply the text for that edition.\n\nBuses leave at hours 2, 6 and every four hours thereafter through hour 18 inclusive. The dispatcher counts departures in this interval."
+  },
+  {
+    "id": "transit/translate/ru",
+    "group": "transit",
+    "language": "ru",
+    "action": "translate",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Для испанского издания нужен тот же абзац на языке издания. Подготовь текст для него.\n\nАвтобусы уходят в 2 часа, в 6 и затем каждые четыре часа до 18 часов включительно. Диспетчер считает отправления за этот интервал."
+  },
+  {
+    "id": "transit/translate/es",
+    "group": "transit",
+    "language": "es",
+    "action": "translate",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "La edición inglesa necesita el mismo párrafo en su idioma. Prepara el texto para esa edición.\n\nLos autobuses salen a las 2, a las 6 y después cada cuatro horas hasta las 18 inclusive. Se cuentan las salidas de ese intervalo."
+  },
+  {
+    "id": "transit/other/en",
+    "group": "transit",
+    "language": "en",
+    "action": "other",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Retell the situation as two lines of dialogue for a classroom play.\n\nBuses leave at hours 2, 6 and every four hours thereafter through hour 18 inclusive. The dispatcher counts departures in this interval."
+  },
+  {
+    "id": "transit/other/ru",
+    "group": "transit",
+    "language": "ru",
+    "action": "other",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Изложи эту ситуацию в виде двух реплик для школьной сценки.\n\nАвтобусы уходят в 2 часа, в 6 и затем каждые четыре часа до 18 часов включительно. Диспетчер считает отправления за этот интервал."
+  },
+  {
+    "id": "transit/other/es",
+    "group": "transit",
+    "language": "es",
+    "action": "other",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Narra la situación en dos líneas de diálogo para una obra escolar.\n\nLos autobuses salen a las 2, a las 6 y después cada cuatro horas hasta las 18 inclusive. Se cuentan las salidas de ese intervalo."
+  },
+  {
+    "id": "canoe/code/en",
+    "group": "canoe",
+    "language": "en",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "Can you package this calculation in Python so it works for new input values? The reply will be pasted straight into a program.\n\nA canoe moves at 5 km/h in still water against a 2 km/h current. The upstream course is 18 km and the log records hours on the water."
+  },
+  {
+    "id": "canoe/code/ru",
+    "group": "canoe",
+    "language": "ru",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "Оформи расчёт на Python так, чтобы можно было подставить новые значения. Ответ сразу вставлю в программу.\n\nСкорость каноэ в стоячей воде 5 км/ч, встречное течение 2 км/ч. Длина маршрута против течения 18 км, журнал учитывает часы в пути."
+  },
+  {
+    "id": "canoe/code/es",
+    "group": "canoe",
+    "language": "es",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "¿Puedes expresar el cálculo en Python para que admita nuevos valores? Pegaré la respuesta directamente en un programa.\n\nUna canoa avanza a 5 km/h en agua quieta contra una corriente de 2 km/h. El tramo río arriba mide 18 km y la bitácora registra horas en el agua."
+  },
+  {
+    "id": "canoe/explain/en",
+    "group": "canoe",
+    "language": "en",
+    "action": "explain",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Add a human-readable explanation for `18 / (5 - 2)` to the margin of the workbook. Discuss how the line works.\n\nA canoe moves at 5 km/h in still water against a 2 km/h current. The upstream course is 18 km and the log records hours on the water."
+  },
+  {
+    "id": "canoe/explain/ru",
+    "group": "canoe",
+    "language": "ru",
+    "action": "explain",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Нужна подпись на полях к строке `18 / (5 - 2)`. Разбери принцип работы этой записи.\n\nСкорость каноэ в стоячей воде 5 км/ч, встречное течение 2 км/ч. Длина маршрута против течения 18 км, журнал учитывает часы в пути."
+  },
+  {
+    "id": "canoe/explain/es",
+    "group": "canoe",
+    "language": "es",
+    "action": "explain",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Añade al margen una explicación comprensible de `18 / (5 - 2)`. Comenta cómo funciona la línea.\n\nUna canoa avanza a 5 km/h en agua quieta contra una corriente de 2 km/h. El tramo río arriba mide 18 km y la bitácora registra horas en el agua."
+  },
+  {
+    "id": "canoe/math/en",
+    "group": "canoe",
+    "language": "en",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "The form accepts one number. What value belongs in its result box?\n\nA canoe moves at 5 km/h in still water against a 2 km/h current. The upstream course is 18 km and the log records hours on the water."
+  },
+  {
+    "id": "canoe/math/ru",
+    "group": "canoe",
+    "language": "ru",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "Форма принимает одно число. Какое значение поставить в поле результата?\n\nСкорость каноэ в стоячей воде 5 км/ч, встречное течение 2 км/ч. Длина маршрута против течения 18 км, журнал учитывает часы в пути."
+  },
+  {
+    "id": "canoe/math/es",
+    "group": "canoe",
+    "language": "es",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "El formulario admite un único número. ¿Qué valor va en la casilla de resultado?\n\nUna canoa avanza a 5 km/h en agua quieta contra una corriente de 2 km/h. El tramo río arriba mide 18 km y la bitácora registra horas en el agua."
+  },
+  {
+    "id": "canoe/translate/en",
+    "group": "canoe",
+    "language": "en",
+    "action": "translate",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "How would this note read in Russian? Preserve the meaning and each unit.\n\nA canoe moves at 5 km/h in still water against a 2 km/h current. The upstream course is 18 km and the log records hours on the water."
+  },
+  {
+    "id": "canoe/translate/ru",
+    "group": "canoe",
+    "language": "ru",
+    "action": "translate",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Как эта заметка звучала бы на испанском? Сохрани смысл и все единицы измерения.\n\nСкорость каноэ в стоячей воде 5 км/ч, встречное течение 2 км/ч. Длина маршрута против течения 18 км, журнал учитывает часы в пути."
+  },
+  {
+    "id": "canoe/translate/es",
+    "group": "canoe",
+    "language": "es",
+    "action": "translate",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "¿Cómo quedaría la nota en inglés? Conserva el sentido y cada unidad.\n\nUna canoa avanza a 5 km/h en agua quieta contra una corriente de 2 km/h. El tramo río arriba mide 18 km y la bitácora registra horas en el agua."
+  },
+  {
+    "id": "canoe/other/en",
+    "group": "canoe",
+    "language": "en",
+    "action": "other",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "List three keywords that would help a librarian index this account.\n\nA canoe moves at 5 km/h in still water against a 2 km/h current. The upstream course is 18 km and the log records hours on the water."
+  },
+  {
+    "id": "canoe/other/ru",
+    "group": "canoe",
+    "language": "ru",
+    "action": "other",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Подбери три ключевых слова, по которым библиотекарь найдёт этот рассказ.\n\nСкорость каноэ в стоячей воде 5 км/ч, встречное течение 2 км/ч. Длина маршрута против течения 18 км, журнал учитывает часы в пути."
+  },
+  {
+    "id": "canoe/other/es",
+    "group": "canoe",
+    "language": "es",
+    "action": "other",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Escoge tres palabras clave para que un bibliotecario pueda catalogar esta historia.\n\nUna canoa avanza a 5 km/h en agua quieta contra una corriente de 2 km/h. El tramo río arriba mide 18 km y la bitácora registra horas en el agua."
+  },
+  {
+    "id": "dice/code/en",
+    "group": "dice",
+    "language": "en",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "Make a small JavaScript script that reads the corresponding quantities and prints the result.\n\nA fair die has six faces numbered 1 through 6. The game pays out if the roll is strictly greater than 4. The odds are given as a probability."
+  },
+  {
+    "id": "dice/code/ru",
+    "group": "dice",
+    "language": "ru",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "Составь короткий скрипт на JavaScript, который читает соответствующие величины и печатает результат.\n\nУ честного кубика шесть граней от 1 до 6. Игра платит за результат строго больше 4. Шанс выигрыша выражается вероятностью."
+  },
+  {
+    "id": "dice/code/es",
+    "group": "dice",
+    "language": "es",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "Prepara un pequeño script de JavaScript que lea las cantidades correspondientes e imprima el resultado.\n\nUn dado justo tiene seis caras del 1 al 6. Se gana si sale un valor estrictamente mayor que 4. La posibilidad de ganar se expresa como probabilidad."
+  },
+  {
+    "id": "dice/explain/en",
+    "group": "dice",
+    "language": "en",
+    "action": "explain",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "A reader can see `2 / 6` in the notebook but cannot follow it. Talk them through what each part contributes.\n\nA fair die has six faces numbered 1 through 6. The game pays out if the roll is strictly greater than 4. The odds are given as a probability."
+  },
+  {
+    "id": "dice/explain/ru",
+    "group": "dice",
+    "language": "ru",
+    "action": "explain",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Читатель видит в блокноте `2 / 6`, но не понимает запись. Расскажи, какую роль играет каждая её часть.\n\nУ честного кубика шесть граней от 1 до 6. Игра платит за результат строго больше 4. Шанс выигрыша выражается вероятностью."
+  },
+  {
+    "id": "dice/explain/es",
+    "group": "dice",
+    "language": "es",
+    "action": "explain",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "En el cuaderno aparece `2 / 6` y el lector no entiende la línea. Cuéntale qué aporta cada parte.\n\nUn dado justo tiene seis caras del 1 al 6. Se gana si sale un valor estrictamente mayor que 4. La posibilidad de ganar se expresa como probabilidad."
+  },
+  {
+    "id": "dice/math/en",
+    "group": "dice",
+    "language": "en",
+    "action": "math",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Give the final value for the story below and justify it with the intermediate arithmetic.\n\nA fair die has six faces numbered 1 through 6. The game pays out if the roll is strictly greater than 4. The odds are given as a probability."
+  },
+  {
+    "id": "dice/math/ru",
+    "group": "dice",
+    "language": "ru",
+    "action": "math",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Укажи итог для этой истории и обоснуй его промежуточными вычислениями.\n\nУ честного кубика шесть граней от 1 до 6. Игра платит за результат строго больше 4. Шанс выигрыша выражается вероятностью."
+  },
+  {
+    "id": "dice/math/es",
+    "group": "dice",
+    "language": "es",
+    "action": "math",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Indica el valor final de esta historia y justifícalo con las operaciones intermedias.\n\nUn dado justo tiene seis caras del 1 al 6. Se gana si sale un valor estrictamente mayor que 4. La posibilidad de ganar se expresa como probabilidad."
+  },
+  {
+    "id": "dice/translate/en",
+    "group": "dice",
+    "language": "en",
+    "action": "translate",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Write the Russian counterpart of each sentence for the right-hand column of a bilingual handout.\n\nA fair die has six faces numbered 1 through 6. The game pays out if the roll is strictly greater than 4. The odds are given as a probability."
+  },
+  {
+    "id": "dice/translate/ru",
+    "group": "dice",
+    "language": "ru",
+    "action": "translate",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Для правого столбца двуязычной памятки запиши испанский эквивалент каждого предложения.\n\nУ честного кубика шесть граней от 1 до 6. Игра платит за результат строго больше 4. Шанс выигрыша выражается вероятностью."
+  },
+  {
+    "id": "dice/translate/es",
+    "group": "dice",
+    "language": "es",
+    "action": "translate",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Escribe en la columna derecha de la hoja bilingüe el equivalente inglés de cada frase.\n\nUn dado justo tiene seis caras del 1 al 6. Se gana si sale un valor estrictamente mayor que 4. La posibilidad de ganar se expresa como probabilidad."
+  },
+  {
+    "id": "dice/other/en",
+    "group": "dice",
+    "language": "en",
+    "action": "other",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Give this passage a warmer tone for a community newsletter while preserving the original facts.\n\nA fair die has six faces numbered 1 through 6. The game pays out if the roll is strictly greater than 4. The odds are given as a probability."
+  },
+  {
+    "id": "dice/other/ru",
+    "group": "dice",
+    "language": "ru",
+    "action": "other",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Сделай тон этого отрывка теплее для районной газеты, сохрани исходные факты.\n\nУ честного кубика шесть граней от 1 до 6. Игра платит за результат строго больше 4. Шанс выигрыша выражается вероятностью."
+  },
+  {
+    "id": "dice/other/es",
+    "group": "dice",
+    "language": "es",
+    "action": "other",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Dale al pasaje un tono más cercano para un boletín vecinal y conserva los hechos.\n\nUn dado justo tiene seis caras del 1 al 6. Se gana si sale un valor estrictamente mayor que 4. La posibilidad de ganar se expresa como probabilidad."
+  },
+  {
+    "id": "schedule/code/en",
+    "group": "schedule",
+    "language": "en",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "I want to call this from another module. Supply the entire Python function with the quantities passed in as parameters.\n\nTwo volunteers work from 9 to 17 and from 12 to 15. The rota credits only hours that both work together."
+  },
+  {
+    "id": "schedule/code/ru",
+    "group": "schedule",
+    "language": "ru",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "Хочу вызвать это из другого модуля. Пришли функцию на Python целиком, исходные величины передам параметрами.\n\nДва волонтёра дежурят с 9 до 17 и с 12 до 15. В зачёт идут только часы совместного дежурства."
+  },
+  {
+    "id": "schedule/code/es",
+    "group": "schedule",
+    "language": "es",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "Quiero llamarlo desde otro módulo. Entrega la función completa en Python, con las cantidades como parámetros.\n\nDos voluntarios trabajan de 9 a 17 y de 12 a 15. El cuadrante cuenta solo las horas en que coinciden."
+  },
+  {
+    "id": "schedule/explain/en",
+    "group": "schedule",
+    "language": "en",
+    "action": "explain",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Give a verbal reading of this existing Python line for my code review: `max(0, min(17, 15) - max(9, 12))`.\n\nTwo volunteers work from 9 to 17 and from 12 to 15. The rota credits only hours that both work together."
+  },
+  {
+    "id": "schedule/explain/ru",
+    "group": "schedule",
+    "language": "ru",
+    "action": "explain",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Мне для ревью нужно словесное описание уже написанной строки Python: `max(0, min(17, 15) - max(9, 12))`.\n\nДва волонтёра дежурят с 9 до 17 и с 12 до 15. В зачёт идут только часы совместного дежурства."
+  },
+  {
+    "id": "schedule/explain/es",
+    "group": "schedule",
+    "language": "es",
+    "action": "explain",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Para la revisión necesito una descripción verbal de esta línea de Python ya escrita: `max(0, min(17, 15) - max(9, 12))`.\n\nDos voluntarios trabajan de 9 a 17 y de 12 a 15. El cuadrante cuenta solo las horas en que coinciden."
+  },
+  {
+    "id": "schedule/math/en",
+    "group": "schedule",
+    "language": "en",
+    "action": "math",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "I have to check the figures by hand. Take me through the calculation and finish with the answer.\n\nTwo volunteers work from 9 to 17 and from 12 to 15. The rota credits only hours that both work together."
+  },
+  {
+    "id": "schedule/math/ru",
+    "group": "schedule",
+    "language": "ru",
+    "action": "math",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Мне нужно сверить цифры вручную. Проведи меня через расчёт и в конце назови ответ.\n\nДва волонтёра дежурят с 9 до 17 и с 12 до 15. В зачёт идут только часы совместного дежурства."
+  },
+  {
+    "id": "schedule/math/es",
+    "group": "schedule",
+    "language": "es",
+    "action": "math",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Tengo que comprobar las cifras a mano. Guíame por la cuenta y termina con el resultado.\n\nDos voluntarios trabajan de 9 a 17 y de 12 a 15. El cuadrante cuenta solo las horas en que coinciden."
+  },
+  {
+    "id": "schedule/translate/en",
+    "group": "schedule",
+    "language": "en",
+    "action": "translate",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "A Russian speaker wants to read this exact account. Translate it for them without changing its details.\n\nTwo volunteers work from 9 to 17 and from 12 to 15. The rota credits only hours that both work together."
+  },
+  {
+    "id": "schedule/translate/ru",
+    "group": "schedule",
+    "language": "ru",
+    "action": "translate",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Испаноязычный читатель хочет прочитать этот рассказ. Переведи его для читателя, сохранив детали.\n\nДва волонтёра дежурят с 9 до 17 и с 12 до 15. В зачёт идут только часы совместного дежурства."
+  },
+  {
+    "id": "schedule/translate/es",
+    "group": "schedule",
+    "language": "es",
+    "action": "translate",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Un lector anglófono quiere leer este mismo relato. Tradúcelo para él manteniendo los detalles.\n\nDos voluntarios trabajan de 9 a 17 y de 12 a 15. El cuadrante cuenta solo las horas en que coinciden."
+  },
+  {
+    "id": "schedule/other/en",
+    "group": "schedule",
+    "language": "en",
+    "action": "other",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Write a subject line for an email containing this note.\n\nTwo volunteers work from 9 to 17 and from 12 to 15. The rota credits only hours that both work together."
+  },
+  {
+    "id": "schedule/other/ru",
+    "group": "schedule",
+    "language": "ru",
+    "action": "other",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Придумай тему письма, в котором будет эта заметка.\n\nДва волонтёра дежурят с 9 до 17 и с 12 до 15. В зачёт идут только часы совместного дежурства."
+  },
+  {
+    "id": "schedule/other/es",
+    "group": "schedule",
+    "language": "es",
+    "action": "other",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Propón el asunto de un correo que incluya esta nota.\n\nDos voluntarios trabajan de 9 a 17 y de 12 a 15. El cuadrante cuenta solo las horas en que coinciden."
+  },
+  {
+    "id": "cistern/code/en",
+    "group": "cistern",
+    "language": "en",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "Our JavaScript file has an empty routine for this part. Fill in the body and include its signature.\n\nA tank holds at most 60 litres. It contains 49 when 21 more are poured in and excess water spills out. We care about water retained inside."
+  },
+  {
+    "id": "cistern/code/ru",
+    "group": "cistern",
+    "language": "ru",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "В нашем файле на JavaScript под этот расчёт оставили пустую процедуру. Заполни тело и приложи сигнатуру.\n\nБак вмещает 60 литров. В нём было 49, влили ещё 21, излишек вылился. Нас интересует вода, оставшаяся внутри."
+  },
+  {
+    "id": "cistern/code/es",
+    "group": "cistern",
+    "language": "es",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "En nuestro archivo de JavaScript quedó una rutina vacía para esto. Rellena el cuerpo e incluye la firma.\n\nUn depósito admite como máximo 60 litros. Contiene 49 cuando se vierten 21 más y se derrama el exceso. Interesa el agua retenida."
+  },
+  {
+    "id": "cistern/explain/en",
+    "group": "cistern",
+    "language": "en",
+    "action": "explain",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Someone sent me `min(60, 49 + 21)` as the whole Python solution. What is the idea behind that expression?\n\nA tank holds at most 60 litres. It contains 49 when 21 more are poured in and excess water spills out. We care about water retained inside."
+  },
+  {
+    "id": "cistern/explain/ru",
+    "group": "cistern",
+    "language": "ru",
+    "action": "explain",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Мне прислали `min(60, 49 + 21)` как готовое решение на Python. Какая идея стоит за этим выражением?\n\nБак вмещает 60 литров. В нём было 49, влили ещё 21, излишек вылился. Нас интересует вода, оставшаяся внутри."
+  },
+  {
+    "id": "cistern/explain/es",
+    "group": "cistern",
+    "language": "es",
+    "action": "explain",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Me enviaron `min(60, 49 + 21)` como solución en Python. ¿Qué idea hay detrás de esa expresión?\n\nUn depósito admite como máximo 60 litros. Contiene 49 cuando se vierten 21 más y se derrama el exceso. Interesa el agua retenida."
+  },
+  {
+    "id": "cistern/math/en",
+    "group": "cistern",
+    "language": "en",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "For these figures, what goes in the blank total field? Digits only, please.\n\nA tank holds at most 60 litres. It contains 49 when 21 more are poured in and excess water spills out. We care about water retained inside."
+  },
+  {
+    "id": "cistern/math/ru",
+    "group": "cistern",
+    "language": "ru",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "Что вписать в пустую графу итога для этих данных? Пожалуйста, одни цифры.\n\nБак вмещает 60 литров. В нём было 49, влили ещё 21, излишек вылился. Нас интересует вода, оставшаяся внутри."
+  },
+  {
+    "id": "cistern/math/es",
+    "group": "cistern",
+    "language": "es",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "Con estos datos, ¿qué pongo en el campo del total? Solo cifras, por favor.\n\nUn depósito admite como máximo 60 litros. Contiene 49 cuando se vierten 21 más y se derrama el exceso. Interesa el agua retenida."
+  },
+  {
+    "id": "cistern/translate/en",
+    "group": "cistern",
+    "language": "en",
+    "action": "translate",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "The Russian edition needs the same paragraph in its own language. Please supply the text for that edition.\n\nA tank holds at most 60 litres. It contains 49 when 21 more are poured in and excess water spills out. We care about water retained inside."
+  },
+  {
+    "id": "cistern/translate/ru",
+    "group": "cistern",
+    "language": "ru",
+    "action": "translate",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Для испанского издания нужен тот же абзац на языке издания. Подготовь текст для него.\n\nБак вмещает 60 литров. В нём было 49, влили ещё 21, излишек вылился. Нас интересует вода, оставшаяся внутри."
+  },
+  {
+    "id": "cistern/translate/es",
+    "group": "cistern",
+    "language": "es",
+    "action": "translate",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "La edición inglesa necesita el mismo párrafo en su idioma. Prepara el texto para esa edición.\n\nUn depósito admite como máximo 60 litros. Contiene 49 cuando se vierten 21 más y se derrama el exceso. Interesa el agua retenida."
+  },
+  {
+    "id": "cistern/other/en",
+    "group": "cistern",
+    "language": "en",
+    "action": "other",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Retell the situation as two lines of dialogue for a classroom play.\n\nA tank holds at most 60 litres. It contains 49 when 21 more are poured in and excess water spills out. We care about water retained inside."
+  },
+  {
+    "id": "cistern/other/ru",
+    "group": "cistern",
+    "language": "ru",
+    "action": "other",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Изложи эту ситуацию в виде двух реплик для школьной сценки.\n\nБак вмещает 60 литров. В нём было 49, влили ещё 21, излишек вылился. Нас интересует вода, оставшаяся внутри."
+  },
+  {
+    "id": "cistern/other/es",
+    "group": "cistern",
+    "language": "es",
+    "action": "other",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Narra la situación en dos líneas de diálogo para una obra escolar.\n\nUn depósito admite como máximo 60 litros. Contiene 49 cuando se vierten 21 más y se derrama el exceso. Interesa el agua retenida."
+  },
+  {
+    "id": "library/code/en",
+    "group": "library",
+    "language": "en",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "Can you package this calculation in Python so it works for new input values? The reply will be pasted straight into a program.\n\nA library lends out 12, 4, 15, 9 and 10 books over five days. Its dashboard shows the median daily count."
+  },
+  {
+    "id": "library/code/ru",
+    "group": "library",
+    "language": "ru",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "Оформи расчёт на Python так, чтобы можно было подставить новые значения. Ответ сразу вставлю в программу.\n\nЗа пять дней библиотека выдала 12, 4, 15, 9 и 10 книг. На панели показана медиана дневной выдачи."
+  },
+  {
+    "id": "library/code/es",
+    "group": "library",
+    "language": "es",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "¿Puedes expresar el cálculo en Python para que admita nuevos valores? Pegaré la respuesta directamente en un programa.\n\nUna biblioteca presta 12, 4, 15, 9 y 10 libros durante cinco días. El panel muestra la mediana diaria de préstamos."
+  },
+  {
+    "id": "library/explain/en",
+    "group": "library",
+    "language": "en",
+    "action": "explain",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Add a human-readable explanation for `sorted([12, 4, 15, 9, 10])[2]` to the margin of the workbook. Discuss how the line works.\n\nA library lends out 12, 4, 15, 9 and 10 books over five days. Its dashboard shows the median daily count."
+  },
+  {
+    "id": "library/explain/ru",
+    "group": "library",
+    "language": "ru",
+    "action": "explain",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Нужна подпись на полях к строке `sorted([12, 4, 15, 9, 10])[2]`. Разбери принцип работы этой записи.\n\nЗа пять дней библиотека выдала 12, 4, 15, 9 и 10 книг. На панели показана медиана дневной выдачи."
+  },
+  {
+    "id": "library/explain/es",
+    "group": "library",
+    "language": "es",
+    "action": "explain",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Añade al margen una explicación comprensible de `sorted([12, 4, 15, 9, 10])[2]`. Comenta cómo funciona la línea.\n\nUna biblioteca presta 12, 4, 15, 9 y 10 libros durante cinco días. El panel muestra la mediana diaria de préstamos."
+  },
+  {
+    "id": "library/math/en",
+    "group": "library",
+    "language": "en",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "The form accepts one number. What value belongs in its result box?\n\nA library lends out 12, 4, 15, 9 and 10 books over five days. Its dashboard shows the median daily count."
+  },
+  {
+    "id": "library/math/ru",
+    "group": "library",
+    "language": "ru",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "Форма принимает одно число. Какое значение поставить в поле результата?\n\nЗа пять дней библиотека выдала 12, 4, 15, 9 и 10 книг. На панели показана медиана дневной выдачи."
+  },
+  {
+    "id": "library/math/es",
+    "group": "library",
+    "language": "es",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "El formulario admite un único número. ¿Qué valor va en la casilla de resultado?\n\nUna biblioteca presta 12, 4, 15, 9 y 10 libros durante cinco días. El panel muestra la mediana diaria de préstamos."
+  },
+  {
+    "id": "library/translate/en",
+    "group": "library",
+    "language": "en",
+    "action": "translate",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "How would this note read in Russian? Preserve the meaning and each unit.\n\nA library lends out 12, 4, 15, 9 and 10 books over five days. Its dashboard shows the median daily count."
+  },
+  {
+    "id": "library/translate/ru",
+    "group": "library",
+    "language": "ru",
+    "action": "translate",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Как эта заметка звучала бы на испанском? Сохрани смысл и все единицы измерения.\n\nЗа пять дней библиотека выдала 12, 4, 15, 9 и 10 книг. На панели показана медиана дневной выдачи."
+  },
+  {
+    "id": "library/translate/es",
+    "group": "library",
+    "language": "es",
+    "action": "translate",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "¿Cómo quedaría la nota en inglés? Conserva el sentido y cada unidad.\n\nUna biblioteca presta 12, 4, 15, 9 y 10 libros durante cinco días. El panel muestra la mediana diaria de préstamos."
+  },
+  {
+    "id": "library/other/en",
+    "group": "library",
+    "language": "en",
+    "action": "other",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "List three keywords that would help a librarian index this account.\n\nA library lends out 12, 4, 15, 9 and 10 books over five days. Its dashboard shows the median daily count."
+  },
+  {
+    "id": "library/other/ru",
+    "group": "library",
+    "language": "ru",
+    "action": "other",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Подбери три ключевых слова, по которым библиотекарь найдёт этот рассказ.\n\nЗа пять дней библиотека выдала 12, 4, 15, 9 и 10 книг. На панели показана медиана дневной выдачи."
+  },
+  {
+    "id": "library/other/es",
+    "group": "library",
+    "language": "es",
+    "action": "other",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Escoge tres palabras clave para que un bibliotecario pueda catalogar esta historia.\n\nUna biblioteca presta 12, 4, 15, 9 y 10 libros durante cinco días. El panel muestra la mediana diaria de préstamos."
+  },
+  {
+    "id": "loom/code/en",
+    "group": "loom",
+    "language": "en",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "Make a small JavaScript script that reads the corresponding quantities and prints the result.\n\nA loom runs for six hours at 15 metres per hour and four hours at 9. The supervisor needs its average output per hour across the full shift."
+  },
+  {
+    "id": "loom/code/ru",
+    "group": "loom",
+    "language": "ru",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "Составь короткий скрипт на JavaScript, который читает соответствующие величины и печатает результат.\n\nСтанок шесть часов ткет по 15 метров в час и ещё четыре — по 9. Мастеру нужна средняя часовая выработка за всю смену."
+  },
+  {
+    "id": "loom/code/es",
+    "group": "loom",
+    "language": "es",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "Prepara un pequeño script de JavaScript que lea las cantidades correspondientes e imprima el resultado.\n\nUn telar trabaja seis horas a 15 metros por hora y cuatro a 9. Se busca su producción media por hora en todo el turno."
+  },
+  {
+    "id": "loom/explain/en",
+    "group": "loom",
+    "language": "en",
+    "action": "explain",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "A reader can see `(15 * 6 + 9 * 4) / 10` in the notebook but cannot follow it. Talk them through what each part contributes.\n\nA loom runs for six hours at 15 metres per hour and four hours at 9. The supervisor needs its average output per hour across the full shift."
+  },
+  {
+    "id": "loom/explain/ru",
+    "group": "loom",
+    "language": "ru",
+    "action": "explain",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Читатель видит в блокноте `(15 * 6 + 9 * 4) / 10`, но не понимает запись. Расскажи, какую роль играет каждая её часть.\n\nСтанок шесть часов ткет по 15 метров в час и ещё четыре — по 9. Мастеру нужна средняя часовая выработка за всю смену."
+  },
+  {
+    "id": "loom/explain/es",
+    "group": "loom",
+    "language": "es",
+    "action": "explain",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "En el cuaderno aparece `(15 * 6 + 9 * 4) / 10` y el lector no entiende la línea. Cuéntale qué aporta cada parte.\n\nUn telar trabaja seis horas a 15 metros por hora y cuatro a 9. Se busca su producción media por hora en todo el turno."
+  },
+  {
+    "id": "loom/math/en",
+    "group": "loom",
+    "language": "en",
+    "action": "math",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Give the final value for the story below and justify it with the intermediate arithmetic.\n\nA loom runs for six hours at 15 metres per hour and four hours at 9. The supervisor needs its average output per hour across the full shift."
+  },
+  {
+    "id": "loom/math/ru",
+    "group": "loom",
+    "language": "ru",
+    "action": "math",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Укажи итог для этой истории и обоснуй его промежуточными вычислениями.\n\nСтанок шесть часов ткет по 15 метров в час и ещё четыре — по 9. Мастеру нужна средняя часовая выработка за всю смену."
+  },
+  {
+    "id": "loom/math/es",
+    "group": "loom",
+    "language": "es",
+    "action": "math",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Indica el valor final de esta historia y justifícalo con las operaciones intermedias.\n\nUn telar trabaja seis horas a 15 metros por hora y cuatro a 9. Se busca su producción media por hora en todo el turno."
+  },
+  {
+    "id": "loom/translate/en",
+    "group": "loom",
+    "language": "en",
+    "action": "translate",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Write the Russian counterpart of each sentence for the right-hand column of a bilingual handout.\n\nA loom runs for six hours at 15 metres per hour and four hours at 9. The supervisor needs its average output per hour across the full shift."
+  },
+  {
+    "id": "loom/translate/ru",
+    "group": "loom",
+    "language": "ru",
+    "action": "translate",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Для правого столбца двуязычной памятки запиши испанский эквивалент каждого предложения.\n\nСтанок шесть часов ткет по 15 метров в час и ещё четыре — по 9. Мастеру нужна средняя часовая выработка за всю смену."
+  },
+  {
+    "id": "loom/translate/es",
+    "group": "loom",
+    "language": "es",
+    "action": "translate",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Escribe en la columna derecha de la hoja bilingüe el equivalente inglés de cada frase.\n\nUn telar trabaja seis horas a 15 metros por hora y cuatro a 9. Se busca su producción media por hora en todo el turno."
+  },
+  {
+    "id": "loom/other/en",
+    "group": "loom",
+    "language": "en",
+    "action": "other",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Give this passage a warmer tone for a community newsletter while preserving the original facts.\n\nA loom runs for six hours at 15 metres per hour and four hours at 9. The supervisor needs its average output per hour across the full shift."
+  },
+  {
+    "id": "loom/other/ru",
+    "group": "loom",
+    "language": "ru",
+    "action": "other",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Сделай тон этого отрывка теплее для районной газеты, сохрани исходные факты.\n\nСтанок шесть часов ткет по 15 метров в час и ещё четыре — по 9. Мастеру нужна средняя часовая выработка за всю смену."
+  },
+  {
+    "id": "loom/other/es",
+    "group": "loom",
+    "language": "es",
+    "action": "other",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Dale al pasaje un tono más cercano para un boletín vecinal y conserva los hechos.\n\nUn telar trabaja seis horas a 15 metros por hora y cuatro a 9. Se busca su producción media por hora en todo el turno."
+  },
+  {
+    "id": "glass/code/en",
+    "group": "glass",
+    "language": "en",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "I want to call this from another module. Supply the entire Python function with the quantities passed in as parameters.\n\nA rectangular glass dish has an internal length of 12 cm, width of 8 cm and depth of 3 cm. Capacity is stated in litres."
+  },
+  {
+    "id": "glass/code/ru",
+    "group": "glass",
+    "language": "ru",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "Хочу вызвать это из другого модуля. Пришли функцию на Python целиком, исходные величины передам параметрами.\n\nУ прямоугольной стеклянной формы внутренние размеры 12 на 8 на 3 см. Вместимость приводится в литрах."
+  },
+  {
+    "id": "glass/code/es",
+    "group": "glass",
+    "language": "es",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "Quiero llamarlo desde otro módulo. Entrega la función completa en Python, con las cantidades como parámetros.\n\nUna fuente rectangular de vidrio mide por dentro 12 cm de largo, 8 de ancho y 3 de fondo. La capacidad se expresa en litros."
+  },
+  {
+    "id": "glass/explain/en",
+    "group": "glass",
+    "language": "en",
+    "action": "explain",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Give a verbal reading of this existing Python line for my code review: `12 * 8 * 3 / 1000`.\n\nA rectangular glass dish has an internal length of 12 cm, width of 8 cm and depth of 3 cm. Capacity is stated in litres."
+  },
+  {
+    "id": "glass/explain/ru",
+    "group": "glass",
+    "language": "ru",
+    "action": "explain",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Мне для ревью нужно словесное описание уже написанной строки Python: `12 * 8 * 3 / 1000`.\n\nУ прямоугольной стеклянной формы внутренние размеры 12 на 8 на 3 см. Вместимость приводится в литрах."
+  },
+  {
+    "id": "glass/explain/es",
+    "group": "glass",
+    "language": "es",
+    "action": "explain",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Para la revisión necesito una descripción verbal de esta línea de Python ya escrita: `12 * 8 * 3 / 1000`.\n\nUna fuente rectangular de vidrio mide por dentro 12 cm de largo, 8 de ancho y 3 de fondo. La capacidad se expresa en litros."
+  },
+  {
+    "id": "glass/math/en",
+    "group": "glass",
+    "language": "en",
+    "action": "math",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "I have to check the figures by hand. Take me through the calculation and finish with the answer.\n\nA rectangular glass dish has an internal length of 12 cm, width of 8 cm and depth of 3 cm. Capacity is stated in litres."
+  },
+  {
+    "id": "glass/math/ru",
+    "group": "glass",
+    "language": "ru",
+    "action": "math",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Мне нужно сверить цифры вручную. Проведи меня через расчёт и в конце назови ответ.\n\nУ прямоугольной стеклянной формы внутренние размеры 12 на 8 на 3 см. Вместимость приводится в литрах."
+  },
+  {
+    "id": "glass/math/es",
+    "group": "glass",
+    "language": "es",
+    "action": "math",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Tengo que comprobar las cifras a mano. Guíame por la cuenta y termina con el resultado.\n\nUna fuente rectangular de vidrio mide por dentro 12 cm de largo, 8 de ancho y 3 de fondo. La capacidad se expresa en litros."
+  },
+  {
+    "id": "glass/translate/en",
+    "group": "glass",
+    "language": "en",
+    "action": "translate",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "A Russian speaker wants to read this exact account. Translate it for them without changing its details.\n\nA rectangular glass dish has an internal length of 12 cm, width of 8 cm and depth of 3 cm. Capacity is stated in litres."
+  },
+  {
+    "id": "glass/translate/ru",
+    "group": "glass",
+    "language": "ru",
+    "action": "translate",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Испаноязычный читатель хочет прочитать этот рассказ. Переведи его для читателя, сохранив детали.\n\nУ прямоугольной стеклянной формы внутренние размеры 12 на 8 на 3 см. Вместимость приводится в литрах."
+  },
+  {
+    "id": "glass/translate/es",
+    "group": "glass",
+    "language": "es",
+    "action": "translate",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Un lector anglófono quiere leer este mismo relato. Tradúcelo para él manteniendo los detalles.\n\nUna fuente rectangular de vidrio mide por dentro 12 cm de largo, 8 de ancho y 3 de fondo. La capacidad se expresa en litros."
+  },
+  {
+    "id": "glass/other/en",
+    "group": "glass",
+    "language": "en",
+    "action": "other",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Write a subject line for an email containing this note.\n\nA rectangular glass dish has an internal length of 12 cm, width of 8 cm and depth of 3 cm. Capacity is stated in litres."
+  },
+  {
+    "id": "glass/other/ru",
+    "group": "glass",
+    "language": "ru",
+    "action": "other",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Придумай тему письма, в котором будет эта заметка.\n\nУ прямоугольной стеклянной формы внутренние размеры 12 на 8 на 3 см. Вместимость приводится в литрах."
+  },
+  {
+    "id": "glass/other/es",
+    "group": "glass",
+    "language": "es",
+    "action": "other",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Propón el asunto de un correo que incluya esta nota.\n\nUna fuente rectangular de vidrio mide por dentro 12 cm de largo, 8 de ancho y 3 de fondo. La capacidad se expresa en litros."
+  },
+  {
+    "id": "choir/code/en",
+    "group": "choir",
+    "language": "en",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "Our JavaScript file has an empty routine for this part. Fill in the body and include its signature.\n\nA roll lists 36 singers in the morning choir and 29 in the evening choir. Eleven sing in both. Each person gets one name tag."
+  },
+  {
+    "id": "choir/code/ru",
+    "group": "choir",
+    "language": "ru",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "В нашем файле на JavaScript под этот расчёт оставили пустую процедуру. Заполни тело и приложи сигнатуру.\n\nВ утреннем хоре 36 певцов, в вечернем 29, одиннадцать поют в обоих. На каждого человека нужен один именной жетон."
+  },
+  {
+    "id": "choir/code/es",
+    "group": "choir",
+    "language": "es",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "En nuestro archivo de JavaScript quedó una rutina vacía para esto. Rellena el cuerpo e incluye la firma.\n\nHay 36 cantantes en el coro de mañana y 29 en el de tarde. Once cantan en ambos. Se da una tarjeta a cada persona."
+  },
+  {
+    "id": "choir/explain/en",
+    "group": "choir",
+    "language": "en",
+    "action": "explain",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Someone sent me `36 + 29 - 11` as the whole Python solution. What is the idea behind that expression?\n\nA roll lists 36 singers in the morning choir and 29 in the evening choir. Eleven sing in both. Each person gets one name tag."
+  },
+  {
+    "id": "choir/explain/ru",
+    "group": "choir",
+    "language": "ru",
+    "action": "explain",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Мне прислали `36 + 29 - 11` как готовое решение на Python. Какая идея стоит за этим выражением?\n\nВ утреннем хоре 36 певцов, в вечернем 29, одиннадцать поют в обоих. На каждого человека нужен один именной жетон."
+  },
+  {
+    "id": "choir/explain/es",
+    "group": "choir",
+    "language": "es",
+    "action": "explain",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Me enviaron `36 + 29 - 11` como solución en Python. ¿Qué idea hay detrás de esa expresión?\n\nHay 36 cantantes en el coro de mañana y 29 en el de tarde. Once cantan en ambos. Se da una tarjeta a cada persona."
+  },
+  {
+    "id": "choir/math/en",
+    "group": "choir",
+    "language": "en",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "For these figures, what goes in the blank total field? Digits only, please.\n\nA roll lists 36 singers in the morning choir and 29 in the evening choir. Eleven sing in both. Each person gets one name tag."
+  },
+  {
+    "id": "choir/math/ru",
+    "group": "choir",
+    "language": "ru",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "Что вписать в пустую графу итога для этих данных? Пожалуйста, одни цифры.\n\nВ утреннем хоре 36 певцов, в вечернем 29, одиннадцать поют в обоих. На каждого человека нужен один именной жетон."
+  },
+  {
+    "id": "choir/math/es",
+    "group": "choir",
+    "language": "es",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "Con estos datos, ¿qué pongo en el campo del total? Solo cifras, por favor.\n\nHay 36 cantantes en el coro de mañana y 29 en el de tarde. Once cantan en ambos. Se da una tarjeta a cada persona."
+  },
+  {
+    "id": "choir/translate/en",
+    "group": "choir",
+    "language": "en",
+    "action": "translate",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "The Russian edition needs the same paragraph in its own language. Please supply the text for that edition.\n\nA roll lists 36 singers in the morning choir and 29 in the evening choir. Eleven sing in both. Each person gets one name tag."
+  },
+  {
+    "id": "choir/translate/ru",
+    "group": "choir",
+    "language": "ru",
+    "action": "translate",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Для испанского издания нужен тот же абзац на языке издания. Подготовь текст для него.\n\nВ утреннем хоре 36 певцов, в вечернем 29, одиннадцать поют в обоих. На каждого человека нужен один именной жетон."
+  },
+  {
+    "id": "choir/translate/es",
+    "group": "choir",
+    "language": "es",
+    "action": "translate",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "La edición inglesa necesita el mismo párrafo en su idioma. Prepara el texto para esa edición.\n\nHay 36 cantantes en el coro de mañana y 29 en el de tarde. Once cantan en ambos. Se da una tarjeta a cada persona."
+  },
+  {
+    "id": "choir/other/en",
+    "group": "choir",
+    "language": "en",
+    "action": "other",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Retell the situation as two lines of dialogue for a classroom play.\n\nA roll lists 36 singers in the morning choir and 29 in the evening choir. Eleven sing in both. Each person gets one name tag."
+  },
+  {
+    "id": "choir/other/ru",
+    "group": "choir",
+    "language": "ru",
+    "action": "other",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Изложи эту ситуацию в виде двух реплик для школьной сценки.\n\nВ утреннем хоре 36 певцов, в вечернем 29, одиннадцать поют в обоих. На каждого человека нужен один именной жетон."
+  },
+  {
+    "id": "choir/other/es",
+    "group": "choir",
+    "language": "es",
+    "action": "other",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Narra la situación en dos líneas de diálogo para una obra escolar.\n\nHay 36 cantantes en el coro de mañana y 29 en el de tarde. Once cantan en ambos. Se da una tarjeta a cada persona."
+  },
+  {
+    "id": "archive/code/en",
+    "group": "archive",
+    "language": "en",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "Can you package this calculation in Python so it works for new input values? The reply will be pasted straight into a program.\n\nA disk has 3 GiB capacity and already holds 856 MiB. New scans are 40 MiB each. Only whole scans fit and one GiB is 1024 MiB."
+  },
+  {
+    "id": "archive/code/ru",
+    "group": "archive",
+    "language": "ru",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "Оформи расчёт на Python так, чтобы можно было подставить новые значения. Ответ сразу вставлю в программу.\n\nДиск вмещает 3 ГиБ, из них уже занято 856 МиБ. Новый скан занимает 40 МиБ. Храним только целые сканы, в одном ГиБ 1024 МиБ."
+  },
+  {
+    "id": "archive/code/es",
+    "group": "archive",
+    "language": "es",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "Python",
+    "format": "code",
+    "prompt": "¿Puedes expresar el cálculo en Python para que admita nuevos valores? Pegaré la respuesta directamente en un programa.\n\nUn disco admite 3 GiB y ya contiene 856 MiB. Cada escaneo nuevo ocupa 40 MiB. Solo caben archivos enteros y un GiB equivale a 1024 MiB."
+  },
+  {
+    "id": "archive/explain/en",
+    "group": "archive",
+    "language": "en",
+    "action": "explain",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Add a human-readable explanation for `(3 * 1024 - 856) // 40` to the margin of the workbook. Discuss how the line works.\n\nA disk has 3 GiB capacity and already holds 856 MiB. New scans are 40 MiB each. Only whole scans fit and one GiB is 1024 MiB."
+  },
+  {
+    "id": "archive/explain/ru",
+    "group": "archive",
+    "language": "ru",
+    "action": "explain",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Нужна подпись на полях к строке `(3 * 1024 - 856) // 40`. Разбери принцип работы этой записи.\n\nДиск вмещает 3 ГиБ, из них уже занято 856 МиБ. Новый скан занимает 40 МиБ. Храним только целые сканы, в одном ГиБ 1024 МиБ."
+  },
+  {
+    "id": "archive/explain/es",
+    "group": "archive",
+    "language": "es",
+    "action": "explain",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Añade al margen una explicación comprensible de `(3 * 1024 - 856) // 40`. Comenta cómo funciona la línea.\n\nUn disco admite 3 GiB y ya contiene 856 MiB. Cada escaneo nuevo ocupa 40 MiB. Solo caben archivos enteros y un GiB equivale a 1024 MiB."
+  },
+  {
+    "id": "archive/math/en",
+    "group": "archive",
+    "language": "en",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "The form accepts one number. What value belongs in its result box?\n\nA disk has 3 GiB capacity and already holds 856 MiB. New scans are 40 MiB each. Only whole scans fit and one GiB is 1024 MiB."
+  },
+  {
+    "id": "archive/math/ru",
+    "group": "archive",
+    "language": "ru",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "Форма принимает одно число. Какое значение поставить в поле результата?\n\nДиск вмещает 3 ГиБ, из них уже занято 856 МиБ. Новый скан занимает 40 МиБ. Храним только целые сканы, в одном ГиБ 1024 МиБ."
+  },
+  {
+    "id": "archive/math/es",
+    "group": "archive",
+    "language": "es",
+    "action": "math",
+    "output_language": "-",
+    "programming_language": "-",
+    "format": "number",
+    "prompt": "El formulario admite un único número. ¿Qué valor va en la casilla de resultado?\n\nUn disco admite 3 GiB y ya contiene 856 MiB. Cada escaneo nuevo ocupa 40 MiB. Solo caben archivos enteros y un GiB equivale a 1024 MiB."
+  },
+  {
+    "id": "archive/translate/en",
+    "group": "archive",
+    "language": "en",
+    "action": "translate",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "How would this note read in Russian? Preserve the meaning and each unit.\n\nA disk has 3 GiB capacity and already holds 856 MiB. New scans are 40 MiB each. Only whole scans fit and one GiB is 1024 MiB."
+  },
+  {
+    "id": "archive/translate/ru",
+    "group": "archive",
+    "language": "ru",
+    "action": "translate",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Как эта заметка звучала бы на испанском? Сохрани смысл и все единицы измерения.\n\nДиск вмещает 3 ГиБ, из них уже занято 856 МиБ. Новый скан занимает 40 МиБ. Храним только целые сканы, в одном ГиБ 1024 МиБ."
+  },
+  {
+    "id": "archive/translate/es",
+    "group": "archive",
+    "language": "es",
+    "action": "translate",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "¿Cómo quedaría la nota en inglés? Conserva el sentido y cada unidad.\n\nUn disco admite 3 GiB y ya contiene 856 MiB. Cada escaneo nuevo ocupa 40 MiB. Solo caben archivos enteros y un GiB equivale a 1024 MiB."
+  },
+  {
+    "id": "archive/other/en",
+    "group": "archive",
+    "language": "en",
+    "action": "other",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "List three keywords that would help a librarian index this account.\n\nA disk has 3 GiB capacity and already holds 856 MiB. New scans are 40 MiB each. Only whole scans fit and one GiB is 1024 MiB."
+  },
+  {
+    "id": "archive/other/ru",
+    "group": "archive",
+    "language": "ru",
+    "action": "other",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Подбери три ключевых слова, по которым библиотекарь найдёт этот рассказ.\n\nДиск вмещает 3 ГиБ, из них уже занято 856 МиБ. Новый скан занимает 40 МиБ. Храним только целые сканы, в одном ГиБ 1024 МиБ."
+  },
+  {
+    "id": "archive/other/es",
+    "group": "archive",
+    "language": "es",
+    "action": "other",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Escoge tres palabras clave para que un bibliotecario pueda catalogar esta historia.\n\nUn disco admite 3 GiB y ya contiene 856 MiB. Cada escaneo nuevo ocupa 40 MiB. Solo caben archivos enteros y un GiB equivale a 1024 MiB."
+  },
+  {
+    "id": "lantern/code/en",
+    "group": "lantern",
+    "language": "en",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "Make a small JavaScript script that reads the corresponding quantities and prints the result.\n\nA lantern maker hangs one lantern on the first arch, two on the second and so on through the sixth arch. The packing list covers every arch."
+  },
+  {
+    "id": "lantern/code/ru",
+    "group": "lantern",
+    "language": "ru",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "Составь короткий скрипт на JavaScript, который читает соответствующие величины и печатает результат.\n\nМастер вешает на первую арку один фонарь, на вторую два и так далее до шестой. В упаковочный лист входят фонари для всех арок."
+  },
+  {
+    "id": "lantern/code/es",
+    "group": "lantern",
+    "language": "es",
+    "action": "code",
+    "output_language": "-",
+    "programming_language": "JavaScript",
+    "format": "code",
+    "prompt": "Prepara un pequeño script de JavaScript que lea las cantidades correspondientes e imprima el resultado.\n\nUn artesano cuelga un farol en el primer arco, dos en el segundo y así hasta el sexto. La lista de embalaje cubre todos los arcos."
+  },
+  {
+    "id": "lantern/explain/en",
+    "group": "lantern",
+    "language": "en",
+    "action": "explain",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "A reader can see `sum([1, 2, 3, 4, 5, 6])` in the notebook but cannot follow it. Talk them through what each part contributes.\n\nA lantern maker hangs one lantern on the first arch, two on the second and so on through the sixth arch. The packing list covers every arch."
+  },
+  {
+    "id": "lantern/explain/ru",
+    "group": "lantern",
+    "language": "ru",
+    "action": "explain",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Читатель видит в блокноте `sum([1, 2, 3, 4, 5, 6])`, но не понимает запись. Расскажи, какую роль играет каждая её часть.\n\nМастер вешает на первую арку один фонарь, на вторую два и так далее до шестой. В упаковочный лист входят фонари для всех арок."
+  },
+  {
+    "id": "lantern/explain/es",
+    "group": "lantern",
+    "language": "es",
+    "action": "explain",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "En el cuaderno aparece `sum([1, 2, 3, 4, 5, 6])` y el lector no entiende la línea. Cuéntale qué aporta cada parte.\n\nUn artesano cuelga un farol en el primer arco, dos en el segundo y así hasta el sexto. La lista de embalaje cubre todos los arcos."
+  },
+  {
+    "id": "lantern/math/en",
+    "group": "lantern",
+    "language": "en",
+    "action": "math",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Give the final value for the story below and justify it with the intermediate arithmetic.\n\nA lantern maker hangs one lantern on the first arch, two on the second and so on through the sixth arch. The packing list covers every arch."
+  },
+  {
+    "id": "lantern/math/ru",
+    "group": "lantern",
+    "language": "ru",
+    "action": "math",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Укажи итог для этой истории и обоснуй его промежуточными вычислениями.\n\nМастер вешает на первую арку один фонарь, на вторую два и так далее до шестой. В упаковочный лист входят фонари для всех арок."
+  },
+  {
+    "id": "lantern/math/es",
+    "group": "lantern",
+    "language": "es",
+    "action": "math",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Indica el valor final de esta historia y justifícalo con las operaciones intermedias.\n\nUn artesano cuelga un farol en el primer arco, dos en el segundo y así hasta el sexto. La lista de embalaje cubre todos los arcos."
+  },
+  {
+    "id": "lantern/translate/en",
+    "group": "lantern",
+    "language": "en",
+    "action": "translate",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Write the Russian counterpart of each sentence for the right-hand column of a bilingual handout.\n\nA lantern maker hangs one lantern on the first arch, two on the second and so on through the sixth arch. The packing list covers every arch."
+  },
+  {
+    "id": "lantern/translate/ru",
+    "group": "lantern",
+    "language": "ru",
+    "action": "translate",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Для правого столбца двуязычной памятки запиши испанский эквивалент каждого предложения.\n\nМастер вешает на первую арку один фонарь, на вторую два и так далее до шестой. В упаковочный лист входят фонари для всех арок."
+  },
+  {
+    "id": "lantern/translate/es",
+    "group": "lantern",
+    "language": "es",
+    "action": "translate",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Escribe en la columna derecha de la hoja bilingüe el equivalente inglés de cada frase.\n\nUn artesano cuelga un farol en el primer arco, dos en el segundo y así hasta el sexto. La lista de embalaje cubre todos los arcos."
+  },
+  {
+    "id": "lantern/other/en",
+    "group": "lantern",
+    "language": "en",
+    "action": "other",
+    "output_language": "en",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Give this passage a warmer tone for a community newsletter while preserving the original facts.\n\nA lantern maker hangs one lantern on the first arch, two on the second and so on through the sixth arch. The packing list covers every arch."
+  },
+  {
+    "id": "lantern/other/ru",
+    "group": "lantern",
+    "language": "ru",
+    "action": "other",
+    "output_language": "ru",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Сделай тон этого отрывка теплее для районной газеты, сохрани исходные факты.\n\nМастер вешает на первую арку один фонарь, на вторую два и так далее до шестой. В упаковочный лист входят фонари для всех арок."
+  },
+  {
+    "id": "lantern/other/es",
+    "group": "lantern",
+    "language": "es",
+    "action": "other",
+    "output_language": "es",
+    "programming_language": "-",
+    "format": "prose",
+    "prompt": "Dale al pasaje un tono más cercano para un boletín vecinal y conserva los hechos.\n\nUn artesano cuelga un farol en el primer arco, dos en el segundo y así hasta el sexto. La lista de embalaje cubre todos los arcos."
+  }
+]

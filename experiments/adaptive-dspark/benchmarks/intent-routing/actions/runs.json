@@ -1,0 +1,16 @@
+[
+  {
+    "mode": "rules",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "3c2eb984-c5c5-4c3f-bd0c-4674180ac3dc",
+    "run_id": "8368bbc5-ae8e-42f0-8513-4a479bfc5beb",
+    "branch": "orx/five-action-routing-with-portable-rules",
+    "commit": "23b0114e906930b8247df1b471895d81c5a30b71",
+    "command": "python3 run.py",
+    "backend": "local",
+    "started_msk": "2026-12-05T23:48:04+03:00",
+    "planned_eval": 324,
+    "planned_latency_calls": 180,
+    "log_command": "orx logs 8368bbc5-ae8e-42f0-8513-4a479bfc5beb"
+  }
+]
