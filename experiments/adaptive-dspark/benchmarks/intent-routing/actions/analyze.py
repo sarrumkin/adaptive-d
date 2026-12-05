@@ -55,6 +55,7 @@ def read_inputs():
 
 def summarize(evidence_dir):
     inputs, groups = read_inputs()
+    window = json.loads((HERE / "token-lengths.json").read_bytes())["splits"]
     by_mode = {}
     paired = {}
     for mode in MODES:
@@ -96,6 +97,7 @@ def summarize(evidence_dir):
                 truncation = {}
                 for split,panel in panels.items():
                     cut = [r for r in panel if r["tokens_before_truncation"] > 128]
+                    assert {r["id"]:r["tokens_before_truncation"] for r in cut} == window[split]["over_128"]
                     truncation[split] = dict(n=len(cut), ids=[r["id"] for r in cut],
                         action_errors=[r["id"] for r in cut if r["action"] != r["pred"]])
                 stats["truncated_inputs"] = truncation
