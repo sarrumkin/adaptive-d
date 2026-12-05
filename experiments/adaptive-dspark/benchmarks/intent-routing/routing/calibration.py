@@ -197,6 +197,8 @@ def make_options(hard, old, boundary, old_a, hard_a, hard_b, samples, length, cl
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("out",type=Path)
+    parser.add_argument("--workspace",type=Path,default=WORKSPACE,
+                        help="External workspace containing the LFM tokenizer and fastText binaries/weights")
     args=parser.parse_args()
     speed=read(HEADROOM/"summary.json")
     if not speed["section2_speed_gate"]:
@@ -210,7 +212,7 @@ def main():
     hard_rows=[json.loads(line) for line in raw.read_text().splitlines()]
     old_rows=[json.loads(line) for line in (OLD/"rows.jsonl").read_text().splitlines()]
     hard_a,hard_b,old_a=index(hard_rows,"A"),index(hard_rows,"B"),index(old_rows,None)
-    tok=Tokenizer.from_file(str(WORKSPACE/"experiments/drafter-pruning/local-assets/tokenizer.json"))
+    tok=Tokenizer.from_file(str(args.workspace/"experiments/drafter-pruning/local-assets/tokenizer.json"))
     tok.no_truncation()
     tok.no_padding()
     def length(text):
@@ -229,8 +231,8 @@ def main():
         trained={k:model_record[k] for k in ("run_id","trained_encoder_location","trained_encoder_sha256")}
         trained["linear_sha256"]=sha(linear)
     ft=read(HERE/"fasttext.json")
-    binary=WORKSPACE/ft["local_binary"]
-    weights=WORKSPACE/ft["local_weights"]
+    binary=args.workspace/ft["local_binary"]
+    weights=args.workspace/ft["local_weights"]
     assert sha(binary)==ft["binary_sha256"] and sha(weights)==ft["weights"]["sha256"]
     detector=FastTextLanguage(binary,weights)
     try:
