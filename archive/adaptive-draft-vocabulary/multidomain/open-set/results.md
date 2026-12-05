@@ -1,1 +1,0 @@
-../../../../experiments/adaptive-dspark/docs/benchmarks/multidomain/open-set/results.md

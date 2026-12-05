@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 STUDY = Path("experiments/dspark-round-cost/lfm-llama-k3-training")
-OLD = Path("artifacts/lfm25-drafter-switching/2026-11-02")
+OLD = Path("experiments/lfm-fixed-baselines/2026-11-02")
 OLD_RUN = "bd9edb89-823e-4499-905f-d98b5b4243b9"
 SELECTION = "3259886c-43c9-4c0a-8e5d-26dce8c3ae0d"
 EXPORT = "f4b7484b-6a2d-43ac-b25e-8fb5fb3d87a5"
