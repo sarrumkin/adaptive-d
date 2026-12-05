@@ -1,0 +1,38 @@
+{
+  "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+  "baseline_experiment_id": "3c2eb984-c5c5-4c3f-bd0c-4674180ac3dc",
+  "baseline_commit": "23b0114e906930b8247df1b471895d81c5a30b71",
+  "command": "python3 run.py",
+  "conditions": [
+    {
+      "mode": "frozen",
+      "experiment_id": "acbc3dcd-0c1d-4c56-b1ef-593d57772928",
+      "branch": "orx/frozen-minilm-for-five-actions",
+      "commit": "6a00b127bf16eaee29ba53419a9e77f8bee17f43"
+    },
+    {
+      "mode": "setfit",
+      "experiment_id": "1ce3ade4-96e9-45db-92e3-61ad00c6e354",
+      "branch": "orx/setfit-minilm-for-five-actions",
+      "commit": "e4706f403a5d39fd85479c70593ab1bee0b8f350"
+    },
+    {
+      "mode": "legacy-rules",
+      "experiment_id": "4d31a7d3-3680-451c-b201-e1bc44283e7d",
+      "branch": "orx/legacy-three-action-rules-on-fresh-panels",
+      "commit": "198aa747b0979cd36dd877006ecf2bc8dc0b9adb"
+    },
+    {
+      "mode": "s1",
+      "experiment_id": "770be4d3-f7dd-4cb7-874f-7d24004b6e5f",
+      "branch": "orx/s1-mmbert-on-fresh-action-panels",
+      "commit": "ce7132b1d39d387c69f1dd6335b1603d46c059ca"
+    },
+    {
+      "mode": "nli",
+      "experiment_id": "d635b5b0-2e02-4f4e-becd-8c382c8a5779",
+      "branch": "orx/minilm-xnli-on-fresh-action-panels",
+      "commit": "e1a78fb376c9ec4c442aabf68a56b3e7a52b0e69"
+    }
+  ]
+}
