@@ -13,13 +13,14 @@ DATA = Path(__file__).resolve().parents[2] / "benchmarks" / "multidomain"
 ROOT=DATA.parents[3]
 def load(path):return json.loads(path.read_bytes())
 def rank(value):return hashlib.sha256(("dspark-transfer-41204/"+str(value)).encode()).digest()
-def draw(replica=False, open_set=False, *, fresh_prefix=None, exclude_panels=()):
+def draw(replica=False, open_set=False, *, fresh_prefix=None, exclude_items=()):
     first=[r for b in load(DATA/"panel.json") for r in b["items"]] if replica else []
     if open_set:
         first.extend(r for b in load(DATA/"confirmation/panel.json") for r in b["items"])
     if fresh_prefix:
-        for path in (DATA/"panel.json", DATA/"confirmation/panel.json", DATA/"open-set/panel.json", *exclude_panels):
+        for path in (DATA/"panel.json", DATA/"confirmation/panel.json", DATA/"open-set/panel.json"):
             first.extend(r for b in load(path) for r in b["items"])
+        first.extend(exclude_items)
     count=6 if replica or fresh_prefix else 10
     prefix="open-capability/" if open_set else ("fresh-confirmation/" if replica else "")
     def select_rank(v):return rank((fresh_prefix or prefix)+v)

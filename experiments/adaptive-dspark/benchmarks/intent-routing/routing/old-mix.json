@@ -1,0 +1,566 @@
+[
+  {
+    "block": 0,
+    "items": [
+      {
+        "id": "FLORES-es-de/656",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Traduce el pasaje al alemán.\n\nEstas doctrinas sostienen que las personas tienen ciertas necesidades o deseos que han sido internalizados a medida que crecieron hasta alcanzar la madurez. Estas teorías analizan qué es lo que provoca que ciertas personas quieran las cosas que hacen y qué factores de su entorno los obligan a hacer o no determinadas cosas.",
+        "reference": "Diese Theorien legen nahe, dass Menschen bestimmte Bedürfnisse und/oder Wünsche haben, die im Laufe ihres Erwachsenwerdens verinnerlicht werden. Diese Theorien befassen sich damit, was bestimmte Menschen dazu veranlasst, genau die Dinge zu wollen, die sie tun, und welche Einflüsse in ihrer Umgebung sie dazu bringen, bestimmte Dinge zu tun oder nicht zu tun.",
+        "source_group": "https://en.wikibooks.org/wiki/Managing_Groups_and_Teams/Motivation",
+        "source_text": "Estas doctrinas sostienen que las personas tienen ciertas necesidades o deseos que han sido internalizados a medida que crecieron hasta alcanzar la madurez. Estas teorías analizan qué es lo que provoca que ciertas personas quieran las cosas que hacen y qué factores de su entorno los obligan a hacer o no determinadas cosas."
+      },
+      {
+        "id": "FLORES-en-ru/656",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Translate the passage into Russian.\n\nThese theories suggest that people have certain needs and/or desires which have been internalized as they mature to adulthood. These theories look at what it is about certain people that make them want the things that they do and what things in their environment will make them do or not do certain things.",
+        "reference": "Эти теории предполагают, что у людей есть определённые потребности и/или желания, которые накапливаются внутри в процессе взросления. Эти теории обращаются к тому, что же заставляет конкретных людей хотеть делать то, что они делают, и что их  окружении заставляет делать или не делать определённые вещи.",
+        "source_group": "https://en.wikibooks.org/wiki/Managing_Groups_and_Teams/Motivation",
+        "source_text": "These theories suggest that people have certain needs and/or desires which have been internalized as they mature to adulthood. These theories look at what it is about certain people that make them want the things that they do and what things in their environment will make them do or not do certain things."
+      },
+      {
+        "id": "MGSM-ja/38",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "日本語で簡潔に解き方を説明し、最後に答えを数字で書いてください。\n\nジョンは自分のすべてのおもちゃを売り、そのお金でビデオゲームを買う予定です。彼は13個のレゴセットを持っており、$15でそれぞれ売ります。彼は最終的に、$20のビデオゲームを8個買い、$5残りました。彼は現在、何個のレゴセットを持っていますか？",
+        "reference": "2",
+        "source_group": "38"
+      },
+      {
+        "id": "MultiPL-E-js/75",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "Implement the JavaScript function below. Return its complete definition.\n\n//Write a function that returns true if the given number is the multiplication of 3 prime numbers\n// and false otherwise.\n// Knowing that (a) is less then 100. \n// Example:\n// >>> is_multiply_prime(30)\n// true\n// 30 = 2 * 3 * 5\nfunction is_multiply_prime(a){\n",
+        "entry_point": "is_multiply_prime",
+        "prefix": "//Write a function that returns true if the given number is the multiplication of 3 prime numbers\n// and false otherwise.\n// Knowing that (a) is less then 100. \n// Example:\n// >>> is_multiply_prime(30)\n// true\n// 30 = 2 * 3 * 5\nfunction is_multiply_prime(a){\n",
+        "source_group": "75"
+      },
+      {
+        "id": "MGSM-es/38",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "Explica brevemente el cálculo y termina con el resultado.\n\nJohn planea vender todos sus juguetes y usar el dinero para comprar videojuegos. Tiene 13 juegos de Lego que vende a $15 cada uno. Termina comprando 8 videojuegos por $20 cada uno y le sobran $5. ¿Cuántos juegos de Lego le quedan todavía?",
+        "reference": "2",
+        "source_group": "38"
+      },
+      {
+        "id": "HumanEval-py/75",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "Implement the Python function below. Return its complete definition.\n\n\ndef is_multiply_prime(a):\n    \"\"\"Write a function that returns true if the given number is the multiplication of 3 prime numbers\n    and false otherwise.\n    Knowing that (a) is less then 100. \n    Example:\n    is_multiply_prime(30) == True\n    30 = 2 * 3 * 5\n    \"\"\"\n",
+        "entry_point": "is_multiply_prime",
+        "prefix": "\ndef is_multiply_prime(a):\n    \"\"\"Write a function that returns true if the given number is the multiplication of 3 prime numbers\n    and false otherwise.\n    Knowing that (a) is less then 100. \n    Example:\n    is_multiply_prime(30) == True\n    30 = 2 * 3 * 5\n    \"\"\"\n",
+        "source_group": "75"
+      },
+      {
+        "id": "XQuAD-ru/572991943f37b319004784a1",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Ответь на вопрос по тексту короткой фразой.\n\nТретий тип гипотез касается аспектов распределения простых чисел. Предполагается, что существует бесконечное количество простых чисел-близнецов – пар простых чисел, разность между которыми равна 2 (гипотеза простых чисел-близнецов). Гипотеза Полиньяка укрепляет эту гипотезу. Она утверждает, что для каждого целого положительного числа n существует бесконечное число пар последовательных простых чисел, разность между которыми равна 2n. Предполагается, что существует бесконечное множество простых чисел вида n2 + 1. Эти гипотезы являются отдельными доводами обобщенной Гипотезы H (гипотеза Шинцеля). Гипотеза Брокара гласит, что между квадратами подряд идущих простых чисел, превышающих число 2, всегда найдется хотя бы 4 простых числа. Согласно гипотезе Лежандра, для любого целого положительного числа n существует простое число между n2 и (n+1)2. Это подразумевает более сильная гипотеза Крамера.\n\nКакая  гипотеза гласит, что существует бесконечное количество простых чисел-близнецов?",
+        "reference": [
+          "гипотеза простых чисел-близнецов"
+        ],
+        "source_group": "Prime_number"
+      },
+      {
+        "id": "FLORES-ru-es/656",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Переведи на испанский.\n\nЭти теории предполагают, что у людей есть определённые потребности и/или желания, которые накапливаются внутри в процессе взросления. Эти теории обращаются к тому, что же заставляет конкретных людей хотеть делать то, что они делают, и что их  окружении заставляет делать или не делать определённые вещи.",
+        "reference": "Estas doctrinas sostienen que las personas tienen ciertas necesidades o deseos que han sido internalizados a medida que crecieron hasta alcanzar la madurez. Estas teorías analizan qué es lo que provoca que ciertas personas quieran las cosas que hacen y qué factores de su entorno los obligan a hacer o no determinadas cosas.",
+        "source_group": "https://en.wikibooks.org/wiki/Managing_Groups_and_Teams/Motivation",
+        "source_text": "Эти теории предполагают, что у людей есть определённые потребности и/или желания, которые накапливаются внутри в процессе взросления. Эти теории обращаются к тому, что же заставляет конкретных людей хотеть делать то, что они делают, и что их  окружении заставляет делать или не делать определённые вещи."
+      },
+      {
+        "id": "XQuAD-de/572991943f37b319004784a1",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Beantworte die Frage mit einer kurzen Textstelle.\n\nEine dritte Gruppe von Vermutungen betrifft Aspekte der Verteilung von Primzahlen. Es wird vermutet, dass es unendlich viele Zwillingsprimzahlen gibt – Paare von Primzahlen mit der Differenz 2 (Zwillingsprimzahlen-Vermutung). Polignacs Vermutung ist eine Verschärfung dieser Vermutung und besagt, dass es für jede positive ganze Zahl n unendlich viele Paare von aufeinanderfolgenden Primzahlen gibt, die sich um 2n unterscheiden. Es wird vermutet, dass es unendlich viele Primzahlen der Form n2 + 1 gibt. Diese Vermutungen sind Sonderfälle der umfassenden Schinzel-Hypothese H. Brocards Vermutung besagt, dass es immer mindestens vier Primzahlen zwischen den Quadraten aufeinanderfolgender Primzahlen von mehr als 2 gibt. Lengendres Vermutung besagt, dass es für jede positive ganze Zahl n eine Primzahl zwischen n2 und (n + 1)2 gibt. Sie wird durch die stärkere Cramér'sche Vermutung impliziert.\n\nWelche Vermutung besagt, dass es eine unendliche Anzahl von Zwillingsprimzahlen gibt?",
+        "reference": [
+          "Zwillingsprimzahlen-Vermutung"
+        ],
+        "source_group": "Prime_number"
+      },
+      {
+        "id": "MGSM-ru/38",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Ответь только числом.\n\nДжон планирует продать все свои игрушки и потратить деньги на покупку видеоигр. У него есть 13 наборов Lego, и он продает их по 15 $ каждый. В итоге он покупает 8 видеоигр за 20 $ каждая, и у него остается 5 $. Сколько наборов Lego у него еще осталось?",
+        "reference": "2",
+        "source_group": "38"
+      }
+    ]
+  },
+  {
+    "block": 1,
+    "items": [
+      {
+        "id": "FLORES-ru-es/229",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Traduce el texto al español.\n\nДель Потро имел раннее преимущество во втором сете, но это также потребовало тай-брейка после достижения 6-6. На данный момент Потро была оказана медицинская помощь для его плеча и он сумел вернуться к игре.",
+        "reference": "Si bien Del Potro detentó una ventaja inicial en el segundo set, esto también quedó sujeto a desempate después de alcanzar el 6-6. En ese momento del partido, Del Potro debió recibir tratamiento en su hombro, pero logró volver al juego.",
+        "source_group": "https://en.wikinews.org/wiki/Tennis:_Andy_Murray_wins_Montreal_Masters_2009",
+        "source_text": "Дель Потро имел раннее преимущество во втором сете, но это также потребовало тай-брейка после достижения 6-6. На данный момент Потро была оказана медицинская помощь для его плеча и он сумел вернуться к игре."
+      },
+      {
+        "id": "XQuAD-ru/57273dccdd62a815002e99fb",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Какой ответ следует из отрывка?\n\nВопреки широко распространенному мнению, Чингисхан на завоевывал всех тех территорий, которые вошли в конце концов в состав Монгольской империи. В момент его смерти Монгольская империя простиралась от Каспийского до Японского моря. Экспансия империи продолжалась в течение одного или более поколений после смерти Чингисхана в 1227 году. При правлении преемника Чингисхана Угэдэя скорость экспансии достигла своего пика. Монгольские войска вторглись в Персию, разгромили государство Си Ся и остатки Государства Хорезмшахов, а также вступили в конфликт с китайской империей Сун, начав войну, длившуюся до 1279 года и завершившуюся установлением контроля монголов над всем Китаем. Они продвинулись и дальше в России и Восточной Европе.\n\nКакое водное пространство находилось к западу от Монгольской империи в момент смерти Чингисхана?",
+        "reference": [
+          "Каспийского"
+        ],
+        "source_group": "Genghis_Khan"
+      },
+      {
+        "id": "XQuAD-de/57273dccdd62a815002e99fb",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Antwort bitte kurz anhand des Textes.\n\nEntgegen der landläufigen Meinung eroberte Dschingis Khan nicht alle Gebiete, die letztendlich zum mongolischen Reich gehörten. Zum Zeitpunkt seines Todes erstreckte sich das mongolische Reich vom Kaspischen Meer bis zum Japanischen Meer. Nach dem Tod Dschingis Khans im Jahr 1227 setzte sich die Expansion des Reiches noch eine Generation oder länger fort. Unter Dschingis Khans Nachfolger Ögedei Khan erreichte die Expansionsgeschwindigkeit ihren Höhepunkt. Mongolische Armeen drangen in Persien ein, besiegten die westlichen Xia und die Überreste der Choresm-Schahs und gerieten in Konflikt mit der kaiserlichen Song-Dynastie Chinas, was einen Krieg auslöste, der bis 1279 andauerte und mit dem Sieg der Mongolen und ihrer Kontrolle über ganz China endete. Sie drangen außerdem weiter nach Russland und Osteuropa vor.\n\nWelches Gewässer befand sich westlich des mongolischen Reiches, als Dschingis Khan starb?",
+        "reference": [
+          "Kaspischen Meer"
+        ],
+        "source_group": "Genghis_Khan"
+      },
+      {
+        "id": "MGSM-es/43",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "¿Cómo resolverías el problema? Muestra el resultado al final.\n\nLa abuela Jones horneó 5 pasteles de manzana para el almuerzo de los bomberos. Cortó cada pastel en 8 porciones y colocó los cinco pasteles en la mesa del bufé para que los invitados se sirvan solos. Al final de la noche, después de que los invitados se sirvieran y comieran las porciones de pastel, quedaban 14 porciones. ¿Cuántas porciones se sirvieron los invitados?",
+        "reference": "26",
+        "source_group": "43"
+      },
+      {
+        "id": "HumanEval-py/103",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "Нужна функция на Python по описанию ниже. Верни полное определение.\n\n\ndef rounded_avg(n, m):\n    \"\"\"You are given two positive integers n and m, and your task is to compute the\n    average of the integers from n through m (including n and m). \n    Round the answer to the nearest integer and convert that to binary.\n    If n is greater than m, return -1.\n    Example:\n    rounded_avg(1, 5) => \"0b11\"\n    rounded_avg(7, 5) => -1\n    rounded_avg(10, 20) => \"0b1111\"\n    rounded_avg(20, 33) => \"0b11010\"\n    \"\"\"\n",
+        "entry_point": "rounded_avg",
+        "prefix": "\ndef rounded_avg(n, m):\n    \"\"\"You are given two positive integers n and m, and your task is to compute the\n    average of the integers from n through m (including n and m). \n    Round the answer to the nearest integer and convert that to binary.\n    If n is greater than m, return -1.\n    Example:\n    rounded_avg(1, 5) => \"0b11\"\n    rounded_avg(7, 5) => -1\n    rounded_avg(10, 20) => \"0b1111\"\n    rounded_avg(20, 33) => \"0b11010\"\n    \"\"\"\n",
+        "source_group": "103"
+      },
+      {
+        "id": "MGSM-ru/43",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Верни только одно число без пояснений.\n\nБабушка Джонс испекла 5 яблочных пирогов для обеда пожарных. Она порезала каждый пирог на 8 кусков и поставила пять пирогов на буфетный стол, чтобы гости сами себе накладывали. В конце вечера, после того как гости взяли и съели свои куски пирога, осталось 14 кусков пирога. Сколько кусков взяли гости?",
+        "reference": "26",
+        "source_group": "43"
+      },
+      {
+        "id": "MGSM-ja/43",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "計算を短く説明し、最後に数値で答えてください。\n\nジョーンズおばあちゃんは消防士の昼食会のためにアップルパイを5枚焼きました。それぞれのパイを8個に切り分け、ゲストが自分たちで取れるよう、その5枚のパイをブッフェテーブルに置きました。ゲストがそれぞれのパイを取り、食べた後、夜更けには14個のパイが残っていました。ゲストは何個のパイを食べましたか？",
+        "reference": "26",
+        "source_group": "43"
+      },
+      {
+        "id": "MultiPL-E-js/103",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "Нужна функция на JavaScript по описанию ниже. Верни её целиком.\n\n//You are given two positive integers n and m, and your task is to compute the\n// average of the integers from n through m (including n and m). \n// Round the answer to the nearest integer and convert that to binary.\n// If n is greater than m, return -1.\n// Example:\n// >>> rounded_avg(1, 5)\n// \"0b11\"\n// >>> rounded_avg(7, 5)\n// -1\n// >>> rounded_avg(10, 20)\n// \"0b1111\"\n// >>> rounded_avg(20, 33)\n// \"0b11010\"\nfunction rounded_avg(n, m){\n",
+        "entry_point": "rounded_avg",
+        "prefix": "//You are given two positive integers n and m, and your task is to compute the\n// average of the integers from n through m (including n and m). \n// Round the answer to the nearest integer and convert that to binary.\n// If n is greater than m, return -1.\n// Example:\n// >>> rounded_avg(1, 5)\n// \"0b11\"\n// >>> rounded_avg(7, 5)\n// -1\n// >>> rounded_avg(10, 20)\n// \"0b1111\"\n// >>> rounded_avg(20, 33)\n// \"0b11010\"\nfunction rounded_avg(n, m){\n",
+        "source_group": "103"
+      },
+      {
+        "id": "FLORES-en-ru/229",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Переведи на русский.\n\nDel Potro had the early advantage in the second set, but this too required a tie break after reaching 6-6. Potro received treatment to his shoulder at this point but managed to return to the game.",
+        "reference": "Дель Потро имел раннее преимущество во втором сете, но это также потребовало тай-брейка после достижения 6-6. На данный момент Потро была оказана медицинская помощь для его плеча и он сумел вернуться к игре.",
+        "source_group": "https://en.wikinews.org/wiki/Tennis:_Andy_Murray_wins_Montreal_Masters_2009",
+        "source_text": "Del Potro had the early advantage in the second set, but this too required a tie break after reaching 6-6. Potro received treatment to his shoulder at this point but managed to return to the game."
+      },
+      {
+        "id": "FLORES-es-de/229",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Translate the passage into German.\n\nSi bien Del Potro detentó una ventaja inicial en el segundo set, esto también quedó sujeto a desempate después de alcanzar el 6-6. En ese momento del partido, Del Potro debió recibir tratamiento en su hombro, pero logró volver al juego.",
+        "reference": "Del Potro hatte im zweiten Satz einen frühen Vorteil, doch auch diesmal war ein Tie Break erforderlich, nachdem das 6:6 erreicht wurde. Potros Schulter wurde inzwischen behandelt, er war aber in der Lage, aufs Spielfeld zurückzukehren.",
+        "source_group": "https://en.wikinews.org/wiki/Tennis:_Andy_Murray_wins_Montreal_Masters_2009",
+        "source_text": "Si bien Del Potro detentó una ventaja inicial en el segundo set, esto también quedó sujeto a desempate después de alcanzar el 6-6. En ese momento del partido, Del Potro debió recibir tratamiento en su hombro, pero logró volver al juego."
+      }
+    ]
+  },
+  {
+    "block": 2,
+    "items": [
+      {
+        "id": "MGSM-ru/155",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Запиши ответ цифрами без пояснений.\n\nКаждый понедельник, среду и пятницу у студента колледжа Кимо три 1-часовых занятия. Каждый вторник и четверг у него два 2-часовых занятия. В одном семестре 16 учебных недель. Сколько часов Кимо проводит на занятиях за один семестр?",
+        "reference": "272",
+        "source_group": "155"
+      },
+      {
+        "id": "FLORES-es-de/74",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Übersetze den folgenden Text ins Deutsche.\n\nDesde que el gobierno federal intervino y asumió la financiación del hospital Mersey, en Davenport, Tasmania, las autoridades estatales y algunos miembros del parlamento federal tacharon tal medida de engañosa, con miras en las elecciones federales, que tendrán lugar en el mes de noviembre. Sin embargo, el primer ministro John Howard afirmó que el único objetivo de la ley fue proteger las instalaciones del hospital de la degradación por parte del gobierno de Tasmania, al otorgar 45 millones de dólares australianos adicionales. ",
+        "reference": "Nachdem die Bundesregierung eingesprungen ist, um die Finanzierung des Mersey-Krankenhauses in Devonport (Tasmanien) zu übernehmen, haben die Landesregierung und einige Parlamentsmitglieder den Vorgang als PR-Gag im Vorfeld der für November anberaumten Bundeswahl kritisiert. Premierminister John Howard sagte jedoch, die Maßnahme, 45 Millionen australische Dollar bereitzustellen, diene nur dazu, die Krankenhauseinrichtungen vor einer Herabstufung durch die tasmanische Regierung zu bewahren.",
+        "source_group": "https://en.wikinews.org/wiki/Canadian_Prime_Minister_Harper_agrees_to_send_%27Clean_Air_Act%27_to_committee",
+        "source_text": "Desde que el gobierno federal intervino y asumió la financiación del hospital Mersey, en Davenport, Tasmania, las autoridades estatales y algunos miembros del parlamento federal tacharon tal medida de engañosa, con miras en las elecciones federales, que tendrán lugar en el mes de noviembre. Sin embargo, el primer ministro John Howard afirmó que el único objetivo de la ley fue proteger las instalaciones del hospital de la degradación por parte del gobierno de Tasmania, al otorgar 45 millones de dólares australianos adicionales. "
+      },
+      {
+        "id": "XQuAD-ru/57111380a58dae1900cd6bd7",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Прочитай текст и дай краткий ответ.\n\nВ числе других предшественников Реформаторской церкви можно назвать католиков, выступавших в поддержку реформы и галликанцев, например, Жака Лефевра (c. 1455–1536). Галликанцам удалось ненадолго добиться автономии от Французской церкви на том основании, что духовенство во Франции не может подчиняться Римскому епископу, т.е. иностранной державе. В период протестантской реформации Лефевр, профессор Парижского университета, опубликовал свой перевод Нового завета (1523 год), а затем и всей Библии на французский язык (1530 год). Гийом Фарель был учеником Лефевра и впоследствии возглавил реформатское движение в Швейцарии, создав протестантское правительство в Женеве. Жан Ковен (Кальвин), еще один студент Парижского университета, также обратился в протестантство. Спустя значительное время после того как Франциск I подавил движение вальденсов, оставшиеся французские последователи секты, обосновавшиеся преимущественно в горах Люберон, пожелали присоединиться к Гийому Фарелю, Кальвину и Реформации, и Оливетан издал для них Библию на французском языке.  Французское исповедание 1559 года обнаруживает явное влияние кальвинизма. В период между 1550 и 1580 годами членов французской реформатской церкви стали называть гугенотами [нет источника].\n\nГде преподавал этот лидер реформации?",
+        "reference": [
+          "Парижского университета"
+        ],
+        "source_group": "Huguenot"
+      },
+      {
+        "id": "XQuAD-de/57111380a58dae1900cd6bd7",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Welche Antwort ergibt sich aus dem Text?\n\nAndere Vorläufer der reformierten Kirche umfassten die reformwilligen sowie die galizischen Katholiken, wie etwa Jacques Lefevre (Jakob Faber) (um 1455 bis 1536). Die Gallizier erlangten für kurze Zeit Unabhängigkeit von der französischen Kirche in dem Gedanken, dass die Religion Frankreichs nicht vom Bischof von Rom, einer ausländischen Macht, kontrolliert werden könne. Während der Reformation veröffentlichte Lefevre, ein Professor an der Universität von Paris, 1523 seine französische Übersetzung des Neuen Testaments gefolgt von der gesamten Bibel in französischer Sprache im Jahr 1530. William Farel studierte bei Lefevre, der später Anführer der Schweizer Reformation wurde und eine protestantische Regierung in Genf errichtete. Jean Cauvin (John Calvin), ein weiterer Student an der Universität von Paris, konvertierte ebenfalls zum Protestantismus. Lange nachdem die Sekte von Franz I. unterdrückt wurde, wollten die verbleibenden französischen Waldenser, damals hauptsächlich im Luberon, sich William Farel, Calvin und der Reformation anschließen. Und Olivetan veröffentlichte eine französische Bibel für sie. Die Confessio Gallicana von 1559 weist einen deutlichen calvinistischen Einfluss auf. Zwischen 1550 und 1589 wurden Mitglieder der reformierten Kirche in Frankreich allgemein als Hugenotten bekannt.[Literaturangabe benötigt]\n\nWo lehrte dieser reformwillige Anführer?",
+        "reference": [
+          "Universität von Paris"
+        ],
+        "source_group": "Huguenot"
+      },
+      {
+        "id": "MultiPL-E-js/52",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "//Return true if all numbers in the array l are below threshold t.\n// >>> below_threshold([1, 2, 4, 10], 100)\n// true\n// >>> below_threshold([1, 20, 4, 10], 5)\n// false\nfunction below_threshold(l, t){\n",
+        "entry_point": "below_threshold",
+        "prefix": "//Return true if all numbers in the array l are below threshold t.\n// >>> below_threshold([1, 2, 4, 10], 100)\n// true\n// >>> below_threshold([1, 20, 4, 10], 5)\n// false\nfunction below_threshold(l, t){\n",
+        "source_group": "52"
+      },
+      {
+        "id": "FLORES-en-ru/74",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Give a Russian translation of the following text.\n\nEver since the Federal Government stepped in to take over funding of the Mersey hospital in Devonport, Tasmania, the state government and some federal MPs have criticised this act as a stunt in the prelude to the federal election to be called by November. But Prime Minister John Howard has said the act was only to safeguard the facilities of the hospital from being downgraded by the Tasmanian government, in giving an extra AUD$45 million.",
+        "reference": "С тех пор, как федеральное правительство вмешалось и взяло на себя финансирование госпиталя Мерси в Девонпарте (Тасмания), правительство штата и некоторые члены федерального парламента критиковали эту акцию как уловку в преддверии федеральных выборов, которые должны пройти в ноябре. Но премьер-министр Джон Ховард заявил, что это было сделано лишь для защиты больницы от снижения финансирования правительством Тасмании с помощью выделения дополнительных 45 миллионов австралийских долларов.",
+        "source_group": "https://en.wikinews.org/wiki/Canadian_Prime_Minister_Harper_agrees_to_send_%27Clean_Air_Act%27_to_committee",
+        "source_text": "Ever since the Federal Government stepped in to take over funding of the Mersey hospital in Devonport, Tasmania, the state government and some federal MPs have criticised this act as a stunt in the prelude to the federal election to be called by November. But Prime Minister John Howard has said the act was only to safeguard the facilities of the hospital from being downgraded by the Tasmanian government, in giving an extra AUD$45 million."
+      },
+      {
+        "id": "MGSM-ja/155",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "解き方と最終的な数値を日本語で示してください。\n\n月曜、水曜、金曜に、大学生のキモは1時間の3つの講義を各日受ける。火曜と木曜に、彼は2時間の講義を2つ各日受ける。1セメスターで、学校は16週間ある。1セメスターで、キモは何時間講義に出席して過ごす？",
+        "reference": "272",
+        "source_group": "155"
+      },
+      {
+        "id": "FLORES-ru-es/74",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Give a Spanish translation of the passage.\n\nС тех пор, как федеральное правительство вмешалось и взяло на себя финансирование госпиталя Мерси в Девонпарте (Тасмания), правительство штата и некоторые члены федерального парламента критиковали эту акцию как уловку в преддверии федеральных выборов, которые должны пройти в ноябре. Но премьер-министр Джон Ховард заявил, что это было сделано лишь для защиты больницы от снижения финансирования правительством Тасмании с помощью выделения дополнительных 45 миллионов австралийских долларов.",
+        "reference": "Desde que el gobierno federal intervino y asumió la financiación del hospital Mersey, en Davenport, Tasmania, las autoridades estatales y algunos miembros del parlamento federal tacharon tal medida de engañosa, con miras en las elecciones federales, que tendrán lugar en el mes de noviembre. Sin embargo, el primer ministro John Howard afirmó que el único objetivo de la ley fue proteger las instalaciones del hospital de la degradación por parte del gobierno de Tasmania, al otorgar 45 millones de dólares australianos adicionales. ",
+        "source_group": "https://en.wikinews.org/wiki/Canadian_Prime_Minister_Harper_agrees_to_send_%27Clean_Air_Act%27_to_committee",
+        "source_text": "С тех пор, как федеральное правительство вмешалось и взяло на себя финансирование госпиталя Мерси в Девонпарте (Тасмания), правительство штата и некоторые члены федерального парламента критиковали эту акцию как уловку в преддверии федеральных выборов, которые должны пройти в ноябре. Но премьер-министр Джон Ховард заявил, что это было сделано лишь для защиты больницы от снижения финансирования правительством Тасмании с помощью выделения дополнительных 45 миллионов австралийских долларов."
+      },
+      {
+        "id": "HumanEval-py/52",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "\n\ndef below_threshold(l: list, t: int):\n    \"\"\"Return True if all numbers in the list l are below threshold t.\n    >>> below_threshold([1, 2, 4, 10], 100)\n    True\n    >>> below_threshold([1, 20, 4, 10], 5)\n    False\n    \"\"\"\n",
+        "entry_point": "below_threshold",
+        "prefix": "\n\ndef below_threshold(l: list, t: int):\n    \"\"\"Return True if all numbers in the list l are below threshold t.\n    >>> below_threshold([1, 2, 4, 10], 100)\n    True\n    >>> below_threshold([1, 20, 4, 10], 5)\n    False\n    \"\"\"\n",
+        "source_group": "52"
+      },
+      {
+        "id": "MGSM-es/155",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "Resuelve el problema en español y da el total al final.\n\nLos lunes, miércoles y viernes, el estudiante universitario Kimo tiene tres clases de 1 hora por día. Los martes y jueves, tiene dos clases de 2 horas por día. En un semestre, hay 16 semanas de clases. En un semestre, ¿cuántas horas pasa Kimo en clases?",
+        "reference": "272",
+        "source_group": "155"
+      }
+    ]
+  },
+  {
+    "block": 3,
+    "items": [
+      {
+        "id": "FLORES-es-de/943",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Traduce el pasaje al alemán.\n\nEsmirna es la tercera ciudad más importante de Turquía, con aproximadamente 3.7 millones de habitantes, el segundo puerto más grande luego de Estambul y una muy buena central de transporte. La que una vez fue la antigua ciudad de Esmirna es hoy una metrópolis comercial moderna, evolucionada y concurrida, establecida alrededor de una extensa bahía y rodeada de montañas.",
+        "reference": "Izmir ist die drittgrößte Stadt der Türkei mit einer Bevölkerung von etwa 3,7 Millionen, dem zweitgrößten Hafen nach Istanbul und einem sehr guten Verkehrsdrehkreuz. Die einstige antike Stadt Smyrna ist heute ein modernes, fortschrittliches und geschäftiges Geschäftszentrum, das sich an einer riesigen Bucht befindet und von Bergen umgeben ist.",
+        "source_group": "https://en.wikivoyage.org/wiki/Izmir",
+        "source_text": "Esmirna es la tercera ciudad más importante de Turquía, con aproximadamente 3.7 millones de habitantes, el segundo puerto más grande luego de Estambul y una muy buena central de transporte. La que una vez fue la antigua ciudad de Esmirna es hoy una metrópolis comercial moderna, evolucionada y concurrida, establecida alrededor de una extensa bahía y rodeada de montañas."
+      },
+      {
+        "id": "XQuAD-ru/57115bf350c2381900b54a93",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Ответь на вопрос по тексту короткой фразой.\n\nХотя сегодня поршневой паровой двигатель практически не используется в промышленных масштабах, некоторые компании изучают или задействуют его потенциал в качестве альтернативы двигателям внутреннего сгорания. Компания Energiprojekt AB из Швеции добилась успехов, применяя современные материалы для производства энергии из пара. КПД паровых двигателей Energiprojekt на машинах высокого давления достигает 27-30 %. Это одноступенчатый 5-цилиндровый двигатель (без компаунда), работающий на перегретом паре и потребляющий около 4 кг (8,8 фунтов) пара на кВт. ч. [нет в источнике]\n\nКакая современная компания занимается разработкой парового двигателя с применением современных материалов?",
+        "reference": [
+          "Energiprojekt AB"
+        ],
+        "source_group": "Steam_engine"
+      },
+      {
+        "id": "FLORES-en-ru/943",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Translate the passage into Russian.\n\nİzmir is the third largest city in Turkey with a population of around 3.7 million, the second biggest port after Istanbul, and a very good transport hub. Once the ancient city of Smyrna, it is now a modern, developed, and busy commercial center, set around a huge bay and surrounded by mountains.",
+        "reference": "Измир является третьим по величине городом Турции с населением около 3,7 миллиона человек, крупнейшим после Стамбула портом и отличным транспортным узлом. Некогда древний город Смирна сегодня — современный, развитый и оживленный торговый центр, расположившийся вдоль огромного залива и окруженный горами.",
+        "source_group": "https://en.wikivoyage.org/wiki/Izmir",
+        "source_text": "İzmir is the third largest city in Turkey with a population of around 3.7 million, the second biggest port after Istanbul, and a very good transport hub. Once the ancient city of Smyrna, it is now a modern, developed, and busy commercial center, set around a huge bay and surrounded by mountains."
+      },
+      {
+        "id": "HumanEval-py/21",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "Implement the Python function below. Return its complete definition.\n\nfrom typing import List\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\"\n",
+        "entry_point": "rescale_to_unit",
+        "prefix": "from typing import List\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\"\n",
+        "source_group": "21"
+      },
+      {
+        "id": "FLORES-ru-es/943",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Переведи на испанский.\n\nИзмир является третьим по величине городом Турции с населением около 3,7 миллиона человек, крупнейшим после Стамбула портом и отличным транспортным узлом. Некогда древний город Смирна сегодня — современный, развитый и оживленный торговый центр, расположившийся вдоль огромного залива и окруженный горами.",
+        "reference": "Esmirna es la tercera ciudad más importante de Turquía, con aproximadamente 3.7 millones de habitantes, el segundo puerto más grande luego de Estambul y una muy buena central de transporte. La que una vez fue la antigua ciudad de Esmirna es hoy una metrópolis comercial moderna, evolucionada y concurrida, establecida alrededor de una extensa bahía y rodeada de montañas.",
+        "source_group": "https://en.wikivoyage.org/wiki/Izmir",
+        "source_text": "Измир является третьим по величине городом Турции с населением около 3,7 миллиона человек, крупнейшим после Стамбула портом и отличным транспортным узлом. Некогда древний город Смирна сегодня — современный, развитый и оживленный торговый центр, расположившийся вдоль огромного залива и окруженный горами."
+      },
+      {
+        "id": "MGSM-ja/171",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "日本語で簡潔に解き方を説明し、最後に答えを数字で書いてください。\n\nマーチングバンドは新しい制服を注文している。各制服は、25ドルの帽子と、帽子の3倍の値段のするジャケット、帽子とジャケットの平均価格のズボンだ。制服はすべてでいくらになる？",
+        "reference": "150",
+        "source_group": "171"
+      },
+      {
+        "id": "MultiPL-E-js/21",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "Implement the JavaScript function below. Return its complete definition.\n\n//Given array of numbers (of at least two elements), apply a linear transform to that array,\n// such that the smallest number will become 0 and the largest will become 1\n// >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n// [0.0, 0.25, 0.5, 0.75, 1.0]\nfunction rescale_to_unit(numbers){\n",
+        "entry_point": "rescale_to_unit",
+        "prefix": "//Given array of numbers (of at least two elements), apply a linear transform to that array,\n// such that the smallest number will become 0 and the largest will become 1\n// >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n// [0.0, 0.25, 0.5, 0.75, 1.0]\nfunction rescale_to_unit(numbers){\n",
+        "source_group": "21"
+      },
+      {
+        "id": "XQuAD-de/57115bf350c2381900b54a93",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Beantworte die Frage mit einer kurzen Textstelle.\n\nObwohl die Kolben-Dampfmaschine nicht mehr flächendeckend kommerziell genutzt wird, erforschen oder nutzen mehrere Unternehmen das Potential dieses Motors als Alternative zu Verbrennungsmotoren. Die Firma Energiprojekt AB in Schweden hat bei der Nutzung moderner Materialien zur Nutzung der Dampfenergie Fortschritte gemacht. Der Wirkungsgrad der Dampfmaschine von Energiprojekt erreicht 27-30 % bei Hochdruck-Motoren. Es handelt sich um einen 5-Zylinder-Zweitaktmotor (kein Verbundmotor) mit Heißdampf, der ca. 4 kg (8.8 lb.) Dampf pro kWh verbraucht.[nicht in angegebener Quelle enthalten]\n\nWelches moderne Unternehmen hat insbesondere an einer Dampfmaschine mit modernen Materialien gearbeitet?",
+        "reference": [
+          "Energiprojekt AB"
+        ],
+        "source_group": "Steam_engine"
+      },
+      {
+        "id": "MGSM-ru/171",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Ответь только числом.\n\nМаршевый оркестр заказывает новые униформы. В комплект каждой униформы входит шляпа стоимостью 25 $, куртка, которая стоит в три раза дороже шляпы, и брюки, стоимость которых равна средней стоимости шляпы и куртки. Сколько всего стоит одна униформа?",
+        "reference": "150",
+        "source_group": "171"
+      },
+      {
+        "id": "MGSM-es/171",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "Explica brevemente el cálculo y termina con el resultado.\n\nLa banda de música hace un pedido de uniformes nuevos. Cada uniforme trae un sombrero que cuesta $25, una chaqueta que cuesta tres veces más que el sombrero y pantalones que cuestan el promedio de los costos del sombrero y la chaqueta. ¿Cuánto cuesta cada uniforme en total?",
+        "reference": "150",
+        "source_group": "171"
+      }
+    ]
+  },
+  {
+    "block": 4,
+    "items": [
+      {
+        "id": "FLORES-ru-es/685",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Traduce el texto al español.\n\nТехнология предлагает решение при помощи виртуальных экскурсий. Учащиеся могут осматривать музейные экспонаты, посещать аквариум или наслаждаться прекрасным искусством, сидя со своим классом. Выкладывание экскурсии в виртуальное пространство для всеобщего обозрения — это также отличный способ освежить в памяти экскурсию и поделиться своим полученными знаниями с будущими классами.",
+        "reference": "La solución viene de la mano de la tecnología, a través de las excursiones virtuales. Los alumnos pueden observar los objetos exhibidos en un museo, visitar un acuario o contemplar hermosas obras de arte sentados con su clase. Compartir una excursión en forma virtual también es una excelente forma de reflexionar sobre una salida y compartir experiencias con clases futuras.",
+        "source_group": "https://en.wikibooks.org/wiki/Blended_Learning_in_K-12/Blended_Learning_in_Grades_3-6",
+        "source_text": "Технология предлагает решение при помощи виртуальных экскурсий. Учащиеся могут осматривать музейные экспонаты, посещать аквариум или наслаждаться прекрасным искусством, сидя со своим классом. Выкладывание экскурсии в виртуальное пространство для всеобщего обозрения — это также отличный способ освежить в памяти экскурсию и поделиться своим полученными знаниями с будущими классами."
+      },
+      {
+        "id": "MGSM-ja/25",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "計算を短く説明し、最後に数値で答えてください。\n\nカイルは去年、ベストセラーの本を$19.50で購入しました。元の価格よりも25%安値です。この本の元の価格はいくらですか？",
+        "reference": "26",
+        "source_group": "25"
+      },
+      {
+        "id": "XQuAD-ru/570d28bdb3d812140066d4a6",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Какой ответ следует из отрывка?\n\nЛевоцентристская Австралийская лейбористская партия (АЛП), правоцентристская Либеральная партия Австралии, аграрная Национальная партия Австралии и экозащитная партия Австралийских зеленых являются основными политическими партиями Виктории. Традиционно, лейбористы пользуются самой сильной поддержкой среди рабочего класса западных и северных пригородов Мельбурна, а также в региональных городах Балларат, Бендиго и Джилонг. Основная часть избирателей либералов проживает в более богатых восточном и удаленном пригородах Мельбурна, а также в некоторых сельских и региональных центрах. Националисты пользуются поддержкой в сельских регионах на северо-западе и востоке Виктории. Зеленые, впервые получившие места в парламенте в 2014 году, пользуются поддержкой преимущественно в центральных районах Мельбурна.\n\nКакая партия наиболее популярна в центральных районах Мельбурна?",
+        "reference": [
+          "Зеленые"
+        ],
+        "source_group": "Victoria_(Australia)"
+      },
+      {
+        "id": "FLORES-en-ru/685",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Переведи на русский.\n\nTechnology offers the solution with virtual field trips. Students can look at museum artifacts, visit an aquarium, or admire beautiful art while sitting with their class. Sharing a field trip virtually is also a great way to reflect a on a trip and share experiences with future classes.",
+        "reference": "Технология предлагает решение при помощи виртуальных экскурсий. Учащиеся могут осматривать музейные экспонаты, посещать аквариум или наслаждаться прекрасным искусством, сидя со своим классом. Выкладывание экскурсии в виртуальное пространство для всеобщего обозрения — это также отличный способ освежить в памяти экскурсию и поделиться своим полученными знаниями с будущими классами.",
+        "source_group": "https://en.wikibooks.org/wiki/Blended_Learning_in_K-12/Blended_Learning_in_Grades_3-6",
+        "source_text": "Technology offers the solution with virtual field trips. Students can look at museum artifacts, visit an aquarium, or admire beautiful art while sitting with their class. Sharing a field trip virtually is also a great way to reflect a on a trip and share experiences with future classes."
+      },
+      {
+        "id": "MultiPL-E-js/58",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "Нужна функция на JavaScript по описанию ниже. Верни её целиком.\n\n//Return sorted unique common elements for two arrays.\n// >>> common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])\n// [1, 5, 653]\n// >>> common([5, 3, 2, 8], [3, 2])\n// [2, 3]\nfunction common(l1, l2){\n",
+        "entry_point": "common",
+        "prefix": "//Return sorted unique common elements for two arrays.\n// >>> common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])\n// [1, 5, 653]\n// >>> common([5, 3, 2, 8], [3, 2])\n// [2, 3]\nfunction common(l1, l2){\n",
+        "source_group": "58"
+      },
+      {
+        "id": "FLORES-es-de/685",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Translate the passage into German.\n\nLa solución viene de la mano de la tecnología, a través de las excursiones virtuales. Los alumnos pueden observar los objetos exhibidos en un museo, visitar un acuario o contemplar hermosas obras de arte sentados con su clase. Compartir una excursión en forma virtual también es una excelente forma de reflexionar sobre una salida y compartir experiencias con clases futuras.",
+        "reference": "Virtuelle Exkursionen stellen eine technische Lösung dar. Die Schüler können vom Klassenzimmer aus Museumsstücke betrachten, ein Aquarium besuchen oder schöne Kunstwerke bewundern. Eine Exkursion virtuell zu teilen ist auch eine tolle Art, um über eine Reise zu reflektieren und Erfahrungen mit zukünftigen Klassen zu teilen.",
+        "source_group": "https://en.wikibooks.org/wiki/Blended_Learning_in_K-12/Blended_Learning_in_Grades_3-6",
+        "source_text": "La solución viene de la mano de la tecnología, a través de las excursiones virtuales. Los alumnos pueden observar los objetos exhibidos en un museo, visitar un acuario o contemplar hermosas obras de arte sentados con su clase. Compartir una excursión en forma virtual también es una excelente forma de reflexionar sobre una salida y compartir experiencias con clases futuras."
+      },
+      {
+        "id": "MGSM-ru/25",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Верни только одно число без пояснений.\n\nКайл купил книгу — бестселлер прошлого года за 19,50 $. Это со скидкой 25 % от изначальной цены. Какова была изначальная цена книги?",
+        "reference": "26",
+        "source_group": "25"
+      },
+      {
+        "id": "HumanEval-py/58",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "Нужна функция на Python по описанию ниже. Верни полное определение.\n\n\n\ndef common(l1: list, l2: list):\n    \"\"\"Return sorted unique common elements for two lists.\n    >>> common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])\n    [1, 5, 653]\n    >>> common([5, 3, 2, 8], [3, 2])\n    [2, 3]\n\n    \"\"\"\n",
+        "entry_point": "common",
+        "prefix": "\n\ndef common(l1: list, l2: list):\n    \"\"\"Return sorted unique common elements for two lists.\n    >>> common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])\n    [1, 5, 653]\n    >>> common([5, 3, 2, 8], [3, 2])\n    [2, 3]\n\n    \"\"\"\n",
+        "source_group": "58"
+      },
+      {
+        "id": "XQuAD-de/570d28bdb3d812140066d4a6",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Antwort bitte kurz anhand des Textes.\n\nDie australische Mitte-Links-Partei Australian Labour Party (ALP), die Mitte-Rechts-Partei Australiens Liberal Party, die in ländlichen Gebieten verbreitete National Party of Australia und die Umweltschutzpartei Australian Greens sind die wichtigsten politischen Parteien in Victoria. Traditionell ist Labour in Melbournes westlichen und nördlichen Arbeitervororten sowie in den regionalen Städten Ballarat, Bendigo und Geelong am stärksten. Die Liberals erhalten vor allem in den wohlhabenderen östlichen und äußeren Vororten Melbournes sowie einigen ländlichen und regionalen Zentren Unterstützung. Die Nationals sind in den ländlichen Gebieten im Nordwesten und Osten von Victoria am stärksten. Die Greens, die ihre ersten Sitze im Unterhaus im Jahr 2014 gewannen, sind in der Innenstadt von Melbourne am stärksten.\n\nWelche Partei regiert in Melbournes Innenbezirken?",
+        "reference": [
+          "Die Greens"
+        ],
+        "source_group": "Victoria_(Australia)"
+      },
+      {
+        "id": "MGSM-es/25",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "¿Cómo resolverías el problema? Muestra el resultado al final.\n\nKyle compró el libro más vendido del año pasado por $19,50. Esto es con un 25 % de descuento del precio original. ¿Cuál era el precio original del libro?",
+        "reference": "26",
+        "source_group": "25"
+      }
+    ]
+  },
+  {
+    "block": 5,
+    "items": [
+      {
+        "id": "XQuAD-de/57378b141c456719005744a2",
+        "cell": "XQuAD-de",
+        "expected": "stock",
+        "prompt": "Welche Antwort ergibt sich aus dem Text?\n\nSeitdem und bis heute gilt die allgemeine Relativitätstheorie als die Theorie, die die Schwerkraft am besten erklärt. In der ART wird die Gravitation nicht als Kraft betrachtet, sondern dass die Objekte, die sich in Gravitationsfeldern frei bewegen, unter ihrer eigenen Trägheit in geraden Linien durch die gekrümmte Raumzeit wandern – definiert als der kürzeste Raum-Zeit-Weg zwischen zwei Raum-Zeit-Ereignissen. Aus der Perspektive des Objekts geschieht jede Bewegung, als gäbe es überhaupt keine Gravitation. Nur wenn man die Bewegung in einem globalen Sinne betrachtet, kann man die Krümmung der Raumzeit beobachten und die Kraft aus dem Kurvenverlauf des Objekts ableiten. So wird der gerade Weg im Raum-Zeit-Kontinuum als eine gekrümmte Linie im Raum gesehen und als ballistische Trajektorie des Objekts bezeichnet. Ein am Boden geworfener Basketball fliegt in einer Parabel, da er sich in einem einheitlichen Gravitationsfeld befindet. Seine Raum-Zeit-Trajektorie (wenn die zusätzliche ct-Dimension hinzugefügt wird) ist eine fast gerade leicht gekrümmte Linie (mit einem Krümmungsradius in der Größenordnung von wenigen Lichtjahren). Die zeitliche Ableitung des wechselnden Impulses des Objekts ist das, was wir als „Gravitationskraft“ bezeichnen.\n\nIn welchem Sinne sollte man die Krümmung des Raum-Zeit-Kontinuums betrachten?",
+        "reference": [
+          "globalen"
+        ],
+        "source_group": "Force"
+      },
+      {
+        "id": "MGSM-ru/140",
+        "cell": "MGSM-ru",
+        "expected": "stock",
+        "prompt": "Запиши ответ цифрами без пояснений.\n\nВ автомате по продаже конфет розовых шариков жевательной резинки на 22 больше, чем количество синих шариков, умноженное на четыре. Если синих шариков жевательной резинки 12, то сколько розовых шариков?",
+        "reference": "70",
+        "source_group": "140"
+      },
+      {
+        "id": "MGSM-ja/140",
+        "cell": "MGSM-ja",
+        "expected": "stock",
+        "prompt": "解き方と最終的な数値を日本語で示してください。\n\nキャンディーマシーンには、青いガムボールの数の4倍の数のピンクのガムボールが入っている。12個の青いガムボールが入っているとすると、ピンクはいくつあるか？",
+        "reference": "70",
+        "source_group": "140"
+      },
+      {
+        "id": "MultiPL-E-js/107",
+        "cell": "MultiPL-E-js",
+        "expected": "stock",
+        "prompt": "//Given a positive integer n, return an array that has the number of even and odd\n// integer palindromes that fall within the range(1, n), inclusive.\n// Example 1:\n// >>> even_odd_palindrome(3)\n// [1, 2]\n// Explanation:\n// Integer palindrome are 1, 2, 3. one of them is even, and two of them are odd.\n// Example 2:\n// >>> even_odd_palindrome(12)\n// [4, 6]\n// Explanation:\n// Integer palindrome are 1, 2, 3, 4, 5, 6, 7, 8, 9, 11. four of them are even, and 6 of them are odd.\n// Note:\n// 1. 1 <= n <= 10^3\n// 2. returned array has the number of even and odd integer palindromes respectively.\nfunction even_odd_palindrome(n){\n",
+        "entry_point": "even_odd_palindrome",
+        "prefix": "//Given a positive integer n, return an array that has the number of even and odd\n// integer palindromes that fall within the range(1, n), inclusive.\n// Example 1:\n// >>> even_odd_palindrome(3)\n// [1, 2]\n// Explanation:\n// Integer palindrome are 1, 2, 3. one of them is even, and two of them are odd.\n// Example 2:\n// >>> even_odd_palindrome(12)\n// [4, 6]\n// Explanation:\n// Integer palindrome are 1, 2, 3, 4, 5, 6, 7, 8, 9, 11. four of them are even, and 6 of them are odd.\n// Note:\n// 1. 1 <= n <= 10^3\n// 2. returned array has the number of even and odd integer palindromes respectively.\nfunction even_odd_palindrome(n){\n",
+        "source_group": "107"
+      },
+      {
+        "id": "XQuAD-ru/57378b141c456719005744a2",
+        "cell": "XQuAD-ru",
+        "expected": "gazeta",
+        "prompt": "Прочитай текст и дай краткий ответ.\n\nС того времени и по сей день общая теория относительности считается теорией, лучше всего объясняющей гравитацию. В рамках ОТО гравитация не рассматривается как сила. Скорее объекты, свободно движущиеся в гравитационных полях, перемещаются по собственной инерции по прямым линиям через искривленный пространственно-временной континуум, определяемый как кратчайший путь пространства-времени между двумя событиями пространства-времени. С точки зрения объекта любое движение происходит так, как если бы гравитации не существовало. Лишь рассматривая движение в глобальном масштабе, можно наблюдать искривление пространства-времени и судить о силе по искривленной траектории объекта. Таким образом, прямая линия в пространстве-времени рассматривается как изогнутая линия в пространстве и называется баллистической траекторией объекта. Например, баскетбольный мяч, брошенный с земли, летит по параболе, поскольку находится в равномерном гравитационном поле. Его пространственно-временная траектория (с учетом дополнительного измерения по оси ct) представляет собой почти прямую, слегка искривленную (с радиусом кривизны порядка нескольких световых лет) линию. Производная по времени изменяющегося импульса объекта называется «сила гравитации».\n\nВ каком масштабе следует наблюдать искривление пространства-времени?",
+        "reference": [
+          "глобальном"
+        ],
+        "source_group": "Force"
+      },
+      {
+        "id": "MGSM-es/140",
+        "cell": "MGSM-es",
+        "expected": "spanish",
+        "prompt": "Resuelve el problema en español y da el total al final.\n\nEn una máquina de dulces, hay 22 más que cuatro veces la cantidad de bolas de chicles rosas que de bolas de chicles azules. Si hay 12 bolas de chicles azules, ¿cuántas rosas hay?",
+        "reference": "70",
+        "source_group": "140"
+      },
+      {
+        "id": "FLORES-en-ru/18",
+        "cell": "FLORES-en-ru",
+        "expected": "gazeta",
+        "prompt": "Give a Russian translation of the following text.\n\nThroughout 1960s, Brzezinski worked for John F. Kennedy as his advisor and then the Lyndon B. Johnson administration. During the 1976 selections he advised Carter on foreign policy, then served as National Security Advisor (NSA) from 1977 to 1981, succeeding Henry Kissinger.",
+        "reference": "В 1960-х гг. Бжезинский занимал должность советника при Джоне Ф. Кеннеди, затем в администрации Линдона Б. Джонсона. Во время выборов 1976 года он консультировал Картера по вопросам внешней политики. Затем с 1977 по 1981 год он работал советником по национальной безопасности, сменив на этом посту Генри Киссинджера.",
+        "source_group": "https://en.wikinews.org/wiki/Former_U.S._National_Security_Advisor_Zbigniew_Brzezinski_dies_aged_89",
+        "source_text": "Throughout 1960s, Brzezinski worked for John F. Kennedy as his advisor and then the Lyndon B. Johnson administration. During the 1976 selections he advised Carter on foreign policy, then served as National Security Advisor (NSA) from 1977 to 1981, succeeding Henry Kissinger."
+      },
+      {
+        "id": "HumanEval-py/107",
+        "cell": "HumanEval-py",
+        "expected": "python",
+        "prompt": "\ndef even_odd_palindrome(n):\n    \"\"\"\n    Given a positive integer n, return a tuple that has the number of even and odd\n    integer palindromes that fall within the range(1, n), inclusive.\n\n    Example 1:\n\n        Input: 3\n        Output: (1, 2)\n        Explanation:\n        Integer palindrome are 1, 2, 3. one of them is even, and two of them are odd.\n\n    Example 2:\n\n        Input: 12\n        Output: (4, 6)\n        Explanation:\n        Integer palindrome are 1, 2, 3, 4, 5, 6, 7, 8, 9, 11. four of them are even, and 6 of them are odd.\n\n    Note:\n        1. 1 <= n <= 10^3\n        2. returned tuple has the number of even and odd integer palindromes respectively.\n    \"\"\"\n",
+        "entry_point": "even_odd_palindrome",
+        "prefix": "\ndef even_odd_palindrome(n):\n    \"\"\"\n    Given a positive integer n, return a tuple that has the number of even and odd\n    integer palindromes that fall within the range(1, n), inclusive.\n\n    Example 1:\n\n        Input: 3\n        Output: (1, 2)\n        Explanation:\n        Integer palindrome are 1, 2, 3. one of them is even, and two of them are odd.\n\n    Example 2:\n\n        Input: 12\n        Output: (4, 6)\n        Explanation:\n        Integer palindrome are 1, 2, 3, 4, 5, 6, 7, 8, 9, 11. four of them are even, and 6 of them are odd.\n\n    Note:\n        1. 1 <= n <= 10^3\n        2. returned tuple has the number of even and odd integer palindromes respectively.\n    \"\"\"\n",
+        "source_group": "107"
+      },
+      {
+        "id": "FLORES-ru-es/18",
+        "cell": "FLORES-ru-es",
+        "expected": "spanish",
+        "prompt": "Give a Spanish translation of the passage.\n\nВ 1960-х гг. Бжезинский занимал должность советника при Джоне Ф. Кеннеди, затем в администрации Линдона Б. Джонсона. Во время выборов 1976 года он консультировал Картера по вопросам внешней политики. Затем с 1977 по 1981 год он работал советником по национальной безопасности, сменив на этом посту Генри Киссинджера.",
+        "reference": "Durante los años 60, Brzezinski trabajó para John F. Kennedy en el puesto de asesor y, posteriormente, para el gobierno de Lyndon B. Johnson. Asesoró a Carter en materia de política exterior en las elecciones de 1976. Posteriormente, trabajó como asesor de seguridad nacional (ASN) entre 1977 y 1981, luego de Henry Kissinger.",
+        "source_group": "https://en.wikinews.org/wiki/Former_U.S._National_Security_Advisor_Zbigniew_Brzezinski_dies_aged_89",
+        "source_text": "В 1960-х гг. Бжезинский занимал должность советника при Джоне Ф. Кеннеди, затем в администрации Линдона Б. Джонсона. Во время выборов 1976 года он консультировал Картера по вопросам внешней политики. Затем с 1977 по 1981 год он работал советником по национальной безопасности, сменив на этом посту Генри Киссинджера."
+      },
+      {
+        "id": "FLORES-es-de/18",
+        "cell": "FLORES-es-de",
+        "expected": "stock",
+        "prompt": "Übersetze den folgenden Text ins Deutsche.\n\nDurante los años 60, Brzezinski trabajó para John F. Kennedy en el puesto de asesor y, posteriormente, para el gobierno de Lyndon B. Johnson. Asesoró a Carter en materia de política exterior en las elecciones de 1976. Posteriormente, trabajó como asesor de seguridad nacional (ASN) entre 1977 y 1981, luego de Henry Kissinger.",
+        "reference": "Während der 1960er-Jahre arbeitete Brzezinski als Berater für John F. Kennedy sowie anschließend für die Regierung rund um Lyndon B. Johnson. Während der Wahlen im Jahre 1976 beriet er Carter in der Außenpolitik und diente dann von 1977 bis 1981 in Nachfolge von Henry Kissinger als als nationaler Sicherheitsberater (NSA).",
+        "source_group": "https://en.wikinews.org/wiki/Former_U.S._National_Security_Advisor_Zbigniew_Brzezinski_dies_aged_89",
+        "source_text": "Durante los años 60, Brzezinski trabajó para John F. Kennedy en el puesto de asesor y, posteriormente, para el gobierno de Lyndon B. Johnson. Asesoró a Carter en materia de política exterior en las elecciones de 1976. Posteriormente, trabajó como asesor de seguridad nacional (ASN) entre 1977 y 1981, luego de Henry Kissinger."
+      }
+    ]
+  }
+]
