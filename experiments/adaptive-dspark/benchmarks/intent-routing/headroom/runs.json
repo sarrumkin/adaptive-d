@@ -1,0 +1,24 @@
+[
+  {
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "becfa77c-491f-4d44-8251-1915b29e041e",
+    "run_id": "c71d9c8f-45ae-4387-9518-1a1a14e0c3d5",
+    "branch": "orx/dspark-headroom-on-bigcodebench-hard-and-polymat",
+    "commit": "6f9ca24c44936b82ccb4a7a1ce8d2f4d7b36ada7",
+    "command": "python3 run.py",
+    "backend": "local",
+    "started_msk": "2026-12-05T23:37:45+03:00",
+    "modes": [
+      "ar",
+      "stock",
+      "gazeta",
+      "spanish",
+      "python"
+    ],
+    "planned_answers": 480,
+    "preflight": "https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/benchmarks/intent-routing/headroom/data/preflight.log",
+    "tokenization": "data/input-ids.json",
+    "sources": "sources.json",
+    "orx_log_command": "orx logs c71d9c8f-45ae-4387-9518-1a1a14e0c3d5"
+  }
+]
