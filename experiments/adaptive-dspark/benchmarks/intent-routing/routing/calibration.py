@@ -219,11 +219,15 @@ def main():
         assert all(length(r["prompt"])==times[r["id"],h]["prompt_length"] for r in panel for h in HEADS)
     samples=transition_samples(HEADROOM/record["native_logs"])
     classifiers={"rules":rule_action}
+    trained=None
     if cls_results["qualified"]:
         model_record,=[r for r in read(ACTIONS/"runs.json") if r.get("answered") and r["mode"]=="setfit"]
         encoder=Path.home()/".local/share/openresearch"/model_record["trained_encoder_location"]
         assert sha(encoder/"model.safetensors")==model_record["trained_encoder_sha256"]
-        classifiers["setfit"]=load_trained(encoder,ACTIONS/"data/setfit/linear.json")
+        linear=ACTIONS/"data/setfit/linear.json"
+        classifiers["setfit"]=load_trained(encoder,linear)
+        trained={k:model_record[k] for k in ("run_id","trained_encoder_location","trained_encoder_sha256")}
+        trained["linear_sha256"]=sha(linear)
     ft=read(HERE/"fasttext.json")
     binary=WORKSPACE/ft["local_binary"]
     weights=WORKSPACE/ft["local_weights"]
@@ -239,7 +243,7 @@ def main():
     best=max((options[key]["tps"] for key in qualified),default=None)
     near=[key for key in qualified if options[key]["tps"]>=.995*best]
     write(args.out,dict(headroom_source=record["run_id"],previous_calibration_rows_sha256=sha(OLD/"rows.jsonl"),
-          threshold=lang,candidates=options,eligible=qualified,within_half_percent=near,
+          fixed=speed["fixed"],setfit=trained,threshold=lang,candidates=options,eligible=qualified,within_half_percent=near,
           full_A_switch_costs=spec_costs(switch_costs(samples)),
           direct_winner=near[0] if len(near)==1 else None))
     print("CANDIDATES",len(options),"eligible",len(qualified),"near",near)
