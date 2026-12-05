@@ -8,6 +8,7 @@ import subprocess
 import tarfile
 
 from analyze import summarize
+from freeze_a import select
 from timing import analyze as timing
 
 HERE=Path(__file__).resolve().parent
@@ -33,7 +34,12 @@ def collect(run_id,store,project_repo):
     assert "PREFLIGHT 120 prompts" in evidence and evidence.count("ACCEPT_BLOCK ")==16
     assert "PRIMARY " in evidence and "RESULT " in evidence
     data=[json.loads(line) for line in (raw/"rows.jsonl").read_text().splitlines()]
-    result=summarize(data,json.loads((HERE/"calibration.json").read_bytes()))
+    panel=json.loads((HERE/"calibration.json").read_bytes())
+    result=summarize(data,panel)
+    frozen=select(raw/"rows.jsonl",panel,record)
+    assert frozen==json.loads((HERE/"selection-A.json").read_bytes())
+    assert frozen==select(HERE/record["pass_A_rows"],panel,record)
+    assert frozen["fixed"]==result["fixed"] and frozen["heads"]==result["routes"]["selected_A"]
     recorded=json.loads((raw/"summary.json").read_bytes())
     assert all(result[k]==v for k,v in recorded.items()),"Recomputed summary differs from the ORX result"
     details=timing(raw)

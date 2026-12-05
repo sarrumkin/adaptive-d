@@ -19,6 +19,9 @@
     "preflight": "https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/benchmarks/intent-routing/headroom/data/preflight.log",
     "tokenization": "data/input-ids.json",
     "sources": "sources.json",
-    "orx_log_command": "orx logs c71d9c8f-45ae-4387-9518-1a1a14e0c3d5"
+    "orx_log_command": "orx logs c71d9c8f-45ae-4387-9518-1a1a14e0c3d5",
+    "pass_A_rows": "data/pass-A-rows.jsonl.gz",
+    "pass_A_selection": "selection-A.json",
+    "pass_A_rows_sha256": "bea1f839bb784ea8cec7340f6cabc3fec5ec908ea0b91888f4af9935f86b2f03"
   }
 ]
