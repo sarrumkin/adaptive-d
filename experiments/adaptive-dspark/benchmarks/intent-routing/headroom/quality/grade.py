@@ -100,7 +100,10 @@ def main():
         return json.loads(path.read_bytes())
     # Canonical solutions and the boxed gold answers must pass in this image before
     # interpreting a model failure as task failure.
-    for uid,it in panel.items():
+    def progress(phase, step, total, unit):
+        print("::orx:: "+json.dumps(dict(phase=phase,step=step,of=total,unit=unit)),flush=True)
+    progress("references",0,len(panel),"tasks")
+    for index,(uid,it) in enumerate(panel.items(),1):
         rec = tables[it["family"]][uid]
         if it["family"]=="bcb":
             task = dict(candidate=rec["code_prompt"]+rec["canonical_solution"],entry_point=rec["entry_point"],
@@ -110,8 +113,11 @@ def main():
         result=get("canonical-"+uid.replace("/","_"),dict(id=uid,family=it["family"],gold=True,**task))
         if not result["correct"]:
             raise RuntimeError(f"Reference failed: {uid}, {str(result)[:800]}")
-    for key, task in checks.items():
+        progress("references",index,len(panel),"tasks")
+    progress("answers",0,len(checks),"unique answers")
+    for index,(key,task) in enumerate(checks.items(),1):
         get(key,task)
+        progress("answers",index,len(checks),"unique answers")
     for r in mapping:
         result=json.loads((out/(r["grade"]+".json")).read_bytes())
         r["correct"]=result["correct"]

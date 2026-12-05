@@ -1,0 +1,16 @@
+[
+  {
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "638c6803-51cc-4b78-ac9a-b59e9fafe273",
+    "run_id": "ae1cae51-258d-4efd-94fb-ea16c54bd20f",
+    "commit": "35aed0b9caa50f6eb2e03aa527adf93c7767b5b4",
+    "branch": "orx/official-graders-on-the-dspark-hard-panel-output",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-06T00:08:48+03:00",
+    "generation_run": "c71d9c8f-45ae-4387-9518-1a1a14e0c3d5",
+    "canonical_tasks": 48,
+    "planned_generation_records": 480,
+    "log_command": "orx logs ae1cae51-258d-4efd-94fb-ea16c54bd20f"
+  }
+]
