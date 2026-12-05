@@ -1,1 +1,0 @@
-../drafter-pruning/model/shortlist.py
