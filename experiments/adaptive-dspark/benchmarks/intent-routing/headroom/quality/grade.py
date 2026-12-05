@@ -60,27 +60,53 @@ def prepare(rows, panel, tables):
     return checks, mapping
 
 
+def load_generations(path, panel, prepare_only=False):
+    if path.is_file():
+        rows=[json.loads(line) for line in path.read_text().splitlines()]
+        modes={"ar","stock","gazeta","spanish","python"}
+        if prepare_only:
+            return rows,modes
+        assert len(panel)==48
+    else:
+        # A live held-out run stores each accepted queue with its native server log.
+        decision=json.loads((path/"decision.json").read_bytes())
+        modes=set(decision["roles"].values())
+        assert decision["winner"] in modes and "ar" in modes and len(panel)==72
+        queues=json.loads((path/"hard-queues.json").read_bytes())
+        keys={(rep,block,mode) for rep in ("A","B") for block in range(1,13) for mode in modes}
+        assert len(queues)==len(keys) and {(q["pass"],q["block"],q["mode"]) for q in queues}==keys
+        rows=[]
+        for q in queues:
+            folder=path/q["evidence"]
+            assert not (folder.parent/"INVALID_POWER").exists()
+            group=json.loads((folder/"rows.json").read_bytes())
+            assert len(group)==q["n"]==6 and q["mixture"]=="hard"
+            for r in group:
+                assert r["mixture"]=="hard" and all(r[k]==q[k] for k in ("pass","block","mode"))
+                assert panel[r["id"]]["block"]==q["block"]
+            rows.extend(group)
+    assert len(rows)==len(panel)*len(modes)*2
+    expected={(rep,mode,uid) for rep in ("A","B") for mode in modes for uid in panel}
+    assert {(r["pass"],r["mode"],r["id"]) for r in rows}==expected
+    return rows,modes
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("rows",type=Path)
+    parser.add_argument("rows",type=Path,help="Headroom rows.jsonl or live held-out queue evidence directory")
     parser.add_argument("panel",type=Path)
     parser.add_argument("sources",type=Path)
     parser.add_argument("out",type=Path)
     parser.add_argument("--image",default="dspark-quality:41205")
     parser.add_argument("--prepare-only",action="store_true")
     args = parser.parse_args()
-    rows = [json.loads(line) for line in args.rows.read_text().splitlines()]
     panel = {r["id"]:r for r in json.loads(args.panel.read_bytes())}
+    rows,unique_modes=load_generations(args.rows,panel,args.prepare_only)
     tables = read_sources(args.sources)
     checks, mapping = prepare(rows, panel, tables)
     if args.prepare_only:
         print(f"{len(mapping)} answers, {len(checks)} distinct task/text pairs")
         return
-    assert len(rows)==len(panel)*10 and len(panel)==48
-    unique_modes={"ar","stock","gazeta","spanish","python"}
-    for mode in unique_modes:
-        for rep in ("A","B"):
-            assert {r["id"] for r in rows if r["mode"]==mode and r["pass"]==rep}==set(panel)
     out = args.out
     out.mkdir(parents=True,exist_ok=True)
     image = subprocess.check_output(["docker","image","inspect","--format","{{.Id}}",args.image],text=True).strip()
