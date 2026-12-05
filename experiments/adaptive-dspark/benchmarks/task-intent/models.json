@@ -1,0 +1,18 @@
+{
+  "s1": {
+    "repo": "system1models/s1-llm-auto-router",
+    "revision": "b74c2ddfeeb64e6ba6522dd25cd30fc97c9b0c2e",
+    "files": {
+      "model.onnx": ["model.gq.onnx", "53a02107e46be7913f148037b63b4f4735a400f91221789b0aaefcde0ad8da80"],
+      "tokenizer.json": ["tokenizer/tokenizer.json", "c01f8492531b2e569bd8d28ef1de1c66779275753c78cb497f7118762ae3230d"]
+    }
+  },
+  "nli": {
+    "repo": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+    "files": {
+      "model.onnx": ["onnx/model.onnx", "79f8cda2b1230585a95ea0514a6f1bd21c5c986ba0529bb3261213a3e195fa6e"],
+      "tokenizer.json": ["onnx/tokenizer.json", "b2116c05e7305eea30394284760789681c5b3440dd4cd9a8c77539da68f9e8a6"]
+    }
+  }
+}

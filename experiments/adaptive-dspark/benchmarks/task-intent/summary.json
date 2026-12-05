@@ -1,0 +1,465 @@
+{
+  "rules": {
+    "public": {
+      "n": 60,
+      "correct": 52,
+      "macro_f1": 0.8596022818459025,
+      "confusion": {
+        "code": {
+          "code": 10,
+          "math": 1,
+          "other": 1
+        },
+        "math": {
+          "code": 0,
+          "math": 12,
+          "other": 6
+        },
+        "other": {
+          "code": 0,
+          "math": 0,
+          "other": 30
+        }
+      },
+      "p50_ms": 0.0022919999999999998,
+      "p95_ms": 0.004585749999999998,
+      "blocks_correct_total": {
+        "0": [
+          8,
+          10
+        ],
+        "1": [
+          9,
+          10
+        ],
+        "2": [
+          9,
+          10
+        ],
+        "3": [
+          8,
+          10
+        ],
+        "4": [
+          9,
+          10
+        ],
+        "5": [
+          9,
+          10
+        ]
+      },
+      "by_task": {
+        "FLORES-en-ru": [
+          6,
+          6
+        ],
+        "FLORES-es-de": [
+          6,
+          6
+        ],
+        "FLORES-ru-es": [
+          6,
+          6
+        ],
+        "HumanEval-py": [
+          6,
+          6
+        ],
+        "MGSM-es": [
+          4,
+          6
+        ],
+        "MGSM-ja": [
+          4,
+          6
+        ],
+        "MGSM-ru": [
+          4,
+          6
+        ],
+        "MultiPL-E-js": [
+          4,
+          6
+        ],
+        "XQuAD-de": [
+          6,
+          6
+        ],
+        "XQuAD-ru": [
+          6,
+          6
+        ]
+      }
+    },
+    "contrast": {
+      "n": 36,
+      "correct": 32,
+      "macro_f1": 0.8857142857142857,
+      "confusion": {
+        "code": {
+          "code": 12,
+          "math": 0,
+          "other": 0
+        },
+        "math": {
+          "code": 0,
+          "math": 8,
+          "other": 4
+        },
+        "other": {
+          "code": 0,
+          "math": 0,
+          "other": 12
+        }
+      },
+      "p50_ms": 0.0049375,
+      "p95_ms": 0.00701025,
+      "blocks_correct_total": {
+        "discount": [
+          9,
+          9
+        ],
+        "geometry": [
+          8,
+          9
+        ],
+        "loop": [
+          6,
+          9
+        ],
+        "pairs": [
+          9,
+          9
+        ]
+      },
+      "by_language": {
+        "en": [
+          10,
+          12
+        ],
+        "es": [
+          11,
+          12
+        ],
+        "ru": [
+          11,
+          12
+        ]
+      }
+    },
+    "load_s": 1.0829826351255178e-06
+  },
+  "s1": {
+    "public": {
+      "n": 60,
+      "correct": 54,
+      "macro_f1": 0.90625,
+      "confusion": {
+        "code": {
+          "code": 12,
+          "math": 0,
+          "other": 0
+        },
+        "math": {
+          "code": 0,
+          "math": 13,
+          "other": 5
+        },
+        "other": {
+          "code": 0,
+          "math": 1,
+          "other": 29
+        }
+      },
+      "p50_ms": 19.7553545,
+      "p95_ms": 75.03750209999998,
+      "blocks_correct_total": {
+        "0": [
+          9,
+          10
+        ],
+        "1": [
+          8,
+          10
+        ],
+        "2": [
+          10,
+          10
+        ],
+        "3": [
+          9,
+          10
+        ],
+        "4": [
+          9,
+          10
+        ],
+        "5": [
+          9,
+          10
+        ]
+      },
+      "by_task": {
+        "FLORES-en-ru": [
+          6,
+          6
+        ],
+        "FLORES-es-de": [
+          6,
+          6
+        ],
+        "FLORES-ru-es": [
+          6,
+          6
+        ],
+        "HumanEval-py": [
+          6,
+          6
+        ],
+        "MGSM-es": [
+          4,
+          6
+        ],
+        "MGSM-ja": [
+          4,
+          6
+        ],
+        "MGSM-ru": [
+          5,
+          6
+        ],
+        "MultiPL-E-js": [
+          6,
+          6
+        ],
+        "XQuAD-de": [
+          6,
+          6
+        ],
+        "XQuAD-ru": [
+          5,
+          6
+        ]
+      }
+    },
+    "contrast": {
+      "n": 36,
+      "correct": 28,
+      "macro_f1": 0.7799135519959318,
+      "confusion": {
+        "code": {
+          "code": 10,
+          "math": 0,
+          "other": 2
+        },
+        "math": {
+          "code": 0,
+          "math": 7,
+          "other": 5
+        },
+        "other": {
+          "code": 1,
+          "math": 0,
+          "other": 11
+        }
+      },
+      "p50_ms": 7.3372715,
+      "p95_ms": 8.71725025,
+      "blocks_correct_total": {
+        "discount": [
+          9,
+          9
+        ],
+        "geometry": [
+          5,
+          9
+        ],
+        "loop": [
+          7,
+          9
+        ],
+        "pairs": [
+          7,
+          9
+        ]
+      },
+      "by_language": {
+        "en": [
+          10,
+          12
+        ],
+        "es": [
+          11,
+          12
+        ],
+        "ru": [
+          7,
+          12
+        ]
+      }
+    },
+    "load_s": 0.8898050419811625,
+    "passes": {
+      "diagnostic_gain": false,
+      "public_noninferiority": true,
+      "public_latency": false
+    }
+  },
+  "nli": {
+    "public": {
+      "n": 60,
+      "correct": 38,
+      "macro_f1": 0.4858974358974359,
+      "confusion": {
+        "code": {
+          "code": 0,
+          "math": 2,
+          "other": 10
+        },
+        "math": {
+          "code": 1,
+          "math": 15,
+          "other": 2
+        },
+        "other": {
+          "code": 2,
+          "math": 5,
+          "other": 23
+        }
+      },
+      "p50_ms": 31.142646,
+      "p95_ms": 99.53330449999997,
+      "blocks_correct_total": {
+        "0": [
+          6,
+          10
+        ],
+        "1": [
+          7,
+          10
+        ],
+        "2": [
+          7,
+          10
+        ],
+        "3": [
+          7,
+          10
+        ],
+        "4": [
+          6,
+          10
+        ],
+        "5": [
+          5,
+          10
+        ]
+      },
+      "by_task": {
+        "FLORES-en-ru": [
+          6,
+          6
+        ],
+        "FLORES-es-de": [
+          6,
+          6
+        ],
+        "FLORES-ru-es": [
+          6,
+          6
+        ],
+        "HumanEval-py": [
+          0,
+          6
+        ],
+        "MGSM-es": [
+          4,
+          6
+        ],
+        "MGSM-ja": [
+          6,
+          6
+        ],
+        "MGSM-ru": [
+          5,
+          6
+        ],
+        "MultiPL-E-js": [
+          0,
+          6
+        ],
+        "XQuAD-de": [
+          3,
+          6
+        ],
+        "XQuAD-ru": [
+          2,
+          6
+        ]
+      }
+    },
+    "contrast": {
+      "n": 36,
+      "correct": 21,
+      "macro_f1": 0.5822222222222222,
+      "confusion": {
+        "code": {
+          "code": 6,
+          "math": 5,
+          "other": 1
+        },
+        "math": {
+          "code": 1,
+          "math": 6,
+          "other": 5
+        },
+        "other": {
+          "code": 1,
+          "math": 2,
+          "other": 9
+        }
+      },
+      "p50_ms": 14.427603999999999,
+      "p95_ms": 16.312406250000002,
+      "blocks_correct_total": {
+        "discount": [
+          5,
+          9
+        ],
+        "geometry": [
+          7,
+          9
+        ],
+        "loop": [
+          6,
+          9
+        ],
+        "pairs": [
+          3,
+          9
+        ]
+      },
+      "by_language": {
+        "en": [
+          7,
+          12
+        ],
+        "es": [
+          6,
+          12
+        ],
+        "ru": [
+          8,
+          12
+        ]
+      }
+    },
+    "load_s": 0.7476834999979474,
+    "passes": {
+      "diagnostic_gain": false,
+      "public_noninferiority": false,
+      "public_latency": false
+    }
+  }
+}

@@ -19,3 +19,12 @@
 | 00:24:38 | Пять бенчмарков и сравнение шести классификаторов | done · 800/800 | `3e55aebb22` | `7217f764-8c07-416f-ada1-f8f23e8608b5` · [лог](adaptive-dspark/benchmarks/multidomain/data/run.log) · [результаты](adaptive-dspark/docs/benchmarks/multidomain/results.md) |
 | 00:51:05 | Новые задачи и обработка цитат | done · 216/216 | `5181889734` | `8ed86763-145a-45a2-9284-80107b2b86d7` · [лог](adaptive-dspark/benchmarks/multidomain/confirmation/run.log) · [результаты](adaptive-dspark/docs/benchmarks/multidomain/confirmation/results.md) |
 | 00:57:55 | Новые задачи и неизвестные языки результата | done · 252/252 | `dfd987a83d` | `8e611dba-6078-4f53-8d4e-d835ca6a2049` · [лог](adaptive-dspark/benchmarks/multidomain/open-set/run.log) · [результаты](adaptive-dspark/docs/benchmarks/multidomain/open-set/results.md) |
+
+<a id="d20261205"></a>
+## 2026-12-05 · Классификаторы задач для адаптивного DSpark
+
+| МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
+|---|---|---|---|---|
+| 23:11:58 | Переносимые правила | done · 96/96 | `696c20a131` | `65b72813-e8f2-4893-bf9a-155f53c6e4d3` · [лог](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/benchmarks/task-intent/data/rules.log) · [результаты](adaptive-dspark/benchmarks/task-intent/results.md) |
+| 23:14:11 | S1 mmBERT | done · 96/96 | `a161a06853` | `94b4a93d-f9ec-42e1-9a48-0d6d8225997b` · [лог](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/benchmarks/task-intent/data/s1.log) · [результаты](adaptive-dspark/benchmarks/task-intent/results.md) |
+| 23:14:45 | MiniLM XNLI | done · 96/96 | `f1274a6327` | `14af94b4-7797-4db4-b759-1cf0383153dc` · [лог](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/benchmarks/task-intent/data/nli.log) · [результаты](adaptive-dspark/benchmarks/task-intent/results.md) |
