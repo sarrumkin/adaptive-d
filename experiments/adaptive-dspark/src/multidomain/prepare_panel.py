@@ -13,7 +13,7 @@ DATA = Path(__file__).resolve().parents[2] / "benchmarks" / "multidomain"
 ROOT=DATA.parents[3]
 def load(path):return json.loads(path.read_bytes())
 def rank(value):return hashlib.sha256(("dspark-transfer-41204/"+str(value)).encode()).digest()
-def draw(replica=False, open_set=False, *, fresh_prefix=None, exclude_items=()):
+def draw(replica=False, open_set=False, *, fresh_prefix=None, exclude_items=(), xquad_reserved_titles=None):
     first=[r for b in load(DATA/"panel.json") for r in b["items"]] if replica else []
     if open_set:
         first.extend(r for b in load(DATA/"confirmation/panel.json") for r in b["items"])
@@ -50,11 +50,21 @@ def draw(replica=False, open_set=False, *, fresh_prefix=None, exclude_items=()):
         xmaps[lang]={q["id"]:(a["title"],p["context"],q["question"],[v["text"] for v in q["answers"]])
                       for a in load(inputs[f"xquad.{lang}.json"])["data"] for p in a["paragraphs"] for q in p["qas"]}
     xqs=[]
+    # Optional split for later panels when earlier work has used almost every title.
+    # Never reuse a passage. Keep titles disjoint within this new study.
+    excluded_titles = exclude
+    excluded_passages = set()
+    if xquad_reserved_titles is not None:
+        excluded_titles = set(xquad_reserved_titles)
+        used = {r["id"].split("/", 1)[1] for r in first if r["cell"].startswith("XQuAD")}
+        used.update(r["source"] for r in prev if r["task"] == "qa")
+        excluded_passages = {m[q][1] for m in xmaps.values() for q in used if q in m}
     for id in sorted(xmaps["ru"].keys() & xmaps["de"].keys(),key=lambda i:select_rank("xquad/"+i)):
         title=xmaps['ru'][id][0]
-        if title in exclude or id in {i["source"] for i in prev}:continue
+        if title in excluded_titles or id in {i["source"] for i in prev}:continue
+        if any(m[id][1] in excluded_passages for m in xmaps.values()):continue
         if not all(fits(xmaps[l][id][1]+" "+xmaps[l][id][2]) for l in xmaps):continue
-        xqs.append(id);exclude.add(title)
+        xqs.append(id);excluded_titles.add(title)
         if len(xqs)==count:break
     mg={lang:list(csv.reader(inputs[f"mgsm_{lang}.tsv"].read_text().splitlines(),delimiter="\t")) for lang in ("ru","es","ja")}
     assert all(len(v)==250 for v in mg.values())
