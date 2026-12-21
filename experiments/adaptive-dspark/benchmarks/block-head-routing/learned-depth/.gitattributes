@@ -1,0 +1,5 @@
+# Keep the byte digests of the frozen input and output records portable.
+data/orx/*/run.log -text
+*.json text eol=lf
+protocol.md text eol=lf
+*.npz binary

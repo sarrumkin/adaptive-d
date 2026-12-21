@@ -82,3 +82,13 @@
 | 03:46:10 | Новые опоры K4 в двух форматах | завершён · 252 и 156 ответов | `4b7d6c4ff9` | `e59695b7-511a-4e4b-8936-47b5d021d9be` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/held/run.log) |
 | 04:44:29 | Проверка пяти словарей на новых опорах | завершён · +9,62% и +5,51% на public | `9f7075f85d` | `70c5dc78-5da7-4d1b-9fa9-eb8365b9139a` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/evaluation/run.log) |
 | 04:48:15 | Аудит пропущенных ID и переходов к коду | завершён · 266 и 479 сокращений, шесть переходов к Python | `f829681511` | `80d894dc-f9b5-40c5-90b9-e29bd794f739` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/inspection/run.log) |
+
+### Прогноз принятия при замороженных решениях
+
+[Протокол](adaptive-dspark/benchmarks/block-head-routing/learned-depth/protocol.md) · [Манифест](adaptive-dspark/benchmarks/block-head-routing/learned-depth/runs.json) · [Результаты](adaptive-dspark/benchmarks/block-head-routing/learned-depth/results.md)
+
+| МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
+|---|---|---|---|---|
+| 04:58:22 | Среднее принятие по выбранной голове | завершён · 2388 опор калибровки public | `68f2d0ebdd` | `e1965060-3ffe-4d99-8e1f-b7b98eefbe33` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-depth/data/orx/baseline/run.log) |
+| 04:59:20 | Ранние и поздние признаки длины | завершён · пять регрессий на панель | `69270d5cbf` | `beb11334-a0a2-4edf-8c97-cab5a8e1e010` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-depth/data/orx/fit/run.log) |
+| 05:00:55 | Длина принятия при неизменных головах | завершён · RMSE на public с 1,522 до 1,309 | `a7670f5784` | `4f43f2ef-e630-4de6-9b42-b42ac5360569` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-depth/data/orx/test/run.log) |
