@@ -1,0 +1,906 @@
+[
+  {
+    "stage": "baseline",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "6c3f88c5-72d5-417a-a775-64b7689d4142",
+    "run_id": "a941c4ee-3ceb-47bd-ac6e-ccda6952effc",
+    "branch": "orx/vocab-k4-baseline-on-archived-ultrachat",
+    "commit": "fb9564815cd28829511d498ca3ab18751ad57f0b",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-20T22:15:40+03:00",
+    "finished_msk": "2026-12-20T22:16:04+03:00",
+    "answered": true,
+    "log": "data/orx/baseline/run.log",
+    "log_sha256": "37b916cf1cd9b35108737ff746ea4d912f4090c4b123a12568a2e6813fa972e6",
+    "snapshot": "data/orx/baseline/source.tar.gz",
+    "snapshot_sha256": "16c7f7206bd2e884bc801fe0c0effd451c17f62caf975ffab837bf57756e4f5b",
+    "config": {
+      "stage": "baseline",
+      "reference": "a859545081b28dd2f642547e3f937b6578fb14ef"
+    }
+  },
+  {
+    "stage": "teacher-interrupted",
+    "status": "lost",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "13f5d0b9-0121-49f9-aea1-c310db88546c",
+    "run_id": "b410bed5-f999-46d4-9d56-6a8126b026a6",
+    "branch": "orx/k4-teacher-on-multilingual-instructions-and-code",
+    "commit": "052e40ef11a2425dd88b4c4578e1847d78370809",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-20T22:18:23+03:00",
+    "finished_msk": "2026-12-20T23:46:47+03:00",
+    "answered": false,
+    "log": "https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/teacher-interrupted/run.log",
+    "log_sha256": "6f5cf8bbb23fafef119d5a755d2fec2d91d29504e7d8c74746a72762cc00da46",
+    "snapshot": "https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/teacher-interrupted/source.tar.gz",
+    "snapshot_sha256": "2e1fc26f80f28ac82a5092c7029afb71f5f46a7204f4dfafefb150648785b58c",
+    "config": {
+      "stage": "teacher",
+      "archive": "a941c4ee-3ceb-47bd-ac6e-ccda6952effc",
+      "queues": {
+        "train": "7c434ae970b174db9b8939bcf2c8762cab6269577c5eef3ecbe3a814cad97777",
+        "cal": "cc837059dafad74916641ad8fa96123f9d9fd811ac5136bd6308625834b42fa3",
+        "test": "5fa00ba67a3d509f941dec4b2705ac3a3f902769bfa2bea8a370529ed70402ad",
+        "diagnostic": "b04ed53dac8e474b5a89f32ca8475da449f0372c9a8f05f730517e7a71328e40"
+      },
+      "engine": {
+        "libggml-base.0.25.3.dylib": "f722ed53df10cc3de904bd1591b2fc4063f393ddb5247f3e832f19ba198240a3",
+        "libggml-blas.0.25.3.dylib": "2a45fcf4792de0402f37492cced8e29f5035404af8f591809094a69338761f12",
+        "libggml-cpu.0.25.3.dylib": "30571f3b4723e7ce53d53f4de1e2c11bc758c9ae486c57c2322581efc266416e",
+        "libggml-metal.0.25.3.dylib": "1207258b5fe556f0708a2b379e5ed5c7eada4bca213248fb6237a91ed435a1ea",
+        "libggml.0.25.3.dylib": "eb9f1e2e0b26aa98eb7718e829a8abd9c8762d9fe4af2ce19eaead811631f816",
+        "libllama-common.0.5.0.dylib": "684fbe208e5da112d88ac71f91259415fa4fcfe11fd6b2a40c6aed350fde20a5",
+        "libllama-server-impl.dylib": "627459e704fcab6e086e661027e3a0b131de164c116c86bbbc1d65578572ca6c",
+        "libllama.0.5.0.dylib": "3d0b27cceed28ff439fc9c82cda5375993c0da4e21edb74b2b04000932878a4a",
+        "libmtmd.0.5.0.dylib": "bd113f9980056840ee942a97b3d26997667c9ec5731ddedfcf6d2e370f2d69b2",
+        "llama-server": "4dc97655b424946b37889c96ecf685675840245a6e26abd67401c736b9702214"
+      },
+      "splits": [
+        "train",
+        "cal"
+      ],
+      "active_fraction": 0.28
+    }
+  },
+  {
+    "stage": "teacher",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "13f5d0b9-0121-49f9-aea1-c310db88546c",
+    "run_id": "bc9d1fee-b56b-4df5-8257-0b5df6d50759",
+    "branch": "orx/k4-teacher-on-multilingual-instructions-and-code",
+    "commit": "7f280ba43d17c4daeb7e99c4362a48c7a3ccda5b",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-20T23:47:46+03:00",
+    "finished_msk": "2026-12-21T00:14:41+03:00",
+    "answered": true,
+    "log": "data/orx/teacher/run.log",
+    "log_sha256": "e7819635d90a142e6774fb773128829be4b1baa0504748ec809613e9998d3fd1",
+    "snapshot": "data/orx/teacher/source.tar.gz",
+    "snapshot_sha256": "0b9a2d22c2e529027d6eb323947c8fc36b3beaf41ec43ee8550d887e3f74d4d1",
+    "config": {
+      "stage": "teacher",
+      "archive": "a941c4ee-3ceb-47bd-ac6e-ccda6952effc",
+      "queues": {
+        "train": "7c434ae970b174db9b8939bcf2c8762cab6269577c5eef3ecbe3a814cad97777",
+        "cal": "cc837059dafad74916641ad8fa96123f9d9fd811ac5136bd6308625834b42fa3",
+        "test": "5fa00ba67a3d509f941dec4b2705ac3a3f902769bfa2bea8a370529ed70402ad",
+        "diagnostic": "b04ed53dac8e474b5a89f32ca8475da449f0372c9a8f05f730517e7a71328e40"
+      },
+      "engine": {
+        "libggml-base.0.25.3.dylib": "f722ed53df10cc3de904bd1591b2fc4063f393ddb5247f3e832f19ba198240a3",
+        "libggml-blas.0.25.3.dylib": "2a45fcf4792de0402f37492cced8e29f5035404af8f591809094a69338761f12",
+        "libggml-cpu.0.25.3.dylib": "30571f3b4723e7ce53d53f4de1e2c11bc758c9ae486c57c2322581efc266416e",
+        "libggml-metal.0.25.3.dylib": "1207258b5fe556f0708a2b379e5ed5c7eada4bca213248fb6237a91ed435a1ea",
+        "libggml.0.25.3.dylib": "eb9f1e2e0b26aa98eb7718e829a8abd9c8762d9fe4af2ce19eaead811631f816",
+        "libllama-common.0.5.0.dylib": "684fbe208e5da112d88ac71f91259415fa4fcfe11fd6b2a40c6aed350fde20a5",
+        "libllama-server-impl.dylib": "627459e704fcab6e086e661027e3a0b131de164c116c86bbbc1d65578572ca6c",
+        "libllama.0.5.0.dylib": "3d0b27cceed28ff439fc9c82cda5375993c0da4e21edb74b2b04000932878a4a",
+        "libmtmd.0.5.0.dylib": "bd113f9980056840ee942a97b3d26997667c9ec5731ddedfcf6d2e370f2d69b2",
+        "llama-server": "4dc97655b424946b37889c96ecf685675840245a6e26abd67401c736b9702214"
+      },
+      "splits": [
+        "train",
+        "cal"
+      ],
+      "active_fraction": 0.28,
+      "resume": {
+        "train": {
+          "run": "b410bed5-f999-46d4-9d56-6a8126b026a6",
+          "count": 222,
+          "journal": "738fa4536623621193ad08d8430916443bc89de320904540711a83eea5e36899",
+          "trace_prefix": "c55d8bf7fefff30d978a27b5fcd242e9fabfc3c9def567754c94dfd94134ec70"
+        }
+      }
+    }
+  },
+  {
+    "stage": "calibration",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "637dfb91-e43a-46fc-b21e-c36dc8a1305c",
+    "run_id": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+    "branch": "orx/k4-costs-for-five-fixed-vocabularies-and-ar",
+    "commit": "fd01d03c3fa68911225cc05526d38d8822b20a3a",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T00:15:02+03:00",
+    "finished_msk": "2026-12-21T02:07:05+03:00",
+    "answered": true,
+    "log": "data/orx/calibration/run.log",
+    "log_sha256": "69039795ad77e0e0d00f5c9ed234b8037b953d97e394f4f0868f290299ef8947",
+    "snapshot": "data/orx/calibration/source.tar.gz",
+    "snapshot_sha256": "7e98812387251b6bbeb7b6a2b57d0f3c7025a570c8bffaa49075e985a131ef24",
+    "config": {
+      "stage": "calibration",
+      "archive": "a941c4ee-3ceb-47bd-ac6e-ccda6952effc",
+      "queues": {
+        "train": "7c434ae970b174db9b8939bcf2c8762cab6269577c5eef3ecbe3a814cad97777",
+        "cal": "cc837059dafad74916641ad8fa96123f9d9fd811ac5136bd6308625834b42fa3",
+        "test": "5fa00ba67a3d509f941dec4b2705ac3a3f902769bfa2bea8a370529ed70402ad",
+        "diagnostic": "b04ed53dac8e474b5a89f32ca8475da449f0372c9a8f05f730517e7a71328e40"
+      },
+      "engine": {
+        "libggml-base.0.25.3.dylib": "8252a6b490e0f84e0f3601996c0fc7fba25a93bd91f324d60842fedd08fbe928",
+        "libggml-blas.0.25.3.dylib": "857ce1dcb12b0bfe7a149bf598c92fecbf1a5d4e689cef8fa1a5ed8e1734ba0d",
+        "libggml-cpu.0.25.3.dylib": "632429a824274dc11126e00809e71061e568a7c0ac82e8348b48fa76f16d53a2",
+        "libggml-metal.0.25.3.dylib": "ebe084660225ca0cd5f5eb072eeaddcd4f64b997c7fb3e4168529bb92a2ef907",
+        "libggml.0.25.3.dylib": "7776b620aa9da1eb45064b36ae421ecb9e827d676ef3db563506e33724b17f33",
+        "libllama-common.0.5.0.dylib": "f87ca2f8887e5b9dfab7ea21e0bac6dfcddbec769631178c19385de488870d0d",
+        "libllama-server-impl.dylib": "8f1d2db67c61ac20cf604daf8db97f1c968d4a7f4917123cf2fe7500049f9f3c",
+        "libllama.0.5.0.dylib": "2ad35a9e77a48f1b13370f1161cce2c302f9f9142d8cfc28c49f0105bc2657a5",
+        "libmtmd.0.5.0.dylib": "e2c52a499dd3db1891f1911778fd866e6453aed61aba48c655f0714fa1f87f43",
+        "llama-server": "fae837d09a0780cd12b9893d039c3796ea2b8e2ddf1c6ee840035e03bae235ef"
+      },
+      "splits": [
+        "cal"
+      ],
+      "active_fraction": 0.28,
+      "teacher": "bc9d1fee-b56b-4df5-8257-0b5df6d50759",
+      "modes": [
+        "ar",
+        "stock",
+        "fr32",
+        "gazeta",
+        "python",
+        "spanish"
+      ],
+      "heads": {
+        "gazeta": "e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae",
+        "python": "e09a7275762e7af272ac8735e41c846756c738847da8315a56588760c40fe2b5",
+        "spanish": "6c987fa595ee324c816f05b65a58b53845a41a437859e478e82a6cc6bd5f051a",
+        "fr32": "9644bbed12082a6119beb2a006e734c0d3de97b8c2846d5852b0872a4593ed88"
+      }
+    }
+  },
+  {
+    "stage": "direct",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "44d13eb3-c775-4eac-b4af-a5a8b7627080",
+    "run_id": "3c66352d-c393-419c-a4d5-69884416acde",
+    "branch": "orx/closed-thinking-prefix-for-paired-k4-labels",
+    "commit": "9f85e532ee37edd02c3f75521546d5254115c5a2",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T02:08:18+03:00",
+    "finished_msk": "2026-12-21T03:36:32+03:00",
+    "answered": true,
+    "log": "data/orx/direct/run.log",
+    "log_sha256": "45e944522d71c611e14273c78049a4aac11ce14c39118d13756425f0146a9400",
+    "snapshot": "data/orx/direct/source.tar.gz",
+    "snapshot_sha256": "2c6f885a8c5a48f8431baa5188bfd20acb6f126ff98267213821b1739c4ab085",
+    "config": {
+      "stage": "teacher",
+      "archive": "a941c4ee-3ceb-47bd-ac6e-ccda6952effc",
+      "queues": {
+        "train": "7c434ae970b174db9b8939bcf2c8762cab6269577c5eef3ecbe3a814cad97777",
+        "cal": "cc837059dafad74916641ad8fa96123f9d9fd811ac5136bd6308625834b42fa3",
+        "test": "5fa00ba67a3d509f941dec4b2705ac3a3f902769bfa2bea8a370529ed70402ad",
+        "diagnostic": "b04ed53dac8e474b5a89f32ca8475da449f0372c9a8f05f730517e7a71328e40"
+      },
+      "engine": {
+        "libggml-base.0.25.3.dylib": "f722ed53df10cc3de904bd1591b2fc4063f393ddb5247f3e832f19ba198240a3",
+        "libggml-blas.0.25.3.dylib": "2a45fcf4792de0402f37492cced8e29f5035404af8f591809094a69338761f12",
+        "libggml-cpu.0.25.3.dylib": "30571f3b4723e7ce53d53f4de1e2c11bc758c9ae486c57c2322581efc266416e",
+        "libggml-metal.0.25.3.dylib": "1207258b5fe556f0708a2b379e5ed5c7eada4bca213248fb6237a91ed435a1ea",
+        "libggml.0.25.3.dylib": "eb9f1e2e0b26aa98eb7718e829a8abd9c8762d9fe4af2ce19eaead811631f816",
+        "libllama-common.0.5.0.dylib": "684fbe208e5da112d88ac71f91259415fa4fcfe11fd6b2a40c6aed350fde20a5",
+        "libllama-server-impl.dylib": "627459e704fcab6e086e661027e3a0b131de164c116c86bbbc1d65578572ca6c",
+        "libllama.0.5.0.dylib": "3d0b27cceed28ff439fc9c82cda5375993c0da4e21edb74b2b04000932878a4a",
+        "libmtmd.0.5.0.dylib": "bd113f9980056840ee942a97b3d26997667c9ec5731ddedfcf6d2e370f2d69b2",
+        "llama-server": "4dc97655b424946b37889c96ecf685675840245a6e26abd67401c736b9702214"
+      },
+      "splits": [
+        "direct_train",
+        "direct_cal"
+      ],
+      "active_fraction": 0.28
+    }
+  },
+  {
+    "stage": "events",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "bd2d23fe-7785-45e9-859f-fd13c76bcee7",
+    "run_id": "1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd",
+    "branch": "orx/check-inferred-k4-labels-against-native-acceptan",
+    "commit": "29b9a23b560113c1ac7ceb74386ebd219b9b8c36",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T03:36:51+03:00",
+    "finished_msk": "2026-12-21T03:37:38+03:00",
+    "answered": true,
+    "log": "data/orx/events/run.log",
+    "log_sha256": "f497966bafc0660dca4f5496e3f670fef41a0124178cd64dd4533ff390dd1de4",
+    "snapshot": "data/orx/events/source.tar.gz",
+    "snapshot_sha256": "b168e56cf7e48c949c24d779f82caa463ce633c61d28d0caab32a03bdd4bfed8",
+    "config": {
+      "stage": "events",
+      "keys": [
+        "archive",
+        "train",
+        "cal",
+        "direct_train",
+        "direct_cal"
+      ],
+      "traces": {
+        "train": "bc9d1fee-b56b-4df5-8257-0b5df6d50759",
+        "cal": "bc9d1fee-b56b-4df5-8257-0b5df6d50759",
+        "direct_train": "3c66352d-c393-419c-a4d5-69884416acde",
+        "direct_cal": "3c66352d-c393-419c-a4d5-69884416acde"
+      },
+      "calibration": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+      "active_fraction": 0.28
+    }
+  },
+  {
+    "stage": "pilot",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "7fdcdb55-8fca-494b-bce7-0d38c44dde50",
+    "run_id": "aea681af-cfb4-4b18-996b-5d62ac11f034",
+    "branch": "orx/transfer-the-archived-lfm-linear-router-to-the-n",
+    "commit": "793eb65bd86d4d83fa40f02ded0e686f83d1cc18",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T03:37:58+03:00",
+    "finished_msk": "2026-12-21T03:38:01+03:00",
+    "answered": true,
+    "log": "data/orx/pilot/run.log",
+    "log_sha256": "1a4c6d4a15aef8e720bdf47a9cc52e20004fecdc8bed0fb155e686d94b12ab72",
+    "snapshot": "data/orx/pilot/source.tar.gz",
+    "snapshot_sha256": "13ed3b44a5e485ac13a173299ec3a3858466b47c8430b203edda1b6c92f487dd",
+    "config": {
+      "stage": "learn",
+      "model": {
+        "features": "pilot",
+        "architecture": "pilot",
+        "objective": "pilot"
+      },
+      "active_fraction": 0.28,
+      "calibration": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+      "labels": "1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd",
+      "training": [
+        "archive"
+      ]
+    }
+  },
+  {
+    "stage": "tokens",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "af167e95-adbc-4755-b345-989e469a0332",
+    "run_id": "9ce9482c-8a35-461f-ad63-d3700ebc440a",
+    "branch": "orx/token-features-for-expected-k4-gains-and-losses",
+    "commit": "6a575ce38f907b368b592f32fb26cef0ea53e551",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T03:38:35+03:00",
+    "finished_msk": "2026-12-21T03:38:45+03:00",
+    "answered": true,
+    "log": "data/orx/tokens/run.log",
+    "log_sha256": "f3cc83f39fd6fe670a555ff33dd3639036ddc89d7c85973d85579e4a5bafb54b",
+    "snapshot": "data/orx/tokens/source.tar.gz",
+    "snapshot_sha256": "613dd7ac1bf31d10a6830bb8c8273d5e586a2e4808d0f5e6589b5028fb685798",
+    "config": {
+      "stage": "learn",
+      "model": {
+        "features": "tokens",
+        "architecture": "mlp",
+        "objective": "delta",
+        "seed": 20261220,
+        "width": 64,
+        "lr": 0.002,
+        "regularization": 3e-06,
+        "dropout": 0.2,
+        "batch": 256,
+        "checkpoints": [
+          2,
+          4,
+          8,
+          12,
+          16
+        ]
+      },
+      "active_fraction": 0.28,
+      "calibration": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+      "labels": "1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd",
+      "training": [
+        "archive",
+        "train"
+      ]
+    }
+  },
+  {
+    "stage": "lfm",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "9c2ea34e-c892-4d21-b4e1-295cfbdac674",
+    "run_id": "e9e8d122-28fb-4d01-bafa-38299980cada",
+    "branch": "orx/lfm-state-and-verified-token-features-at-k4",
+    "commit": "b516d0ccecc3884a8e26404421d9ccd33bfdbb45",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T03:40:49+03:00",
+    "finished_msk": "2026-12-21T03:41:05+03:00",
+    "answered": true,
+    "log": "data/orx/lfm/run.log",
+    "log_sha256": "0f56840e52d9da1ba62ae39830daf81589c641171c9313d364013fc9cb400faf",
+    "snapshot": "data/orx/lfm/source.tar.gz",
+    "snapshot_sha256": "48a7f806bdbbeb1f7950a25b3f92cf60c04e686f99352d2a5f5716ae3a94f8a5",
+    "config": {
+      "stage": "learn",
+      "model": {
+        "features": "lfm",
+        "architecture": "mlp",
+        "objective": "delta",
+        "seed": 20261220,
+        "width": 64,
+        "lr": 0.002,
+        "regularization": 3e-06,
+        "dropout": 0.2,
+        "batch": 256,
+        "checkpoints": [
+          2,
+          4,
+          8,
+          12,
+          16
+        ]
+      },
+      "active_fraction": 0.28,
+      "calibration": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+      "labels": "1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd",
+      "training": [
+        "archive",
+        "train"
+      ]
+    }
+  },
+  {
+    "stage": "shared",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "11f3dd6e-82f9-4dd3-b0e9-5a0986dd3753",
+    "run_id": "64587f26-b8cb-4ea9-982f-855024304002",
+    "branch": "orx/three-common-dspark-states-for-k4-head-selection",
+    "commit": "a5cfbd1d24e5f86dd6cc538ed4eda1b7dc58c901",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T03:41:11+03:00",
+    "finished_msk": "2026-12-21T03:41:32+03:00",
+    "answered": true,
+    "log": "data/orx/shared/run.log",
+    "log_sha256": "d1cea6781c78d63518773d777b3b2945c6cfd42874f18008f990c0953bbe65bb",
+    "snapshot": "data/orx/shared/source.tar.gz",
+    "snapshot_sha256": "a5d8d6373f6e34424cdc5c2a43f9ef4842c84773b7c1682c736b06166780e6f2",
+    "config": {
+      "stage": "learn",
+      "model": {
+        "features": "shared",
+        "architecture": "mlp",
+        "objective": "delta",
+        "seed": 20261220,
+        "width": 64,
+        "lr": 0.002,
+        "regularization": 3e-06,
+        "dropout": 0.2,
+        "batch": 256,
+        "checkpoints": [
+          2,
+          4,
+          8,
+          12,
+          16
+        ]
+      },
+      "active_fraction": 0.28,
+      "calibration": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+      "labels": "1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd",
+      "training": [
+        "archive",
+        "train"
+      ]
+    }
+  },
+  {
+    "stage": "confidence",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "cfc300bf-8c3b-47ed-8bdf-ac6a42d4141b",
+    "run_id": "95ceceff-366d-46b1-b1e6-52ef10370c2c",
+    "branch": "orx/causal-dspark-confidence-features-for-k4-routing",
+    "commit": "00e6f6956468ef2647063b4e91ac8d5a2d9eb8a5",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T03:41:37+03:00",
+    "finished_msk": "2026-12-21T03:41:43+03:00",
+    "answered": true,
+    "log": "data/orx/confidence/run.log",
+    "log_sha256": "3460b726df17f1aa3dc3c36fddc52971a90f24c3041c6e3a1c815a629e8a831d",
+    "snapshot": "data/orx/confidence/source.tar.gz",
+    "snapshot_sha256": "5dbe750f81c976ed95b039a8c205ace8c92bd4f5c9c758b682bc29986bc63d0d",
+    "config": {
+      "stage": "learn",
+      "model": {
+        "features": "confidence",
+        "architecture": "mlp",
+        "objective": "delta",
+        "seed": 20261220,
+        "width": 64,
+        "lr": 0.002,
+        "regularization": 3e-06,
+        "dropout": 0.2,
+        "batch": 256,
+        "checkpoints": [
+          2,
+          4,
+          8,
+          12,
+          16
+        ]
+      },
+      "active_fraction": 0.28,
+      "calibration": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+      "labels": "1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd",
+      "training": [
+        "archive",
+        "train"
+      ]
+    }
+  },
+  {
+    "stage": "conditional",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "08280061-98a3-4ecb-ab9d-aff1b8eddb96",
+    "run_id": "45e8dfcd-e8b8-4e6f-8d7a-d76f3bf2e8f9",
+    "branch": "orx/conditional-k4-survival-with-shared-dspark-state",
+    "commit": "2bd260975ced32fdfd441b166643fd105a545f6c",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T03:42:01+03:00",
+    "finished_msk": "2026-12-21T03:42:23+03:00",
+    "answered": true,
+    "log": "data/orx/conditional/run.log",
+    "log_sha256": "1f90f2333e6a62bc99f7b441e6033eb5b7d07e7949511634673b58225826c7ad",
+    "snapshot": "data/orx/conditional/source.tar.gz",
+    "snapshot_sha256": "cdc2baab0cbc1e06363b690b30cfe779d4e5655ccc8b0e8fa5d8e6ead31b17ee",
+    "config": {
+      "stage": "learn",
+      "model": {
+        "features": "shared",
+        "architecture": "mlp",
+        "objective": "conditional",
+        "seed": 20261220,
+        "width": 64,
+        "lr": 0.002,
+        "regularization": 3e-06,
+        "dropout": 0.2,
+        "batch": 256,
+        "checkpoints": [
+          2,
+          4,
+          8,
+          12,
+          16
+        ]
+      },
+      "active_fraction": 0.28,
+      "calibration": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+      "labels": "1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd",
+      "training": [
+        "archive",
+        "train"
+      ]
+    }
+  },
+  {
+    "stage": "retention",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "c29687b1-02db-4765-8186-ce6bc84b7b77",
+    "run_id": "f989eeed-5c3d-4cd4-8a59-2b80f67f7fa4",
+    "branch": "orx/stock-conditional-k4-misses-and-rescues",
+    "commit": "d324c611e7c4195b53b7dcf3175119369390c45f",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T03:42:28+03:00",
+    "finished_msk": "2026-12-21T03:42:52+03:00",
+    "answered": true,
+    "log": "data/orx/retention/run.log",
+    "log_sha256": "31da765aaae5c1e6a3fb57d1bee6cf7e87f7b400891a7fba03ce117917cb1bad",
+    "snapshot": "data/orx/retention/source.tar.gz",
+    "snapshot_sha256": "becf7ed7d9d7a11a86f97f4b434b866333ceaf3ff6d35ac5a17aed4c6869c087",
+    "config": {
+      "stage": "learn",
+      "model": {
+        "features": "shared",
+        "architecture": "mlp",
+        "objective": "retention",
+        "seed": 20261220,
+        "width": 64,
+        "lr": 0.002,
+        "regularization": 3e-06,
+        "dropout": 0.2,
+        "batch": 256,
+        "checkpoints": [
+          2,
+          4,
+          8,
+          12,
+          16
+        ]
+      },
+      "active_fraction": 0.28,
+      "calibration": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+      "labels": "1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd",
+      "training": [
+        "archive",
+        "train"
+      ]
+    }
+  },
+  {
+    "stage": "augmented",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "9027dc00-b9e9-490c-90fb-ad9d2908faf3",
+    "run_id": "643ff82d-7569-4fd3-94be-2a375fc95007",
+    "branch": "orx/paired-training-formats-for-the-k4-router",
+    "commit": "869f4a67d7bfa50c33d48e76403aea42c45995a0",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T03:43:13+03:00",
+    "finished_msk": "2026-12-21T03:43:52+03:00",
+    "answered": true,
+    "log": "data/orx/augmented/run.log",
+    "log_sha256": "7a6e917efb61468cab1a7296c5d79360ffc00a11478a3d52c75783eab0cb6686",
+    "snapshot": "data/orx/augmented/source.tar.gz",
+    "snapshot_sha256": "37ed5843b232645a8d457e06952a0806d8e4512d23753a57d8ff03646a58a040",
+    "config": {
+      "stage": "learn",
+      "model": {
+        "features": "shared",
+        "architecture": "mlp",
+        "objective": "retention",
+        "seed": 20261220,
+        "width": 64,
+        "lr": 0.002,
+        "regularization": 3e-06,
+        "dropout": 0.2,
+        "batch": 256,
+        "checkpoints": [
+          2,
+          4,
+          8,
+          12,
+          16
+        ]
+      },
+      "active_fraction": 0.28,
+      "calibration": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+      "labels": "1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd",
+      "training": [
+        "archive",
+        "train",
+        "direct_train"
+      ]
+    }
+  },
+  {
+    "stage": "linear",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "9e114f82-4191-4691-b310-efe52c4086c0",
+    "run_id": "7e27ea12-f4b9-4a88-bdeb-5e0d900b3573",
+    "branch": "orx/linear-head-for-conditional-k4-losses",
+    "commit": "8205f783cc6d194e0b5e311a8f084ec3cdf96460",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T03:43:58+03:00",
+    "finished_msk": "2026-12-21T03:44:20+03:00",
+    "answered": true,
+    "log": "data/orx/linear/run.log",
+    "log_sha256": "76684bd3e3c8257379566ce182c29e200b4e48c258d978f3a2b31c189a89956f",
+    "snapshot": "data/orx/linear/source.tar.gz",
+    "snapshot_sha256": "1916d74c2496ce70b45e29dfad1d5f5f360d903bf63a83dbbd34f8c35b842912",
+    "config": {
+      "stage": "learn",
+      "model": {
+        "features": "shared",
+        "architecture": "linear",
+        "objective": "retention",
+        "seed": 20261220,
+        "width": 64,
+        "lr": 0.002,
+        "regularization": 3e-06,
+        "dropout": 0,
+        "batch": 256,
+        "checkpoints": [
+          2,
+          4,
+          8,
+          12,
+          16
+        ]
+      },
+      "active_fraction": 0.28,
+      "calibration": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+      "labels": "1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd",
+      "training": [
+        "archive",
+        "train"
+      ]
+    }
+  },
+  {
+    "stage": "lexical",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "2764b883-2296-4a76-a7b7-dbb3a7530bda",
+    "run_id": "14a9187e-a408-4c12-999b-544a4d092ba4",
+    "branch": "orx/paired-training-from-verified-tokens-alone",
+    "commit": "de8dbf6ef1c8ac96f95543b864f075777cdb6c83",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T03:44:38+03:00",
+    "finished_msk": "2026-12-21T03:44:50+03:00",
+    "answered": true,
+    "log": "data/orx/lexical/run.log",
+    "log_sha256": "5c80fcec966db786c744176bf3dce936d97bac94c340803e469a86f72df14116",
+    "snapshot": "data/orx/lexical/source.tar.gz",
+    "snapshot_sha256": "7d9109d6475c80b694d1a8c68778a9d8864596555847458ab44cb0011c069d9f",
+    "config": {
+      "stage": "learn",
+      "model": {
+        "features": "tokens",
+        "architecture": "mlp",
+        "objective": "retention",
+        "seed": 20261220,
+        "width": 64,
+        "lr": 0.002,
+        "regularization": 3e-06,
+        "dropout": 0.2,
+        "batch": 256,
+        "checkpoints": [
+          2,
+          4,
+          8,
+          12,
+          16
+        ]
+      },
+      "active_fraction": 0.28,
+      "calibration": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+      "labels": "1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd",
+      "training": [
+        "archive",
+        "train",
+        "direct_train"
+      ]
+    }
+  },
+  {
+    "stage": "early",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "03802e6a-94fc-4fd3-9e87-a38c1862d37f",
+    "run_id": "e30196c5-09de-4640-b66b-7ce260a786f7",
+    "branch": "orx/paired-training-from-lfm-state-before-dspark",
+    "commit": "895f13f7905263f23555c29c79aad5115fc0c669",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T03:45:10+03:00",
+    "finished_msk": "2026-12-21T03:45:35+03:00",
+    "answered": true,
+    "log": "data/orx/early/run.log",
+    "log_sha256": "00327cf66bb303449480674a93ca939513d93836256ec87d6e7aa121ddd25a80",
+    "snapshot": "data/orx/early/source.tar.gz",
+    "snapshot_sha256": "c2bbe6ee5f0b5beb337e3f016a192fc4bbf89ecc28a2d3ace0efbf3bb9081b1b",
+    "config": {
+      "stage": "learn",
+      "model": {
+        "features": "lfm",
+        "architecture": "mlp",
+        "objective": "retention",
+        "seed": 20261220,
+        "width": 64,
+        "lr": 0.002,
+        "regularization": 3e-06,
+        "dropout": 0.2,
+        "batch": 256,
+        "checkpoints": [
+          2,
+          4,
+          8,
+          12,
+          16
+        ]
+      },
+      "active_fraction": 0.28,
+      "calibration": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+      "labels": "1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd",
+      "training": [
+        "archive",
+        "train",
+        "direct_train"
+      ]
+    }
+  },
+  {
+    "stage": "freeze",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "daa9aefa-d709-4508-8ff8-dec2ef10734b",
+    "run_id": "fe715d04-0c81-46db-995c-97e009eaa3e6",
+    "branch": "orx/lock-learned-k4-vocabulary-policy-before-evaluat",
+    "commit": "631ad4ab402314c086683187e3d27d067d6e550c",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T03:45:52+03:00",
+    "finished_msk": "2026-12-21T03:45:52+03:00",
+    "answered": true,
+    "log": "data/orx/freeze/run.log",
+    "log_sha256": "1a3cfaadd625816acebc65603e217233f1a89d6293ebae60706fd680e0f5cdbc",
+    "snapshot": "data/orx/freeze/source.tar.gz",
+    "snapshot_sha256": "d7bd1120cee74ff326988e8f032180d1ca757c83acc7819aad4a1d10f37d7e3a",
+    "config": {
+      "stage": "freeze",
+      "models": {
+        "pilot": "aea681af-cfb4-4b18-996b-5d62ac11f034",
+        "tokens": "9ce9482c-8a35-461f-ad63-d3700ebc440a",
+        "lfm": "e9e8d122-28fb-4d01-bafa-38299980cada",
+        "shared": "64587f26-b8cb-4ea9-982f-855024304002",
+        "confidence": "95ceceff-366d-46b1-b1e6-52ef10370c2c",
+        "conditional": "45e8dfcd-e8b8-4e6f-8d7a-d76f3bf2e8f9",
+        "retention": "f989eeed-5c3d-4cd4-8a59-2b80f67f7fa4",
+        "augmented": "643ff82d-7569-4fd3-94be-2a375fc95007",
+        "linear": "7e27ea12-f4b9-4a88-bdeb-5e0d900b3573",
+        "lexical": "14a9187e-a408-4c12-999b-544a4d092ba4",
+        "early": "e30196c5-09de-4640-b66b-7ce260a786f7"
+      },
+      "calibration": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+      "labels": "1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd"
+    }
+  },
+  {
+    "stage": "held",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "fb269b76-a250-47cc-babe-fd3fbd063225",
+    "run_id": "e59695b7-511a-4e4b-8936-47b5d021d9be",
+    "branch": "orx/new-k4-test-traces-after-the-vocabulary-lock",
+    "commit": "4b7d6c4ff91106f3c8f06160eb38931e70327bca",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T03:46:10+03:00",
+    "finished_msk": "2026-12-21T04:44:09+03:00",
+    "answered": true,
+    "log": "data/orx/held/run.log",
+    "log_sha256": "75efe9bd84b4ca8d8a365bcb8da13f30c5fbecc439bd359186ed38b7032dbb61",
+    "snapshot": "data/orx/held/source.tar.gz",
+    "snapshot_sha256": "54af1134815427394e238cab694f0bf707314af1f3f28aacf5e1855b6342c2bb",
+    "config": {
+      "stage": "teacher",
+      "archive": "a941c4ee-3ceb-47bd-ac6e-ccda6952effc",
+      "queues": {
+        "train": "7c434ae970b174db9b8939bcf2c8762cab6269577c5eef3ecbe3a814cad97777",
+        "cal": "cc837059dafad74916641ad8fa96123f9d9fd811ac5136bd6308625834b42fa3",
+        "test": "5fa00ba67a3d509f941dec4b2705ac3a3f902769bfa2bea8a370529ed70402ad",
+        "diagnostic": "b04ed53dac8e474b5a89f32ca8475da449f0372c9a8f05f730517e7a71328e40"
+      },
+      "engine": {
+        "libggml-base.0.25.3.dylib": "f722ed53df10cc3de904bd1591b2fc4063f393ddb5247f3e832f19ba198240a3",
+        "libggml-blas.0.25.3.dylib": "2a45fcf4792de0402f37492cced8e29f5035404af8f591809094a69338761f12",
+        "libggml-cpu.0.25.3.dylib": "30571f3b4723e7ce53d53f4de1e2c11bc758c9ae486c57c2322581efc266416e",
+        "libggml-metal.0.25.3.dylib": "1207258b5fe556f0708a2b379e5ed5c7eada4bca213248fb6237a91ed435a1ea",
+        "libggml.0.25.3.dylib": "eb9f1e2e0b26aa98eb7718e829a8abd9c8762d9fe4af2ce19eaead811631f816",
+        "libllama-common.0.5.0.dylib": "684fbe208e5da112d88ac71f91259415fa4fcfe11fd6b2a40c6aed350fde20a5",
+        "libllama-server-impl.dylib": "627459e704fcab6e086e661027e3a0b131de164c116c86bbbc1d65578572ca6c",
+        "libllama.0.5.0.dylib": "3d0b27cceed28ff439fc9c82cda5375993c0da4e21edb74b2b04000932878a4a",
+        "libmtmd.0.5.0.dylib": "bd113f9980056840ee942a97b3d26997667c9ec5731ddedfcf6d2e370f2d69b2",
+        "llama-server": "4dc97655b424946b37889c96ecf685675840245a6e26abd67401c736b9702214"
+      },
+      "splits": [
+        "test",
+        "direct_test"
+      ],
+      "active_fraction": 0.28,
+      "selection": "fe715d04-0c81-46db-995c-97e009eaa3e6",
+      "decision": "ec02fc358e7f039f162ae2310242ef0aa932480817a2c267b2f74bbbee78a17c"
+    }
+  },
+  {
+    "stage": "evaluation",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "2b8b67d3-7012-43e8-b9d2-45cf6dd2c556",
+    "run_id": "70c5dc78-5da7-4d1b-9fa9-eb8365b9139a",
+    "branch": "orx/held-out-k4-vocabulary-decisions-on-fixed-stock",
+    "commit": "9f7075f85de2a5be920d596729772ab9b759b010",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T04:44:29+03:00",
+    "finished_msk": "2026-12-21T04:45:06+03:00",
+    "answered": true,
+    "log": "data/orx/evaluation/run.log",
+    "log_sha256": "03ff0b2edb1d7ca06b3806c4797ccb6eee246189def7ba11c7847c9653c31058",
+    "snapshot": "data/orx/evaluation/source.tar.gz",
+    "snapshot_sha256": "bd665a26ff2bef4874b6bbc782a953e60deb014252bc4c7af11493aa8c8e85ff",
+    "config": {
+      "stage": "evaluate",
+      "training_labels": "1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd",
+      "keys": [
+        "test",
+        "direct_test"
+      ],
+      "traces": {
+        "test": "e59695b7-511a-4e4b-8936-47b5d021d9be",
+        "direct_test": "e59695b7-511a-4e4b-8936-47b5d021d9be"
+      },
+      "calibration": "24762a2e-584b-47ee-ba55-d66ada33ad13",
+      "selection": "fe715d04-0c81-46db-995c-97e009eaa3e6",
+      "decision": "ec02fc358e7f039f162ae2310242ef0aa932480817a2c267b2f74bbbee78a17c",
+      "active_fraction": 0.28
+    }
+  },
+  {
+    "stage": "inspection",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "d2e20351-0df3-4457-8d05-31b55c7a561c",
+    "run_id": "80d894dc-f9b5-40c5-90b9-e29bd794f739",
+    "branch": "orx/audit-k4-support-losses-and-python-transitions",
+    "commit": "f829681511e6b84d74aabacabf410aba8d819457",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-21T04:48:15+03:00",
+    "finished_msk": "2026-12-21T04:48:15+03:00",
+    "answered": true,
+    "log": "data/orx/inspection/run.log",
+    "log_sha256": "c3abf503b2cf40f1a37936777cffd610b5a81a95e3aa5ebc7bde6eb53b2f2792",
+    "snapshot": "data/orx/inspection/source.tar.gz",
+    "snapshot_sha256": "ed7ff6fedbdb45d77b39e635d12675f582323728006b2ebf19e8678c1e590e0c",
+    "config": {
+      "stage": "inspection",
+      "evaluation": "70c5dc78-5da7-4d1b-9fa9-eb8365b9139a",
+      "inputs": {
+        "decision.json": "ec02fc358e7f039f162ae2310242ef0aa932480817a2c267b2f74bbbee78a17c",
+        "summary.json": "c9cd5195af1164f98c946b9696038f83a07d3e726d5f7511a73c872534e85adf",
+        "data/labels/lexicon.npz": "11f5fb6e8280614b7577b13c5f7865b801599413b93b2e129303f0c496613bd0",
+        "data/labels/summary.json": "745765cc8493a2eae5b84a58ed4f3dc0e3b25b7eb445e1dcf2c9a72b5b11d384",
+        "data/teacher/test.jsonl.gz": "29984b7436e91932c5c4a1051146a2f54e301eb2272cdc5bc2a77e3081ccd61c",
+        "data/predictions/augmented/test.npz": "bcfe7bb85a3036cab8aad1504efb89c921618233fd7b796da15c362ef58819a4",
+        "data/teacher/direct_test.jsonl.gz": "0f0f9848b9e69a527d49b78dab751e81e379322522e30f821733f6d0707b5fe9",
+        "data/predictions/augmented/direct_test.npz": "97c6883811955ce79692b1bf3e1ba47e000b7f8c6706e938309f220796c865c1"
+      }
+    }
+  }
+]

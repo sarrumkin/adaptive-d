@@ -43,3 +43,42 @@
 | 00:26:40 | S1 mmBERT на новой панели действий | завершён · 324/324 · p95 46,60 мс | `545f743543` | `20ba69dd-a546-44fa-abc1-fd1c10614d12` · [манифест](adaptive-dspark/benchmarks/intent-routing/actions/runs.json) |
 | 00:26:40 | MiniLM XNLI на новой панели действий | завершён · 324/324 · p95 67,03 мс | `345cd34bfb` | `8c43ba8f-5512-4f22-8cfd-6493e23404e4` · [манифест](adaptive-dspark/benchmarks/intent-routing/actions/runs.json) |
 | 01:42:20 | Оценщики BigCodeBench и PolyMath, сборка psutil для ARM64 | завершён · 48 эталонов, 480 оценённых генераций | `956176f4c7` | `ae2d677d-7365-43a2-996c-f392858d7a40` · [манифест](adaptive-dspark/benchmarks/intent-routing/headroom/quality/runs.json) |
+
+<a id="d20261220"></a>
+## 2026-12-20 · Обучаемый выбор словаря LFM K4, пилот и сбор опор
+
+[Методика](adaptive-dspark/benchmarks/block-head-routing/learned-policy/methods.md) · [Манифест](adaptive-dspark/benchmarks/block-head-routing/learned-policy/runs.json) · [Результаты](adaptive-dspark/benchmarks/block-head-routing/learned-policy/results.md)
+
+| МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
+|---|---|---|---|---|
+| 22:15:40 | Проверка пилота и очередей LFM K4 | завершён · 906 запросов с учётом диагностики | `fb9564815c` | `a941c4ee-3ceb-47bd-ac6e-ccda6952effc` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/baseline/run.log) |
+| 22:18:23 | Сбор опор K4 | потерян · сохранено 222 из 272 обучающих ответов | `052e40ef11` | `b410bed5-f999-46d4-9d56-6a8126b026a6` · [лог](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/teacher-interrupted/run.log) |
+| 23:47:46 | Продолжение сбора опор K4 | завершён · 272 обучающих и 110 калибровочных ответов | `7f280ba43d` | `bc9d1fee-b56b-4df5-8257-0b5df6d50759` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/teacher/run.log) |
+
+<a id="d20261221"></a>
+## 2026-12-21 · Калибровка и проверка выбора словаря на каждом раунде DSpark K4
+
+[Методика](adaptive-dspark/benchmarks/block-head-routing/learned-policy/methods.md) · [Манифест](adaptive-dspark/benchmarks/block-head-routing/learned-policy/runs.json) · [Результаты](adaptive-dspark/benchmarks/block-head-routing/learned-policy/results.md)
+
+Проценты у отдельных моделей относятся к исходной калибровке public. У проверки на новых опорах приведены исходный и закрытый форматы. Все проценты рассчитаны к постоянной штатной голове по офлайн-метрике.
+
+| МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
+|---|---|---|---|---|
+| 00:15:02 | Greedy AR и пять постоянных голов | завершён · 660 из 660, штатная 67,55 decode TPS на public | `fd01d03c3f` | `24762a2e-584b-47ee-ba55-d66ada33ad13` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/calibration/run.log) |
+| 02:08:18 | Парный сбор с закрытым рассуждением | завершён · 272 обучающих и 78 калибровочных ответов | `9f85e532ee` | `3c66352d-c393-419c-a4d5-69884416acde` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/direct/run.log) |
+| 03:36:51 | Метки и сверка альтернативных голов | завершён · 0 выходов за границы на 14 512 сравнениях | `29b9a23b56` | `1c9e80f6-814f-4297-bcc3-c6bfa8a9eabd` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/events/run.log) |
+| 03:37:58 | Старый линейный контроль | завершён · −2,96% на калибровке | `793eb65bd8` | `aea681af-cfb4-4b18-996b-5d62ac11f034` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/pilot/run.log) |
+| 03:38:35 | Признаки токенов | завершён · +7,60% | `6a575ce38f` | `9ce9482c-8a35-461f-ad63-d3700ebc440a` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/tokens/run.log) |
+| 03:40:49 | Токены и состояние LFM | завершён · +8,10% | `b516d0ccec` | `e9e8d122-28fb-4d01-bafa-38299980cada` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/lfm/run.log) |
+| 03:41:11 | Общие состояния DSpark | завершён · +8,48% | `a5cfbd1d24` | `64587f26-b8cb-4ea9-982f-855024304002` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/shared/run.log) |
+| 03:41:37 | Признаки уверенности DSpark | завершён · +7,57% | `00e6f69564` | `95ceceff-366d-46b1-b1e6-52ef10370c2c` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/confidence/run.log) |
+| 03:42:01 | Цепочка вероятностей принятия | завершён · +7,91% | `2bd260975c` | `45e8dfcd-e8b8-4e6f-8d7a-d76f3bf2e8f9` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/conditional/run.log) |
+| 03:42:28 | Потери и исправления к штатной голове | завершён · +9,33% | `d324c611e7` | `f989eeed-5c3d-4cd4-8a59-2b80f67f7fa4` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/retention/run.log) |
+| 03:43:13 | Обучение на двух форматах | завершён · +9,88% | `869f4a67d7` | `643ff82d-7569-4fd3-94be-2a375fc95007` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/augmented/run.log) |
+| 03:43:58 | Линейный прогноз потерь и исправлений | завершён · +8,99% | `8205f783cc` | `7e27ea12-f4b9-4a88-bdeb-5e0d900b3573` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/linear/run.log) |
+| 03:44:38 | Оба формата, только токены | завершён · +7,83% | `de8dbf6ef1` | `14a9187e-a408-4c12-999b-544a4d092ba4` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/lexical/run.log) |
+| 03:45:10 | Оба формата, токены и LFM | завершён · +8,54% | `895f13f790` | `e30196c5-09de-4640-b66b-7ce260a786f7` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/early/run.log) |
+| 03:45:52 | Фиксация модели и контролей до проверки | завершён · augmented, эпоха 4 | `631ad4ab40` | `fe715d04-0c81-46db-995c-97e009eaa3e6` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/freeze/run.log) |
+| 03:46:10 | Новые опоры K4 в двух форматах | завершён · 252 и 156 ответов | `4b7d6c4ff9` | `e59695b7-511a-4e4b-8936-47b5d021d9be` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/held/run.log) |
+| 04:44:29 | Проверка пяти словарей на новых опорах | завершён · +9,62% и +5,51% на public | `9f7075f85d` | `70c5dc78-5da7-4d1b-9fa9-eb8365b9139a` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/evaluation/run.log) |
+| 04:48:15 | Аудит пропущенных ID и переходов к коду | завершён · 266 и 479 сокращений, шесть переходов к Python | `f829681511` | `80d894dc-f9b5-40c5-90b9-e29bd794f739` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-policy/data/orx/inspection/run.log) |

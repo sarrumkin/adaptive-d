@@ -1,0 +1,2518 @@
+[
+  {
+    "id": "MGSM-ja/132",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 59
+    },
+    "anchors": 62
+  },
+  {
+    "id": "FLORES-ru-es/821",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 123,
+    "stop": "eos",
+    "visible": true,
+    "closed": true,
+    "fences": 0,
+    "phases": {
+      "before": 41
+    },
+    "anchors": 42
+  },
+  {
+    "id": "MGSM-es/132",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 52
+    },
+    "anchors": 52
+  },
+  {
+    "id": "FLORES-es-de/821",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 40
+    },
+    "anchors": 40
+  },
+  {
+    "id": "FLORES-en-ru/821",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 51
+    },
+    "anchors": 52
+  },
+  {
+    "id": "MultiPL-E-js/5",
+    "panel": "public",
+    "block": 0,
+    "has_transition": true,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 15,
+      "code": 24
+    },
+    "anchors": 40
+  },
+  {
+    "id": "HumanEval-py/5",
+    "panel": "public",
+    "block": 0,
+    "has_transition": true,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 4,
+      "code": 31
+    },
+    "anchors": 36
+  },
+  {
+    "id": "XQuAD-ru/5726f48df1498d1400e8f0de",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 51
+    },
+    "anchors": 52
+  },
+  {
+    "id": "MGSM-ru/132",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 43
+    },
+    "anchors": 44
+  },
+  {
+    "id": "XQuAD-de/5726f48df1498d1400e8f0de",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 121,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 60
+    },
+    "anchors": 62
+  },
+  {
+    "id": "HumanEval-py/5/py",
+    "panel": "mixed",
+    "block": 0,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 189,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 2,
+    "phases": {
+      "code": 58
+    },
+    "anchors": 60
+  },
+  {
+    "id": "HumanEval-py/5/ru",
+    "panel": "mixed",
+    "block": 0,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 87
+    },
+    "anchors": 88
+  },
+  {
+    "id": "HumanEval-py/5/es",
+    "panel": "mixed",
+    "block": 0,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 196,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 87
+    },
+    "anchors": 89
+  },
+  {
+    "id": "FLORES-es-de/51",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 51,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 30
+    },
+    "anchors": 31
+  },
+  {
+    "id": "MGSM-es/195",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 54
+    },
+    "anchors": 55
+  },
+  {
+    "id": "XQuAD-de/57302700a23a5019007fce8c",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 52
+    },
+    "anchors": 53
+  },
+  {
+    "id": "FLORES-en-ru/51",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 54
+    },
+    "anchors": 55
+  },
+  {
+    "id": "MGSM-ja/195",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 64
+    },
+    "anchors": 64
+  },
+  {
+    "id": "MGSM-ru/195",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 49
+    },
+    "anchors": 52
+  },
+  {
+    "id": "XQuAD-ru/57302700a23a5019007fce8c",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 57
+    },
+    "anchors": 58
+  },
+  {
+    "id": "FLORES-ru-es/51",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 92,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 46
+    },
+    "anchors": 47
+  },
+  {
+    "id": "HumanEval-py/147",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 52
+    },
+    "anchors": 54
+  },
+  {
+    "id": "MultiPL-E-js/147",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 44
+    },
+    "anchors": 45
+  },
+  {
+    "id": "HumanEval-py/147/ru",
+    "panel": "mixed",
+    "block": 1,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 99
+    },
+    "anchors": 99
+  },
+  {
+    "id": "HumanEval-py/147/es",
+    "panel": "mixed",
+    "block": 1,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 92
+    },
+    "anchors": 92
+  },
+  {
+    "id": "HumanEval-py/147/py",
+    "panel": "mixed",
+    "block": 1,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "code": 77
+    },
+    "anchors": 78
+  },
+  {
+    "id": "XQuAD-de/5726a299dd62a815002e8ba2",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 57
+    },
+    "anchors": 58
+  },
+  {
+    "id": "MGSM-es/178",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 56
+    },
+    "anchors": 59
+  },
+  {
+    "id": "MultiPL-E-js/2",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 41
+    },
+    "anchors": 42
+  },
+  {
+    "id": "MGSM-ru/178",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 56
+    },
+    "anchors": 57
+  },
+  {
+    "id": "HumanEval-py/2",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 39
+    },
+    "anchors": 39
+  },
+  {
+    "id": "FLORES-es-de/601",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 73,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 34
+    },
+    "anchors": 35
+  },
+  {
+    "id": "MGSM-ja/178",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 48
+    },
+    "anchors": 50
+  },
+  {
+    "id": "XQuAD-ru/5726a299dd62a815002e8ba2",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 53
+    },
+    "anchors": 56
+  },
+  {
+    "id": "FLORES-en-ru/601",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 127,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 60
+    },
+    "anchors": 60
+  },
+  {
+    "id": "FLORES-ru-es/601",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 64
+    },
+    "anchors": 66
+  },
+  {
+    "id": "HumanEval-py/2/es",
+    "panel": "mixed",
+    "block": 2,
+    "has_transition": true,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 103,
+      "code": 6
+    },
+    "anchors": 110
+  },
+  {
+    "id": "HumanEval-py/2/py",
+    "panel": "mixed",
+    "block": 2,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 214,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 2,
+    "phases": {
+      "code": 68
+    },
+    "anchors": 70
+  },
+  {
+    "id": "HumanEval-py/2/ru",
+    "panel": "mixed",
+    "block": 2,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 95
+    },
+    "anchors": 95
+  },
+  {
+    "id": "MGSM-ru/205",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 50
+    },
+    "anchors": 50
+  },
+  {
+    "id": "FLORES-en-ru/231",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 65,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 36
+    },
+    "anchors": 38
+  },
+  {
+    "id": "HumanEval-py/68",
+    "panel": "public",
+    "block": 3,
+    "has_transition": true,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 22,
+      "code": 17
+    },
+    "anchors": 40
+  },
+  {
+    "id": "XQuAD-de/57338007d058e614000b5bdc",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 113,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 51
+    },
+    "anchors": 53
+  },
+  {
+    "id": "FLORES-ru-es/231",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 85,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 32
+    },
+    "anchors": 32
+  },
+  {
+    "id": "MGSM-ja/205",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 49
+    },
+    "anchors": 51
+  },
+  {
+    "id": "MultiPL-E-js/68",
+    "panel": "public",
+    "block": 3,
+    "has_transition": true,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 26,
+      "code": 18
+    },
+    "anchors": 45
+  },
+  {
+    "id": "MGSM-es/205",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 44
+    },
+    "anchors": 45
+  },
+  {
+    "id": "FLORES-es-de/231",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 51
+    },
+    "anchors": 52
+  },
+  {
+    "id": "XQuAD-ru/57338007d058e614000b5bdc",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 57
+    },
+    "anchors": 58
+  },
+  {
+    "id": "HumanEval-py/68/py",
+    "panel": "mixed",
+    "block": 3,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 76,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 2,
+    "phases": {
+      "code": 25
+    },
+    "anchors": 27
+  },
+  {
+    "id": "HumanEval-py/68/ru",
+    "panel": "mixed",
+    "block": 3,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 98
+    },
+    "anchors": 99
+  },
+  {
+    "id": "HumanEval-py/68/es",
+    "panel": "mixed",
+    "block": 3,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 86
+    },
+    "anchors": 86
+  },
+  {
+    "id": "FLORES-ru-es/946",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 62
+    },
+    "anchors": 63
+  },
+  {
+    "id": "FLORES-es-de/946",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 44,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 24
+    },
+    "anchors": 25
+  },
+  {
+    "id": "HumanEval-py/69",
+    "panel": "public",
+    "block": 4,
+    "has_transition": true,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 18,
+      "code": 20
+    },
+    "anchors": 39
+  },
+  {
+    "id": "MGSM-ru/121",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 124,
+    "stop": "eos",
+    "visible": true,
+    "closed": true,
+    "fences": 0,
+    "phases": {
+      "before": 47
+    },
+    "anchors": 48
+  },
+  {
+    "id": "MGSM-es/121",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 47
+    },
+    "anchors": 48
+  },
+  {
+    "id": "XQuAD-ru/5728eef92ca10214002daab0",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 47
+    },
+    "anchors": 48
+  },
+  {
+    "id": "MultiPL-E-js/69",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "code": 37
+    },
+    "anchors": 39
+  },
+  {
+    "id": "MGSM-ja/121",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 62
+    },
+    "anchors": 65
+  },
+  {
+    "id": "FLORES-en-ru/946",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 51
+    },
+    "anchors": 53
+  },
+  {
+    "id": "XQuAD-de/5728eef92ca10214002daab0",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 65
+    },
+    "anchors": 67
+  },
+  {
+    "id": "HumanEval-py/69/ru",
+    "panel": "mixed",
+    "block": 4,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 81
+    },
+    "anchors": 81
+  },
+  {
+    "id": "HumanEval-py/69/es",
+    "panel": "mixed",
+    "block": 4,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 94
+    },
+    "anchors": 96
+  },
+  {
+    "id": "HumanEval-py/69/py",
+    "panel": "mixed",
+    "block": 4,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 59,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 2,
+    "phases": {
+      "code": 16
+    },
+    "anchors": 17
+  },
+  {
+    "id": "FLORES-en-ru/848",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 54
+    },
+    "anchors": 56
+  },
+  {
+    "id": "MultiPL-E-js/82",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 45
+    },
+    "anchors": 45
+  },
+  {
+    "id": "FLORES-ru-es/848",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 61
+    },
+    "anchors": 63
+  },
+  {
+    "id": "MGSM-ru/42",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 52
+    },
+    "anchors": 53
+  },
+  {
+    "id": "HumanEval-py/82",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 42
+    },
+    "anchors": 43
+  },
+  {
+    "id": "MGSM-es/42",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 51
+    },
+    "anchors": 51
+  },
+  {
+    "id": "FLORES-es-de/848",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 68
+    },
+    "anchors": 69
+  },
+  {
+    "id": "XQuAD-ru/57296d571d04691400779417",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 45
+    },
+    "anchors": 46
+  },
+  {
+    "id": "MGSM-ja/42",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 60
+    },
+    "anchors": 60
+  },
+  {
+    "id": "XQuAD-de/57296d571d04691400779417",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 127,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 56
+    },
+    "anchors": 58
+  },
+  {
+    "id": "HumanEval-py/82/es",
+    "panel": "mixed",
+    "block": 5,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 109
+    },
+    "anchors": 109
+  },
+  {
+    "id": "HumanEval-py/82/py",
+    "panel": "mixed",
+    "block": 5,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 181,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 2,
+    "phases": {
+      "code": 45
+    },
+    "anchors": 46
+  },
+  {
+    "id": "HumanEval-py/82/ru",
+    "panel": "mixed",
+    "block": 5,
+    "has_transition": true,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 54,
+      "code": 39
+    },
+    "anchors": 95
+  },
+  {
+    "id": "MGSM-ja/56",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 50
+    },
+    "anchors": 50
+  },
+  {
+    "id": "FLORES-ru-es/949",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 60
+    },
+    "anchors": 62
+  },
+  {
+    "id": "MGSM-es/56",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 51
+    },
+    "anchors": 52
+  },
+  {
+    "id": "FLORES-es-de/949",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 65
+    },
+    "anchors": 66
+  },
+  {
+    "id": "FLORES-en-ru/949",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 65
+    },
+    "anchors": 66
+  },
+  {
+    "id": "MultiPL-E-js/148",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 46
+    },
+    "anchors": 47
+  },
+  {
+    "id": "HumanEval-py/148",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 48
+    },
+    "anchors": 48
+  },
+  {
+    "id": "XQuAD-ru/572743fb708984140094db94",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 53
+    },
+    "anchors": 54
+  },
+  {
+    "id": "MGSM-ru/56",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 47
+    },
+    "anchors": 47
+  },
+  {
+    "id": "XQuAD-de/572743fb708984140094db94",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 56
+    },
+    "anchors": 58
+  },
+  {
+    "id": "HumanEval-py/148/py",
+    "panel": "mixed",
+    "block": 6,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "code": 74
+    },
+    "anchors": 74
+  },
+  {
+    "id": "HumanEval-py/148/ru",
+    "panel": "mixed",
+    "block": 6,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 107
+    },
+    "anchors": 109
+  },
+  {
+    "id": "HumanEval-py/148/es",
+    "panel": "mixed",
+    "block": 6,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 99
+    },
+    "anchors": 100
+  },
+  {
+    "id": "FLORES-es-de/466",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 81,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 24
+    },
+    "anchors": 26
+  },
+  {
+    "id": "MGSM-es/4",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 62
+    },
+    "anchors": 63
+  },
+  {
+    "id": "XQuAD-de/57264f18f1498d1400e8dbb0",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 53
+    },
+    "anchors": 56
+  },
+  {
+    "id": "FLORES-en-ru/466",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 56
+    },
+    "anchors": 57
+  },
+  {
+    "id": "MGSM-ja/4",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 60
+    },
+    "anchors": 61
+  },
+  {
+    "id": "MGSM-ru/4",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 46
+    },
+    "anchors": 47
+  },
+  {
+    "id": "XQuAD-ru/57264f18f1498d1400e8dbb0",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 57
+    },
+    "anchors": 58
+  },
+  {
+    "id": "FLORES-ru-es/466",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 54,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 22
+    },
+    "anchors": 24
+  },
+  {
+    "id": "HumanEval-py/12",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 55
+    },
+    "anchors": 56
+  },
+  {
+    "id": "MultiPL-E-js/12",
+    "panel": "public",
+    "block": 7,
+    "has_transition": true,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 26,
+      "code": 15
+    },
+    "anchors": 42
+  },
+  {
+    "id": "HumanEval-py/12/ru",
+    "panel": "mixed",
+    "block": 7,
+    "has_transition": true,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 77,
+      "code": 13
+    },
+    "anchors": 91
+  },
+  {
+    "id": "HumanEval-py/12/es",
+    "panel": "mixed",
+    "block": 7,
+    "has_transition": true,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 67,
+      "code": 20
+    },
+    "anchors": 87
+  },
+  {
+    "id": "HumanEval-py/12/py",
+    "panel": "mixed",
+    "block": 7,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "code": 77
+    },
+    "anchors": 78
+  },
+  {
+    "id": "XQuAD-de/570d3468b3d812140066d544",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 59
+    },
+    "anchors": 60
+  },
+  {
+    "id": "MGSM-es/48",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 47
+    },
+    "anchors": 48
+  },
+  {
+    "id": "MultiPL-E-js/120",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 41
+    },
+    "anchors": 43
+  },
+  {
+    "id": "MGSM-ru/48",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 58
+    },
+    "anchors": 58
+  },
+  {
+    "id": "HumanEval-py/120",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 52
+    },
+    "anchors": 53
+  },
+  {
+    "id": "FLORES-es-de/749",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 46,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 20
+    },
+    "anchors": 21
+  },
+  {
+    "id": "MGSM-ja/48",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 50
+    },
+    "anchors": 50
+  },
+  {
+    "id": "XQuAD-ru/570d3468b3d812140066d544",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 55
+    },
+    "anchors": 56
+  },
+  {
+    "id": "FLORES-en-ru/749",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 52
+    },
+    "anchors": 53
+  },
+  {
+    "id": "FLORES-ru-es/749",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 59
+    },
+    "anchors": 60
+  },
+  {
+    "id": "HumanEval-py/120/es",
+    "panel": "mixed",
+    "block": 8,
+    "has_transition": true,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 89,
+      "code": 12
+    },
+    "anchors": 102
+  },
+  {
+    "id": "HumanEval-py/120/py",
+    "panel": "mixed",
+    "block": 8,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 165,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 2,
+    "phases": {
+      "code": 47
+    },
+    "anchors": 49
+  },
+  {
+    "id": "HumanEval-py/120/ru",
+    "panel": "mixed",
+    "block": 8,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 100
+    },
+    "anchors": 101
+  },
+  {
+    "id": "MGSM-ru/124",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 38
+    },
+    "anchors": 39
+  },
+  {
+    "id": "FLORES-en-ru/118",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 66,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 36
+    },
+    "anchors": 37
+  },
+  {
+    "id": "HumanEval-py/36",
+    "panel": "public",
+    "block": 9,
+    "has_transition": true,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 19,
+      "code": 15
+    },
+    "anchors": 35
+  },
+  {
+    "id": "XQuAD-de/5725f39638643c19005acef7",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 57
+    },
+    "anchors": 58
+  },
+  {
+    "id": "FLORES-ru-es/118",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 127,
+    "stop": "eos",
+    "visible": true,
+    "closed": true,
+    "fences": 0,
+    "phases": {
+      "before": 42
+    },
+    "anchors": 43
+  },
+  {
+    "id": "MGSM-ja/124",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 111,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 58
+    },
+    "anchors": 60
+  },
+  {
+    "id": "MultiPL-E-js/36",
+    "panel": "public",
+    "block": 9,
+    "has_transition": true,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 2,
+    "phases": {
+      "before": 15,
+      "code": 18,
+      "after": 7
+    },
+    "anchors": 41
+  },
+  {
+    "id": "MGSM-es/124",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 48
+    },
+    "anchors": 49
+  },
+  {
+    "id": "FLORES-es-de/118",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 63
+    },
+    "anchors": 64
+  },
+  {
+    "id": "XQuAD-ru/5725f39638643c19005acef7",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 50
+    },
+    "anchors": 51
+  },
+  {
+    "id": "HumanEval-py/36/py",
+    "panel": "mixed",
+    "block": 9,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 183,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 2,
+    "phases": {
+      "code": 47
+    },
+    "anchors": 49
+  },
+  {
+    "id": "HumanEval-py/36/ru",
+    "panel": "mixed",
+    "block": 9,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 92
+    },
+    "anchors": 93
+  },
+  {
+    "id": "HumanEval-py/36/es",
+    "panel": "mixed",
+    "block": 9,
+    "has_transition": true,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 4,
+    "phases": {
+      "before": 51,
+      "code": 24,
+      "after": 7
+    },
+    "anchors": 84
+  },
+  {
+    "id": "FLORES-ru-es/474",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 42,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 19
+    },
+    "anchors": 21
+  },
+  {
+    "id": "FLORES-es-de/474",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 71,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 39
+    },
+    "anchors": 40
+  },
+  {
+    "id": "HumanEval-py/4",
+    "panel": "public",
+    "block": 10,
+    "has_transition": true,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 38,
+      "code": 3
+    },
+    "anchors": 42
+  },
+  {
+    "id": "MGSM-ru/30",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 50
+    },
+    "anchors": 51
+  },
+  {
+    "id": "MGSM-es/30",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 49
+    },
+    "anchors": 51
+  },
+  {
+    "id": "XQuAD-ru/572659535951b619008f703f",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 55
+    },
+    "anchors": 56
+  },
+  {
+    "id": "MultiPL-E-js/4",
+    "panel": "public",
+    "block": 10,
+    "has_transition": true,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 8,
+      "code": 28
+    },
+    "anchors": 37
+  },
+  {
+    "id": "MGSM-ja/30",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 56
+    },
+    "anchors": 57
+  },
+  {
+    "id": "FLORES-en-ru/474",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 39,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 12
+    },
+    "anchors": 14
+  },
+  {
+    "id": "XQuAD-de/572659535951b619008f703f",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 51
+    },
+    "anchors": 52
+  },
+  {
+    "id": "HumanEval-py/4/ru",
+    "panel": "mixed",
+    "block": 10,
+    "has_transition": true,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 70,
+      "code": 19
+    },
+    "anchors": 89
+  },
+  {
+    "id": "HumanEval-py/4/es",
+    "panel": "mixed",
+    "block": 10,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 84
+    },
+    "anchors": 84
+  },
+  {
+    "id": "HumanEval-py/4/py",
+    "panel": "mixed",
+    "block": 10,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 130,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 2,
+    "phases": {
+      "code": 33
+    },
+    "anchors": 34
+  },
+  {
+    "id": "FLORES-en-ru/664",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 60
+    },
+    "anchors": 62
+  },
+  {
+    "id": "MultiPL-E-js/3",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 47
+    },
+    "anchors": 48
+  },
+  {
+    "id": "FLORES-ru-es/664",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 51
+    },
+    "anchors": 52
+  },
+  {
+    "id": "MGSM-ru/70",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 47
+    },
+    "anchors": 48
+  },
+  {
+    "id": "HumanEval-py/3",
+    "panel": "public",
+    "block": 11,
+    "has_transition": true,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 1,
+    "phases": {
+      "before": 35,
+      "code": 12
+    },
+    "anchors": 48
+  },
+  {
+    "id": "MGSM-es/70",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 120,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 43
+    },
+    "anchors": 44
+  },
+  {
+    "id": "FLORES-es-de/664",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 56,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 28
+    },
+    "anchors": 29
+  },
+  {
+    "id": "XQuAD-ru/5726660d5951b619008f71b1",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 50
+    },
+    "anchors": 50
+  },
+  {
+    "id": "MGSM-ja/70",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 56
+    },
+    "anchors": 57
+  },
+  {
+    "id": "XQuAD-de/5726660d5951b619008f71b1",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 68
+    },
+    "anchors": 68
+  },
+  {
+    "id": "HumanEval-py/3/es",
+    "panel": "mixed",
+    "block": 11,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 101
+    },
+    "anchors": 103
+  },
+  {
+    "id": "HumanEval-py/3/py",
+    "panel": "mixed",
+    "block": 11,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 211,
+    "stop": "eos",
+    "visible": true,
+    "closed": false,
+    "fences": 2,
+    "phases": {
+      "code": 62
+    },
+    "anchors": 64
+  },
+  {
+    "id": "HumanEval-py/3/ru",
+    "panel": "mixed",
+    "block": 11,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": true,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "before": 80
+    },
+    "anchors": 82
+  }
+]

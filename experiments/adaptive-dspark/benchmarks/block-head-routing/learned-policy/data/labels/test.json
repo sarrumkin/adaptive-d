@@ -1,0 +1,4036 @@
+[
+  {
+    "id": "ac83ba2171a7146f6f0b661c389552d07ebbb3d1442d18147c8745b043b82a2b",
+    "panel": "chat",
+    "block": 0,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 20
+  },
+  {
+    "id": "d8603f0b17f1c5750d542696220bc9d3f74fec9a5e8acf9fb62cbb79f8c8b3b9",
+    "panel": "chat",
+    "block": 0,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 16
+    },
+    "anchors": 17
+  },
+  {
+    "id": "5002395bea5d222d748c6fe6a53b6d3ea4b6187b93bf9d00f40fb34c6dd80621",
+    "panel": "chat",
+    "block": 0,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 19
+  },
+  {
+    "id": "1ea3763445a42a315bf37b32c4f0c0df00991e5ea4fe8310ed2a4e0f806723e4",
+    "panel": "chat",
+    "block": 0,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 17
+    },
+    "anchors": 18
+  },
+  {
+    "id": "9ced74e2934082378be27f7d2a3a54c06f30193b9e5615bf75734faccae1256b",
+    "panel": "chat",
+    "block": 0,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 19
+  },
+  {
+    "id": "240e215e48a0a3bc512f66a8e6ce79df478dadc75de48b0e90e93d05d77c1330",
+    "panel": "chat",
+    "block": 0,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 19
+  },
+  {
+    "id": "85e378076e2483ec57e1912ef58aee9627df2c2af114cbe3ac80d56bcc99fa35",
+    "panel": "chat",
+    "block": 0,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 14
+    },
+    "anchors": 14
+  },
+  {
+    "id": "afad223df427542e7f8d323b96a4d4f0b144293a7efc79edf5b696038205f3fb",
+    "panel": "chat",
+    "block": 0,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 17
+    },
+    "anchors": 19
+  },
+  {
+    "id": "561a069946411de9b740d1f6234fcaf35060fa50343e7c382777ba837eeedeb6",
+    "panel": "chat",
+    "block": 1,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 21
+    },
+    "anchors": 21
+  },
+  {
+    "id": "b30a5188e5d8082a559657626add83b41974253d3fc44ecce3eba79159536d11",
+    "panel": "chat",
+    "block": 1,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 21
+  },
+  {
+    "id": "5c3478fb6dce8f825372d4a4e9fc58484c5584c3e9805663cf718b5620c2afa2",
+    "panel": "chat",
+    "block": 1,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 21
+    },
+    "anchors": 22
+  },
+  {
+    "id": "aabf84a7f49537001268735749905edf7c414e4a2fd97c4b9e0fbca5b8c947cb",
+    "panel": "chat",
+    "block": 1,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 16
+    },
+    "anchors": 17
+  },
+  {
+    "id": "fe7bab7669880880fcb8bd19a5c20a305bf7252fad8d1b26935fa6229f213d21",
+    "panel": "chat",
+    "block": 1,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 19
+    },
+    "anchors": 19
+  },
+  {
+    "id": "8333de32324c49ccf92279d42de38182684737efad739ac79a21b3bb21d7984b",
+    "panel": "chat",
+    "block": 1,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 19
+    },
+    "anchors": 21
+  },
+  {
+    "id": "281fabb7abf7240c57abfa8f31a9bcbc91f6780c58035c162b28daa37c62adcd",
+    "panel": "chat",
+    "block": 1,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 17
+    },
+    "anchors": 18
+  },
+  {
+    "id": "efaaf7d55d7862a3780014ba6f060d74c0424b0ca7de8d1924ee870809f2e745",
+    "panel": "chat",
+    "block": 1,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 20
+  },
+  {
+    "id": "cea4387cdeae21a445adb0189e7f4a73eb488d54865c855ab15f2ee2cb09af06",
+    "panel": "chat",
+    "block": 2,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 19
+    },
+    "anchors": 20
+  },
+  {
+    "id": "0959282359cb51858b204713883f37c89a62de7c333c75ea374b1d01ef3731d1",
+    "panel": "chat",
+    "block": 2,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 22
+    },
+    "anchors": 24
+  },
+  {
+    "id": "6fa18f1adff89ad48ad3e6598a1e03ab742112b9cd1ba9f4097079173f10ab8b",
+    "panel": "chat",
+    "block": 2,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 15
+    },
+    "anchors": 15
+  },
+  {
+    "id": "1b112a4a3796fbfd5b3cd49a0e16062cc5a340b4e4676ac9ad2b900303568318",
+    "panel": "chat",
+    "block": 2,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 16
+    },
+    "anchors": 16
+  },
+  {
+    "id": "34ccb21d62b870d63c3bcac89bf33570d2ba0b87334f0631c0bb8df34a2c9dc4",
+    "panel": "chat",
+    "block": 2,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 16
+    },
+    "anchors": 17
+  },
+  {
+    "id": "0ebaea24a53852f1caa9a1cf27691abfe2008e851951131209c9993b2e33f805",
+    "panel": "chat",
+    "block": 2,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 21
+    },
+    "anchors": 22
+  },
+  {
+    "id": "3954e46947f9c70d56185cd1af39ddb8c903dfcc0372c07b6c9db2962d7a5402",
+    "panel": "chat",
+    "block": 2,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 21
+  },
+  {
+    "id": "9180dfee594614dcba8539b9ef15f086aad1878d2a0154cd9d7912b05b62a66a",
+    "panel": "chat",
+    "block": 2,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 16
+    },
+    "anchors": 17
+  },
+  {
+    "id": "2f2e11683736b6479c7559c6bc8a38f5d7f1bd912b38d5098f6adf44e057f6ef",
+    "panel": "chat",
+    "block": 3,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 16
+    },
+    "anchors": 16
+  },
+  {
+    "id": "3da3ff70c4f0a451d1f0704a21e9ab5892e36bb95b6ae81dfd55318a0722b59b",
+    "panel": "chat",
+    "block": 3,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 20
+  },
+  {
+    "id": "efcc5cd775d24f540224a9a05a3505cbea5d9f8f47db6e2426e2cdf4355c9a97",
+    "panel": "chat",
+    "block": 3,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 22
+    },
+    "anchors": 24
+  },
+  {
+    "id": "36393ab9f2f530347b2933bef513fcf2ccf4ae943743a27339148a6a0f1313bb",
+    "panel": "chat",
+    "block": 3,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 15
+    },
+    "anchors": 16
+  },
+  {
+    "id": "59e2a28d148e76c788f2f510e242ea1cc534f0ba6c2c867225c1fb837a848459",
+    "panel": "chat",
+    "block": 3,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 17
+    },
+    "anchors": 18
+  },
+  {
+    "id": "434f92109a7ea5bcfa3bfa91deca74f41d48bb6a19113eff4e348da37f5c84d7",
+    "panel": "chat",
+    "block": 3,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 21
+    },
+    "anchors": 21
+  },
+  {
+    "id": "015f70e9f9c3350d1757a316337bca368625870b6128a485856a10401b6ef43e",
+    "panel": "chat",
+    "block": 3,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 22
+    },
+    "anchors": 23
+  },
+  {
+    "id": "23a146a6484e76a7159238416e3ab1c60e22eae2966b56567126df2fd64f8bed",
+    "panel": "chat",
+    "block": 3,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 19
+    },
+    "anchors": 20
+  },
+  {
+    "id": "8ebbe34f083ccbff207bf4fd6baf73bc49bbc7dde84a8df6b5bfe63911b46929",
+    "panel": "chat",
+    "block": 4,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 22
+    },
+    "anchors": 24
+  },
+  {
+    "id": "93fa0fe2e55a7caba2047594d67443a1e79841f36109159f59027d715cc10605",
+    "panel": "chat",
+    "block": 4,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 19
+    },
+    "anchors": 20
+  },
+  {
+    "id": "b6cb6b632f8c60f37991ae826c47a22980a9b58001b991bf3dfae09c1015cf16",
+    "panel": "chat",
+    "block": 4,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 22
+    },
+    "anchors": 25
+  },
+  {
+    "id": "c83ee86751cf101e678ba6a94314e34d66d19addeb550c05307ee859aa22b29b",
+    "panel": "chat",
+    "block": 4,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 17
+    },
+    "anchors": 17
+  },
+  {
+    "id": "97f8000af66bbb56161446a913157dc7edfb3e928e0da697607bcd9346962f6a",
+    "panel": "chat",
+    "block": 4,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 21
+  },
+  {
+    "id": "3fa27a98e653e377324836e50ceb997a8026e036c376b029c3523e825faf483d",
+    "panel": "chat",
+    "block": 4,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 19
+  },
+  {
+    "id": "9997515f2b79acc7bab886e442276bcc94809abf0ba97abac6c8ad74da01295c",
+    "panel": "chat",
+    "block": 4,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 13
+    },
+    "anchors": 14
+  },
+  {
+    "id": "fdb7f32f1286036481b4e645f7c84ebf59aabbbb4fa072d8c18ebb27452b8c74",
+    "panel": "chat",
+    "block": 4,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 19
+    },
+    "anchors": 20
+  },
+  {
+    "id": "fec23f2a4be38e9a147c30088b84e995e6d87ce8ca888661f08ead3ad21dffe8",
+    "panel": "chat",
+    "block": 5,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 20
+  },
+  {
+    "id": "4368bd535fddb807b4b7f2a9c2351e8398776891e94442471f4964e510217530",
+    "panel": "chat",
+    "block": 5,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 17
+    },
+    "anchors": 18
+  },
+  {
+    "id": "64d33cf3fc9c85414c879fb6243c29a687b8207168b15e5ef815228d1abc2356",
+    "panel": "chat",
+    "block": 5,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 19
+  },
+  {
+    "id": "edc260576de003f82a2999c2532849f1cb88412b0d2fb1e5f3fedcd9cdcd34fb",
+    "panel": "chat",
+    "block": 5,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 22
+  },
+  {
+    "id": "6629ad73e642d0bbcbae34a61d3b79e1b742a99a2bb0081a420cca4d72ebf0f5",
+    "panel": "chat",
+    "block": 5,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 15
+    },
+    "anchors": 16
+  },
+  {
+    "id": "18e1cd81c04e972b1b1cc228be1ff19268b3bcd16e98c6300a78416e7f903a3b",
+    "panel": "chat",
+    "block": 5,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 26
+    },
+    "anchors": 27
+  },
+  {
+    "id": "16dcd71208ce27fceadf3060244b18315b4b7f670a7e9cc8bfac95fcf63ee2bb",
+    "panel": "chat",
+    "block": 5,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 13
+    },
+    "anchors": 14
+  },
+  {
+    "id": "b7ab15c2999024f82daf579ea576f3da4607c5b9440727b8068f7b5f80b49c87",
+    "panel": "chat",
+    "block": 5,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 21
+  },
+  {
+    "id": "61e44feb6f95b705e8d22410fad38ed769bac736ab693643e94289b87d4290eb",
+    "panel": "chat",
+    "block": 6,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 17
+    },
+    "anchors": 18
+  },
+  {
+    "id": "968abafaea92a94d601bc0fdd3529fa26ab8eb0733e17786f5a78a9ea02efb75",
+    "panel": "chat",
+    "block": 6,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 19
+    },
+    "anchors": 19
+  },
+  {
+    "id": "f00b6237ea3ecdb18729f053c0ed86afc125cc6c16c68697144c64d76c5f43bc",
+    "panel": "chat",
+    "block": 6,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 16
+    },
+    "anchors": 18
+  },
+  {
+    "id": "c3b7f2311be204251e1ac3073060fd5b331a1f6ddc74bb4c89a892c6440592c9",
+    "panel": "chat",
+    "block": 6,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 19
+    },
+    "anchors": 20
+  },
+  {
+    "id": "e842fd611d29495ec833b2192daf4e69f79310963540bbc1d0241c4fdfd9f370",
+    "panel": "chat",
+    "block": 6,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 17
+    },
+    "anchors": 18
+  },
+  {
+    "id": "3087f29aec99e07fd98b1e90b5c2659f2d68cdf11b7beb0b1dccc75642b00320",
+    "panel": "chat",
+    "block": 6,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 21
+  },
+  {
+    "id": "7e58e084a3e1ebb2db07282be4ee1d5cde45d3c83add21c06fc990c70c24cd9b",
+    "panel": "chat",
+    "block": 6,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 18
+  },
+  {
+    "id": "005f3ed0f49f148a11ed9bbf8ed7b0dbd2de3f70667faee46552d8c115069a83",
+    "panel": "chat",
+    "block": 6,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 19
+  },
+  {
+    "id": "d9b89e378437bb3834659fbb711678a6089845813abf4d764601e3bae20a98bb",
+    "panel": "chat",
+    "block": 7,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 14
+    },
+    "anchors": 15
+  },
+  {
+    "id": "591a0aaa70a03fd3aedd72815f296f6dc0696770795e9ee6bb5d50c2f1650bca",
+    "panel": "chat",
+    "block": 7,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 19
+    },
+    "anchors": 21
+  },
+  {
+    "id": "0841ca8408afee43108ced2d6340d34aeb90215eece4411ca3c3950eb47aa0d9",
+    "panel": "chat",
+    "block": 7,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 19
+  },
+  {
+    "id": "65c75235baa9f3e23d69f948389ccd5295335f0f71f3dab09480e61bce00f4eb",
+    "panel": "chat",
+    "block": 7,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 20
+  },
+  {
+    "id": "0307d7c76d88992520fc2deb95595047231f709ea2ebcececffa257daada18e4",
+    "panel": "chat",
+    "block": 7,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 19
+  },
+  {
+    "id": "27378e1a649bf3733cc8fc16b58e7f88b4b13897a2779c8da6abe7764328829e",
+    "panel": "chat",
+    "block": 7,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 16
+    },
+    "anchors": 18
+  },
+  {
+    "id": "5c6ef95ab01daf02614f12e950838b2b4777359cc7a13ab52e713588bfe576a8",
+    "panel": "chat",
+    "block": 7,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 15
+    },
+    "anchors": 18
+  },
+  {
+    "id": "fed00f476d4bcc2ffa3089ccc7594cf447da1ffdf404e7269c11601f91387d3a",
+    "panel": "chat",
+    "block": 7,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 17
+    },
+    "anchors": 18
+  },
+  {
+    "id": "e759e58442b96024f76aadf26012eeea937af985d4bc3c33262db724e85220e0",
+    "panel": "chat",
+    "block": 8,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 16
+    },
+    "anchors": 18
+  },
+  {
+    "id": "7dfb904f469ebf23438f8c477ad627c718227bf29e07c531618c5d414c4b3e13",
+    "panel": "chat",
+    "block": 8,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 16
+    },
+    "anchors": 17
+  },
+  {
+    "id": "2e63e512708b57d4a44a971943c709a794538e97da83de3df07ff0e5fc4da776",
+    "panel": "chat",
+    "block": 8,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 16
+    },
+    "anchors": 18
+  },
+  {
+    "id": "c4135d6dcb7c78008a61ef1a18d1776936e603232c5fead94e48419494253f43",
+    "panel": "chat",
+    "block": 8,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 19
+  },
+  {
+    "id": "b808f3af76e12ab31a68f959e288a02c780ccec54d7b1b76e9f9e1a0c7004fe7",
+    "panel": "chat",
+    "block": 8,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 19
+    },
+    "anchors": 21
+  },
+  {
+    "id": "297f8997cde5fa87e33774d011ed692c3c56d44d410a6f56267cf801465a9640",
+    "panel": "chat",
+    "block": 8,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 15
+    },
+    "anchors": 15
+  },
+  {
+    "id": "362e4b32b7940dbd4d626f1c8e37f4f86e619e40f06267a46c78aa7cebb2f580",
+    "panel": "chat",
+    "block": 8,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 21
+  },
+  {
+    "id": "813e2945bb985ef056c3f509289b66f906f89d8733236b2a906c53193b0e4b1d",
+    "panel": "chat",
+    "block": 8,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 21
+  },
+  {
+    "id": "4f7b1481de9c94f5c5d0372d6b4d286f44f2f630448c02a44e58854783bd3045",
+    "panel": "chat",
+    "block": 9,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 20
+  },
+  {
+    "id": "9207154ef875a02039847f75ad3fbb2e322f01c93c8fa19169ce81b2cefea36f",
+    "panel": "chat",
+    "block": 9,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 22
+  },
+  {
+    "id": "2c562f3dfbeea2e817551593ddb63095f74fd0d7eee238b66dc15eee6d4fd85d",
+    "panel": "chat",
+    "block": 9,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 19
+    },
+    "anchors": 20
+  },
+  {
+    "id": "830304ef8c2f6efd472ea15938e3294db4b9fe020d89f7eefa21591c9437b7f7",
+    "panel": "chat",
+    "block": 9,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 17
+    },
+    "anchors": 18
+  },
+  {
+    "id": "ffb62b475f8b73997c5f9d4f9780e85fac48b85d0e3caceabe893c8f51d6d3d9",
+    "panel": "chat",
+    "block": 9,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 21
+    },
+    "anchors": 21
+  },
+  {
+    "id": "631e1bf0a82c6bc865fc88e1a0f485c8ae40edaa7eb51f6380c17d9c48ccf200",
+    "panel": "chat",
+    "block": 9,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 19
+  },
+  {
+    "id": "19fe65e10122d704a95217291717dd9483b2aa031bc51c4632e39a7b6870c5b7",
+    "panel": "chat",
+    "block": 9,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 21
+    },
+    "anchors": 22
+  },
+  {
+    "id": "5cd6342d2a4069a50ba310cf550e9eb596cb09741d58ca740f803f6c536c0ccd",
+    "panel": "chat",
+    "block": 9,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 19
+    },
+    "anchors": 19
+  },
+  {
+    "id": "f6234809e95db92da6f5c16e4334328c7f88a87b8a93a66bbad250e3ca491f28",
+    "panel": "chat",
+    "block": 10,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 22
+  },
+  {
+    "id": "56c9fa80eaa3e4d0287abd282284420efa3e466fc74ad54d83ff88581afa9e65",
+    "panel": "chat",
+    "block": 10,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 16
+    },
+    "anchors": 18
+  },
+  {
+    "id": "4b3de70491e5156a09affada5078960d65b9532925f3f3058c0a77fc2c9d6bca",
+    "panel": "chat",
+    "block": 10,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 21
+  },
+  {
+    "id": "28ddee48647fe4c311e857a598b67802d55b9b3052c4f2bb15697c64aef69118",
+    "panel": "chat",
+    "block": 10,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 19
+  },
+  {
+    "id": "0b440cce55619c4d346cd314cf729f4cc25215ae3561c019aec4725526280460",
+    "panel": "chat",
+    "block": 10,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 20
+  },
+  {
+    "id": "d482aa9c78a1ad3f00c672652775f37fbadb3118a66249e475161c636dabf93c",
+    "panel": "chat",
+    "block": 10,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 17
+    },
+    "anchors": 17
+  },
+  {
+    "id": "9a9e780f7bf62ca7e2414abf891479a5719be451fb6d4bda827607692b5c7fd7",
+    "panel": "chat",
+    "block": 10,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 15
+    },
+    "anchors": 17
+  },
+  {
+    "id": "c25eb2beef84ff984e99f00fb1a99ab330682b5ea141f0a1fa993ad95f92af81",
+    "panel": "chat",
+    "block": 10,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 16
+    },
+    "anchors": 17
+  },
+  {
+    "id": "c23efb7f14006cbacb0504b40b1c108ca2f5e794794be1e5f6ccbdc95896ffc3",
+    "panel": "chat",
+    "block": 11,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 18
+    },
+    "anchors": 20
+  },
+  {
+    "id": "0f5ee2799c767e57877b7bf2dc812ad90a0c30c5d40f2545053b051ce596f2b1",
+    "panel": "chat",
+    "block": 11,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 19
+    },
+    "anchors": 22
+  },
+  {
+    "id": "a24886396893ed3eb8aa408808e45f0cdf769e591a14bb0112b294a0f9d502c6",
+    "panel": "chat",
+    "block": 11,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 19
+    },
+    "anchors": 21
+  },
+  {
+    "id": "387896cf4db33af6a8ec40ba4dc7843a0efd2d997d90fa5aff60115710a24473",
+    "panel": "chat",
+    "block": 11,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 17
+    },
+    "anchors": 18
+  },
+  {
+    "id": "ffd1a138bd392283023f78f974c1b94c353c99ac45a1e563335c21c49eff1273",
+    "panel": "chat",
+    "block": 11,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 26
+    },
+    "anchors": 27
+  },
+  {
+    "id": "a9f68b8977ea3a0edcaf3005449a89f3f589c773badffac4f5b61638fec479cd",
+    "panel": "chat",
+    "block": 11,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 22
+  },
+  {
+    "id": "0ec4d67b9dc53b06b91fba15a131be47103f41ec2cf26df2a5c3f76ad6f16cbe",
+    "panel": "chat",
+    "block": 11,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 21
+  },
+  {
+    "id": "9c52151deb4e68d15459fd53270b6e99dbaa680a9d4ba72fc3f44ada8d3ee643",
+    "panel": "chat",
+    "block": 11,
+    "has_transition": false,
+    "cap": 64,
+    "ids": 64,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 20
+    },
+    "anchors": 20
+  },
+  {
+    "id": "MGSM-ja/132",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 52
+    },
+    "anchors": 54
+  },
+  {
+    "id": "FLORES-ru-es/821",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 36
+    },
+    "anchors": 37
+  },
+  {
+    "id": "MGSM-es/132",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 41
+    },
+    "anchors": 42
+  },
+  {
+    "id": "FLORES-es-de/821",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 46
+    },
+    "anchors": 48
+  },
+  {
+    "id": "FLORES-en-ru/821",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 40
+    },
+    "anchors": 40
+  },
+  {
+    "id": "MultiPL-E-js/5",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 40
+    },
+    "anchors": 41
+  },
+  {
+    "id": "HumanEval-py/5",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 41
+    },
+    "anchors": 41
+  },
+  {
+    "id": "XQuAD-ru/5726f48df1498d1400e8f0de",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 49
+    },
+    "anchors": 51
+  },
+  {
+    "id": "MGSM-ru/132",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 45
+    },
+    "anchors": 48
+  },
+  {
+    "id": "XQuAD-de/5726f48df1498d1400e8f0de",
+    "panel": "public",
+    "block": 0,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 38
+    },
+    "anchors": 39
+  },
+  {
+    "id": "HumanEval-py/5/py",
+    "panel": "mixed",
+    "block": 0,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 90
+    },
+    "anchors": 91
+  },
+  {
+    "id": "HumanEval-py/5/ru",
+    "panel": "mixed",
+    "block": 0,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 84
+    },
+    "anchors": 85
+  },
+  {
+    "id": "HumanEval-py/5/es",
+    "panel": "mixed",
+    "block": 0,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 92
+    },
+    "anchors": 93
+  },
+  {
+    "id": "FLORES-es-de/51",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 44
+    },
+    "anchors": 45
+  },
+  {
+    "id": "MGSM-es/195",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 41
+    },
+    "anchors": 43
+  },
+  {
+    "id": "XQuAD-de/57302700a23a5019007fce8c",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 44
+    },
+    "anchors": 45
+  },
+  {
+    "id": "FLORES-en-ru/51",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 35
+    },
+    "anchors": 37
+  },
+  {
+    "id": "MGSM-ja/195",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 46
+    },
+    "anchors": 47
+  },
+  {
+    "id": "MGSM-ru/195",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 42
+    },
+    "anchors": 43
+  },
+  {
+    "id": "XQuAD-ru/57302700a23a5019007fce8c",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 42
+    },
+    "anchors": 42
+  },
+  {
+    "id": "FLORES-ru-es/51",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 42
+    },
+    "anchors": 43
+  },
+  {
+    "id": "HumanEval-py/147",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 43
+    },
+    "anchors": 44
+  },
+  {
+    "id": "MultiPL-E-js/147",
+    "panel": "public",
+    "block": 1,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 40
+    },
+    "anchors": 40
+  },
+  {
+    "id": "HumanEval-py/147/ru",
+    "panel": "mixed",
+    "block": 1,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 81
+    },
+    "anchors": 82
+  },
+  {
+    "id": "HumanEval-py/147/es",
+    "panel": "mixed",
+    "block": 1,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 101
+    },
+    "anchors": 103
+  },
+  {
+    "id": "HumanEval-py/147/py",
+    "panel": "mixed",
+    "block": 1,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 76
+    },
+    "anchors": 77
+  },
+  {
+    "id": "XQuAD-de/5726a299dd62a815002e8ba2",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 38
+    },
+    "anchors": 38
+  },
+  {
+    "id": "MGSM-es/178",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 38
+    },
+    "anchors": 39
+  },
+  {
+    "id": "MultiPL-E-js/2",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 45
+    },
+    "anchors": 45
+  },
+  {
+    "id": "MGSM-ru/178",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 51
+    },
+    "anchors": 51
+  },
+  {
+    "id": "HumanEval-py/2",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 45
+    },
+    "anchors": 45
+  },
+  {
+    "id": "FLORES-es-de/601",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 44
+    },
+    "anchors": 45
+  },
+  {
+    "id": "MGSM-ja/178",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 41
+    },
+    "anchors": 42
+  },
+  {
+    "id": "XQuAD-ru/5726a299dd62a815002e8ba2",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 37
+    },
+    "anchors": 38
+  },
+  {
+    "id": "FLORES-en-ru/601",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 33
+    },
+    "anchors": 34
+  },
+  {
+    "id": "FLORES-ru-es/601",
+    "panel": "public",
+    "block": 2,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 119,
+    "stop": "eos",
+    "visible": true,
+    "closed": true,
+    "fences": 0,
+    "phases": {
+      "reasoning": 27,
+      "before": 14
+    },
+    "anchors": 42
+  },
+  {
+    "id": "HumanEval-py/2/es",
+    "panel": "mixed",
+    "block": 2,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 84
+    },
+    "anchors": 85
+  },
+  {
+    "id": "HumanEval-py/2/py",
+    "panel": "mixed",
+    "block": 2,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 88
+    },
+    "anchors": 90
+  },
+  {
+    "id": "HumanEval-py/2/ru",
+    "panel": "mixed",
+    "block": 2,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 94
+    },
+    "anchors": 95
+  },
+  {
+    "id": "MGSM-ru/205",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 55
+    },
+    "anchors": 57
+  },
+  {
+    "id": "FLORES-en-ru/231",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 45
+    },
+    "anchors": 46
+  },
+  {
+    "id": "HumanEval-py/68",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 45
+    },
+    "anchors": 46
+  },
+  {
+    "id": "XQuAD-de/57338007d058e614000b5bdc",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 38
+    },
+    "anchors": 39
+  },
+  {
+    "id": "FLORES-ru-es/231",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 42
+    },
+    "anchors": 43
+  },
+  {
+    "id": "MGSM-ja/205",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 38
+    },
+    "anchors": 40
+  },
+  {
+    "id": "MultiPL-E-js/68",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 42
+    },
+    "anchors": 42
+  },
+  {
+    "id": "MGSM-es/205",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 42
+    },
+    "anchors": 44
+  },
+  {
+    "id": "FLORES-es-de/231",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 38
+    },
+    "anchors": 38
+  },
+  {
+    "id": "XQuAD-ru/57338007d058e614000b5bdc",
+    "panel": "public",
+    "block": 3,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 46
+    },
+    "anchors": 47
+  },
+  {
+    "id": "HumanEval-py/68/py",
+    "panel": "mixed",
+    "block": 3,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 79
+    },
+    "anchors": 79
+  },
+  {
+    "id": "HumanEval-py/68/ru",
+    "panel": "mixed",
+    "block": 3,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 86
+    },
+    "anchors": 87
+  },
+  {
+    "id": "HumanEval-py/68/es",
+    "panel": "mixed",
+    "block": 3,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 88
+    },
+    "anchors": 89
+  },
+  {
+    "id": "FLORES-ru-es/946",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 41
+    },
+    "anchors": 42
+  },
+  {
+    "id": "FLORES-es-de/946",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 36
+    },
+    "anchors": 37
+  },
+  {
+    "id": "HumanEval-py/69",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 39
+    },
+    "anchors": 39
+  },
+  {
+    "id": "MGSM-ru/121",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 41
+    },
+    "anchors": 41
+  },
+  {
+    "id": "MGSM-es/121",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 39
+    },
+    "anchors": 40
+  },
+  {
+    "id": "XQuAD-ru/5728eef92ca10214002daab0",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 38
+    },
+    "anchors": 39
+  },
+  {
+    "id": "MultiPL-E-js/69",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 39
+    },
+    "anchors": 39
+  },
+  {
+    "id": "MGSM-ja/121",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 45
+    },
+    "anchors": 46
+  },
+  {
+    "id": "FLORES-en-ru/946",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 37
+    },
+    "anchors": 38
+  },
+  {
+    "id": "XQuAD-de/5728eef92ca10214002daab0",
+    "panel": "public",
+    "block": 4,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 48
+    },
+    "anchors": 49
+  },
+  {
+    "id": "HumanEval-py/69/ru",
+    "panel": "mixed",
+    "block": 4,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 88
+    },
+    "anchors": 89
+  },
+  {
+    "id": "HumanEval-py/69/es",
+    "panel": "mixed",
+    "block": 4,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 84
+    },
+    "anchors": 84
+  },
+  {
+    "id": "HumanEval-py/69/py",
+    "panel": "mixed",
+    "block": 4,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 77
+    },
+    "anchors": 78
+  },
+  {
+    "id": "FLORES-en-ru/848",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 34
+    },
+    "anchors": 35
+  },
+  {
+    "id": "MultiPL-E-js/82",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 43
+    },
+    "anchors": 44
+  },
+  {
+    "id": "FLORES-ru-es/848",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 33
+    },
+    "anchors": 34
+  },
+  {
+    "id": "MGSM-ru/42",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 46
+    },
+    "anchors": 47
+  },
+  {
+    "id": "HumanEval-py/82",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 34
+    },
+    "anchors": 35
+  },
+  {
+    "id": "MGSM-es/42",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 33
+    },
+    "anchors": 35
+  },
+  {
+    "id": "FLORES-es-de/848",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 38
+    },
+    "anchors": 39
+  },
+  {
+    "id": "XQuAD-ru/57296d571d04691400779417",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": true,
+    "fences": 0,
+    "phases": {
+      "reasoning": 37
+    },
+    "anchors": 38
+  },
+  {
+    "id": "MGSM-ja/42",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": true,
+    "fences": 0,
+    "phases": {
+      "reasoning": 40,
+      "before": 1
+    },
+    "anchors": 42
+  },
+  {
+    "id": "XQuAD-de/57296d571d04691400779417",
+    "panel": "public",
+    "block": 5,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 37
+    },
+    "anchors": 38
+  },
+  {
+    "id": "HumanEval-py/82/es",
+    "panel": "mixed",
+    "block": 5,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 83
+    },
+    "anchors": 84
+  },
+  {
+    "id": "HumanEval-py/82/py",
+    "panel": "mixed",
+    "block": 5,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 75
+    },
+    "anchors": 76
+  },
+  {
+    "id": "HumanEval-py/82/ru",
+    "panel": "mixed",
+    "block": 5,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 74
+    },
+    "anchors": 75
+  },
+  {
+    "id": "MGSM-ja/56",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 38
+    },
+    "anchors": 40
+  },
+  {
+    "id": "FLORES-ru-es/949",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 47
+    },
+    "anchors": 47
+  },
+  {
+    "id": "MGSM-es/56",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 42
+    },
+    "anchors": 43
+  },
+  {
+    "id": "FLORES-es-de/949",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 34
+    },
+    "anchors": 34
+  },
+  {
+    "id": "FLORES-en-ru/949",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 44
+    },
+    "anchors": 45
+  },
+  {
+    "id": "MultiPL-E-js/148",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 45
+    },
+    "anchors": 46
+  },
+  {
+    "id": "HumanEval-py/148",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 42
+    },
+    "anchors": 42
+  },
+  {
+    "id": "XQuAD-ru/572743fb708984140094db94",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 41
+    },
+    "anchors": 43
+  },
+  {
+    "id": "MGSM-ru/56",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 48
+    },
+    "anchors": 48
+  },
+  {
+    "id": "XQuAD-de/572743fb708984140094db94",
+    "panel": "public",
+    "block": 6,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 38
+    },
+    "anchors": 41
+  },
+  {
+    "id": "HumanEval-py/148/py",
+    "panel": "mixed",
+    "block": 6,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 86
+    },
+    "anchors": 87
+  },
+  {
+    "id": "HumanEval-py/148/ru",
+    "panel": "mixed",
+    "block": 6,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 86
+    },
+    "anchors": 86
+  },
+  {
+    "id": "HumanEval-py/148/es",
+    "panel": "mixed",
+    "block": 6,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 89
+    },
+    "anchors": 91
+  },
+  {
+    "id": "FLORES-es-de/466",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 51
+    },
+    "anchors": 52
+  },
+  {
+    "id": "MGSM-es/4",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 44
+    },
+    "anchors": 44
+  },
+  {
+    "id": "XQuAD-de/57264f18f1498d1400e8dbb0",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 34
+    },
+    "anchors": 35
+  },
+  {
+    "id": "FLORES-en-ru/466",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 36
+    },
+    "anchors": 37
+  },
+  {
+    "id": "MGSM-ja/4",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 48
+    },
+    "anchors": 49
+  },
+  {
+    "id": "MGSM-ru/4",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 42
+    },
+    "anchors": 43
+  },
+  {
+    "id": "XQuAD-ru/57264f18f1498d1400e8dbb0",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 40
+    },
+    "anchors": 40
+  },
+  {
+    "id": "FLORES-ru-es/466",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 45
+    },
+    "anchors": 45
+  },
+  {
+    "id": "HumanEval-py/12",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 37
+    },
+    "anchors": 37
+  },
+  {
+    "id": "MultiPL-E-js/12",
+    "panel": "public",
+    "block": 7,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 42
+    },
+    "anchors": 43
+  },
+  {
+    "id": "HumanEval-py/12/ru",
+    "panel": "mixed",
+    "block": 7,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 81
+    },
+    "anchors": 82
+  },
+  {
+    "id": "HumanEval-py/12/es",
+    "panel": "mixed",
+    "block": 7,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 98
+    },
+    "anchors": 99
+  },
+  {
+    "id": "HumanEval-py/12/py",
+    "panel": "mixed",
+    "block": 7,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 85
+    },
+    "anchors": 85
+  },
+  {
+    "id": "XQuAD-de/570d3468b3d812140066d544",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 37
+    },
+    "anchors": 38
+  },
+  {
+    "id": "MGSM-es/48",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 54
+    },
+    "anchors": 55
+  },
+  {
+    "id": "MultiPL-E-js/120",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 45
+    },
+    "anchors": 46
+  },
+  {
+    "id": "MGSM-ru/48",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 42
+    },
+    "anchors": 43
+  },
+  {
+    "id": "HumanEval-py/120",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 36
+    },
+    "anchors": 37
+  },
+  {
+    "id": "FLORES-es-de/749",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 37
+    },
+    "anchors": 38
+  },
+  {
+    "id": "MGSM-ja/48",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 40
+    },
+    "anchors": 40
+  },
+  {
+    "id": "XQuAD-ru/570d3468b3d812140066d544",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 40
+    },
+    "anchors": 41
+  },
+  {
+    "id": "FLORES-en-ru/749",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 33
+    },
+    "anchors": 34
+  },
+  {
+    "id": "FLORES-ru-es/749",
+    "panel": "public",
+    "block": 8,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 38
+    },
+    "anchors": 39
+  },
+  {
+    "id": "HumanEval-py/120/es",
+    "panel": "mixed",
+    "block": 8,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 92
+    },
+    "anchors": 94
+  },
+  {
+    "id": "HumanEval-py/120/py",
+    "panel": "mixed",
+    "block": 8,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 78
+    },
+    "anchors": 80
+  },
+  {
+    "id": "HumanEval-py/120/ru",
+    "panel": "mixed",
+    "block": 8,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 88
+    },
+    "anchors": 89
+  },
+  {
+    "id": "MGSM-ru/124",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 41
+    },
+    "anchors": 42
+  },
+  {
+    "id": "FLORES-en-ru/118",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 46
+    },
+    "anchors": 47
+  },
+  {
+    "id": "HumanEval-py/36",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 36
+    },
+    "anchors": 36
+  },
+  {
+    "id": "XQuAD-de/5725f39638643c19005acef7",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 38
+    },
+    "anchors": 39
+  },
+  {
+    "id": "FLORES-ru-es/118",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 47
+    },
+    "anchors": 47
+  },
+  {
+    "id": "MGSM-ja/124",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 44
+    },
+    "anchors": 45
+  },
+  {
+    "id": "MultiPL-E-js/36",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 40
+    },
+    "anchors": 40
+  },
+  {
+    "id": "MGSM-es/124",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 41
+    },
+    "anchors": 41
+  },
+  {
+    "id": "FLORES-es-de/118",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 44
+    },
+    "anchors": 45
+  },
+  {
+    "id": "XQuAD-ru/5725f39638643c19005acef7",
+    "panel": "public",
+    "block": 9,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 40
+    },
+    "anchors": 40
+  },
+  {
+    "id": "HumanEval-py/36/py",
+    "panel": "mixed",
+    "block": 9,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 82
+    },
+    "anchors": 83
+  },
+  {
+    "id": "HumanEval-py/36/ru",
+    "panel": "mixed",
+    "block": 9,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 76
+    },
+    "anchors": 77
+  },
+  {
+    "id": "HumanEval-py/36/es",
+    "panel": "mixed",
+    "block": 9,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 80
+    },
+    "anchors": 81
+  },
+  {
+    "id": "FLORES-ru-es/474",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 38
+    },
+    "anchors": 39
+  },
+  {
+    "id": "FLORES-es-de/474",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 33
+    },
+    "anchors": 34
+  },
+  {
+    "id": "HumanEval-py/4",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 35
+    },
+    "anchors": 36
+  },
+  {
+    "id": "MGSM-ru/30",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 41
+    },
+    "anchors": 42
+  },
+  {
+    "id": "MGSM-es/30",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 40
+    },
+    "anchors": 41
+  },
+  {
+    "id": "XQuAD-ru/572659535951b619008f703f",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 35
+    },
+    "anchors": 35
+  },
+  {
+    "id": "MultiPL-E-js/4",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 40
+    },
+    "anchors": 42
+  },
+  {
+    "id": "MGSM-ja/30",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 40
+    },
+    "anchors": 41
+  },
+  {
+    "id": "FLORES-en-ru/474",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 33
+    },
+    "anchors": 34
+  },
+  {
+    "id": "XQuAD-de/572659535951b619008f703f",
+    "panel": "public",
+    "block": 10,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 45
+    },
+    "anchors": 45
+  },
+  {
+    "id": "HumanEval-py/4/ru",
+    "panel": "mixed",
+    "block": 10,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 73
+    },
+    "anchors": 74
+  },
+  {
+    "id": "HumanEval-py/4/es",
+    "panel": "mixed",
+    "block": 10,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 72
+    },
+    "anchors": 73
+  },
+  {
+    "id": "HumanEval-py/4/py",
+    "panel": "mixed",
+    "block": 10,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 72
+    },
+    "anchors": 73
+  },
+  {
+    "id": "FLORES-en-ru/664",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 40
+    },
+    "anchors": 41
+  },
+  {
+    "id": "MultiPL-E-js/3",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 42
+    },
+    "anchors": 42
+  },
+  {
+    "id": "FLORES-ru-es/664",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 39
+    },
+    "anchors": 40
+  },
+  {
+    "id": "MGSM-ru/70",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 42
+    },
+    "anchors": 43
+  },
+  {
+    "id": "HumanEval-py/3",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 42
+    },
+    "anchors": 44
+  },
+  {
+    "id": "MGSM-es/70",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 39
+    },
+    "anchors": 40
+  },
+  {
+    "id": "FLORES-es-de/664",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 39
+    },
+    "anchors": 39
+  },
+  {
+    "id": "XQuAD-ru/5726660d5951b619008f71b1",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 37
+    },
+    "anchors": 37
+  },
+  {
+    "id": "MGSM-ja/70",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": true,
+    "closed": true,
+    "fences": 0,
+    "phases": {
+      "reasoning": 37
+    },
+    "anchors": 38
+  },
+  {
+    "id": "XQuAD-de/5726660d5951b619008f71b1",
+    "panel": "public",
+    "block": 11,
+    "has_transition": false,
+    "cap": 128,
+    "ids": 128,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 55
+    },
+    "anchors": 56
+  },
+  {
+    "id": "HumanEval-py/3/es",
+    "panel": "mixed",
+    "block": 11,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 83
+    },
+    "anchors": 85
+  },
+  {
+    "id": "HumanEval-py/3/py",
+    "panel": "mixed",
+    "block": 11,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 88
+    },
+    "anchors": 89
+  },
+  {
+    "id": "HumanEval-py/3/ru",
+    "panel": "mixed",
+    "block": 11,
+    "has_transition": false,
+    "cap": 256,
+    "ids": 256,
+    "stop": "limit",
+    "visible": false,
+    "closed": false,
+    "fences": 0,
+    "phases": {
+      "reasoning": 78
+    },
+    "anchors": 79
+  }
+]

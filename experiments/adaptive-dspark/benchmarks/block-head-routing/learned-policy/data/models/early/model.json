@@ -1,0 +1,44 @@
+{
+  "features": "lfm",
+  "architecture": "mlp",
+  "objective": "retention",
+  "seed": 20261220,
+  "width": 64,
+  "lr": 0.002,
+  "regularization": 3e-06,
+  "dropout": 0.2,
+  "batch": 256,
+  "checkpoints": [
+    2,
+    4,
+    8,
+    12,
+    16
+  ],
+  "policy": {
+    "prices": [
+      45.93519500883392,
+      40.88317814425517,
+      39.152349568894046,
+      39.152349568894046,
+      39.152349568894046
+    ],
+    "heads": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "lambda": 0.07582599489977869
+  },
+  "epoch": 2,
+  "weights_sha256": "835491b823e5442a65034b0df23098956dfc9d7b2102bc5accbc0ef8cd1cfb0a",
+  "parameters": 141348,
+  "train_examples": 31085,
+  "training": [
+    "archive",
+    "train",
+    "direct_train"
+  ]
+}

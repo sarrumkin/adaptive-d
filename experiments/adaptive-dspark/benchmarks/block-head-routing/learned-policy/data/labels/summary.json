@@ -1,0 +1,476 @@
+{
+  "archive": {
+    "source": "5e99ac8b-6249-49c5-8dde-31dd71067117",
+    "sha256": "7c2612ab30098bc56fe9eb956d5e706cce60b2cd7cb99ea06b20c7bb05035594",
+    "metadata_sha256": "01611cb156f91bcbaa4e501ac2434f357a2c8513aa556c6a1ade02bed9b9023b",
+    "alignment": {
+      "prompt_count": 256,
+      "full_teacher_positions": 20252,
+      "verified_anchors": 5063,
+      "anchor_mismatches": 0,
+      "nonzero_hidden_by_position": [
+        5063,
+        5063,
+        5063,
+        5063
+      ],
+      "verified_within_burst_prev_links": 15189,
+      "within_burst_mismatches": 0,
+      "prompts_sha256": "9b70d4d344ee25286266fb80290fbffb2022c036665bc6035fa2a93b23e12220",
+      "responses_sha256": "e88c15bee3f450ce1ba27e17cba6167a12f738697ce6cc4079bff9d3846db54f",
+      "trace_sha256": "c510ab094c8f5cd0a819739776aceafe37f28a0ca2187ae2d581c07ed89b6d53"
+    },
+    "n": 4808,
+    "accepted": [
+      [
+        10634,
+        10634
+      ],
+      [
+        10532,
+        10565
+      ],
+      [
+        2120,
+        2175
+      ],
+      [
+        5949,
+        6140
+      ],
+      [
+        2550,
+        2620
+      ]
+    ],
+    "uncertain": [
+      0,
+      13,
+      43,
+      107,
+      52
+    ],
+    "phase_counts": [
+      4808,
+      0,
+      0,
+      0
+    ],
+    "visible": 0,
+    "fenced": 0,
+    "full_fence": 0
+  },
+  "train": {
+    "source": "bc9d1fee-b56b-4df5-8257-0b5df6d50759",
+    "sha256": "371ca79409c6da67a73186ef750bf111075c7f60532d4407697e7c4c0d936422",
+    "metadata_sha256": "640248de3d46a7f924924e8aaa4de92417a517dffa097a3cb081b5d2d1a20645",
+    "alignment": {
+      "prompt_count": 272,
+      "full_teacher_positions": 50484,
+      "verified_anchors": 12621,
+      "anchor_mismatches": 0,
+      "nonzero_hidden_by_position": [
+        12621,
+        12621,
+        12621,
+        12621
+      ],
+      "verified_within_burst_prev_links": 37863,
+      "within_burst_mismatches": 0,
+      "prompts_sha256": "5c7b305f13c5e48228b8df18cff753ff20c4bb354cb92d7ae1f6ea2fa0d4f6f3",
+      "responses_sha256": "efaf55b104bbf4519cae00b0efb6439f5cf1c5c4d5055d92249e2788fd8890b1",
+      "trace_sha256": "292d77266f5a409152b3426bab16e29475b99dc29484597c5a6d56523349dccc"
+    },
+    "n": 12355,
+    "accepted": [
+      [
+        25575,
+        25575
+      ],
+      [
+        22184,
+        22265
+      ],
+      [
+        7906,
+        8138
+      ],
+      [
+        16900,
+        17344
+      ],
+      [
+        8556,
+        8900
+      ]
+    ],
+    "uncertain": [
+      0,
+      40,
+      140,
+      249,
+      205
+    ],
+    "phase_counts": [
+      12341,
+      14,
+      0,
+      0
+    ],
+    "visible": 2,
+    "fenced": 0,
+    "full_fence": 0
+  },
+  "cal": {
+    "source": "bc9d1fee-b56b-4df5-8257-0b5df6d50759",
+    "sha256": "1399a03a2b33eca71455c5e9d07eea78e4959c65b44c7d4f5193c9eeeaaade7a",
+    "metadata_sha256": "733b96a3920b2ba595bee04d1f40eb00d6590ea15c9be320fa91d1e3d601e616",
+    "alignment": {
+      "prompt_count": 110,
+      "full_teacher_positions": 18112,
+      "verified_anchors": 4528,
+      "anchor_mismatches": 0,
+      "nonzero_hidden_by_position": [
+        4528,
+        4528,
+        4528,
+        4528
+      ],
+      "verified_within_burst_prev_links": 13584,
+      "within_burst_mismatches": 0,
+      "prompts_sha256": "be56a0953226bd6c72701c9c352f7b88112c010a4b54672ea35d984138487118",
+      "responses_sha256": "e8c0d2354ed0b3a4db316ee7aea0614f44952ef1d8ef4a967a886c499a78a7ad",
+      "trace_sha256": "18a59bf91459c002270eeec21169ff12c7b29d24b4c8b0c42300a19ac4f63570"
+    },
+    "n": 4422,
+    "accepted": [
+      [
+        9513,
+        9513
+      ],
+      [
+        8107,
+        8136
+      ],
+      [
+        2500,
+        2553
+      ],
+      [
+        5792,
+        5948
+      ],
+      [
+        2942,
+        3073
+      ]
+    ],
+    "uncertain": [
+      0,
+      14,
+      35,
+      90,
+      80
+    ],
+    "phase_counts": [
+      4401,
+      0,
+      21,
+      0
+    ],
+    "visible": 3,
+    "fenced": 2,
+    "full_fence": 0,
+    "native": {
+      "stock": {
+        "requests": 110,
+        "cycles": 4528,
+        "shared_anchor_positions": 4422,
+        "checked": 4422,
+        "uncertain": 0,
+        "different_lower": 0,
+        "outside_interval": 0
+      },
+      "fr32": {
+        "requests": 110,
+        "cycles": 5518,
+        "shared_anchor_positions": 4166,
+        "checked": 4166,
+        "uncertain": 12,
+        "different_lower": 7,
+        "outside_interval": 0
+      },
+      "gazeta": {
+        "requests": 110,
+        "cycles": 9057,
+        "shared_anchor_positions": 3480,
+        "checked": 3480,
+        "uncertain": 27,
+        "different_lower": 17,
+        "outside_interval": 0
+      },
+      "python": {
+        "requests": 110,
+        "cycles": 6480,
+        "shared_anchor_positions": 3472,
+        "checked": 3472,
+        "uncertain": 68,
+        "different_lower": 43,
+        "outside_interval": 0
+      },
+      "spanish": {
+        "requests": 110,
+        "cycles": 8587,
+        "shared_anchor_positions": 3394,
+        "checked": 3394,
+        "uncertain": 60,
+        "different_lower": 44,
+        "outside_interval": 0
+      }
+    }
+  },
+  "direct_train": {
+    "source": "3c66352d-c393-419c-a4d5-69884416acde",
+    "sha256": "c8bcff604c1d330f0eda242b91011f70c234c6b05df7bca96d6b2c571539b896",
+    "metadata_sha256": "02fec3de5eb713d970a241173eaee57ca9c4b4784cdbfbbf0b22a6ac710dabb0",
+    "alignment": {
+      "prompt_count": 272,
+      "full_teacher_positions": 56808,
+      "verified_anchors": 14202,
+      "anchor_mismatches": 0,
+      "nonzero_hidden_by_position": [
+        14202,
+        14202,
+        14202,
+        14202
+      ],
+      "verified_within_burst_prev_links": 42606,
+      "within_burst_mismatches": 0,
+      "prompts_sha256": "5c7b305f13c5e48228b8df18cff753ff20c4bb354cb92d7ae1f6ea2fa0d4f6f3",
+      "responses_sha256": "50c8dd6fc510072569c08d40df905d35486c0c5ba17f51e777034439fe560f0b",
+      "trace_sha256": "3f5d6372ce714b39283f421f87a8a6f54bd02142780c043658257050f33079a9"
+    },
+    "n": 13922,
+    "accepted": [
+      [
+        22807,
+        22807
+      ],
+      [
+        15710,
+        15936
+      ],
+      [
+        9147,
+        9367
+      ],
+      [
+        11534,
+        11948
+      ],
+      [
+        7752,
+        8074
+      ]
+    ],
+    "uncertain": [
+      0,
+      115,
+      140,
+      225,
+      188
+    ],
+    "phase_counts": [
+      0,
+      12086,
+      1694,
+      142
+    ],
+    "visible": 272,
+    "fenced": 64,
+    "full_fence": 13
+  },
+  "direct_cal": {
+    "source": "3c66352d-c393-419c-a4d5-69884416acde",
+    "sha256": "e47331439a9e698550f9cdc41b7b51e926594336e2e0977c1463e0ea9c2459b6",
+    "metadata_sha256": "04952545868c5d3a0c4569a2e3ebd191a6d75e91c7671b4d07509fed3166fa67",
+    "alignment": {
+      "prompt_count": 78,
+      "full_teacher_positions": 17360,
+      "verified_anchors": 4340,
+      "anchor_mismatches": 0,
+      "nonzero_hidden_by_position": [
+        4340,
+        4340,
+        4340,
+        4340
+      ],
+      "verified_within_burst_prev_links": 13020,
+      "within_burst_mismatches": 0,
+      "prompts_sha256": "a86a371a715970347f24c0535a25f120238adcaaa5479713d86262de4d0eb7bf",
+      "responses_sha256": "10edcafe610142f060683a1ad0de99466ff610218e113f15e95ecb35779055f7",
+      "trace_sha256": "69647dfb3a4f2f683c28022402b766115b13eee2aed66219f5fc2ba3cb9b3373"
+    },
+    "n": 4255,
+    "accepted": [
+      [
+        6624,
+        6624
+      ],
+      [
+        4378,
+        4468
+      ],
+      [
+        2398,
+        2461
+      ],
+      [
+        3294,
+        3380
+      ],
+      [
+        2154,
+        2230
+      ]
+    ],
+    "uncertain": [
+      0,
+      46,
+      38,
+      54,
+      48
+    ],
+    "phase_counts": [
+      0,
+      3826,
+      404,
+      25
+    ],
+    "visible": 78,
+    "fenced": 16,
+    "full_fence": 8
+  },
+  "test": {
+    "source": "e59695b7-511a-4e4b-8936-47b5d021d9be",
+    "sha256": "3d0c97368e541c981ab34612a2c53a5131e971e373ad1f72f78ba25fc1385be1",
+    "metadata_sha256": "c435a8e92f62041c71e299b4f190750ea97252706e2e80c1c109e4eb5c709d76",
+    "alignment": {
+      "prompt_count": 252,
+      "full_teacher_positions": 39744,
+      "verified_anchors": 9936,
+      "anchor_mismatches": 0,
+      "nonzero_hidden_by_position": [
+        9936,
+        9936,
+        9936,
+        9936
+      ],
+      "verified_within_burst_prev_links": 29808,
+      "within_burst_mismatches": 0,
+      "prompts_sha256": "3d724af6eb93d118a3e21507209ff1432a4c60081120f161705439cd6f0f0c7c",
+      "responses_sha256": "ab5d5f8581b7c52032b1247355c312a12cc7f494adfa704907749b2791da166e",
+      "trace_sha256": "8a79026edaa4a4f3e149b1cfe80b76f76379cd4dd08574191a01dc0541c54aed"
+    },
+    "n": 9688,
+    "accepted": [
+      [
+        20108,
+        20108
+      ],
+      [
+        17287,
+        17337
+      ],
+      [
+        5452,
+        5590
+      ],
+      [
+        12370,
+        12715
+      ],
+      [
+        5946,
+        6148
+      ]
+    ],
+    "uncertain": [
+      0,
+      23,
+      84,
+      191,
+      130
+    ],
+    "phase_counts": [
+      9673,
+      15,
+      0,
+      0
+    ],
+    "visible": 4,
+    "fenced": 0,
+    "full_fence": 0
+  },
+  "direct_test": {
+    "source": "e59695b7-511a-4e4b-8936-47b5d021d9be",
+    "sha256": "3544f4a20a94e8c924aa39e25879ce13e5d62b65ccd54b5e471317ba4379f111",
+    "metadata_sha256": "05d82093c647c650cb18f97825a50f7bd82a5a4a7cf7391518c56381691fed75",
+    "alignment": {
+      "prompt_count": 156,
+      "full_teacher_positions": 35508,
+      "verified_anchors": 8877,
+      "anchor_mismatches": 0,
+      "nonzero_hidden_by_position": [
+        8877,
+        8877,
+        8877,
+        8877
+      ],
+      "verified_within_burst_prev_links": 26631,
+      "within_burst_mismatches": 0,
+      "prompts_sha256": "a220502b8a2fe450d3491c7f509e5d9dbedc0fd1f6cabe548099bdeb1011c535",
+      "responses_sha256": "db7ec9e08236d2e8fb8551de1dfd0ffdce8cbb7ac1ac10ca3259600e8fbfe370",
+      "trace_sha256": "97877adbf3e9489a7e77ce701fa28c258b2ff13531aa1da720fc87db2fa20132"
+    },
+    "n": 8700,
+    "accepted": [
+      [
+        13369,
+        13369
+      ],
+      [
+        8560,
+        8712
+      ],
+      [
+        5095,
+        5191
+      ],
+      [
+        6576,
+        6804
+      ],
+      [
+        4181,
+        4344
+      ]
+    ],
+    "uncertain": [
+      0,
+      77,
+      57,
+      122,
+      94
+    ],
+    "phase_counts": [
+      0,
+      7686,
+      1000,
+      14
+    ],
+    "visible": 156,
+    "fenced": 31,
+    "full_fence": 11
+  }
+}

@@ -1,0 +1,5 @@
+# Preserve byte hashes of immutable evidence, including the interrupted server log.
+data/orx/*/run.log -text whitespace=-blank-at-eof
+*.json text eol=lf
+methods.md text eol=lf
+*.npz binary
