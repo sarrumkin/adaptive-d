@@ -1,0 +1,57 @@
+{
+  "engine": {
+    "libggml-base.0.25.3.dylib": "487dbff040e30eef82d09e6bae98c8652480b52f677811afd9eb2b9768798a77",
+    "libggml-blas.0.25.3.dylib": "6d1570eb072487753ef946b43cae83ff0b8091121c2638651797bb6b2bf9ae24",
+    "libggml-cpu.0.25.3.dylib": "14e0a60e1dfed539f616a8a019e8a0802597f2f81cc88c57be810f5f7774f50b",
+    "libggml-metal.0.25.3.dylib": "b10100b814cf6c807f5dd80443a0295ed88eade7d92054598fe52b1240239969",
+    "libggml.0.25.3.dylib": "d9da9f5312be2c3a9bf12a28ac665aa9d5178f60f12f69b4cdb41394bd089f19",
+    "libllama-common.0.5.0.dylib": "52a38f1ffced8ae1a6f19a8c2d2bc6fc58f57988aef03a6ed1ab183f69416875",
+    "libllama-server-impl.dylib": "f7e73890378410cab9dcf3458b46d1f1e1941ac61d7e2d181e5cc10d776c1f4d",
+    "libllama.0.5.0.dylib": "6fb33621e30dbaeadb00e6991e4d37679d43e16875e827eaf6e758c241dc9ecf",
+    "libmtmd.0.5.0.dylib": "2bb99079a1df8b6da80599e6619825194d0bec2c030ad643987627a6eb98d163",
+    "llama-server": "501ecdf41edeb30c2e60b06c0eb148ff5781665b9e1798be7ba31eadc77c9fcd"
+  },
+  "source_commit": "2145525a4081d66ff1a87cf43ef809f95a85ac0c",
+  "bundle": {
+    "heads": [
+      "stock",
+      "fr32",
+      "gazeta",
+      "python",
+      "spanish"
+    ],
+    "sizes": [
+      128000,
+      32768,
+      8192,
+      8192,
+      8192
+    ],
+    "policy": {
+      "prices": [
+        45.93519500883392,
+        40.88317814425517,
+        39.152349568894046,
+        39.152349568894046,
+        39.152349568894046
+      ],
+      "heads": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "lambda": 0.07508091520152423
+    },
+    "weights": "54f99c52b6a8297b4fac98ca0613d2a2ec12e4e78b11c3ab9be36d5c494f6ddb",
+    "table": "11f5fb6e8280614b7577b13c5f7865b801599413b93b2e129303f0c496613bd0",
+    "sha256": "1b63d51a7275c0fa6b8ba1fbba03fea9fb6c2aed37e4312ff4b113f5042849d4",
+    "nbytes": 153341580
+  },
+  "changes": {
+    "live.patch": "85dd6cd3928ddfaea30f20e92495532cf691fa3098d504f2f3bfd81a1d4d15e4",
+    "live-k4.h": "197ea6b04fbf29b3052278f71476b0a44e6c6e38d28c2a23d118ec2849122bb0",
+    "live-k4.cpp": "a2af1376ce565dd75b047802ab8b659fca8e07ea6aa8b2bbde5df1cf15112829"
+  }
+}

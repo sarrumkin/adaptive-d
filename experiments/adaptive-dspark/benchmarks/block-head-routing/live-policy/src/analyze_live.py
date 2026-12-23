@@ -1,0 +1,194 @@
+"""Audit live server responses and recompute pooled rates and paired block intervals."""
+import argparse, collections, hashlib, json, statistics, struct
+from pathlib import Path
+import numpy as np
+from evidence import HERE,archive
+from audit_live import HEADS,confirm
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def validate_server(log,mode,n):
+    cmd=json.loads(log.splitlines()[0].removeprefix('COMMAND '))
+    def param(key):
+        return cmd[cmd.index(key)+1]
+    assert all(param(k)=='1' for k in ('-np','-t','-tb'))
+    assert param('-c')=='2048' and param('-ngl')=='99'
+    assert param('--spec-type')==('none' if mode=='ar' else 'draft-dspark')
+    assert log.count('launch_slot_: id  0')==n+1 and 'n_slots = 1' in log
+    if mode!='ar':
+        assert all(param(k)=='1' for k in ('-td','-tbd'))
+        assert param('--spec-draft-n-max')=='4' and param('--spec-draft-p-min')=='0'
+    if mode.startswith('res-'):
+        index=(*HEADS,'augmented').index(mode[4:])
+        assert f'LIVE_K4 mode={index} device=MTL0 rows=128000,32768,8192,8192,8192 K=4 L=4 audit=0' in log
+    else:
+        assert 'LIVE_K4 mode=' not in log
+
+def load_run(name,tokenizer=None):
+    rows,times=[],[]
+    with archive(name) as (source,saved,meta):
+        cfg=meta['config']
+        assert cfg['stage']=='measure'
+        assert cfg['active_fraction']==.28
+        assert digest(source.raw('order.json'))==cfg['order_sha256']
+        assert digest(source.raw(cfg['inputs']))==cfg['inputs_sha256']
+        order=source.json('order.json')
+        queues={(q['panel'],q['block']):q for q in source.json(cfg['inputs'])}
+        if cfg['phase'] in ('cal','test'):
+            locked=json.loads((HERE/'data/fresh.json').read_bytes())
+            assert cfg['inputs_sha256']==locked['queues'][cfg['phase']]
+            for block in {s['block'] for s in order}:
+                sequence=[[s['mode'] for s in order if s['block']==block and s['repetition']==j] for j in (0,1)]
+                assert sequence[0]==sequence[1][::-1]
+        previous=0
+        for i,spec in enumerate(order):
+            name=f'c{i:04d}'
+            data=saved.json(name+'.json')
+            t=data['timing']
+            cell=data['rows']
+            assert all(t[k]==v for k,v in spec.items())
+            assert t['index']==i and t['n']==len(cell)
+            items=[(queues[p,spec['block']],r) for p in spec['panels'] for r in queues[p,spec['block']]['items']]
+            mode=spec['mode']
+            validate_server(saved.raw(name+'.log').decode(errors='replace'),mode,len(items))
+            assert t['unix_ns']>=previous and t['finished_ns']>t['unix_ns']
+            previous=t['finished_ns']
+            if mode.startswith('res-'):
+                events=list(struct.iter_unpack('<9i',saved.raw(name+'.events')))
+                warm=t['warm']['timings']['draft_cycles']
+                assert [e[0] for e in events]==[0]*warm+[
+                    j for j,r in enumerate(cell,1) for _ in range(r['timings']['draft_cycles'])]
+            end=t['unix_ns']
+            for j,(r,(q,item)) in enumerate(zip(cell,items,strict=True),1):
+                assert r['unix_ns']>=end and r['seconds']>0
+                end=r['unix_ns']+int(r['seconds']*1e9)
+                assert r['submitted']==r['concurrent']==1
+                assert r['cooldown_s']>=r['work_s']*(1/.28-1)-.001
+                assert r['health']['ac'] or r['health']['pct']>25
+                assert not r['health']['throttled'] and r['health']['pressure']<4
+                assert r['id']==item['id'] and r['cell']==item['cell']
+                assert r['panel']==q['panel'] and r['cap']==q['cap']
+                assert all(r[k]==spec[k] for k in ('block','slot','repetition','mode'))
+                timing=r['timings']
+                assert r['prompt_length']==len(r['ids'])==timing['prompt_n'] and timing['cache_n']==0
+                assert len(r['tokens'])==timing['predicted_n']<=r['cap']
+                assert (r['tokens'][-1] in (124895,124900))==(r['native_stop']=='eos')
+                assert r['native_stop']=='eos' or (r['native_stop']=='limit' and len(r['tokens'])==r['cap'])
+                legacy=q['panel']=='legacy' or item.get('legacy',False)
+                assert r['ids'].count(124894)==int(not legacy)
+                assert r['ids'][0]==(124899 if legacy else 124894)
+                assert (r['ids'][-1]==124901 if legacy else r['ids'][-3:]==[124901,124902,8])
+                if tokenizer:
+                    prefix='' if legacy else '<|startoftext|>'
+                    suffix='' if legacy else '</think>\n\n'
+                    chat=prefix+'<|im_start|>user\n'+item['prompt']+'<|im_end|>\n<|im_start|>assistant\n<think>'+suffix
+                    assert tokenizer.decode(r['ids'],skip_special_tokens=False)==chat
+                    tail=r['tokens'][:r['content_tokens']]
+                    assert tokenizer.decode(tail,skip_special_tokens=False)==r['text']
+                if mode.startswith('res-'):
+                    ev=[e for e in events if e[0]==j]
+                    assert [list(e[1:]) for e in ev]==r['events']
+                    confirm(r,ev)
+                    if mode!='res-augmented':
+                        assert all(HEADS[e[2]]==mode[4:] for e in ev)
+                assert r['proposed']<=4*timing['draft_cycles'] and 0<=r['accepted']<=r['proposed']
+            assert abs(sum(r['seconds'] for r in cell)-t['response_s'])<1e-6
+            rows.extend(cell)
+            times.append(t)
+        assert len(rows)==cfg['requests']
+        for panel in cfg['panels']:
+            sample=[r for r in rows if r['panel']==panel]
+            assert len({(r['mode'],r['repetition'],r['id']) for r in sample})==len(sample)
+        return cfg,rows,times
+
+def pool(rows):
+    n=sum(len(r['tokens'])-1 for r in rows)
+    d=sum(r['timings']['predicted_ms'] for r in rows)/1000.
+    return n,d
+
+def summarize(rows,refs):
+    n,d=pool(rows)
+    def key(r):
+        return (r['panel'],r['block'],r['repetition'],r['id'])
+    assert all(r['ids']==refs['ar'][key(r)]['ids'] for r in rows)
+    durations=[r['seconds'] for r in rows]
+    metrics=dict(n=len(rows),counted=n,decode_s=d,tps=n/d if n else 0.,response_s=sum(durations),
+                 mean_s=statistics.mean(durations),median_s=statistics.median(durations),
+                 p95_s=float(np.quantile(durations,.95)),capped=sum(r['native_stop']=='limit' for r in rows),
+                 proposed=sum(r['proposed'] for r in rows),accepted=sum(r['accepted'] for r in rows),
+                 cycles=sum(r['timings']['draft_cycles'] for r in rows))
+    for mode,group in refs.items():
+        metrics[mode+'_token_mismatch']=sum(r['tokens']!=group[key(r)]['tokens'] for r in rows)
+        metrics[mode+'_stop_mismatch']=sum(r['native_stop']!=group[key(r)]['native_stop'] for r in rows)
+    if 'events' in rows[0]:
+        metrics.update(heads=dict(collections.Counter(HEADS[e[1]] for r in rows for e in r['events'])),
+            projected_rows_per_matrix=sum(e[2]*4 for r in rows for e in r['events']),
+            switches=sum(a[1]!=b[1] for r in rows for a,b in zip(r['events'],r['events'][1:])),
+            answers_switching=sum(len({e[1] for e in r['events']})>1 for r in rows))
+    return metrics
+
+def compare(groups,baseline,bootstrap):
+    def blocks(group):
+        return {b:pool([r for r in group if r['block']==b]) for b in sorted({r['block'] for r in group})}
+    a=blocks(groups['res-augmented'])
+    b=blocks(groups[baseline])
+    assert a.keys()==b.keys()
+    samples=np.asarray([[*a[k],*b[k]] for k in a])
+    def delta(p):
+        return (p[...,0]*p[...,3]/(p[...,1]*p[...,2])-1)*100
+    changes=delta(samples)
+    ratio=float(delta(samples.sum(0)))
+    result=dict(gain_pct=ratio,block_gains_pct=changes.tolist(),wins=int((changes>0).sum()))
+    if bootstrap:
+        assert len(a)==12
+        picks=np.random.default_rng(20261223).integers(0,12,size=(10000,12))
+        dist=delta(samples[picks].sum(1))
+        result['ci95_pct']=np.percentile(dist,[2.5,97.5]).tolist()
+    return result
+
+def analyze(cfg,rows,times):
+    results={}
+    for panel in cfg['panels']:
+        part=[r for r in rows if r['panel']==panel]
+        groups={mode:[r for r in part if r['mode']==mode] for mode in sorted({r['mode'] for r in part})}
+        refs={m:{(r['panel'],r['block'],r['repetition'],r['id']):r for r in groups[m]} for m in ['ar','stock']}
+        assert len({len(v) for v in groups.values()})==1
+        modes={m:summarize(g,refs) for m,g in groups.items()}
+        result=dict(modes=modes,comparisons={m:compare(groups,m,cfg['phase']=='test')
+                                            for m in groups if m!='res-augmented'})
+        if cfg['phase']=='cal':
+            result['selection']={k:max(choices,key=lambda m:modes[m]['tps'])
+                                 for k,choices in [('native',HEADS),('fixed',['res-'+h for h in HEADS])]}
+        elif cfg['phase']=='test':
+            result['selection']=cfg['selection'][panel]
+        result['tasks']={task:{m:summarize([r for r in g if r['cell']==task],refs)
+                                  for m,g in groups.items()} for task in sorted({r['cell'] for r in part})}
+        results[panel]=result
+    queues={m:dict(cells=len(t),**{key:sum(r[key] for r in t)
+        for key in ('load_s','warm_s','render_s','response_s','stop_s','wall_s','cooldown_s','paused_s','without_pauses_s')})
+        for m in sorted({r['mode'] for r in times}) if (t:=[r for r in times if r['mode']==m])}
+    return dict(phase=cfg['phase'],responses=len(rows),queues=queues,panels=results)
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage',nargs='+')
+    parser.add_argument('--verify-tokenizer',action='store_true')
+    parser.add_argument('--save',action='store_true')
+    args=parser.parse_args()
+    tok=None
+    if args.verify_tokenizer:
+        from tokenizers import Tokenizer
+        path=HERE.parents[4]/'experiments/drafter-pruning/local-assets/tokenizer.json'
+        assert digest(path.read_bytes())==json.loads((HERE/'data/fresh.json').read_bytes())['tokenizer']
+        tok=Tokenizer.from_file(str(path))
+    for name in args.stage:
+        result=analyze(*load_run(name,tok))
+        encoded=json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n'
+        if args.save:
+            (HERE/(name+'.json')).write_text(encoded)
+        else:
+            print(encoded,end='')
+
+if __name__=='__main__':
+    main()

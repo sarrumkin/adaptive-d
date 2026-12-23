@@ -94,10 +94,14 @@
 | 05:00:55 | Длина принятия при неизменных головах | завершён · RMSE на public с 1,522 до 1,309 | `a7670f5784` | `4f43f2ef-e630-4de6-9b42-b42ac5360569` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-depth/data/orx/test/run.log) |
 
 <a id="d20261223"></a>
-## 2026-12-23 · Стартовый токен LFM перед живой проверкой роутера
+## 2026-12-23 · Стартовый токен LFM и живой выбор словаря K4
 
 [Протокол](adaptive-dspark/benchmarks/block-head-routing/live-policy/protocol.md) · [Манифест](adaptive-dspark/benchmarks/block-head-routing/live-policy/runs.json) · [Ответы и результаты](adaptive-dspark/benchmarks/block-head-routing/live-policy/results.md)
 
 | МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
 |---|---|---|---|---|
 | 22:28:19 | Восемь заданий с BOS и без него, AR и штатный DSpark K4 | завершён · 32/32 генерации, точных ответов с BOS 5/8 против 0/8 без него | `0ed26b4a03` | `1271a242-26f9-450f-af96-56dd6ef0d034` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/inputs/run.log) |
+| 23:19:16 | Эталонные предложения пяти словарей | завершён · 36 генераций, 593 цепочки | `daa6282741` | `00925ad2-c616-4feb-a157-2663ccfaec30` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/reference/run.log) |
+| 23:27:05 | Сборка Metal b11201 и перенос весов | завершён · проверены 57 344 компактные строки | `6bacc98288` | `c60bd59c-ace6-4b9a-b29e-38ce35008525` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/build/run.log) |
+| 23:32:16 | Переключения голов и сверка сети с NumPy | завершён · совпали 593/593 цепочки и 81/81 решение | `6bc171fac9` | `1370f72b-72ed-4f67-956d-910685c99f07` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/parity/run.log) |
+| 23:35:59 | Живой пилот без дампа скрытых состояний | завершён · 30/30 генераций, 76,37 TPS у сети и 55,71 у резидентного FR32 | `7665ecfb0d` | `fb59dcdf-3b42-4f79-a253-b05a29717f7f` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/pilot/run.log) |

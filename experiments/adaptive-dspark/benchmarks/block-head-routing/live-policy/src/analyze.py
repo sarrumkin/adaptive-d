@@ -43,7 +43,7 @@ def digest(data):
 
 
 def evidence():
-    run, = json.loads((HERE / "runs.json").read_bytes())
+    run, = [r for r in json.loads((HERE / "runs.json").read_bytes()) if r["stage"] == "inputs"]
     assert run["answered"] and run["status"] == "done"
     assert run["config"]["stage"] == "template_check"
     for field in ("snapshot", "log"):

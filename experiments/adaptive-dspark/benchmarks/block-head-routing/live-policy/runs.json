@@ -32,5 +32,256 @@
       },
       "active_fraction": 0.28
     }
+  },
+  {
+    "stage": "reference",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "39e99022-1d14-496d-a8d5-8b6ea0d19f4b",
+    "run_id": "00925ad2-c616-4feb-a157-2663ccfaec30",
+    "branch": "orx/native-lfm-k4-reference-for-resident-routing",
+    "commit": "daa6282741742e40957c65c89147414c81b12f10",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-23T23:19:16+03:00",
+    "finished_msk": "2026-12-23T23:26:29+03:00",
+    "answered": true,
+    "log": "data/orx/reference/run.log",
+    "log_sha256": "b25232b0ba52633f70cf559d116c614da275edc6f002997feb1cc7105f538ab1",
+    "snapshot": "data/orx/reference/source.tar.gz",
+    "snapshot_sha256": "78976a0ca200e7fee15c205cc19538831abaf880dd9c8489a9f4b0cbe94d32ae",
+    "config": {
+      "modes": [
+        "ar",
+        "stock",
+        "fr32",
+        "gazeta",
+        "python",
+        "spanish"
+      ],
+      "engine": {
+        "libggml-base.0.25.3.dylib": "8252a6b490e0f84e0f3601996c0fc7fba25a93bd91f324d60842fedd08fbe928",
+        "libggml-blas.0.25.3.dylib": "857ce1dcb12b0bfe7a149bf598c92fecbf1a5d4e689cef8fa1a5ed8e1734ba0d",
+        "libggml-cpu.0.25.3.dylib": "632429a824274dc11126e00809e71061e568a7c0ac82e8348b48fa76f16d53a2",
+        "libggml-metal.0.25.3.dylib": "ebe084660225ca0cd5f5eb072eeaddcd4f64b997c7fb3e4168529bb92a2ef907",
+        "libggml.0.25.3.dylib": "7776b620aa9da1eb45064b36ae421ecb9e827d676ef3db563506e33724b17f33",
+        "libllama-common.0.5.0.dylib": "f87ca2f8887e5b9dfab7ea21e0bac6dfcddbec769631178c19385de488870d0d",
+        "libllama-server-impl.dylib": "8f1d2db67c61ac20cf604daf8db97f1c968d4a7f4917123cf2fe7500049f9f3c",
+        "libllama.0.5.0.dylib": "2ad35a9e77a48f1b13370f1161cce2c302f9f9142d8cfc28c49f0105bc2657a5",
+        "libmtmd.0.5.0.dylib": "e2c52a499dd3db1891f1911778fd866e6453aed61aba48c655f0714fa1f87f43",
+        "llama-server": "fae837d09a0780cd12b9893d039c3796ea2b8e2ddf1c6ee840035e03bae235ef"
+      },
+      "heads": {
+        "gazeta": "e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae",
+        "python": "e09a7275762e7af272ac8735e41c846756c738847da8315a56588760c40fe2b5",
+        "spanish": "6c987fa595ee324c816f05b65a58b53845a41a437859e478e82a6cc6bd5f051a",
+        "fr32": "9644bbed12082a6119beb2a006e734c0d3de97b8c2846d5852b0872a4593ed88"
+      },
+      "active_fraction": 0.28,
+      "stage": "reference",
+      "cap": 96
+    },
+    "evidence": "data/orx/reference/evidence.tar.gz",
+    "evidence_sha256": "18be8c838fdffca10e62251f0adbeca55eab3c5d7e686d8a33dc7863e7a92585"
+  },
+  {
+    "stage": "build",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "7070e357-e071-418c-b46a-3c740196f3eb",
+    "run_id": "c60bd59c-ace6-4b9a-b29e-38ce35008525",
+    "branch": "orx/resident-lfm-k4-metal-build-for-the-frozen-netwo",
+    "commit": "6bacc982883baca8bbfd19ebed5d8e6040c32578",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-23T23:27:05+03:00",
+    "finished_msk": "2026-12-23T23:31:58+03:00",
+    "answered": true,
+    "log": "data/orx/build/run.log",
+    "log_sha256": "fb828421d4f1446bff7d4e698a2f326d2c26a8e1df080257a7b61292425e6f0d",
+    "snapshot": "data/orx/build/source.tar.gz",
+    "snapshot_sha256": "6415430bc6826e19e2c393fbf6bc4e3174f2c30a4a8936cb519f53cf7fdac278",
+    "config": {
+      "modes": [
+        "ar",
+        "stock",
+        "fr32",
+        "gazeta",
+        "python",
+        "spanish"
+      ],
+      "engine": {
+        "libggml-base.0.25.3.dylib": "8252a6b490e0f84e0f3601996c0fc7fba25a93bd91f324d60842fedd08fbe928",
+        "libggml-blas.0.25.3.dylib": "857ce1dcb12b0bfe7a149bf598c92fecbf1a5d4e689cef8fa1a5ed8e1734ba0d",
+        "libggml-cpu.0.25.3.dylib": "632429a824274dc11126e00809e71061e568a7c0ac82e8348b48fa76f16d53a2",
+        "libggml-metal.0.25.3.dylib": "ebe084660225ca0cd5f5eb072eeaddcd4f64b997c7fb3e4168529bb92a2ef907",
+        "libggml.0.25.3.dylib": "7776b620aa9da1eb45064b36ae421ecb9e827d676ef3db563506e33724b17f33",
+        "libllama-common.0.5.0.dylib": "f87ca2f8887e5b9dfab7ea21e0bac6dfcddbec769631178c19385de488870d0d",
+        "libllama-server-impl.dylib": "8f1d2db67c61ac20cf604daf8db97f1c968d4a7f4917123cf2fe7500049f9f3c",
+        "libllama.0.5.0.dylib": "2ad35a9e77a48f1b13370f1161cce2c302f9f9142d8cfc28c49f0105bc2657a5",
+        "libmtmd.0.5.0.dylib": "e2c52a499dd3db1891f1911778fd866e6453aed61aba48c655f0714fa1f87f43",
+        "llama-server": "fae837d09a0780cd12b9893d039c3796ea2b8e2ddf1c6ee840035e03bae235ef"
+      },
+      "heads": {
+        "gazeta": "e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae",
+        "python": "e09a7275762e7af272ac8735e41c846756c738847da8315a56588760c40fe2b5",
+        "spanish": "6c987fa595ee324c816f05b65a58b53845a41a437859e478e82a6cc6bd5f051a",
+        "fr32": "9644bbed12082a6119beb2a006e734c0d3de97b8c2846d5852b0872a4593ed88"
+      },
+      "active_fraction": 0.28,
+      "stage": "build_live",
+      "weights_sha256": "54f99c52b6a8297b4fac98ca0613d2a2ec12e4e78b11c3ab9be36d5c494f6ddb",
+      "lexicon_sha256": "11f5fb6e8280614b7577b13c5f7865b801599413b93b2e129303f0c496613bd0",
+      "decision_sha256": "ec02fc358e7f039f162ae2310242ef0aa932480817a2c267b2f74bbbee78a17c",
+      "archive_sha256": "dbc523f59e43c2d4ade94450745c3d6e4e5584191c55c8f78f871a6d438ed3ff",
+      "patches": {
+        "experiments/drafter-pruning/model/dflash-shortlist.patch": "fbbdcc31aaefae143cbbe70f98d336396f0a699028d56b118dd1ca0a619582ea",
+        "experiments/adaptive-dspark/src/resident-vocab.patch": "73202436bf68a84c3e1d5812afd003a3c14eb7e29b332744f85cede7e84ae8d9",
+        "experiments/adaptive-dspark/src/adaptive-generation/adaptive-heads.patch": "af25c85724e9fc26467e8dc4dbce04ea4a687ea481a2e5693f7ce63fa1df1168",
+        "experiments/adaptive-dspark/src/multidomain/spanish-slot.patch": "8cb19a21cd4a0b9cbb4d951f405f5497ef5aa6aec2daba94832b4a0644ccb1c8",
+        "experiments/adaptive-dspark/dynaspec/engine/dynaspec.patch": "7b63cfbe31a98fa76933a5b3f214c74ac84ce6cecef7dcbde60ce094309f133e"
+      }
+    },
+    "evidence": "data/orx/build/evidence.tar.gz",
+    "evidence_sha256": "0340fcb1cdfe19acecab6ced9be0731bea1f2fe72d29c3a69cc08f44dba7250c"
+  },
+  {
+    "stage": "parity",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "df3f3c2f-a2c8-4d83-b334-f6eced78d8cf",
+    "run_id": "1370f72b-72ed-4f67-956d-910685c99f07",
+    "branch": "orx/live-k4-native-chain-and-learned-action-parity",
+    "commit": "6bc171fac95598b6e3b79407f5b6096afe2a482a",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-23T23:32:16+03:00",
+    "finished_msk": "2026-12-23T23:35:41+03:00",
+    "answered": true,
+    "log": "data/orx/parity/run.log",
+    "log_sha256": "b8e9b8051a5bd94c45c46439a54347775f320f379f44fa9f91f99fbfc6316908",
+    "snapshot": "data/orx/parity/source.tar.gz",
+    "snapshot_sha256": "d610fad5595a9ab7d311029d95ffcd9bd8b58e90b4509379f148aa402c6d574a",
+    "config": {
+      "modes": [
+        "ar",
+        "stock",
+        "fr32",
+        "gazeta",
+        "python",
+        "spanish"
+      ],
+      "engine": {
+        "libggml-base.0.25.3.dylib": "8252a6b490e0f84e0f3601996c0fc7fba25a93bd91f324d60842fedd08fbe928",
+        "libggml-blas.0.25.3.dylib": "857ce1dcb12b0bfe7a149bf598c92fecbf1a5d4e689cef8fa1a5ed8e1734ba0d",
+        "libggml-cpu.0.25.3.dylib": "632429a824274dc11126e00809e71061e568a7c0ac82e8348b48fa76f16d53a2",
+        "libggml-metal.0.25.3.dylib": "ebe084660225ca0cd5f5eb072eeaddcd4f64b997c7fb3e4168529bb92a2ef907",
+        "libggml.0.25.3.dylib": "7776b620aa9da1eb45064b36ae421ecb9e827d676ef3db563506e33724b17f33",
+        "libllama-common.0.5.0.dylib": "f87ca2f8887e5b9dfab7ea21e0bac6dfcddbec769631178c19385de488870d0d",
+        "libllama-server-impl.dylib": "8f1d2db67c61ac20cf604daf8db97f1c968d4a7f4917123cf2fe7500049f9f3c",
+        "libllama.0.5.0.dylib": "2ad35a9e77a48f1b13370f1161cce2c302f9f9142d8cfc28c49f0105bc2657a5",
+        "libmtmd.0.5.0.dylib": "e2c52a499dd3db1891f1911778fd866e6453aed61aba48c655f0714fa1f87f43",
+        "llama-server": "fae837d09a0780cd12b9893d039c3796ea2b8e2ddf1c6ee840035e03bae235ef"
+      },
+      "heads": {
+        "gazeta": "e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae",
+        "python": "e09a7275762e7af272ac8735e41c846756c738847da8315a56588760c40fe2b5",
+        "spanish": "6c987fa595ee324c816f05b65a58b53845a41a437859e478e82a6cc6bd5f051a",
+        "fr32": "9644bbed12082a6119beb2a006e734c0d3de97b8c2846d5852b0872a4593ed88"
+      },
+      "active_fraction": 0.28,
+      "stage": "parity",
+      "weights_sha256": "54f99c52b6a8297b4fac98ca0613d2a2ec12e4e78b11c3ab9be36d5c494f6ddb",
+      "lexicon_sha256": "11f5fb6e8280614b7577b13c5f7865b801599413b93b2e129303f0c496613bd0",
+      "decision_sha256": "ec02fc358e7f039f162ae2310242ef0aa932480817a2c267b2f74bbbee78a17c",
+      "archive_sha256": "dbc523f59e43c2d4ade94450745c3d6e4e5584191c55c8f78f871a6d438ed3ff",
+      "patches": {
+        "experiments/drafter-pruning/model/dflash-shortlist.patch": "fbbdcc31aaefae143cbbe70f98d336396f0a699028d56b118dd1ca0a619582ea",
+        "experiments/adaptive-dspark/src/resident-vocab.patch": "73202436bf68a84c3e1d5812afd003a3c14eb7e29b332744f85cede7e84ae8d9",
+        "experiments/adaptive-dspark/src/adaptive-generation/adaptive-heads.patch": "af25c85724e9fc26467e8dc4dbce04ea4a687ea481a2e5693f7ce63fa1df1168",
+        "experiments/adaptive-dspark/src/multidomain/spanish-slot.patch": "8cb19a21cd4a0b9cbb4d951f405f5497ef5aa6aec2daba94832b4a0644ccb1c8",
+        "experiments/adaptive-dspark/dynaspec/engine/dynaspec.patch": "7b63cfbe31a98fa76933a5b3f214c74ac84ce6cecef7dcbde60ce094309f133e"
+      },
+      "cap": 96,
+      "build_run": "c60bd59c-ace6-4b9a-b29e-38ce35008525",
+      "reference_run": "00925ad2-c616-4feb-a157-2663ccfaec30",
+      "build_sha256": "97291004ee44f736d50620e237e86d4942d87c862255b443db5a459232500e24",
+      "reference_sha256": "53becd5bbec0558dec604a6539ad24de02eb08c481933937365c365f8de5a08d"
+    },
+    "evidence": "data/orx/parity/evidence.tar.gz",
+    "evidence_sha256": "4696ae2e9b2516dd32e851c7fcad6ba990485d8ba3d734c85510f483e8caeb33"
+  },
+  {
+    "stage": "pilot",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "d2fc54fc-f093-43f4-9481-4f4307640521",
+    "run_id": "fb59dcdf-3b42-4f79-a253-b05a29717f7f",
+    "branch": "orx/short-live-lfm-metal-timing-with-augmented-k4",
+    "commit": "7665ecfb0d04a61043954c37b62477d4c1de9fb2",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-23T23:35:59+03:00",
+    "finished_msk": "2026-12-23T23:38:29+03:00",
+    "answered": true,
+    "log": "data/orx/pilot/run.log",
+    "log_sha256": "bd3717bebbc1027049b87b9e3602ad87f79ac86c1ca30128e636347f103831ef",
+    "snapshot": "data/orx/pilot/source.tar.gz",
+    "snapshot_sha256": "e898b1303f882b2b4902d77163ee5f7eac489d806c3e43764d586ece38cee427",
+    "config": {
+      "modes": [
+        "ar",
+        "stock",
+        "fr32",
+        "gazeta",
+        "python",
+        "spanish"
+      ],
+      "engine": {
+        "libggml-base.0.25.3.dylib": "8252a6b490e0f84e0f3601996c0fc7fba25a93bd91f324d60842fedd08fbe928",
+        "libggml-blas.0.25.3.dylib": "857ce1dcb12b0bfe7a149bf598c92fecbf1a5d4e689cef8fa1a5ed8e1734ba0d",
+        "libggml-cpu.0.25.3.dylib": "632429a824274dc11126e00809e71061e568a7c0ac82e8348b48fa76f16d53a2",
+        "libggml-metal.0.25.3.dylib": "ebe084660225ca0cd5f5eb072eeaddcd4f64b997c7fb3e4168529bb92a2ef907",
+        "libggml.0.25.3.dylib": "7776b620aa9da1eb45064b36ae421ecb9e827d676ef3db563506e33724b17f33",
+        "libllama-common.0.5.0.dylib": "f87ca2f8887e5b9dfab7ea21e0bac6dfcddbec769631178c19385de488870d0d",
+        "libllama-server-impl.dylib": "8f1d2db67c61ac20cf604daf8db97f1c968d4a7f4917123cf2fe7500049f9f3c",
+        "libllama.0.5.0.dylib": "2ad35a9e77a48f1b13370f1161cce2c302f9f9142d8cfc28c49f0105bc2657a5",
+        "libmtmd.0.5.0.dylib": "e2c52a499dd3db1891f1911778fd866e6453aed61aba48c655f0714fa1f87f43",
+        "llama-server": "fae837d09a0780cd12b9893d039c3796ea2b8e2ddf1c6ee840035e03bae235ef"
+      },
+      "heads": {
+        "gazeta": "e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae",
+        "python": "e09a7275762e7af272ac8735e41c846756c738847da8315a56588760c40fe2b5",
+        "spanish": "6c987fa595ee324c816f05b65a58b53845a41a437859e478e82a6cc6bd5f051a",
+        "fr32": "9644bbed12082a6119beb2a006e734c0d3de97b8c2846d5852b0872a4593ed88"
+      },
+      "active_fraction": 0.28,
+      "stage": "measure",
+      "weights_sha256": "54f99c52b6a8297b4fac98ca0613d2a2ec12e4e78b11c3ab9be36d5c494f6ddb",
+      "lexicon_sha256": "11f5fb6e8280614b7577b13c5f7865b801599413b93b2e129303f0c496613bd0",
+      "decision_sha256": "ec02fc358e7f039f162ae2310242ef0aa932480817a2c267b2f74bbbee78a17c",
+      "archive_sha256": "dbc523f59e43c2d4ade94450745c3d6e4e5584191c55c8f78f871a6d438ed3ff",
+      "patches": {
+        "experiments/drafter-pruning/model/dflash-shortlist.patch": "fbbdcc31aaefae143cbbe70f98d336396f0a699028d56b118dd1ca0a619582ea",
+        "experiments/adaptive-dspark/src/resident-vocab.patch": "73202436bf68a84c3e1d5812afd003a3c14eb7e29b332744f85cede7e84ae8d9",
+        "experiments/adaptive-dspark/src/adaptive-generation/adaptive-heads.patch": "af25c85724e9fc26467e8dc4dbce04ea4a687ea481a2e5693f7ce63fa1df1168",
+        "experiments/adaptive-dspark/src/multidomain/spanish-slot.patch": "8cb19a21cd4a0b9cbb4d951f405f5497ef5aa6aec2daba94832b4a0644ccb1c8",
+        "experiments/adaptive-dspark/dynaspec/engine/dynaspec.patch": "7b63cfbe31a98fa76933a5b3f214c74ac84ce6cecef7dcbde60ce094309f133e"
+      },
+      "build_run": "c60bd59c-ace6-4b9a-b29e-38ce35008525",
+      "reference_run": "00925ad2-c616-4feb-a157-2663ccfaec30",
+      "build_sha256": "97291004ee44f736d50620e237e86d4942d87c862255b443db5a459232500e24",
+      "reference_sha256": "53becd5bbec0558dec604a6539ad24de02eb08c481933937365c365f8de5a08d",
+      "phase": "pilot",
+      "panels": [
+        "dev"
+      ],
+      "requests": 30,
+      "inputs": "pilot.json",
+      "inputs_sha256": "800cd33184c33284337d05e8fb51c4d2300f9ffc5a340c58aa50bce12b7cc63a",
+      "order_sha256": "aa3a8ba3f9f3a207d253d411c825cc8655332433118e151617cb44f86436eb2f"
+    },
+    "evidence": "data/orx/pilot/evidence.tar.gz",
+    "evidence_sha256": "f997e28ebf92b4e4482f5d19bf79708c70d09765cce96ecaf033966085ddc898"
   }
 ]

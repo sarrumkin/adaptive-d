@@ -1,0 +1,75 @@
+LFM vocabulary K4 {"run": "00925ad2-c616-4feb-a157-2663ccfaec30", "experiment": "native-lfm-k4-reference-for-resident-routing", "commit": "daa6282741742e40957c65c89147414c81b12f10", "stage": {"modes": ["ar", "stock", "fr32", "gazeta", "python", "spanish"], "engine": {"libggml-base.0.25.3.dylib": "8252a6b490e0f84e0f3601996c0fc7fba25a93bd91f324d60842fedd08fbe928", "libggml-blas.0.25.3.dylib": "857ce1dcb12b0bfe7a149bf598c92fecbf1a5d4e689cef8fa1a5ed8e1734ba0d", "libggml-cpu.0.25.3.dylib": "632429a824274dc11126e00809e71061e568a7c0ac82e8348b48fa76f16d53a2", "libggml-metal.0.25.3.dylib": "ebe084660225ca0cd5f5eb072eeaddcd4f64b997c7fb3e4168529bb92a2ef907", "libggml.0.25.3.dylib": "7776b620aa9da1eb45064b36ae421ecb9e827d676ef3db563506e33724b17f33", "libllama-common.0.5.0.dylib": "f87ca2f8887e5b9dfab7ea21e0bac6dfcddbec769631178c19385de488870d0d", "libllama-server-impl.dylib": "8f1d2db67c61ac20cf604daf8db97f1c968d4a7f4917123cf2fe7500049f9f3c", "libllama.0.5.0.dylib": "2ad35a9e77a48f1b13370f1161cce2c302f9f9142d8cfc28c49f0105bc2657a5", "libmtmd.0.5.0.dylib": "e2c52a499dd3db1891f1911778fd866e6453aed61aba48c655f0714fa1f87f43", "llama-server": "fae837d09a0780cd12b9893d039c3796ea2b8e2ddf1c6ee840035e03bae235ef"}, "heads": {"gazeta": "e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae", "python": "e09a7275762e7af272ac8735e41c846756c738847da8315a56588760c40fe2b5", "spanish": "6c987fa595ee324c816f05b65a58b53845a41a437859e478e82a6cc6bd5f051a", "fr32": "9644bbed12082a6119beb2a006e734c0d3de97b8c2846d5852b0872a4593ed88"}, "active_fraction": 0.28, "stage": "reference", "cap": 96}, "python": "3.12.7 (main, Oct  1 2024, 02:05:46) [Clang 16.0.0 (clang-1600.0.26.3)]", "nice": 15, "threads": "1"}
+::orx:: {"phase": "native", "step": 0, "of": 36, "unit": "requests", "m": {}}
+DEV ar number 46 0 'The total number of chairs is 6 rows × 7 chairs = 42 chairs.  \nFive chairs are empty, so the number of occupied chairs is 42 - 5 = 37.  \n\n\\boxed{37}'
+::orx:: {"phase": "native", "step": 1, "of": 36, "unit": "requests", "m": {"chains": 0, "diffs": 0}}
+DEV ar name 3 0 'Зоя'
+::orx:: {"phase": "native", "step": 2, "of": 36, "unit": "requests", "m": {"chains": 0, "diffs": 0}}
+DEV ar spanish 14 0 'La biblioteca abre el lunes a las ocho en la mañana.'
+::orx:: {"phase": "native", "step": 3, "of": 36, "unit": "requests", "m": {"chains": 0, "diffs": 0}}
+DEV ar python 18 0 '```python\ndef add_four(n):\n    return n + 4\n```'
+::orx:: {"phase": "native", "step": 4, "of": 36, "unit": "requests", "m": {"chains": 0, "diffs": 0}}
+DEV ar mixed 70 0 'Сумма квадратов — это сумма квадратов всех элементов списка.  \n```python\ndef sum_sq(xs):\n    return sum(x**2 for x in xs)\n\n# Пример\nprint(sum_sq([1, 2'
+::orx:: {"phase": "native", "step": 5, "of": 36, "unit": "requests", "m": {"chains": 0, "diffs": 0}}
+DEV ar open 96 0 'The user is asking me to explain why the Moon has phases in two sentences. This is a straightforward astronomy question. I need to provide a clear, co'
+::orx:: {"phase": "native", "step": 6, "of": 36, "unit": "requests", "m": {"chains": 0, "diffs": 0}}
+DEV stock number 46 11 'The total number of chairs is 6 rows × 7 chairs = 42 chairs.  \nFive chairs are empty, so the number of occupied chairs is 42 - 5 = 37.  \n\n\\boxed{37}'
+::orx:: {"phase": "native", "step": 7, "of": 36, "unit": "requests", "m": {"chains": 11, "diffs": 0}}
+DEV stock name 3 1 'Зоя'
+::orx:: {"phase": "native", "step": 8, "of": 36, "unit": "requests", "m": {"chains": 12, "diffs": 0}}
+DEV stock spanish 14 3 'La biblioteca abre el lunes a las ocho en la mañana.'
+::orx:: {"phase": "native", "step": 9, "of": 36, "unit": "requests", "m": {"chains": 15, "diffs": 0}}
+DEV stock python 18 4 '```python\ndef add_four(n):\n    return n + 4\n```'
+::orx:: {"phase": "native", "step": 10, "of": 36, "unit": "requests", "m": {"chains": 19, "diffs": 0}}
+DEV stock mixed 70 20 'Сумма квадратов — это сумма квадратов всех элементов списка.  \n```python\ndef sum_sq(xs):\n    return sum(x**2 for x in xs)\n\n# Пример\nprint(sum_sq([1, 2'
+::orx:: {"phase": "native", "step": 11, "of": 36, "unit": "requests", "m": {"chains": 39, "diffs": 0}}
+DEV stock open 96 40 'The user is asking me to explain why the Moon has phases in two sentences. This is a straightforward astronomy question. I need to provide a clear, co'
+::orx:: {"phase": "native", "step": 12, "of": 36, "unit": "requests", "m": {"chains": 79, "diffs": 0}}
+DEV fr32 number 46 12 'The total number of chairs is 6 rows × 7 chairs = 42 chairs.  \nFive chairs are empty, so the number of occupied chairs is 42 - 5 = 37.  \n\n\\boxed{37}'
+::orx:: {"phase": "native", "step": 13, "of": 36, "unit": "requests", "m": {"chains": 91, "diffs": 0}}
+DEV fr32 name 3 2 'Зоя'
+::orx:: {"phase": "native", "step": 14, "of": 36, "unit": "requests", "m": {"chains": 93, "diffs": 0}}
+DEV fr32 spanish 14 8 'La biblioteca abre el lunes a las ocho en la mañana.'
+::orx:: {"phase": "native", "step": 15, "of": 36, "unit": "requests", "m": {"chains": 101, "diffs": 0}}
+DEV fr32 python 18 4 '```python\ndef add_four(n):\n    return n + 4\n```'
+::orx:: {"phase": "native", "step": 16, "of": 36, "unit": "requests", "m": {"chains": 105, "diffs": 0}}
+DEV fr32 mixed 70 35 'Сумма квадратов — это сумма квадратов всех элементов списка.  \n```python\ndef sum_sq(xs):\n    return sum(x**2 for x in xs)\n\n# Пример\nprint(sum_sq([1, 2'
+::orx:: {"phase": "native", "step": 17, "of": 36, "unit": "requests", "m": {"chains": 140, "diffs": 0}}
+DEV fr32 open 96 40 'The user is asking me to explain why the Moon has phases in two sentences. This is a straightforward astronomy question. I need to provide a clear, co'
+::orx:: {"phase": "native", "step": 18, "of": 36, "unit": "requests", "m": {"chains": 180, "diffs": 0}}
+DEV gazeta number 46 24 'The total number of chairs is 6 rows × 7 chairs = 42 chairs.  \nFive chairs are empty, so the number of occupied chairs is 42 - 5 = 37.  \n\n\\boxed{37}'
+::orx:: {"phase": "native", "step": 19, "of": 36, "unit": "requests", "m": {"chains": 204, "diffs": 0}}
+DEV gazeta name 3 1 'Зоя'
+::orx:: {"phase": "native", "step": 20, "of": 36, "unit": "requests", "m": {"chains": 205, "diffs": 0}}
+DEV gazeta spanish 14 11 'La biblioteca abre el lunes a las ocho en la mañana.'
+::orx:: {"phase": "native", "step": 21, "of": 36, "unit": "requests", "m": {"chains": 216, "diffs": 0}}
+DEV gazeta python 18 11 '```python\ndef add_four(n):\n    return n + 4\n```'
+::orx:: {"phase": "native", "step": 22, "of": 36, "unit": "requests", "m": {"chains": 227, "diffs": 0}}
+DEV gazeta mixed 70 33 'Сумма квадратов — это сумма квадратов всех элементов списка.  \n```python\ndef sum_sq(xs):\n    return sum(x**2 for x in xs)\n\n# Пример\nprint(sum_sq([1, 2'
+::orx:: {"phase": "native", "step": 23, "of": 36, "unit": "requests", "m": {"chains": 260, "diffs": 0}}
+DEV gazeta open 96 62 'The user is asking me to explain why the Moon has phases in two sentences. This is a straightforward astronomy question. I need to provide a clear, co'
+::orx:: {"phase": "native", "step": 24, "of": 36, "unit": "requests", "m": {"chains": 322, "diffs": 0}}
+DEV python number 46 17 'The total number of chairs is 6 rows × 7 chairs = 42 chairs.  \nFive chairs are empty, so the number of occupied chairs is 42 - 5 = 37.  \n\n\\boxed{37}'
+::orx:: {"phase": "native", "step": 25, "of": 36, "unit": "requests", "m": {"chains": 339, "diffs": 0}}
+DEV python name 3 2 'Зоя'
+::orx:: {"phase": "native", "step": 26, "of": 36, "unit": "requests", "m": {"chains": 341, "diffs": 0}}
+DEV python spanish 14 9 'La biblioteca abre el lunes a las ocho en la mañana.'
+::orx:: {"phase": "native", "step": 27, "of": 36, "unit": "requests", "m": {"chains": 350, "diffs": 0}}
+DEV python python 18 5 '```python\ndef add_four(n):\n    return n + 4\n```'
+::orx:: {"phase": "native", "step": 28, "of": 36, "unit": "requests", "m": {"chains": 355, "diffs": 0}}
+DEV python mixed 70 39 'Сумма квадратов — это сумма квадратов всех элементов списка.  \n```python\ndef sum_sq(xs):\n    return sum(x**2 for x in xs)\n\n# Пример\nprint(sum_sq([1, 2'
+::orx:: {"phase": "native", "step": 29, "of": 36, "unit": "requests", "m": {"chains": 394, "diffs": 0}}
+DEV python open 96 48 'The user is asking me to explain why the Moon has phases in two sentences. This is a straightforward astronomy question. I need to provide a clear, co'
+::orx:: {"phase": "native", "step": 30, "of": 36, "unit": "requests", "m": {"chains": 442, "diffs": 0}}
+DEV spanish number 46 21 'The total number of chairs is 6 rows × 7 chairs = 42 chairs.  \nFive chairs are empty, so the number of occupied chairs is 42 - 5 = 37.  \n\n\\boxed{37}'
+::orx:: {"phase": "native", "step": 31, "of": 36, "unit": "requests", "m": {"chains": 463, "diffs": 0}}
+DEV spanish name 3 2 'Зоя'
+::orx:: {"phase": "native", "step": 32, "of": 36, "unit": "requests", "m": {"chains": 465, "diffs": 0}}
+DEV spanish spanish 14 3 'La biblioteca abre el lunes a las ocho en la mañana.'
+::orx:: {"phase": "native", "step": 33, "of": 36, "unit": "requests", "m": {"chains": 468, "diffs": 0}}
+DEV spanish python 18 12 '```python\ndef add_four(n):\n    return n + 4\n```'
+::orx:: {"phase": "native", "step": 34, "of": 36, "unit": "requests", "m": {"chains": 480, "diffs": 0}}
+DEV spanish mixed 70 50 'Сумма квадратов — это сумма квадратов всех элементов списка.  \n```python\ndef sum_sq(xs):\n    return sum(x**2 for x in xs)\n\n# Пример\nprint(sum_sq([1, 2'
+::orx:: {"phase": "native", "step": 35, "of": 36, "unit": "requests", "m": {"chains": 530, "diffs": 0}}
+DEV spanish open 96 63 'The user is asking me to explain why the Moon has phases in two sentences. This is a straightforward astronomy question. I need to provide a clear, co'
+::orx:: {"phase": "native", "step": 36, "of": 36, "unit": "requests", "m": {"chains": 593, "diffs": 0}}
+FINAL reference {"requests": 36, "blocks": 593, "pairs": 30, "diffs": 0, "sha256": "53becd5bbec0558dec604a6539ad24de02eb08c481933937365c365f8de5a08d"}
