@@ -1,0 +1,36 @@
+[
+  {
+    "stage": "inputs",
+    "status": "done",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "d9608b2b-144d-4ff1-ac0e-bf3a8d0c33e0",
+    "run_id": "1271a242-26f9-450f-af96-56dd6ef0d034",
+    "branch": "orx/bos-sanity-for-native-lfm-k4-before-live-routing",
+    "commit": "0ed26b4a0384126163d1a6c13df1031aa62a7a66",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-23T22:28:19+03:00",
+    "finished_msk": "2026-12-23T22:41:38+03:00",
+    "answered": true,
+    "log": "data/orx/inputs/run.log",
+    "log_sha256": "570c4853736a5703abb8e614d6ba5a4c9d97d116d959d5577572306f0828733e",
+    "snapshot": "data/orx/inputs/source.tar.gz",
+    "snapshot_sha256": "b01d63b3f741530228b75d364b8d53ba4cf5f1951e5185228aceb90484e713ca",
+    "config": {
+      "stage": "template_check",
+      "engine": {
+        "libggml-base.0.25.3.dylib": "8252a6b490e0f84e0f3601996c0fc7fba25a93bd91f324d60842fedd08fbe928",
+        "libggml-blas.0.25.3.dylib": "857ce1dcb12b0bfe7a149bf598c92fecbf1a5d4e689cef8fa1a5ed8e1734ba0d",
+        "libggml-cpu.0.25.3.dylib": "632429a824274dc11126e00809e71061e568a7c0ac82e8348b48fa76f16d53a2",
+        "libggml-metal.0.25.3.dylib": "ebe084660225ca0cd5f5eb072eeaddcd4f64b997c7fb3e4168529bb92a2ef907",
+        "libggml.0.25.3.dylib": "7776b620aa9da1eb45064b36ae421ecb9e827d676ef3db563506e33724b17f33",
+        "libllama-common.0.5.0.dylib": "f87ca2f8887e5b9dfab7ea21e0bac6dfcddbec769631178c19385de488870d0d",
+        "libllama-server-impl.dylib": "8f1d2db67c61ac20cf604daf8db97f1c968d4a7f4917123cf2fe7500049f9f3c",
+        "libllama.0.5.0.dylib": "2ad35a9e77a48f1b13370f1161cce2c302f9f9142d8cfc28c49f0105bc2657a5",
+        "libmtmd.0.5.0.dylib": "e2c52a499dd3db1891f1911778fd866e6453aed61aba48c655f0714fa1f87f43",
+        "llama-server": "fae837d09a0780cd12b9893d039c3796ea2b8e2ddf1c6ee840035e03bae235ef"
+      },
+      "active_fraction": 0.28
+    }
+  }
+]

@@ -92,3 +92,12 @@
 | 04:58:22 | Среднее принятие по выбранной голове | завершён · 2388 опор калибровки public | `68f2d0ebdd` | `e1965060-3ffe-4d99-8e1f-b7b98eefbe33` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-depth/data/orx/baseline/run.log) |
 | 04:59:20 | Ранние и поздние признаки длины | завершён · пять регрессий на панель | `69270d5cbf` | `beb11334-a0a2-4edf-8c97-cab5a8e1e010` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-depth/data/orx/fit/run.log) |
 | 05:00:55 | Длина принятия при неизменных головах | завершён · RMSE на public с 1,522 до 1,309 | `a7670f5784` | `4f43f2ef-e630-4de6-9b42-b42ac5360569` · [лог](adaptive-dspark/benchmarks/block-head-routing/learned-depth/data/orx/test/run.log) |
+
+<a id="d20261223"></a>
+## 2026-12-23 · Стартовый токен LFM перед живой проверкой роутера
+
+[Протокол](adaptive-dspark/benchmarks/block-head-routing/live-policy/protocol.md) · [Манифест](adaptive-dspark/benchmarks/block-head-routing/live-policy/runs.json) · [Ответы и результаты](adaptive-dspark/benchmarks/block-head-routing/live-policy/results.md)
+
+| МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
+|---|---|---|---|---|
+| 22:28:19 | Восемь заданий с BOS и без него, AR и штатный DSpark K4 | завершён · 32/32 генерации, точных ответов с BOS 5/8 против 0/8 без него | `0ed26b4a03` | `1271a242-26f9-450f-af96-56dd6ef0d034` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/inputs/run.log) |
