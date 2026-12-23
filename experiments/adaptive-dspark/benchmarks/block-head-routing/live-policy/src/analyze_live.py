@@ -44,6 +44,7 @@ def load_run(name,tokenizer=None):
         previous=0
         for i,spec in enumerate(order):
             name=f'c{i:04d}'
+            captured=(saved.raw(name+'.events') if spec['mode'].startswith('res-') else None)
             data=saved.json(name+'.json')
             t=data['timing']
             cell=data['rows']
@@ -51,11 +52,12 @@ def load_run(name,tokenizer=None):
             assert t['index']==i and t['n']==len(cell)
             items=[(queues[p,spec['block']],r) for p in spec['panels'] for r in queues[p,spec['block']]['items']]
             mode=spec['mode']
+            assert saved.jsonl(name+'.jsonl')==[{k:v for k,v in r.items() if k!='events'} for r in cell]
             validate_server(saved.raw(name+'.log').decode(errors='replace'),mode,len(items))
             assert t['unix_ns']>=previous and t['finished_ns']>t['unix_ns']
             previous=t['finished_ns']
             if mode.startswith('res-'):
-                events=list(struct.iter_unpack('<9i',saved.raw(name+'.events')))
+                events=list(struct.iter_unpack('<9i',captured))
                 warm=t['warm']['timings']['draft_cycles']
                 assert [e[0] for e in events]==[0]*warm+[
                     j for j,r in enumerate(cell,1) for _ in range(r['timings']['draft_cycles'])]
@@ -90,6 +92,8 @@ def load_run(name,tokenizer=None):
                     ev=[e for e in events if e[0]==j]
                     assert [list(e[1:]) for e in ev]==r['events']
                     confirm(r,ev)
+                    lengths=verification_lengths(r)
+                    assert all(1<=n<=4 for n in lengths) and sum(lengths)==r['proposed']
                     if mode!='res-augmented':
                         assert all(HEADS[e[2]]==mode[4:] for e in ev)
                 assert r['proposed']<=4*timing['draft_cycles'] and 0<=r['accepted']<=r['proposed']
@@ -101,6 +105,12 @@ def load_run(name,tokenizer=None):
             sample=[r for r in rows if r['panel']==panel]
             assert len({(r['mode'],r['repetition'],r['id']) for r in sample})==len(sample)
         return cfg,rows,times
+
+def verification_lengths(row):
+    # b11201 reserves one ID for the next correction / bonus. Context cannot bind
+    # because every rendered input plus its cap and five positions fits in 2048.
+    prompt=len(row['ids'])
+    return [min(4,row['cap']-(e[0]-prompt)-2) for e in row['events']]
 
 def pool(rows):
     n=sum(len(r['tokens'])-1 for r in rows)
@@ -123,6 +133,8 @@ def summarize(rows,refs):
         metrics[mode+'_stop_mismatch']=sum(r['native_stop']!=group[key(r)]['native_stop'] for r in rows)
     if 'events' in rows[0]:
         metrics.update(heads=dict(collections.Counter(HEADS[e[1]] for r in rows for e in r['events'])),
+            draft_lengths={4:metrics['cycles']},
+            verification_lengths=dict(collections.Counter(n for r in rows for n in verification_lengths(r))),
             projected_rows_per_matrix=sum(e[2]*4 for r in rows for e in r['events']),
             switches=sum(a[1]!=b[1] for r in rows for a,b in zip(r['events'],r['events'][1:])),
             answers_switching=sum(len({e[1] for e in r['events']})>1 for r in rows))
@@ -158,10 +170,31 @@ def analyze(cfg,rows,times):
         result=dict(modes=modes,comparisons={m:compare(groups,m,cfg['phase']=='test')
                                             for m in groups if m!='res-augmented'})
         if cfg['phase']=='cal':
-            result['selection']={k:max(choices,key=lambda m:modes[m]['tps'])
-                                 for k,choices in [('native',HEADS),('fixed',['res-'+h for h in HEADS])]}
+            families=[('native',HEADS),('fixed',['res-'+h for h in HEADS])]
+            result['selection']={k:max(choices,key=lambda m:modes[m]['tps']) for k,choices in families}
+            if panel=='public':
+                # One power interruption occurred during block 0, pass 0. The registered
+                # comparison includes that pass. Drop it symmetrically only for sensitivity.
+                sensitivity={}
+                for m,observations in groups.items():
+                    filtered=[r for r in observations if (r['block'],r['repetition'])!=(0,0)]
+                    assert len(filtered)==110
+                    n,seconds=pool(filtered)
+                    sensitivity[m]=n/seconds
+                result['without_first_pass_block_0']=dict(tps=sensitivity,
+                    selection={k:max(choices,key=sensitivity.get) for k,choices in families})
         elif cfg['phase']=='test':
             result['selection']=cfg['selection'][panel]
+            routed=modes['res-augmented']
+            result['checks']={}
+            for label,base in cfg['selection'][panel].items():
+                compare_to=result['comparisons'][base]
+                clean=all(modes[m][key]==0 for m in ('res-augmented',base)
+                          for key in ('ar_token_mismatch','ar_stop_mismatch'))
+                result['checks'][label]=dict(
+                    control=base,exact_vs_ar=clean,real_switches=routed['switches']>0,
+                    meets_speed_target=compare_to['gain_pct']>=3 and compare_to['ci95_pct'][0]>0,
+                    success=clean and routed['switches']>0 and compare_to['gain_pct']>=3 and compare_to['ci95_pct'][0]>0)
         result['tasks']={task:{m:summarize([r for r in g if r['cell']==task],refs)
                                   for m,g in groups.items()} for task in sorted({r['cell'] for r in part})}
         results[panel]=result
