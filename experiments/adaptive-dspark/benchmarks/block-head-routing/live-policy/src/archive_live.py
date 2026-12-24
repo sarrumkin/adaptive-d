@@ -39,11 +39,11 @@ def compress(src, dest):
         shutil.copyfileobj(f, writer)
 
 
-def pack_native(files, dest):
+def pack_native(files, dest, root):
     with gzip.GzipFile(str(dest), "wb", compresslevel=5, mtime=0) as stream:
         with tarfile.open(fileobj=stream, mode="w") as archive:
             for path in sorted(files):
-                info = tarfile.TarInfo(path.name)
+                info = tarfile.TarInfo(path.relative_to(root).as_posix())
                 info.size = path.stat().st_size
                 with path.open("rb") as f:
                     archive.addfile(info, f)
@@ -101,7 +101,12 @@ def main():
         dest=DATA/'orx'/stage/'evidence.tar.gz'
         cohort=[p for p in root.iterdir() if p.is_file() and p.suffix in {
             '.log','.json','.jsonl','.events','.audit','.gz','.npz'}]
-        pack_native(cohort,dest)
+        # A clipped cell must be kept separate. Preserve it for an audit, but
+        # never let its answers or elapsed times enter a completed cell.
+        excluded=sorted(p for p in (root/'interrupted').rglob('*') if p.is_file())
+        if excluded:
+            info['excluded']=[dict(file=str(p.relative_to(root)),sha256=sha(p)) for p in excluded]
+        pack_native(cohort+excluded,dest,root)
         info.update(evidence=str(dest.relative_to(HERE)),evidence_sha256=sha(dest))
         print(stage,run_id,info['commit'][:10],len(cohort),dest.stat().st_size)
         records[stage]=info

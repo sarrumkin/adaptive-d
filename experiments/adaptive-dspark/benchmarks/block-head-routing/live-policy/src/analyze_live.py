@@ -8,6 +8,40 @@ from audit_live import HEADS,confirm
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
+def recorded_selection(cfg):
+    """Rebuild both winners from the exact calibration consumed by the held-out node."""
+    manifest=json.loads((HERE/'runs.json').read_bytes())
+    entry,=[r for r in manifest if r['run_id']==cfg['calibration']]
+    with archive(entry['stage']) as (source,saved,meta):
+        assert meta['config']['phase']=='cal' and meta['config']['panels']==cfg['panels']
+        assert digest(saved.raw('measured.json'))==cfg['calibration_sha256']
+        measures=saved.json('measured.json')
+    return {p:{key:max(names,key=lambda m:measures[p][m]['tps']) for key,names in
+                 [('native',HEADS),('fixed',['res-'+h for h in HEADS])]} for p in cfg['panels']}
+
+def verify_schedule(cfg,order):
+    """Independently reconstruct the rotation, both passes, and panel-specific mode sets."""
+    if cfg['phase']=='test':
+        selected=recorded_selection(cfg)
+        assert selected==cfg['selection']
+        modes={p:list(dict.fromkeys(['ar','stock','fr32',s['native'],s['fixed'],'res-augmented']))
+               for p,s in selected.items()}
+        blocks=12
+    else:
+        assert cfg['phase']=='cal'
+        modes={p:['ar','stock','fr32','res-fr32','res-augmented','gazeta','python','spanish',
+                  'res-stock','res-gazeta','res-python','res-spanish'] for p in cfg['panels']}
+        blocks=6
+    combined=list(dict.fromkeys(m for family in modes.values() for m in family))
+    expected=[]
+    for b in range(blocks):
+        forward=[combined[(b+i)%len(combined)] for i in range(len(combined))]
+        for rep in range(2):
+            for slot,mode in enumerate(forward[::1-2*rep]):
+                panels=[p for p,subset in modes.items() if mode in subset]
+                expected.append(dict(mode=mode,block=b,repetition=rep,slot=slot,panels=panels))
+    assert expected==order
+
 def validate_server(log,mode,n):
     cmd=json.loads(log.splitlines()[0].removeprefix('COMMAND '))
     def param(key):
@@ -35,23 +69,32 @@ def load_run(name,tokenizer=None):
         assert digest(source.raw(cfg['inputs']))==cfg['inputs_sha256']
         order=source.json('order.json')
         queues={(q['panel'],q['block']):q for q in source.json(cfg['inputs'])}
+        log=(HERE/meta['log']).read_text().splitlines()
+        complete={int(a[1]):a for line in log if line.startswith('COMPLETE ') and (a:=line.split())}
+        assert len(complete)==len(order)
+        prefix='FINAL '+cfg['phase']+' '
+        final,=[json.loads(line[len(prefix):]) for line in log if line.startswith(prefix)]
+        assert final==saved.json('measured.json')
+        for f in meta.get('excluded',[]):
+            assert f['file'].startswith('interrupted/') and digest(saved.raw(f['file']))==f['sha256']
         if cfg['phase'] in ('cal','test'):
             locked=json.loads((HERE/'data/fresh.json').read_bytes())
             assert cfg['inputs_sha256']==locked['queues'][cfg['phase']]
-            for block in {s['block'] for s in order}:
-                sequence=[[s['mode'] for s in order if s['block']==block and s['repetition']==j] for j in (0,1)]
-                assert sequence[0]==sequence[1][::-1]
+            verify_schedule(cfg,order)
         previous=0
         for i,spec in enumerate(order):
             name=f'c{i:04d}'
             captured=(saved.raw(name+'.events') if spec['mode'].startswith('res-') else None)
-            data=saved.json(name+'.json')
+            raw=saved.raw(name+'.json')
+            assert digest(raw)==complete[i][-1]
+            data=json.loads(raw)
             t=data['timing']
             cell=data['rows']
             assert all(t[k]==v for k,v in spec.items())
             assert t['index']==i and t['n']==len(cell)
             items=[(queues[p,spec['block']],r) for p in spec['panels'] for r in queues[p,spec['block']]['items']]
             mode=spec['mode']
+            assert complete[i][2:4]==[mode,str(len(items))]
             assert saved.jsonl(name+'.jsonl')==[{k:v for k,v in r.items() if k!='events'} for r in cell]
             validate_server(saved.raw(name+'.log').decode(errors='replace'),mode,len(items))
             assert t['unix_ns']>=previous and t['finished_ns']>t['unix_ns']
@@ -101,9 +144,17 @@ def load_run(name,tokenizer=None):
             rows.extend(cell)
             times.append(t)
         assert len(rows)==cfg['requests']
+        assert times==saved.json('timing.json')
         for panel in cfg['panels']:
             sample=[r for r in rows if r['panel']==panel]
             assert len({(r['mode'],r['repetition'],r['id']) for r in sample})==len(sample)
+            assert set(final[panel])=={r['mode'] for r in sample}
+            for m,reported in final[panel].items():
+                group=[r for r in sample if r['mode']==m]
+                n,d=pool(group)
+                assert (len(group),n,d)==(reported['requests'],reported['ids'],reported['seconds'])
+                assert abs(reported['tps']-(n/d if n else 0.))<1e-8
+                assert sum(r['seconds'] for r in group)==reported['response_s']
         return cfg,rows,times
 
 def verification_lengths(row):
