@@ -56,6 +56,8 @@ def read_run(name):
     with archive(name) as (source,saved,meta):
         cfg=meta['config']
         assert cfg['stage']=='length_run' and cfg['active_fraction']==.28
+        for item in meta.get('excluded',[]):
+            assert item['file'].startswith('interrupted/') and digest(saved.raw(item['file']))==item['sha256']
         assert digest(source.raw('length-order.json'))==cfg['order_sha256']
         assert digest(source.raw(cfg['inputs']))==cfg['inputs_sha256']
         for k,checksum in cfg['depth_inputs'].items():
@@ -361,6 +363,17 @@ def audit(name):
         result.update(geometry(rows,cfg['native']))
     elif cfg['phase']=='fixed_l':
         result['calibration']=calibration(rows)
+        pooled={}
+        for key,d in result['calibration'].items():
+            engine,_,position=key.split('/')
+            group=pooled.setdefault(engine+'/'+position,dict(n=0,forecast=0.,observed=0.,brier=0.))
+            group['n']+=d['n']
+            for field in ('forecast','observed','brier'):
+                group[field]+=d[field]*d['n']
+        for group in pooled.values():
+            for field in ('forecast','observed','brier'):
+                group[field]/=group['n']
+        result['calibration_by_position']=pooled
     elif cfg['phase']=='held_l':
         result.update(preferred=cfg['preferred'],effects=held(cfg,rows,metrics))
     result['detail']=breakdown(rows)
