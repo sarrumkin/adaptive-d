@@ -1,0 +1,171 @@
+LFM vocabulary K4 {"run": "3fe578eb-15bc-4f74-bde7-00f099efc8f0", "experiment": "k4-stock-to-learned-vocabulary-and-back-on-live", "commit": "ed233d2dea670902f2a06591dca9b3bfc750e782", "stage": {"modes": ["ar", "stock", "fr32", "gazeta", "python", "spanish"], "engine": {"libggml-base.0.25.3.dylib": "8252a6b490e0f84e0f3601996c0fc7fba25a93bd91f324d60842fedd08fbe928", "libggml-blas.0.25.3.dylib": "857ce1dcb12b0bfe7a149bf598c92fecbf1a5d4e689cef8fa1a5ed8e1734ba0d", "libggml-cpu.0.25.3.dylib": "632429a824274dc11126e00809e71061e568a7c0ac82e8348b48fa76f16d53a2", "libggml-metal.0.25.3.dylib": "ebe084660225ca0cd5f5eb072eeaddcd4f64b997c7fb3e4168529bb92a2ef907", "libggml.0.25.3.dylib": "7776b620aa9da1eb45064b36ae421ecb9e827d676ef3db563506e33724b17f33", "libllama-common.0.5.0.dylib": "f87ca2f8887e5b9dfab7ea21e0bac6dfcddbec769631178c19385de488870d0d", "libllama-server-impl.dylib": "8f1d2db67c61ac20cf604daf8db97f1c968d4a7f4917123cf2fe7500049f9f3c", "libllama.0.5.0.dylib": "2ad35a9e77a48f1b13370f1161cce2c302f9f9142d8cfc28c49f0105bc2657a5", "libmtmd.0.5.0.dylib": "e2c52a499dd3db1891f1911778fd866e6453aed61aba48c655f0714fa1f87f43", "llama-server": "fae837d09a0780cd12b9893d039c3796ea2b8e2ddf1c6ee840035e03bae235ef"}, "heads": {"gazeta": "e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae", "python": "e09a7275762e7af272ac8735e41c846756c738847da8315a56588760c40fe2b5", "spanish": "6c987fa595ee324c816f05b65a58b53845a41a437859e478e82a6cc6bd5f051a", "fr32": "9644bbed12082a6119beb2a006e734c0d3de97b8c2846d5852b0872a4593ed88"}, "active_fraction": 0.28, "stage": "switching", "weights_sha256": "54f99c52b6a8297b4fac98ca0613d2a2ec12e4e78b11c3ab9be36d5c494f6ddb", "lexicon_sha256": "11f5fb6e8280614b7577b13c5f7865b801599413b93b2e129303f0c496613bd0", "decision_sha256": "ec02fc358e7f039f162ae2310242ef0aa932480817a2c267b2f74bbbee78a17c", "archive_sha256": "dbc523f59e43c2d4ade94450745c3d6e4e5584191c55c8f78f871a6d438ed3ff", "patches": {"experiments/drafter-pruning/model/dflash-shortlist.patch": "fbbdcc31aaefae143cbbe70f98d336396f0a699028d56b118dd1ca0a619582ea", "experiments/adaptive-dspark/src/resident-vocab.patch": "73202436bf68a84c3e1d5812afd003a3c14eb7e29b332744f85cede7e84ae8d9", "experiments/adaptive-dspark/src/adaptive-generation/adaptive-heads.patch": "af25c85724e9fc26467e8dc4dbce04ea4a687ea481a2e5693f7ce63fa1df1168", "experiments/adaptive-dspark/src/multidomain/spanish-slot.patch": "8cb19a21cd4a0b9cbb4d951f405f5497ef5aa6aec2daba94832b4a0644ccb1c8", "experiments/adaptive-dspark/dynaspec/engine/dynaspec.patch": "7b63cfbe31a98fa76933a5b3f214c74ac84ce6cecef7dcbde60ce094309f133e"}, "build_run": "c60bd59c-ace6-4b9a-b29e-38ce35008525", "reference_run": "00925ad2-c616-4feb-a157-2663ccfaec30", "build_sha256": "97291004ee44f736d50620e237e86d4942d87c862255b443db5a459232500e24", "reference_sha256": "53becd5bbec0558dec604a6539ad24de02eb08c481933937365c365f8de5a08d", "phase": "roundtrip", "panels": ["public"], "requests": 256, "inputs": "test.json", "inputs_sha256": "99190a9bf82209e8c9ca0c0631a1bd5d30b4299b2c02c2d3b30c1f42202cac9d", "calibration": "1a2fd161-c685-4be7-b01f-2414b14da971", "calibration_sha256": "53e0f04588fb9629ded837a109fab2e2438db8013e3e4e5a2dac6f43c44e00a6", "selection": {"public": {"native": "stock", "fixed": "res-stock"}}, "test_run": "8de687d0-dbbc-442f-a4f5-17f3321dc9ec", "test_sha256": "9261df6fdd5ded3367f1d8e3f76592ac473dfb8f34c09fd4f41e52b05230bff2", "switch_sha256": "f8d4bf7050a6a679f2eb885e654558a7b878e2671eaa1f1fc3d27a004fb540bd", "ar_files": {"c0000.json": "bb5d373d431cdec3afdd48f60c74dd4b811fd421b713782d0f8f41efbe11e6ba", "c0014.json": "1cc23fef8c119583752893def036632f364e2e780b022db54fc1f7f02e41b069", "c0023.json": "4faff904f1d614ab38533fbe9e2ac882021824dab1a3c63c66e103c2df291cab", "c0032.json": "ffff00bd844acd717f09c8f70c1a27da6a1858e915f2e1307eff7e97dc89c379", "c0041.json": "a1ed19a8c97f8af2a22ad8b5eb81a6184dbdc9d23c7fc9cc0b71a819d53b15b9", "c0050.json": "e0d61dc78d92e6bc40b457c83a747758f0b6a610ff342d5753d816fd063ee24f", "c0064.json": "271a03d6b6cd7e19dff1aea7134f13bf46784d7e9040eb85785f8a9325bb874e", "c0073.json": "dc71bd643d71832ba39011255a0fd6300e5a2543f5c5280a7f760a010e94044a", "c0082.json": "cb04d887c05b5dde5d69ac5b09059ad15042d44ae14c711c3c1be233d32b4bc6", "c0091.json": "ee48cea62eac7833269b58961e122eaf25902be06943752304baa598ccc2c924", "c0100.json": "cbd1cedcd74c9103ee306b956544401012006d91c956333d4a48f2e83c40d362", "c0114.json": "e203c923cd48bbc37f18330e5c960afd8ed566ebccccac2753246e6860984264"}, "restore_group_0": {"run": "ac1221e4-0014-4939-93c6-d8cbb7341856", "sha256": "68a558dfdc5ecc79ec356256f92207893735d64b2b9922f907d0084155e02eac", "files": {"c000-start.log": "746f3b55333cfabe801616933e74ae69e5dec5ba32726205ab7675561813faa1", "c000.json": "59b351bd23f511329a4c43212c7a165ae2c6cbdecce19ea3e862c303f1956441", "c001-candidate.events": "f309518b2dd93dd16f7f04f1b22fa359082a4a0a088cabee76d19d89081f4f44", "c001-candidate.log": "cabf9a27bdc1069e58b3d0ce888ca1533c6c958384ab5fd6901b70815003e7d9", "c001-return.log": "188cb16408b82cd345d615312895efa7f66bfcd835f0e38fd4d66b552fed402f", "c001-start.log": "42039ed1b89fa60ff2c86444c6585851ff844b64663c34c699cc66aa4d638ea4", "c001.json": "9b1db8e9c38eb08830aa999ce2c70809317c054e2e8feaf2155b7c62d16f5626", "c002-candidate.events": "d0cacdb2fca039357b031b12c1bc3fffe98a9226745b26dacb89ae2c64cab358", "c002-candidate.log": "c66d92cb69c09fa68cd376580a695757ca96b8f8ebbea523243f061eca6b0979", "c002-return.log": "e589a33f92a4f8c2d43ff08d940d89602089c5432084011ac61369027f40aacd", "c002-start.log": "025333bbf945575fb13b7effd5a7e86baaae841ee0b55b595466bffa88d8efe5", "c002.json": "7b18c3e8363d45443e84f590c799a5099a7a80667f198e513bb7a421707afb7e", "c003-start.log": "9e8743cc63188cc5fcf16c1a1863ec1423c0fc660bdd062ed4998956926bb63e", "c003.json": "589fd52aade11f1042e1e0a9c4e825881469214d663dbea938f081279774bcdd"}}}, "python": "3.12.7 (main, Oct  1 2024, 02:05:46) [Clang 16.0.0 (clang-1600.0.26.3)]", "nice": 15, "threads": "1"}
+::orx:: {"phase": "roundtrip", "step": 0, "of": 128, "unit": "requests", "m": {}}
+RESTORED 0 ac1221e4-0014-4939-93c6-d8cbb7341856 {"job": {"group": 0, "action": "stay", "n": 15, "start": 0}, "unix_ns": 1798095446186375000, "elapsed_s": 148.37559633300407, "without_pauses_s": 41.37633645502501, "guard_s": 0.9113062919641379, "cooldown_s": 106.08795358601492, "tps": 67.76290658493541, "ids_mismatch": 0, "stop_mismatch": 0}
+RESTORED 1 ac1221e4-0014-4939-93c6-d8cbb7341856 {"job": {"group": 0, "action": "switch", "n": 15, "start": 0}, "unix_ns": 1798095594593285000, "elapsed_s": 157.15130291698733, "without_pauses_s": 44.11441754497355, "guard_s": 0.9556737499660812, "cooldown_s": 112.0812116220477, "tps": 72.32817019010467, "ids_mismatch": 0, "stop_mismatch": 0}
+RESTORED 2 ac1221e4-0014-4939-93c6-d8cbb7341856 {"job": {"group": 0, "action": "switch", "n": 47, "start": 0}, "unix_ns": 1798095751703608000, "elapsed_s": 436.3117169159814, "without_pauses_s": 121.6580254570872, "guard_s": 2.590529041888658, "cooldown_s": 312.0631624170055, "tps": 71.60416635528021, "ids_mismatch": 0, "stop_mismatch": 0}
+RESTORED 3 ac1221e4-0014-4939-93c6-d8cbb7341856 {"job": {"group": 0, "action": "stay", "n": 47, "start": 0}, "unix_ns": 1798096188054321000, "elapsed_s": 441.1607657499844, "without_pauses_s": 122.94365520670544, "guard_s": 2.25563470821362, "cooldown_s": 315.96147583506536, "tps": 67.27852861374312, "ids_mismatch": 0, "stop_mismatch": 0}
+QUEUE 4 0 stock MGSM-ja/23 97
+QUEUE 4 1 stock FLORES-ru-es/347 76
+QUEUE 4 2 stock MGSM-es/23 96
+QUEUE 4 3 stock FLORES-es-de/347 64
+::orx:: {"phase": "roundtrip", "step": 4, "of": 128, "unit": "requests", "m": {}}
+QUEUE 4 4 stock FLORES-en-ru/347 85
+QUEUE 4 5 stock MultiPL-E-js/80 494
+QUEUE 4 6 stock HumanEval-py/80 410
+QUEUE 4 7 stock XQuAD-ru/572855973acd2414000df925 14
+::orx:: {"phase": "roundtrip", "step": 8, "of": 128, "unit": "requests", "m": {}}
+QUEUE 4 8 stock MGSM-ru/23 2
+QUEUE 4 9 stock XQuAD-de/572855973acd2414000df925 33
+QUEUE 4 10 stock FLORES-es-de/938 57
+QUEUE 4 11 stock MGSM-es/172 217
+::orx:: {"phase": "roundtrip", "step": 12, "of": 128, "unit": "requests", "m": {}}
+QUEUE 4 12 stock XQuAD-de/572648e8dd62a815002e8079 49
+QUEUE 4 13 stock FLORES-en-ru/938 54
+QUEUE 4 14 stock MGSM-ja/172 209
+QUEUE 4 15 stock MGSM-ru/172 2
+::orx:: {"phase": "roundtrip", "step": 16, "of": 128, "unit": "requests", "m": {}}
+QUEUE 4 16 stock XQuAD-ru/572648e8dd62a815002e8079 136
+QUEUE 4 17 stock FLORES-ru-es/938 53
+QUEUE 4 18 stock HumanEval-py/95 120
+QUEUE 4 19 stock MultiPL-E-js/95 151
+::orx:: {"phase": "roundtrip", "step": 20, "of": 128, "unit": "requests", "m": {}}
+QUEUE 4 20 stock XQuAD-de/56e1a0dccd28a01900c67a2f 129
+QUEUE 4 21 stock MGSM-es/180 126
+QUEUE 4 22 stock MultiPL-E-js/83 512
+QUEUE 4 23 stock MGSM-ru/180 2
+::orx:: {"phase": "roundtrip", "step": 24, "of": 128, "unit": "requests", "m": {}}
+QUEUE 4 24 stock HumanEval-py/83 512
+QUEUE 4 25 stock FLORES-es-de/713 65
+QUEUE 4 26 stock MGSM-ja/180 143
+QUEUE 4 27 stock XQuAD-ru/56e1a0dccd28a01900c67a2f 76
+::orx:: {"phase": "roundtrip", "step": 28, "of": 128, "unit": "requests", "m": {}}
+QUEUE 4 28 stock FLORES-en-ru/713 77
+QUEUE 4 29 stock FLORES-ru-es/713 77
+QUEUE 4 30 stock MGSM-ru/92 84
+QUEUE 4 31 stock FLORES-en-ru/279 98
+::orx:: {"phase": "roundtrip", "step": 32, "of": 128, "unit": "requests", "m": {}}
+QUEUE 4 32 stock HumanEval-py/47 482
+QUEUE 4 33 stock XQuAD-de/56dfb5777aa994140058e021 23
+QUEUE 4 34 stock FLORES-ru-es/279 76
+QUEUE 4 35 stock MGSM-ja/92 138
+::orx:: {"phase": "roundtrip", "step": 36, "of": 128, "unit": "requests", "m": {}}
+QUEUE 4 36 stock MultiPL-E-js/47 356
+QUEUE 4 37 stock MGSM-es/92 112
+QUEUE 4 38 stock FLORES-es-de/279 77
+QUEUE 4 39 stock XQuAD-ru/56dfb5777aa994140058e021 24
+::orx:: {"phase": "roundtrip", "step": 40, "of": 128, "unit": "requests", "m": {}}
+QUEUE 4 40 stock FLORES-ru-es/609 83
+QUEUE 4 41 stock FLORES-es-de/609 88
+QUEUE 4 42 stock HumanEval-py/14 79
+QUEUE 4 43 stock MGSM-ru/197 2
+::orx:: {"phase": "roundtrip", "step": 44, "of": 128, "unit": "requests", "m": {}}
+QUEUE 4 44 stock MGSM-es/197 161
+QUEUE 4 45 stock XQuAD-ru/56f8ca289b226e1400dd1009 88
+QUEUE 4 46 stock MultiPL-E-js/14 138
+::orx:: {"phase": "roundtrip", "step": 47, "of": 128, "unit": "requests", "m": {}}
+TIMED {"job": {"group": 1, "action": "stay", "n": 47, "start": 60}, "unix_ns": 1798099485140092000, "finished_ns": 1798099912297739000, "elapsed_s": 427.14947579201544, "without_pauses_s": 119.00377650311566, "guard_s": 2.652003290859284, "cooldown_s": 305.4936959980405, "tps": 62.02284797673767, "ids_mismatch": 1, "stop_mismatch": 0}
+::orx:: {"phase": "roundtrip", "step": 48, "of": 128, "unit": "requests", "m": {"elapsed": 427.14947579201544, "active": 119.00377650311566, "tps": 62.02284797673767, "diffs": 1}}
+QUEUE 5 0 res-augmented MGSM-ja/23 97
+QUEUE 5 1 res-augmented FLORES-ru-es/347 76
+QUEUE 5 2 res-augmented MGSM-es/23 96
+QUEUE 5 3 res-augmented FLORES-es-de/347 64
+::orx:: {"phase": "roundtrip", "step": 52, "of": 128, "unit": "requests", "m": {}}
+QUEUE 5 4 res-augmented FLORES-en-ru/347 85
+QUEUE 5 5 res-augmented MultiPL-E-js/80 494
+QUEUE 5 6 res-augmented HumanEval-py/80 410
+QUEUE 5 7 res-augmented XQuAD-ru/572855973acd2414000df925 14
+::orx:: {"phase": "roundtrip", "step": 56, "of": 128, "unit": "requests", "m": {}}
+QUEUE 5 8 res-augmented MGSM-ru/23 2
+QUEUE 5 9 res-augmented XQuAD-de/572855973acd2414000df925 33
+QUEUE 5 10 res-augmented FLORES-es-de/938 57
+QUEUE 5 11 res-augmented MGSM-es/172 217
+::orx:: {"phase": "roundtrip", "step": 60, "of": 128, "unit": "requests", "m": {}}
+QUEUE 5 12 res-augmented XQuAD-de/572648e8dd62a815002e8079 49
+QUEUE 5 13 res-augmented FLORES-en-ru/938 54
+QUEUE 5 14 res-augmented MGSM-ja/172 209
+QUEUE 5 15 res-augmented MGSM-ru/172 2
+::orx:: {"phase": "roundtrip", "step": 64, "of": 128, "unit": "requests", "m": {}}
+QUEUE 5 16 res-augmented XQuAD-ru/572648e8dd62a815002e8079 136
+QUEUE 5 17 res-augmented FLORES-ru-es/938 53
+QUEUE 5 18 res-augmented HumanEval-py/95 120
+QUEUE 5 19 res-augmented MultiPL-E-js/95 151
+::orx:: {"phase": "roundtrip", "step": 68, "of": 128, "unit": "requests", "m": {}}
+QUEUE 5 20 res-augmented XQuAD-de/56e1a0dccd28a01900c67a2f 129
+QUEUE 5 21 res-augmented MGSM-es/180 126
+QUEUE 5 22 res-augmented MultiPL-E-js/83 512
+QUEUE 5 23 res-augmented MGSM-ru/180 2
+::orx:: {"phase": "roundtrip", "step": 72, "of": 128, "unit": "requests", "m": {}}
+QUEUE 5 24 res-augmented HumanEval-py/83 512
+QUEUE 5 25 res-augmented FLORES-es-de/713 65
+QUEUE 5 26 res-augmented MGSM-ja/180 143
+QUEUE 5 27 res-augmented XQuAD-ru/56e1a0dccd28a01900c67a2f 76
+::orx:: {"phase": "roundtrip", "step": 76, "of": 128, "unit": "requests", "m": {}}
+QUEUE 5 28 res-augmented FLORES-en-ru/713 77
+QUEUE 5 29 res-augmented FLORES-ru-es/713 77
+QUEUE 5 30 res-augmented MGSM-ru/92 84
+QUEUE 5 31 res-augmented FLORES-en-ru/279 98
+::orx:: {"phase": "roundtrip", "step": 80, "of": 128, "unit": "requests", "m": {}}
+QUEUE 5 32 res-augmented HumanEval-py/47 482
+QUEUE 5 33 res-augmented XQuAD-de/56dfb5777aa994140058e021 23
+QUEUE 5 34 res-augmented FLORES-ru-es/279 76
+QUEUE 5 35 res-augmented MGSM-ja/92 138
+::orx:: {"phase": "roundtrip", "step": 84, "of": 128, "unit": "requests", "m": {}}
+QUEUE 5 36 res-augmented MultiPL-E-js/47 356
+QUEUE 5 37 res-augmented MGSM-es/92 112
+QUEUE 5 38 res-augmented FLORES-es-de/279 77
+QUEUE 5 39 res-augmented XQuAD-ru/56dfb5777aa994140058e021 24
+::orx:: {"phase": "roundtrip", "step": 88, "of": 128, "unit": "requests", "m": {}}
+QUEUE 5 40 res-augmented FLORES-ru-es/609 83
+QUEUE 5 41 res-augmented FLORES-es-de/609 88
+QUEUE 5 42 res-augmented HumanEval-py/14 79
+QUEUE 5 43 res-augmented MGSM-ru/197 2
+::orx:: {"phase": "roundtrip", "step": 92, "of": 128, "unit": "requests", "m": {}}
+QUEUE 5 44 res-augmented MGSM-es/197 161
+QUEUE 5 45 res-augmented XQuAD-ru/56f8ca289b226e1400dd1009 88
+QUEUE 5 46 res-augmented MultiPL-E-js/14 138
+::orx:: {"phase": "roundtrip", "step": 95, "of": 128, "unit": "requests", "m": {}}
+TIMED {"job": {"group": 1, "action": "switch", "n": 47, "start": 60}, "unix_ns": 1798099912332836000, "finished_ns": 1798100311043590000, "elapsed_s": 398.7017519999936, "without_pauses_s": 111.14433075292618, "guard_s": 3.1291440820496064, "cooldown_s": 284.4282771650178, "tps": 70.4489727806872, "ids_mismatch": 1, "stop_mismatch": 0}
+::orx:: {"phase": "roundtrip", "step": 96, "of": 128, "unit": "requests", "m": {"elapsed": 398.7017519999936, "active": 111.14433075292618, "tps": 70.4489727806872, "diffs": 1}}
+QUEUE 6 0 res-augmented MGSM-ja/23 97
+QUEUE 6 1 res-augmented FLORES-ru-es/347 76
+QUEUE 6 2 res-augmented MGSM-es/23 96
+QUEUE 6 3 res-augmented FLORES-es-de/347 64
+::orx:: {"phase": "roundtrip", "step": 100, "of": 128, "unit": "requests", "m": {}}
+QUEUE 6 4 res-augmented FLORES-en-ru/347 85
+QUEUE 6 5 res-augmented MultiPL-E-js/80 494
+QUEUE 6 6 res-augmented HumanEval-py/80 410
+QUEUE 6 7 res-augmented XQuAD-ru/572855973acd2414000df925 14
+::orx:: {"phase": "roundtrip", "step": 104, "of": 128, "unit": "requests", "m": {}}
+QUEUE 6 8 res-augmented MGSM-ru/23 2
+QUEUE 6 9 res-augmented XQuAD-de/572855973acd2414000df925 33
+QUEUE 6 10 res-augmented FLORES-es-de/938 57
+QUEUE 6 11 res-augmented MGSM-es/172 217
+::orx:: {"phase": "roundtrip", "step": 108, "of": 128, "unit": "requests", "m": {}}
+QUEUE 6 12 res-augmented XQuAD-de/572648e8dd62a815002e8079 49
+QUEUE 6 13 res-augmented FLORES-en-ru/938 54
+QUEUE 6 14 res-augmented MGSM-ja/172 209
+::orx:: {"phase": "roundtrip", "step": 111, "of": 128, "unit": "requests", "m": {}}
+TIMED {"job": {"group": 1, "action": "switch", "n": 15, "start": 60}, "unix_ns": 1798100311099061000, "finished_ns": 1798100463224816000, "elapsed_s": 152.1223283750005, "without_pauses_s": 42.6279395398451, "guard_s": 1.0078763750789221, "cooldown_s": 108.48651246007648, "tps": 65.64200688233795, "ids_mismatch": 0, "stop_mismatch": 0}
+::orx:: {"phase": "roundtrip", "step": 112, "of": 128, "unit": "requests", "m": {"elapsed": 152.1223283750005, "active": 42.6279395398451, "tps": 65.64200688233795, "diffs": 0}}
+QUEUE 7 0 stock MGSM-ja/23 97
+QUEUE 7 1 stock FLORES-ru-es/347 76
+QUEUE 7 2 stock MGSM-es/23 96
+QUEUE 7 3 stock FLORES-es-de/347 64
+::orx:: {"phase": "roundtrip", "step": 116, "of": 128, "unit": "requests", "m": {}}
+QUEUE 7 4 stock FLORES-en-ru/347 85
+QUEUE 7 5 stock MultiPL-E-js/80 494
+QUEUE 7 6 stock HumanEval-py/80 410
+QUEUE 7 7 stock XQuAD-ru/572855973acd2414000df925 14
+::orx:: {"phase": "roundtrip", "step": 120, "of": 128, "unit": "requests", "m": {}}
+QUEUE 7 8 stock MGSM-ru/23 2
+QUEUE 7 9 stock XQuAD-de/572855973acd2414000df925 33
+QUEUE 7 10 stock FLORES-es-de/938 57
+QUEUE 7 11 stock MGSM-es/172 217
+::orx:: {"phase": "roundtrip", "step": 124, "of": 128, "unit": "requests", "m": {}}
+QUEUE 7 12 stock XQuAD-de/572648e8dd62a815002e8079 49
+QUEUE 7 13 stock FLORES-en-ru/938 54
+QUEUE 7 14 stock MGSM-ja/172 209
+::orx:: {"phase": "roundtrip", "step": 127, "of": 128, "unit": "requests", "m": {}}
+TIMED {"job": {"group": 1, "action": "stay", "n": 15, "start": 60}, "unix_ns": 1798100463257071000, "finished_ns": 1798100601350801000, "elapsed_s": 138.0906266249949, "without_pauses_s": 38.48694770701695, "guard_s": 0.8493748769978993, "cooldown_s": 98.75430404098006, "tps": 63.97774971146595, "ids_mismatch": 0, "stop_mismatch": 0}
+::orx:: {"phase": "roundtrip", "step": 128, "of": 128, "unit": "requests", "m": {"elapsed": 138.0906266249949, "active": 38.48694770701695, "tps": 63.97774971146595, "diffs": 0}}
+FINAL roundtrip [{"job": {"group": 0, "action": "stay", "n": 15, "start": 0}, "unix_ns": 1798095446186375000, "elapsed_s": 148.37559633300407, "without_pauses_s": 41.37633645502501, "guard_s": 0.9113062919641379, "cooldown_s": 106.08795358601492, "tps": 67.76290658493541, "ids_mismatch": 0, "stop_mismatch": 0}, {"job": {"group": 0, "action": "switch", "n": 15, "start": 0}, "unix_ns": 1798095594593285000, "elapsed_s": 157.15130291698733, "without_pauses_s": 44.11441754497355, "guard_s": 0.9556737499660812, "cooldown_s": 112.0812116220477, "tps": 72.32817019010467, "ids_mismatch": 0, "stop_mismatch": 0}, {"job": {"group": 0, "action": "switch", "n": 47, "start": 0}, "unix_ns": 1798095751703608000, "elapsed_s": 436.3117169159814, "without_pauses_s": 121.6580254570872, "guard_s": 2.590529041888658, "cooldown_s": 312.0631624170055, "tps": 71.60416635528021, "ids_mismatch": 0, "stop_mismatch": 0}, {"job": {"group": 0, "action": "stay", "n": 47, "start": 0}, "unix_ns": 1798096188054321000, "elapsed_s": 441.1607657499844, "without_pauses_s": 122.94365520670544, "guard_s": 2.25563470821362, "cooldown_s": 315.96147583506536, "tps": 67.27852861374312, "ids_mismatch": 0, "stop_mismatch": 0}, {"job": {"group": 1, "action": "stay", "n": 47, "start": 60}, "unix_ns": 1798099485140092000, "finished_ns": 1798099912297739000, "elapsed_s": 427.14947579201544, "without_pauses_s": 119.00377650311566, "guard_s": 2.652003290859284, "cooldown_s": 305.4936959980405, "tps": 62.02284797673767, "ids_mismatch": 1, "stop_mismatch": 0}, {"job": {"group": 1, "action": "switch", "n": 47, "start": 60}, "unix_ns": 1798099912332836000, "finished_ns": 1798100311043590000, "elapsed_s": 398.7017519999936, "without_pauses_s": 111.14433075292618, "guard_s": 3.1291440820496064, "cooldown_s": 284.4282771650178, "tps": 70.4489727806872, "ids_mismatch": 1, "stop_mismatch": 0}, {"job": {"group": 1, "action": "switch", "n": 15, "start": 60}, "unix_ns": 1798100311099061000, "finished_ns": 1798100463224816000, "elapsed_s": 152.1223283750005, "without_pauses_s": 42.6279395398451, "guard_s": 1.0078763750789221, "cooldown_s": 108.48651246007648, "tps": 65.64200688233795, "ids_mismatch": 0, "stop_mismatch": 0}, {"job": {"group": 1, "action": "stay", "n": 15, "start": 60}, "unix_ns": 1798100463257071000, "finished_ns": 1798100601350801000, "elapsed_s": 138.0906266249949, "without_pauses_s": 38.48694770701695, "guard_s": 0.8493748769978993, "cooldown_s": 98.75430404098006, "tps": 63.97774971146595, "ids_mismatch": 0, "stop_mismatch": 0}]

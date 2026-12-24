@@ -114,3 +114,5 @@
 | МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
 |---|---|---|---|---|
 | 06:36:07 | Отложенная проверка Public K4, обученный выбор словаря | завершён · 1 200/1 200 генераций, 73,59 против 71,31 TPS, 2/240 расхождений ID с AR | `ff59c8f545` | `8de687d0-dbbc-442f-a4f5-17f3321dc9ec` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/test/run.log) |
+| 09:57:22 | Переход с возвратом при 15 и 47 запросах | две очереди второй группы затронуты сном Mac, сохранены 4 из 8 очередей, все из первой группы | `f56fb6f1f8` | `ac1221e4-0014-4939-93c6-d8cbb7341856` · [лог](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/switching-interrupted/run.log) |
+| 11:04:40 | Стоимость возврата к штатному DSpark | проверено 8/8 очередей, включая 4 повторные, в обеих парах на 15 запросов переход проиграл, на 47 выиграл | `ed233d2dea` | `3fe578eb-15bc-4f74-bde7-00f099efc8f0` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/switching/run.log) |

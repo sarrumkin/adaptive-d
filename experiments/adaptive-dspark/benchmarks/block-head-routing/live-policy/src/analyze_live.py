@@ -98,6 +98,7 @@ def load_run(name,tokenizer=None):
             assert saved.jsonl(name+'.jsonl')==[{k:v for k,v in r.items() if k!='events'} for r in cell]
             validate_server(saved.raw(name+'.log').decode(errors='replace'),mode,len(items))
             assert t['unix_ns']>=previous and t['finished_ns']>t['unix_ns']
+            assert abs((t['finished_ns']-t['unix_ns'])/1e9-t['wall_s'])<1., (name,'clock discontinuity')
             previous=t['finished_ns']
             if mode.startswith('res-'):
                 events=list(struct.iter_unpack('<9i',captured))
@@ -116,6 +117,7 @@ def load_run(name,tokenizer=None):
                 assert r['panel']==q['panel'] and r['cap']==q['cap']
                 assert all(r[k]==spec[k] for k in ('block','slot','repetition','mode'))
                 timing=r['timings']
+                assert timing['predicted_ms']/1000<=r['seconds']+.1, (name,r['id'],'incompatible timers')
                 assert r['prompt_length']==len(r['ids'])==timing['prompt_n'] and timing['cache_n']==0
                 assert len(r['tokens'])==timing['predicted_n']<=r['cap']
                 assert (r['tokens'][-1] in (124895,124900))==(r['native_stop']=='eos')
