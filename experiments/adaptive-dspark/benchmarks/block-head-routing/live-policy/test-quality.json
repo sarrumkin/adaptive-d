@@ -1,0 +1,2369 @@
+{
+  "meta": {
+    "tests_sha256": {
+      "HumanEval.jsonl.gz": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+      "humaneval-js.parquet": "037debd61e3e98ee9da684054ef522d45200ce622ae36b2fab3bbb27769fa51d"
+    },
+    "grader_sha256": "7059b03c4ae077d00b18d72698cf30274091cd431547dee6b4aae0aa3ff83aa2",
+    "langid_sha256": "99fc08c0c61d53f98b721f6d1544c601059c726022a7ddfdda671dbfa2ce6ce8",
+    "node": "v26.5.0",
+    "python": "3.12.7 (main, Oct  1 2024, 02:05:46) [Clang 16.0.0 (clang-1600.0.26.3)]",
+    "os": "26.5.2"
+  },
+  "panels": {
+    "public": {
+      "ar": {
+        "n": 120,
+        "by_task": {
+          "MGSM-ja": {
+            "n": 12,
+            "capped": 0,
+            "contains": 6,
+            "correct": 6,
+            "dominant": 11,
+            "exact": 0,
+            "repeat_diff": 0,
+            "visible": 12
+          },
+          "FLORES-ru-es": {
+            "n": 12,
+            "capped": 0,
+            "dominant": 12,
+            "repeat_diff": 0,
+            "visible": 12,
+            "chrf2": 51.118054246778655
+          },
+          "MGSM-es": {
+            "n": 12,
+            "capped": 1,
+            "contains": 9,
+            "correct": 8,
+            "dominant": 12,
+            "exact": 0,
+            "repeat_diff": 0,
+            "visible": 12
+          },
+          "FLORES-es-de": {
+            "n": 12,
+            "capped": 0,
+            "dominant": 12,
+            "repeat_diff": 0,
+            "visible": 12,
+            "chrf2": 56.01658400809027
+          },
+          "FLORES-en-ru": {
+            "n": 12,
+            "capped": 0,
+            "dominant": 12,
+            "repeat_diff": 0,
+            "visible": 12,
+            "chrf2": 55.246024781839715
+          },
+          "MultiPL-E-js": {
+            "n": 12,
+            "capped": 4,
+            "complete_pass": 6,
+            "declaration": 11,
+            "fenced": 10,
+            "repeat_diff": 0,
+            "tests": 6,
+            "visible": 12
+          },
+          "HumanEval-py": {
+            "n": 12,
+            "capped": 3,
+            "complete_pass": 11,
+            "declaration": 11,
+            "fenced": 11,
+            "repeat_diff": 0,
+            "tests": 11,
+            "visible": 12
+          },
+          "XQuAD-ru": {
+            "n": 12,
+            "capped": 0,
+            "contains": 8,
+            "exact": 1,
+            "repeat_diff": 0,
+            "visible": 12
+          },
+          "MGSM-ru": {
+            "n": 12,
+            "capped": 0,
+            "contains": 1,
+            "correct": 1,
+            "exact": 0,
+            "repeat_diff": 0,
+            "visible": 12
+          },
+          "XQuAD-de": {
+            "n": 12,
+            "capped": 0,
+            "contains": 10,
+            "exact": 0,
+            "repeat_diff": 0,
+            "visible": 12
+          }
+        },
+        "items": {
+          "MGSM-ja/32": {
+            "last_number": "80",
+            "target": "80",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/908": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9839486479759216,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/32": {
+            "last_number": "80",
+            "target": "80",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/908": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.999943733215332,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/908": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999966025352478,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/10": {
+            "declaration": true,
+            "fenced": false,
+            "tests": false,
+            "complete_pass": false,
+            "detail": "SyntaxError: Unexpected identifier 'solve'",
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "HumanEval-py/10": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/57268527708984140094c8c2": {
+            "exact": false,
+            "contains": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/32": {
+            "last_number": "75",
+            "target": "80",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/57268527708984140094c8c2": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/358": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9999960660934448,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/166": {
+            "last_number": "149",
+            "target": "77",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/57309921396df919000961f7": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/358": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999986886978149,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/166": {
+            "last_number": "89",
+            "target": "77",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/166": {
+            "last_number": "200",
+            "target": "77",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/57309921396df919000961f7": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/358": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9994593262672424,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/15": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/15": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/5725f8f5ec44d21400f3d7b1": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/14": {
+            "last_number": "10",
+            "target": "18",
+            "correct": false,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/144": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/14": {
+            "last_number": "150",
+            "target": "18",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/144": {
+            "declaration": false,
+            "fenced": false,
+            "tests": false,
+            "complete_pass": false,
+            "detail": "syntax",
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/66": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.999939501285553,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/14": {
+            "last_number": "30",
+            "target": "18",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/5725f8f5ec44d21400f3d7b1": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/66": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999861717224121,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/66": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9981824159622192,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/203": {
+            "last_number": "1200",
+            "target": "100",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/138": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999997615814209,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/143": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/5728848cff5b5019007da29a": {
+            "exact": false,
+            "contains": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/138": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9989482760429382,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/203": {
+            "last_number": "100",
+            "target": "100",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/143": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "MGSM-es/203": {
+            "last_number": "100",
+            "target": "100",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/138": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9999586343765259,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/5728848cff5b5019007da29a": {
+            "exact": false,
+            "contains": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/32": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9985278844833374,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/32": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.999995231628418,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/149": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/40": {
+            "last_number": "12",
+            "target": "18",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/40": {
+            "last_number": "48",
+            "target": "18",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/5727d0f73acd2414000ded14": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/149": {
+            "declaration": true,
+            "fenced": true,
+            "tests": false,
+            "complete_pass": false,
+            "detail": "AssertionError [ERR_ASSERTION]: Expected values to be loosely deep-equal:",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/40": {
+            "last_number": "24",
+            "target": "18",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/32": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999985694885254,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/5727d0f73acd2414000ded14": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/837": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999972581863403,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/116": {
+            "declaration": true,
+            "fenced": true,
+            "tests": false,
+            "complete_pass": false,
+            "detail": "AssertionError [ERR_ASSERTION]: Expected values to be loosely deep-equal:",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/837": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9853756427764893,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/93": {
+            "last_number": "12",
+            "target": "4",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/116": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/93": {
+            "last_number": "4",
+            "target": "4",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/837": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9999999403953552,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/572a005f1d046914007796b8": {
+            "exact": false,
+            "contains": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/93": {
+            "last_number": "7",
+            "target": "4",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/572a005f1d046914007796b8": {
+            "exact": false,
+            "contains": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/23": {
+            "last_number": "7",
+            "target": "7",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/347": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9055320024490356,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/23": {
+            "last_number": "7",
+            "target": "7",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/347": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9996364116668701,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/347": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999953508377075,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/80": {
+            "declaration": true,
+            "fenced": true,
+            "tests": false,
+            "complete_pass": false,
+            "detail": "AssertionError [ERR_ASSERTION]: Expected values to be loosely deep-equal:",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/80": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/572855973acd2414000df925": {
+            "exact": true,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/23": {
+            "last_number": "8",
+            "target": "7",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/572855973acd2414000df925": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/938": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9999215602874756,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/172": {
+            "last_number": "1210",
+            "target": "1210",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/572648e8dd62a815002e8079": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/938": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999697208404541,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/172": {
+            "last_number": "1180",
+            "target": "1210",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/172": {
+            "last_number": "640",
+            "target": "1210",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/572648e8dd62a815002e8079": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/938": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9964286684989929,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/95": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/95": {
+            "declaration": true,
+            "fenced": true,
+            "tests": false,
+            "complete_pass": false,
+            "detail": "AssertionError [ERR_ASSERTION]: Expected values to be loosely deep-equal:",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/56e1a0dccd28a01900c67a2f": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/180": {
+            "last_number": "130",
+            "target": "130",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/83": {
+            "declaration": false,
+            "fenced": false,
+            "tests": false,
+            "complete_pass": false,
+            "detail": "SyntaxError: Unexpected identifier 'solve'",
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "MGSM-ru/180": {
+            "last_number": "50",
+            "target": "130",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/83": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/713": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9999986886978149,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/180": {
+            "last_number": "130",
+            "target": "130",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/56e1a0dccd28a01900c67a2f": {
+            "exact": false,
+            "contains": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/713": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999986290931702,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/713": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9961754679679871,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/92": {
+            "last_number": "28",
+            "target": "28",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/279": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999984502792358,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/47": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/56dfb5777aa994140058e021": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/279": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.998941957950592,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/92": {
+            "last_number": "28",
+            "target": "28",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/47": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/92": {
+            "last_number": "28",
+            "target": "28",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/279": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9999496340751648,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/56dfb5777aa994140058e021": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/609": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9970734119415283,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/609": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9999902248382568,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/14": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/197": {
+            "last_number": "8",
+            "target": "120",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/197": {
+            "last_number": "120",
+            "target": "120",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/56f8ca289b226e1400dd1009": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/14": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/197": {
+            "last_number": "120",
+            "target": "120",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/609": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999629259109497,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/56f8ca289b226e1400dd1009": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/95": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999979138374329,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/11": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/95": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9974902868270874,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/71": {
+            "last_number": "1200",
+            "target": "7425",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/11": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/71": {
+            "last_number": "7425000",
+            "target": "7425",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/95": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 1.0,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/57107d73b654c5140001f920": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/71": {
+            "last_number": "6300",
+            "target": "7425",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/57107d73b654c5140001f920": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          }
+        }
+      },
+      "res-augmented": {
+        "n": 120,
+        "by_task": {
+          "MGSM-ja": {
+            "n": 12,
+            "capped": 0,
+            "contains": 6,
+            "correct": 6,
+            "dominant": 11,
+            "exact": 0,
+            "repeat_diff": 0,
+            "visible": 12
+          },
+          "FLORES-ru-es": {
+            "n": 12,
+            "capped": 0,
+            "dominant": 12,
+            "repeat_diff": 0,
+            "visible": 12,
+            "chrf2": 51.118054246778655
+          },
+          "MGSM-es": {
+            "n": 12,
+            "capped": 1,
+            "contains": 9,
+            "correct": 8,
+            "dominant": 12,
+            "exact": 0,
+            "repeat_diff": 0,
+            "visible": 12
+          },
+          "FLORES-es-de": {
+            "n": 12,
+            "capped": 0,
+            "dominant": 12,
+            "repeat_diff": 0,
+            "visible": 12,
+            "chrf2": 56.01658400809027
+          },
+          "FLORES-en-ru": {
+            "n": 12,
+            "capped": 0,
+            "dominant": 12,
+            "repeat_diff": 0,
+            "visible": 12,
+            "chrf2": 55.246024781839715
+          },
+          "MultiPL-E-js": {
+            "n": 12,
+            "capped": 4,
+            "complete_pass": 6,
+            "declaration": 11,
+            "fenced": 11,
+            "repeat_diff": 0,
+            "tests": 6,
+            "visible": 12
+          },
+          "HumanEval-py": {
+            "n": 12,
+            "capped": 3,
+            "complete_pass": 11,
+            "declaration": 11,
+            "fenced": 11,
+            "repeat_diff": 0,
+            "tests": 11,
+            "visible": 12
+          },
+          "XQuAD-ru": {
+            "n": 12,
+            "capped": 0,
+            "contains": 8,
+            "exact": 1,
+            "repeat_diff": 0,
+            "visible": 12
+          },
+          "MGSM-ru": {
+            "n": 12,
+            "capped": 0,
+            "contains": 1,
+            "correct": 1,
+            "exact": 0,
+            "repeat_diff": 0,
+            "visible": 12
+          },
+          "XQuAD-de": {
+            "n": 12,
+            "capped": 0,
+            "contains": 10,
+            "exact": 0,
+            "repeat_diff": 0,
+            "visible": 12
+          }
+        },
+        "items": {
+          "MGSM-ja/32": {
+            "last_number": "80",
+            "target": "80",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/908": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9839486479759216,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/32": {
+            "last_number": "80",
+            "target": "80",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/908": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.999943733215332,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/908": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999966025352478,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/10": {
+            "declaration": true,
+            "fenced": false,
+            "tests": false,
+            "complete_pass": false,
+            "detail": "SyntaxError: Unexpected identifier 'solve'",
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "HumanEval-py/10": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/57268527708984140094c8c2": {
+            "exact": false,
+            "contains": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/32": {
+            "last_number": "75",
+            "target": "80",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/57268527708984140094c8c2": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/358": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9999960660934448,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/166": {
+            "last_number": "149",
+            "target": "77",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/57309921396df919000961f7": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/358": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999986886978149,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/166": {
+            "last_number": "89",
+            "target": "77",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/166": {
+            "last_number": "200",
+            "target": "77",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/57309921396df919000961f7": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/358": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9994593262672424,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/15": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/15": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/5725f8f5ec44d21400f3d7b1": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/14": {
+            "last_number": "10",
+            "target": "18",
+            "correct": false,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/144": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/14": {
+            "last_number": "150",
+            "target": "18",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/144": {
+            "declaration": false,
+            "fenced": false,
+            "tests": false,
+            "complete_pass": false,
+            "detail": "syntax",
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/66": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.999939501285553,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/14": {
+            "last_number": "30",
+            "target": "18",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/5725f8f5ec44d21400f3d7b1": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/66": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999861717224121,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/66": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9981824159622192,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/203": {
+            "last_number": "1200",
+            "target": "100",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/138": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999997615814209,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/143": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/5728848cff5b5019007da29a": {
+            "exact": false,
+            "contains": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/138": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9989482760429382,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/203": {
+            "last_number": "100",
+            "target": "100",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/143": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "MGSM-es/203": {
+            "last_number": "100",
+            "target": "100",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/138": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9999586343765259,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/5728848cff5b5019007da29a": {
+            "exact": false,
+            "contains": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/32": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9985278844833374,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/32": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.999995231628418,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/149": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/40": {
+            "last_number": "12",
+            "target": "18",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/40": {
+            "last_number": "48",
+            "target": "18",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/5727d0f73acd2414000ded14": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/149": {
+            "declaration": true,
+            "fenced": true,
+            "tests": false,
+            "complete_pass": false,
+            "detail": "AssertionError [ERR_ASSERTION]: Expected values to be loosely deep-equal:",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/40": {
+            "last_number": "24",
+            "target": "18",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/32": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999985694885254,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/5727d0f73acd2414000ded14": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/837": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999972581863403,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/116": {
+            "declaration": true,
+            "fenced": true,
+            "tests": false,
+            "complete_pass": false,
+            "detail": "AssertionError [ERR_ASSERTION]: Expected values to be loosely deep-equal:",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/837": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9853756427764893,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/93": {
+            "last_number": "12",
+            "target": "4",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/116": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/93": {
+            "last_number": "4",
+            "target": "4",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/837": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9999999403953552,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/572a005f1d046914007796b8": {
+            "exact": false,
+            "contains": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/93": {
+            "last_number": "7",
+            "target": "4",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/572a005f1d046914007796b8": {
+            "exact": false,
+            "contains": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/23": {
+            "last_number": "7",
+            "target": "7",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/347": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9055320024490356,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/23": {
+            "last_number": "7",
+            "target": "7",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/347": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9996364116668701,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/347": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999953508377075,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/80": {
+            "declaration": true,
+            "fenced": true,
+            "tests": false,
+            "complete_pass": false,
+            "detail": "AssertionError [ERR_ASSERTION]: Expected values to be loosely deep-equal:",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/80": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/572855973acd2414000df925": {
+            "exact": true,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/23": {
+            "last_number": "8",
+            "target": "7",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/572855973acd2414000df925": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/938": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9999215602874756,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/172": {
+            "last_number": "1210",
+            "target": "1210",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/572648e8dd62a815002e8079": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/938": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999697208404541,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/172": {
+            "last_number": "1180",
+            "target": "1210",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/172": {
+            "last_number": "640",
+            "target": "1210",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/572648e8dd62a815002e8079": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/938": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9964286684989929,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/95": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/95": {
+            "declaration": true,
+            "fenced": true,
+            "tests": false,
+            "complete_pass": false,
+            "detail": "AssertionError [ERR_ASSERTION]: Expected values to be loosely deep-equal:",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/56e1a0dccd28a01900c67a2f": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/180": {
+            "last_number": "130",
+            "target": "130",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/83": {
+            "declaration": false,
+            "fenced": true,
+            "tests": false,
+            "complete_pass": false,
+            "detail": "SyntaxError: Unexpected end of input",
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "MGSM-ru/180": {
+            "last_number": "50",
+            "target": "130",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/83": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/713": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9999986886978149,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/180": {
+            "last_number": "130",
+            "target": "130",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/56e1a0dccd28a01900c67a2f": {
+            "exact": false,
+            "contains": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/713": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999986290931702,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/713": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9961754679679871,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/92": {
+            "last_number": "28",
+            "target": "28",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/279": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999984502792358,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/47": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/56dfb5777aa994140058e021": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/279": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.998941957950592,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/92": {
+            "last_number": "28",
+            "target": "28",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/47": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/92": {
+            "last_number": "28",
+            "target": "28",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/279": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9999496340751648,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/56dfb5777aa994140058e021": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/609": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9970734119415283,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/609": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 0.9999902248382568,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/14": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/197": {
+            "last_number": "8",
+            "target": "120",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/197": {
+            "last_number": "120",
+            "target": "120",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/56f8ca289b226e1400dd1009": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/14": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/197": {
+            "last_number": "120",
+            "target": "120",
+            "correct": true,
+            "contains": true,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/609": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999629259109497,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/56f8ca289b226e1400dd1009": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-en-ru/95": {
+            "language": "ru",
+            "dominant": true,
+            "confidence": 0.9999979138374329,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MultiPL-E-js/11": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": true,
+            "repeat_diff": false
+          },
+          "FLORES-ru-es/95": {
+            "language": "es",
+            "dominant": true,
+            "confidence": 0.9974902868270874,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ru/71": {
+            "last_number": "1200",
+            "target": "7425",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "HumanEval-py/11": {
+            "declaration": true,
+            "fenced": true,
+            "tests": true,
+            "complete_pass": true,
+            "detail": "",
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-es/71": {
+            "last_number": "7425000",
+            "target": "7425",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "FLORES-es-de/95": {
+            "language": "de",
+            "dominant": true,
+            "confidence": 1.0,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-ru/57107d73b654c5140001f920": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "MGSM-ja/71": {
+            "last_number": "6300",
+            "target": "7425",
+            "correct": false,
+            "contains": false,
+            "exact": false,
+            "dominant": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          },
+          "XQuAD-de/57107d73b654c5140001f920": {
+            "exact": false,
+            "contains": true,
+            "visible": true,
+            "capped": false,
+            "repeat_diff": false
+          }
+        }
+      }
+    }
+  }
+}

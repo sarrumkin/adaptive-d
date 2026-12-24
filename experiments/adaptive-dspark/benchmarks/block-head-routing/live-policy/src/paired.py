@@ -76,6 +76,19 @@ def compare(rows,selection):
     result['identical_only']=paired
     result['identical_gain_pct']={m:100*(paired[ROUTER]['tps']/paired[m]['tps']-1)
                                   for m in baselines if paired[m]['tps']}
+    # Descriptive only. Drop the same block/pass for all arms if any request
+    # was submitted off AC. This never changes the primary summary or choice.
+    affected=sorted({(r['block'],r['repetition']) for r in rows if not r['health']['ac']})
+    if affected and len(affected)<len({(r['block'],r['repetition']) for r in rows}):
+        pooled={}
+        for m,g in groups.items():
+            subset=[r for r in g.values() if (r['block'],r['repetition']) not in affected]
+            n,d=pool(subset)
+            pooled[m]=dict(requests=len(subset),counted=n,decode_s=d,tps=n/d if n else 0.)
+        result['ac_sensitivity']=dict(omitted=affected,
+            off_ac={m:sum(not r['health']['ac'] for r in g.values()) for m,g in groups.items()},
+            modes=pooled,gain_pct={m:100*(pooled[ROUTER]['tps']/pooled[m]['tps']-1)
+                                   for m in baselines if pooled[m]['tps']})
     return result
 
 

@@ -106,3 +106,11 @@
 | 23:32:16 | Переключения голов и сверка сети с NumPy | завершён · совпали 593/593 цепочки и 81/81 решение | `6bc171fac9` | `1370f72b-72ed-4f67-956d-910685c99f07` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/parity/run.log) |
 | 23:35:59 | Живой пилот без дампа скрытых состояний | завершён · 30/30 генераций, 76,37 TPS у сети и 55,71 у резидентного FR32 | `7665ecfb0d` | `fb59dcdf-3b42-4f79-a253-b05a29717f7f` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/pilot/run.log) |
 | 23:40:35 | Калибровка пяти словарей в двух реализациях, Public K4 | завершён · 1 440/1 440 ответов, выбран полный словарь в обоих вариантах | `ba95e337ed` | `1a2fd161-c685-4be7-b01f-2414b14da971` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/cal/run.log) |
+
+## 2026-12-24 · Обученный выбор словаря и стоимость переключения LFM K4
+
+[Протокол](adaptive-dspark/benchmarks/block-head-routing/live-policy/protocol.md) · [Манифест](adaptive-dspark/benchmarks/block-head-routing/live-policy/runs.json) · [Ответы и результаты](adaptive-dspark/benchmarks/block-head-routing/live-policy/results.md)
+
+| МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
+|---|---|---|---|---|
+| 06:36:07 | Отложенная проверка Public K4, обученный выбор словаря | завершён · 1 200/1 200 генераций, 73,59 против 71,31 TPS, 2/240 расхождений ID с AR | `ff59c8f545` | `8de687d0-dbbc-442f-a4f5-17f3321dc9ec` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/test/run.log) |

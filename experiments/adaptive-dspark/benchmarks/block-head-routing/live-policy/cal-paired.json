@@ -348,6 +348,107 @@
       "ar": 39.91199886844541,
       "stock": 9.114853827199653,
       "res-stock": 4.146134952184988
+    },
+    "ac_sensitivity": {
+      "omitted": [
+        [
+          0,
+          0
+        ]
+      ],
+      "off_ac": {
+        "ar": 10,
+        "fr32": 10,
+        "gazeta": 0,
+        "python": 0,
+        "res-augmented": 0,
+        "res-fr32": 0,
+        "res-gazeta": 0,
+        "res-python": 0,
+        "res-spanish": 0,
+        "res-stock": 0,
+        "spanish": 0,
+        "stock": 10
+      },
+      "modes": {
+        "ar": {
+          "requests": 110,
+          "counted": 16606,
+          "decode_s": 315.976675,
+          "tps": 52.55451213289715
+        },
+        "fr32": {
+          "requests": 110,
+          "counted": 16404,
+          "decode_s": 305.694705,
+          "tps": 53.661380886528605
+        },
+        "gazeta": {
+          "requests": 110,
+          "counted": 16404,
+          "decode_s": 406.841152,
+          "tps": 40.32040495254521
+        },
+        "python": {
+          "requests": 110,
+          "counted": 16404,
+          "decode_s": 341.743509,
+          "tps": 48.000911701295834
+        },
+        "res-augmented": {
+          "requests": 110,
+          "counted": 16404,
+          "decode_s": 229.162161,
+          "tps": 71.58249829909747
+        },
+        "res-fr32": {
+          "requests": 110,
+          "counted": 16404,
+          "decode_s": 292.36008899999996,
+          "tps": 56.10888974657551
+        },
+        "res-gazeta": {
+          "requests": 110,
+          "counted": 16404,
+          "decode_s": 388.358402,
+          "tps": 42.23933334652046
+        },
+        "res-python": {
+          "requests": 110,
+          "counted": 16404,
+          "decode_s": 329.708803,
+          "tps": 49.75299370456906
+        },
+        "res-spanish": {
+          "requests": 110,
+          "counted": 16404,
+          "decode_s": 384.865895,
+          "tps": 42.622638724587425
+        },
+        "res-stock": {
+          "requests": 110,
+          "counted": 16404,
+          "decode_s": 237.15564799999999,
+          "tps": 69.16976314222127
+        },
+        "spanish": {
+          "requests": 110,
+          "counted": 16404,
+          "decode_s": 403.493725,
+          "tps": 40.65490733468036
+        },
+        "stock": {
+          "requests": 110,
+          "counted": 16404,
+          "decode_s": 247.564428,
+          "tps": 66.26153899622444
+        }
+      },
+      "gain_pct": {
+        "ar": 36.20618933362623,
+        "stock": 8.030238028694448,
+        "res-stock": 3.488135635097267
+      }
     }
   }
 }

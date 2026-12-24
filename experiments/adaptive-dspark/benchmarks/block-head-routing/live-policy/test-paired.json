@@ -1,0 +1,282 @@
+{
+  "public": {
+    "repeat_mismatches": {
+      "ar": [],
+      "fr32": [],
+      "res-augmented": [],
+      "res-stock": [],
+      "stock": []
+    },
+    "router_diffs": {
+      "ar": [
+        {
+          "id": "MultiPL-E-js/83",
+          "rep": 0,
+          "index": 313,
+          "control_token": 25,
+          "router_token": 26,
+          "control_stop": "limit",
+          "router_stop": "limit",
+          "control_length": 512,
+          "router_length": 512
+        },
+        {
+          "id": "MultiPL-E-js/83",
+          "rep": 1,
+          "index": 313,
+          "control_token": 25,
+          "router_token": 26,
+          "control_stop": "limit",
+          "router_stop": "limit",
+          "control_length": 512,
+          "router_length": 512
+        }
+      ],
+      "stock": [],
+      "res-stock": [],
+      "fr32": []
+    },
+    "unique_prompts": 120,
+    "identical_prompts": 119,
+    "excluded_from_sensitivity": [
+      "MultiPL-E-js/83"
+    ],
+    "all": {
+      "ar": {
+        "requests": 240,
+        "counted": 34188,
+        "decode_s": 641.680209,
+        "tps": 53.27887555279113,
+        "cycles": 0,
+        "accepted": 0,
+        "proposed": 0
+      },
+      "fr32": {
+        "requests": 240,
+        "counted": 34188,
+        "decode_s": 600.326402,
+        "tps": 56.94901954353825,
+        "cycles": 14944,
+        "accepted": 19238,
+        "proposed": 59738,
+        "ids_per_cycle": 2.2877408993576016,
+        "cycles_per_second": 24.893124723839815,
+        "acceptance": 0.322039572801232
+      },
+      "res-augmented": {
+        "requests": 240,
+        "counted": 34188,
+        "decode_s": 464.561056,
+        "tps": 73.59204900722457,
+        "cycles": 11576,
+        "accepted": 22654,
+        "proposed": 46274,
+        "ids_per_cycle": 2.9533517622667587,
+        "cycles_per_second": 24.918145527893753,
+        "acceptance": 0.4895621731425855,
+        "heads": {
+          "fr32": 4978,
+          "stock": 2788,
+          "spanish": 1148,
+          "gazeta": 1226,
+          "python": 1436
+        },
+        "transitions": {
+          "fr32->stock": 548,
+          "stock->spanish": 196,
+          "spanish->stock": 232,
+          "stock->fr32": 592,
+          "spanish->fr32": 170,
+          "fr32->gazeta": 22,
+          "gazeta->python": 6,
+          "python->spanish": 20,
+          "spanish->python": 30,
+          "python->fr32": 800,
+          "fr32->spanish": 184,
+          "fr32->python": 790,
+          "stock->python": 72,
+          "gazeta->stock": 170,
+          "stock->gazeta": 150,
+          "python->stock": 70,
+          "gazeta->fr32": 22,
+          "python->gazeta": 2
+        },
+        "switches": 4076,
+        "rows_per_matrix": 2204778496,
+        "projected_fraction_vs_full": 0.3719944713199724
+      },
+      "res-stock": {
+        "requests": 240,
+        "counted": 34188,
+        "decode_s": 479.43398599999995,
+        "tps": 71.30908737871579,
+        "cycles": 11006,
+        "accepted": 23266,
+        "proposed": 43996,
+        "ids_per_cycle": 3.1063056514628387,
+        "cycles_per_second": 22.956236565173334,
+        "acceptance": 0.528820801891081,
+        "heads": {
+          "stock": 11006
+        },
+        "transitions": {},
+        "switches": 0,
+        "rows_per_matrix": 5635072000,
+        "projected_fraction_vs_full": 1.0
+      },
+      "stock": {
+        "requests": 240,
+        "counted": 34188,
+        "decode_s": 496.752214,
+        "tps": 68.82304504434478,
+        "cycles": 11006,
+        "accepted": 23266,
+        "proposed": 43996,
+        "ids_per_cycle": 3.1063056514628387,
+        "cycles_per_second": 22.15591534333856,
+        "acceptance": 0.528820801891081
+      }
+    },
+    "identical_only": {
+      "ar": {
+        "requests": 238,
+        "counted": 33166,
+        "decode_s": 622.984249,
+        "tps": 53.23730102845666,
+        "cycles": 0,
+        "accepted": 0,
+        "proposed": 0
+      },
+      "stock": {
+        "requests": 238,
+        "counted": 33166,
+        "decode_s": 484.31739699999997,
+        "tps": 68.47988572254405,
+        "cycles": 10730,
+        "accepted": 22520,
+        "proposed": 42896,
+        "ids_per_cycle": 3.090959925442684,
+        "cycles_per_second": 22.154892775821555,
+        "acceptance": 0.5249906751212234
+      },
+      "res-stock": {
+        "requests": 238,
+        "counted": 33166,
+        "decode_s": 467.395686,
+        "tps": 70.95914873292176,
+        "cycles": 10730,
+        "accepted": 22520,
+        "proposed": 42896,
+        "ids_per_cycle": 3.090959925442684,
+        "cycles_per_second": 22.956994087446496,
+        "acceptance": 0.5249906751212234,
+        "heads": {
+          "stock": 10730
+        },
+        "transitions": {},
+        "switches": 0,
+        "rows_per_matrix": 5493760000,
+        "projected_fraction_vs_full": 1.0
+      },
+      "res-augmented": {
+        "requests": 238,
+        "counted": 33166,
+        "decode_s": 452.653837,
+        "tps": 73.27011788922492,
+        "cycles": 11270,
+        "accepted": 21938,
+        "proposed": 45056,
+        "ids_per_cycle": 2.942857142857143,
+        "cycles_per_second": 24.89761287497934,
+        "acceptance": 0.4869051846590909,
+        "heads": {
+          "fr32": 4706,
+          "stock": 2770,
+          "spanish": 1148,
+          "gazeta": 1226,
+          "python": 1420
+        },
+        "transitions": {
+          "fr32->stock": 534,
+          "stock->spanish": 196,
+          "spanish->stock": 232,
+          "stock->fr32": 578,
+          "spanish->fr32": 170,
+          "fr32->gazeta": 22,
+          "gazeta->python": 6,
+          "python->spanish": 20,
+          "spanish->python": 30,
+          "python->fr32": 786,
+          "fr32->spanish": 184,
+          "fr32->python": 774,
+          "stock->python": 72,
+          "gazeta->stock": 170,
+          "stock->gazeta": 150,
+          "python->stock": 68,
+          "gazeta->fr32": 22,
+          "python->gazeta": 2
+        },
+        "switches": 4016,
+        "rows_per_matrix": 2159386624,
+        "projected_fraction_vs_full": 0.3742282165039929
+      }
+    },
+    "identical_gain_pct": {
+      "ar": 37.62928712344043,
+      "stock": 6.995093692313059,
+      "res-stock": 3.256759977492485
+    },
+    "ac_sensitivity": {
+      "omitted": [
+        [
+          11,
+          1
+        ]
+      ],
+      "off_ac": {
+        "ar": 0,
+        "fr32": 10,
+        "res-augmented": 0,
+        "res-stock": 10,
+        "stock": 10
+      },
+      "modes": {
+        "ar": {
+          "requests": 230,
+          "counted": 32524,
+          "decode_s": 607.250894,
+          "tps": 53.55941065111054
+        },
+        "fr32": {
+          "requests": 230,
+          "counted": 32524,
+          "decode_s": 572.087003,
+          "tps": 56.85149256921679
+        },
+        "res-augmented": {
+          "requests": 230,
+          "counted": 32524,
+          "decode_s": 436.950753,
+          "tps": 74.43401751043555
+        },
+        "res-stock": {
+          "requests": 230,
+          "counted": 32524,
+          "decode_s": 454.108495,
+          "tps": 71.62165068063746
+        },
+        "stock": {
+          "requests": 230,
+          "counted": 32524,
+          "decode_s": 471.90923300000003,
+          "tps": 68.9200331878228
+        }
+      },
+      "gain_pct": {
+        "ar": 38.97467616905561,
+        "stock": 8.000553783231501,
+        "res-stock": 3.926699263520894
+      }
+    }
+  }
+}
