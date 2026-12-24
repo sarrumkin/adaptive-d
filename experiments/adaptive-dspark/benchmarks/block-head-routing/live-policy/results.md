@@ -122,6 +122,8 @@
 
 [Скорости и калибровка по позициям](fixed_l.json) · [Запуск](data/orx/fixed_l/run.log) · [Снимок кода](data/orx/fixed_l/source.tar.gz) · [Ответы и трассы](data/orx/fixed_l/evidence.tar.gz) · [Пересчёт](src/analyze_length.py)
 
+**Ограничение.** В [отдельном узле ORX](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/adaptive-l-unmeasured/run.log) с обученным выбором L на каждом раунде 0/72 генераций. Запуск отменён до загрузки весов. В [конфигурации](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/adaptive-l-unmeasured/source.tar.gz) зафиксированы измеренные цены длин и выбранные контроли. Прирост от динамической L не измерен.
+
 ## Сокращение черновика и проверки
 
 **На шести отладочных задачах сеть дала 71,75 decode TPS при K4/L4 и 72,19 при K4/L2.** В нативном DSpark полный блок быстрее обоих коротких режимов. Длина выбрана заранее для каждого запроса. Для оценки обучаемого выбора требуется отдельный тест.
