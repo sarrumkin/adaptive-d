@@ -1,0 +1,245 @@
+{
+  "run_id": "8de687d0-dbbc-442f-a4f5-17f3321dc9ec",
+  "blocks": 12,
+  "source_tasks": 48,
+  "code_instruction_counts": {
+    "en": 8,
+    "ru": 8,
+    "prefix_only": 8
+  },
+  "repetitions": 2,
+  "fixed": "res-stock",
+  "router": "res-augmented",
+  "all": {
+    "prompts": 120,
+    "modes": {
+      "ar": {
+        "tps": 53.27887555279113,
+        "decode_s": 641.680209,
+        "counted": 34188,
+        "capped": 16
+      },
+      "fr32": {
+        "tps": 56.94901954353825,
+        "decode_s": 600.326402,
+        "counted": 34188,
+        "capped": 16
+      },
+      "stock": {
+        "tps": 68.82304504434478,
+        "decode_s": 496.752214,
+        "counted": 34188,
+        "capped": 16
+      },
+      "res-stock": {
+        "tps": 71.30908737871579,
+        "decode_s": 479.43398599999995,
+        "counted": 34188,
+        "capped": 16
+      },
+      "res-augmented": {
+        "tps": 73.59204900722457,
+        "decode_s": 464.561056,
+        "counted": 34188,
+        "capped": 16
+      }
+    },
+    "gain_pct": 3.201501677316654,
+    "saved_s": 14.87292999999994
+  },
+  "families": {
+    "translation": {
+      "prompts": 36,
+      "modes": {
+        "ar": {
+          "tps": 53.109244917523775,
+          "decode_s": 106.346833,
+          "counted": 5648,
+          "capped": 0
+        },
+        "fr32": {
+          "tps": 36.89956717879146,
+          "decode_s": 153.064126,
+          "counted": 5648,
+          "capped": 0
+        },
+        "stock": {
+          "tps": 49.91160132253018,
+          "decode_s": 113.160064,
+          "counted": 5648,
+          "capped": 0
+        },
+        "res-stock": {
+          "tps": 51.63981557783427,
+          "decode_s": 109.37297,
+          "counted": 5648,
+          "capped": 0
+        },
+        "res-augmented": {
+          "tps": 54.331902394430415,
+          "decode_s": 103.95365799999999,
+          "counted": 5648,
+          "capped": 0
+        }
+      },
+      "gain_pct": 5.213199904903787,
+      "saved_s": 5.419312000000005,
+      "token_share_pct": 16.52041652041652,
+      "share_of_net_time_saved_pct": 36.437420198979126
+    },
+    "reading": {
+      "prompts": 24,
+      "modes": {
+        "ar": {
+          "tps": 52.604061098696775,
+          "decode_s": 52.163273000000004,
+          "counted": 2744,
+          "capped": 0
+        },
+        "fr32": {
+          "tps": 38.40699379039812,
+          "decode_s": 71.44532099999999,
+          "counted": 2744,
+          "capped": 0
+        },
+        "stock": {
+          "tps": 66.31737581950537,
+          "decode_s": 41.376788,
+          "counted": 2744,
+          "capped": 0
+        },
+        "res-stock": {
+          "tps": 68.49255572782975,
+          "decode_s": 40.062748,
+          "counted": 2744,
+          "capped": 0
+        },
+        "res-augmented": {
+          "tps": 70.16460221899646,
+          "decode_s": 39.108039,
+          "counted": 2744,
+          "capped": 0
+        }
+      },
+      "gain_pct": 2.4412090823577426,
+      "saved_s": 0.9547090000000011,
+      "token_share_pct": 8.026208026208026,
+      "share_of_net_time_saved_pct": 6.419105045206325
+    },
+    "math": {
+      "prompts": 36,
+      "modes": {
+        "ar": {
+          "tps": 52.81348132179303,
+          "decode_s": 165.715264,
+          "counted": 8752,
+          "capped": 2
+        },
+        "fr32": {
+          "tps": 52.69379062681022,
+          "decode_s": 166.091676,
+          "counted": 8752,
+          "capped": 2
+        },
+        "stock": {
+          "tps": 72.23837249852144,
+          "decode_s": 121.154446,
+          "counted": 8752,
+          "capped": 2
+        },
+        "res-stock": {
+          "tps": 75.39618944453863,
+          "decode_s": 116.08013700000001,
+          "counted": 8752,
+          "capped": 2
+        },
+        "res-augmented": {
+          "tps": 74.11683842092246,
+          "decode_s": 118.08382800000001,
+          "counted": 8752,
+          "capped": 2
+        }
+      },
+      "gain_pct": -1.696837775279425,
+      "saved_s": -2.0036910000000034,
+      "token_share_pct": 25.5996255996256,
+      "share_of_net_time_saved_pct": -13.472066364865642
+    },
+    "code": {
+      "prompts": 24,
+      "modes": {
+        "ar": {
+          "tps": 53.689526528212724,
+          "decode_s": 317.454839,
+          "counted": 17044,
+          "capped": 14
+        },
+        "fr32": {
+          "tps": 81.26821945961031,
+          "decode_s": 209.725279,
+          "counted": 17044,
+          "capped": 14
+        },
+        "stock": {
+          "tps": 77.1009200016162,
+          "decode_s": 221.060916,
+          "counted": 17044,
+          "capped": 14
+        },
+        "res-stock": {
+          "tps": 79.67534084336218,
+          "decode_s": 213.918131,
+          "counted": 17044,
+          "capped": 14
+        },
+        "res-augmented": {
+          "tps": 83.78907901580043,
+          "decode_s": 203.415531,
+          "counted": 17044,
+          "capped": 14
+        }
+      },
+      "gain_pct": 5.163125916870137,
+      "saved_s": 10.502600000000001,
+      "token_share_pct": 49.853749853749854,
+      "share_of_net_time_saved_pct": 70.61554112068062
+    }
+  },
+  "descriptive_without_code": {
+    "prompts": 96,
+    "modes": {
+      "ar": {
+        "tps": 52.87679986300887,
+        "decode_s": 324.22537,
+        "counted": 17144,
+        "capped": 2
+      },
+      "fr32": {
+        "tps": 43.89132286237692,
+        "decode_s": 390.60112300000003,
+        "counted": 17144,
+        "capped": 2
+      },
+      "stock": {
+        "tps": 62.18549560458016,
+        "decode_s": 275.691298,
+        "counted": 17144,
+        "capped": 2
+      },
+      "res-stock": {
+        "tps": 64.5686488288995,
+        "decode_s": 265.515855,
+        "counted": 17144,
+        "capped": 2
+      },
+      "res-augmented": {
+        "tps": 65.6492199129202,
+        "decode_s": 261.145525,
+        "counted": 17144,
+        "capped": 2
+      }
+    },
+    "gain_pct": 1.6735228375060363,
+    "saved_s": 4.370329999999967
+  }
+}
