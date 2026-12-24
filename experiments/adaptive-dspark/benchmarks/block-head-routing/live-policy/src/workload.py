@@ -4,7 +4,9 @@ import json
 import math
 from collections import Counter
 
-from analyze_live import load_run, pool
+import numpy as np
+
+from analyze_live import compare, load_run, pool
 from evidence import HERE, archive
 
 
@@ -70,19 +72,61 @@ def catalog(queues):
 
 def totals(rows):
     stats = {}
+    arms = {}
     for mode in MODES:
-        group = [r for r in rows if r['mode'] == mode]
+        arms[mode] = group = [r for r in rows if r['mode'] == mode]
         n, seconds = pool(group)
         stats[mode] = dict(tps=n / seconds, decode_s=seconds, counted=n,
                            capped=sum(r['native_stop'] == 'limit' for r in group))
     control, router = stats[FIXED], stats[LEARNED]
-    return dict(prompts=len({r['id'] for r in rows}), modes=stats,
+    ids = sorted({r['id'] for r in rows})
+    contrasts = {}
+    for mode in (FIXED, 'stock'):
+        paired = compare(arms, mode, bootstrap=True)
+        # Count a prompt once, pooling the two passes. No resampling by prompt.
+        wins = 0
+        for uid in ids:
+            a, b = [pool([r for r in arms[m] if r['id'] == uid]) for m in (LEARNED, mode)]
+            assert a[0] == b[0] and a[0] > 0
+            wins += a[1] < b[1]
+        contrasts[mode] = dict(gain_pct=paired['gain_pct'], ci95_pct=paired['ci95_pct'],
+                               block_wins=paired['wins'], prompt_wins=wins)
+    return dict(prompts=len(ids), modes=stats, comparisons=contrasts,
                 gain_pct=100 * (router['tps'] / control['tps'] - 1),
                 saved_s=control['decode_s'] - router['decode_s'])
 
 
+def direct_start(times, reference):
+    """Compare one server per 10 prompts. No switch to or from another mode."""
+    cells = {(t['block'], t['repetition'], t['mode']): t for t in times}
+    assert len(cells) == len(times) == 12 * 2 * len(MODES)
+    for t in times:
+        assert t['n'] == 10 and t['load_s'] > 0 and t['warm_s'] > 0
+        assert math.isclose(t['wall_s'] - t['cooldown_s'] - t['paused_s'], t['without_pauses_s'])
+        assert t['without_pauses_s'] >= sum(t[k] for k in ('load_s', 'warm_s', 'render_s', 'response_s', 'stop_s'))
+    picks = np.random.default_rng(20261223).integers(0, 12, size=(10000, 12))
+    result = {}
+    for key in ('response_s', 'without_pauses_s', 'wall_s'):
+        # Keep both repetitions, the task mix and the paired modes in the same block.
+        seconds = {m: np.array([sum(cells[b, rep, m][key] for rep in (0, 1))
+                                for b in range(12)]) for m in MODES}
+        assert all(math.isclose(float(v.sum()), reference[m][key]) for m, v in seconds.items())
+        router = seconds[LEARNED]
+        contrasts = {}
+        for mode in ('stock', FIXED):
+            base = seconds[mode]
+            reduction = 100 * (1 - router[picks].sum(1) / base[picks].sum(1))
+            contrasts[mode] = dict(mean_saved_s=float((base - router).sum() / 24),
+                                   time_reduction_pct=float(100 * (1 - router.sum() / base.sum())),
+                                   ci95_pct=np.percentile(reduction, [2.5, 97.5]).tolist(),
+                                   block_wins=int((router < base).sum()))
+        result[key] = dict(mean_s_per_10={m: float(v.sum() / 24) for m, v in seconds.items()},
+                           comparisons=contrasts)
+    return result
+
+
 def reconstruct():
-    cfg, rows, _ = load_run('test')
+    cfg, rows, times = load_run('test')
     assert cfg['panels'] == ['public'] and cfg['selection']['public']['fixed'] == FIXED
     with archive('test') as (source, _, meta):
         queues = [q for q in source.json(cfg['inputs']) if q['panel'] == 'public']
@@ -95,9 +139,12 @@ def reconstruct():
         for rep in (0, 1):
             a, b = observed[key, FIXED, rep], observed[key, LEARNED, rep]
             assert (a['tokens'], a['native_stop']) == (b['tokens'], b['native_stop'])
+            stock = observed[key, 'stock', rep]
+            assert (stock['tokens'], stock['native_stop']) == (b['tokens'], b['native_stop'])
 
     full = totals(rows)
-    reference = json.loads((HERE / 'test.json').read_bytes())['panels']['public']['modes']
+    test = json.loads((HERE / 'test.json').read_bytes())
+    reference = test['panels']['public']['modes']
     for mode in MODES:
         for key, value in full['modes'][mode].items():
             assert math.isclose(value, reference[mode][key], rel_tol=1e-10)
@@ -110,7 +157,8 @@ def reconstruct():
     noncode = totals([r for r in rows if r['cell'] not in CELLS['code']])
     summary = dict(run_id=meta['run_id'], blocks=len(queues), source_tasks=n_sources,
                    code_instruction_counts=headers, repetitions=2, fixed=FIXED, router=LEARNED,
-                   all=full, families=groups, descriptive_without_code=noncode)
+                   all=full, families=groups, descriptive_without_code=noncode,
+                   direct_start=direct_start(times, test['queues']))
     return {HERE / 'test-workload.json': json.dumps(summary, indent=2, allow_nan=False) + '\n',
             HERE / 'data/test-prompts.md': doc}
 
