@@ -1194,5 +1194,90 @@
     },
     "evidence": "https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/adaptive-l-unmeasured/evidence.tar.gz",
     "evidence_sha256": "159ee13118bf39053030d44cb56b77540ca0816cc039fae3648be775263f6564"
+  },
+  {
+    "stage": "long-mixed",
+    "status": "running",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "11ce6b7d-7811-4e73-bf1a-3c0d6f2211e1",
+    "run_id": "f429cc83-0fb3-48d4-ab0b-c693e2e1643a",
+    "branch": "orx/long-russian-explanations-with-python-once-vs-ev",
+    "commit": "e1c81217ca4e14e4f2c057fd04ce4f494cad1a55",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-24T18:57:58+03:00",
+    "finished_msk": null,
+    "answered": false,
+    "log": "data/orx/long-mixed/run.log",
+    "log_sha256": "cac6c6ebaf0018b6e9c5c9d059c9abf2dffd790dd14726946c2fc9a23d1b3ded",
+    "snapshot": "data/orx/long-mixed/source.tar.gz",
+    "snapshot_sha256": "6381096ab7d4028907534ba0a299ff6ea1248448af0fb996ed03bdd558cfef65",
+    "config": {
+      "modes": [
+        "ar",
+        "stock",
+        "fr32",
+        "gazeta",
+        "python",
+        "spanish"
+      ],
+      "engine": {
+        "libggml-base.0.25.3.dylib": "8252a6b490e0f84e0f3601996c0fc7fba25a93bd91f324d60842fedd08fbe928",
+        "libggml-blas.0.25.3.dylib": "857ce1dcb12b0bfe7a149bf598c92fecbf1a5d4e689cef8fa1a5ed8e1734ba0d",
+        "libggml-cpu.0.25.3.dylib": "632429a824274dc11126e00809e71061e568a7c0ac82e8348b48fa76f16d53a2",
+        "libggml-metal.0.25.3.dylib": "ebe084660225ca0cd5f5eb072eeaddcd4f64b997c7fb3e4168529bb92a2ef907",
+        "libggml.0.25.3.dylib": "7776b620aa9da1eb45064b36ae421ecb9e827d676ef3db563506e33724b17f33",
+        "libllama-common.0.5.0.dylib": "f87ca2f8887e5b9dfab7ea21e0bac6dfcddbec769631178c19385de488870d0d",
+        "libllama-server-impl.dylib": "8f1d2db67c61ac20cf604daf8db97f1c968d4a7f4917123cf2fe7500049f9f3c",
+        "libllama.0.5.0.dylib": "2ad35a9e77a48f1b13370f1161cce2c302f9f9142d8cfc28c49f0105bc2657a5",
+        "libmtmd.0.5.0.dylib": "e2c52a499dd3db1891f1911778fd866e6453aed61aba48c655f0714fa1f87f43",
+        "llama-server": "fae837d09a0780cd12b9893d039c3796ea2b8e2ddf1c6ee840035e03bae235ef"
+      },
+      "heads": {
+        "gazeta": "e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae",
+        "python": "e09a7275762e7af272ac8735e41c846756c738847da8315a56588760c40fe2b5",
+        "spanish": "6c987fa595ee324c816f05b65a58b53845a41a437859e478e82a6cc6bd5f051a",
+        "fr32": "9644bbed12082a6119beb2a006e734c0d3de97b8c2846d5852b0872a4593ed88"
+      },
+      "active_fraction": 0.28,
+      "stage": "long_mixed",
+      "weights_sha256": "54f99c52b6a8297b4fac98ca0613d2a2ec12e4e78b11c3ab9be36d5c494f6ddb",
+      "lexicon_sha256": "11f5fb6e8280614b7577b13c5f7865b801599413b93b2e129303f0c496613bd0",
+      "decision_sha256": "ec02fc358e7f039f162ae2310242ef0aa932480817a2c267b2f74bbbee78a17c",
+      "archive_sha256": "dbc523f59e43c2d4ade94450745c3d6e4e5584191c55c8f78f871a6d438ed3ff",
+      "patches": {
+        "experiments/drafter-pruning/model/dflash-shortlist.patch": "fbbdcc31aaefae143cbbe70f98d336396f0a699028d56b118dd1ca0a619582ea",
+        "experiments/adaptive-dspark/src/resident-vocab.patch": "73202436bf68a84c3e1d5812afd003a3c14eb7e29b332744f85cede7e84ae8d9",
+        "experiments/adaptive-dspark/src/adaptive-generation/adaptive-heads.patch": "af25c85724e9fc26467e8dc4dbce04ea4a687ea481a2e5693f7ce63fa1df1168",
+        "experiments/adaptive-dspark/src/multidomain/spanish-slot.patch": "8cb19a21cd4a0b9cbb4d951f405f5497ef5aa6aec2daba94832b4a0644ccb1c8",
+        "experiments/adaptive-dspark/dynaspec/engine/dynaspec.patch": "7b63cfbe31a98fa76933a5b3f214c74ac84ce6cecef7dcbde60ce094309f133e"
+      },
+      "build_run": "c60bd59c-ace6-4b9a-b29e-38ce35008525",
+      "reference_run": "00925ad2-c616-4feb-a157-2663ccfaec30",
+      "build_sha256": "97291004ee44f736d50620e237e86d4942d87c862255b443db5a459232500e24",
+      "reference_sha256": "53becd5bbec0558dec604a6539ad24de02eb08c481933937365c365f8de5a08d",
+      "phase": "test",
+      "panels": [
+        "long-mixed-ru-k4"
+      ],
+      "requests": 36,
+      "inputs": "long-queues.json",
+      "inputs_sha256": "b777526a26f59357d4683f78c504c207c255702b468f633f44ab9370e8990e99",
+      "order_sha256": "af79d0e1231ed83c43ce0193db1e5c3fcc68988d18a341c6261ddf36fce98f89",
+      "calibration": "1a2fd161-c685-4be7-b01f-2414b14da971",
+      "calibration_sha256": "53e0f04588fb9629ded837a109fab2e2438db8013e3e4e5a2dac6f43c44e00a6",
+      "selection": {
+        "public": {
+          "native": "stock",
+          "fixed": "res-stock"
+        }
+      },
+      "protocol_sha256": "6867a252c61e01bdea60d0f0e3235fed2904ce629ad25221ddb1695fc7cf3607",
+      "design_sha256": "40a29a9ba484a504f50dfae991feea9c3a67b7125f092ee454f22b98144f1d88",
+      "origin": "10f3bfe8f",
+      "tokenizer": "695be7802a0e4b8a81048f0ff5ebb7fc811a0ba5a6be63dbb24deb5a81096f41"
+    },
+    "evidence": "data/orx/long-mixed/evidence.tar.gz",
+    "evidence_sha256": "e51e40e559da1ce0b720a86699f14d2167339941af01721503c345709cd986f5"
   }
 ]

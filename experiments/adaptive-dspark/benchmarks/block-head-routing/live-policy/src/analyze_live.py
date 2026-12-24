@@ -54,7 +54,7 @@ def validate_server(log,mode,n):
         assert all(param(k)=='1' for k in ('-td','-tbd'))
         assert param('--spec-draft-n-max')=='4' and param('--spec-draft-p-min')=='0'
     if mode.startswith('res-'):
-        index=(*HEADS,'augmented').index(mode[4:])
+        index=(*HEADS,'augmented','cycle','once').index(mode[4:])
         assert f'LIVE_K4 mode={index} device=MTL0 rows=128000,32768,8192,8192,8192 K=4 L=4 audit=0' in log
     else:
         assert 'LIVE_K4 mode=' not in log
@@ -63,7 +63,8 @@ def load_run(name,tokenizer=None):
     rows,times=[],[]
     with archive(name) as (source,saved,meta):
         cfg=meta['config']
-        assert cfg['stage']=='measure'
+        long_mixed=cfg['stage']=='long_mixed'
+        assert cfg['stage']=='measure' or long_mixed
         assert cfg['active_fraction']==.28
         assert digest(source.raw('order.json'))==cfg['order_sha256']
         assert digest(source.raw(cfg['inputs']))==cfg['inputs_sha256']
@@ -77,7 +78,24 @@ def load_run(name,tokenizer=None):
         assert final==saved.json('measured.json')
         for f in meta.get('excluded',[]):
             assert f['file'].startswith('interrupted/') and digest(saved.raw(f['file']))==f['sha256']
-        if cfg['phase'] in ('cal','test'):
+        if long_mixed:
+            assert digest(source.raw('long-mixed.json'))==cfg['design_sha256']
+            assert source.raw('long-mixed.json')==(HERE/'data/long-mixed.json').read_bytes()
+            design=source.json('long-mixed.json')
+            assert cfg['selection']['public']['fixed']==design['calibrated_fixed']=='res-stock'
+            assert cfg['selection']==recorded_selection(dict(cfg,panels=['public']))
+            q=design['panel']
+            assert cfg['panels']==[q] and len(queues)==2 and len(order)==18
+            expected=[]
+            for rep,spec in enumerate(design['order']):
+                queue=queues[q,rep]
+                assert queue['cap']==design['max_new_tokens']==1792
+                assert [r['id'] for r in queue['items']]==spec['prompts']
+                assert {r['id']:r['prompt'] for r in queue['items']}=={r['id']:r['prompt'] for r in design['items']}
+                expected.extend(dict(block=rep,repetition=rep,slot=i,mode=m,panels=[q])
+                                for i,m in enumerate(spec['modes']))
+            assert order==expected
+        elif cfg['phase'] in ('cal','test'):
             locked=json.loads((HERE/'data/fresh.json').read_bytes())
             assert cfg['inputs_sha256']==locked['queues'][cfg['phase']]
             verify_schedule(cfg,order)
@@ -95,13 +113,13 @@ def load_run(name,tokenizer=None):
             items=[(queues[p,spec['block']],r) for p in spec['panels'] for r in queues[p,spec['block']]['items']]
             mode=spec['mode']
             assert complete[i][2:4]==[mode,str(len(items))]
-            assert saved.jsonl(name+'.jsonl')==[{k:v for k,v in r.items() if k!='events'} for r in cell]
+            assert saved.jsonl(name+'.jsonl')==[{k:v for k,v in r.items() if k not in ('events','decisions')} for r in cell]
             validate_server(saved.raw(name+'.log').decode(errors='replace'),mode,len(items))
             assert t['unix_ns']>=previous and t['finished_ns']>t['unix_ns']
             assert abs((t['finished_ns']-t['unix_ns'])/1e9-t['wall_s'])<1., (name,'clock discontinuity')
             previous=t['finished_ns']
             if mode.startswith('res-'):
-                events=list(struct.iter_unpack('<9i',captured))
+                events=list(struct.iter_unpack('<10i' if long_mixed else '<9i',captured))
                 warm=t['warm']['timings']['draft_cycles']
                 assert [e[0] for e in events]==[0]*warm+[
                     j for j,r in enumerate(cell,1) for _ in range(r['timings']['draft_cycles'])]
@@ -135,11 +153,19 @@ def load_run(name,tokenizer=None):
                     assert tokenizer.decode(tail,skip_special_tokens=False)==r['text']
                 if mode.startswith('res-'):
                     ev=[e for e in events if e[0]==j]
+                    if long_mixed:
+                        calls=[e[-1] for e in ev]
+                        assert calls==r['decisions'] and calls
+                        assert calls==(list(range(1,len(ev)+1)) if mode=='res-augmented'
+                                      else [int(mode=='res-once')]*len(ev))
+                        ev=[e[:-1] for e in ev]
                     assert [list(e[1:]) for e in ev]==r['events']
                     confirm(r,ev)
                     lengths=verification_lengths(r)
                     assert all(1<=n<=4 for n in lengths) and sum(lengths)==r['proposed']
-                    if mode!='res-augmented':
+                    if mode=='res-once':
+                        assert len({e[2] for e in ev})==1
+                    elif mode!='res-augmented':
                         assert all(HEADS[e[2]]==mode[4:] for e in ev)
                 assert r['proposed']<=4*timing['draft_cycles'] and 0<=r['accepted']<=r['proposed']
             assert abs(sum(r['seconds'] for r in cell)-t['response_s'])<1e-6

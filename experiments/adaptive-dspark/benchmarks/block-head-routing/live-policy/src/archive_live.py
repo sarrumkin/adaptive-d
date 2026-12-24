@@ -81,7 +81,7 @@ def collect(stage, run_id, answered):
     copy(log, path/"run.log")
     return dict(stage=stage, status=status, project_id=project, experiment_id=exp, run_id=run_id,
                 branch=branch, commit=commit, command=command, backend="local", created_msk=msk(created),
-                finished_msk=msk(ended), answered=answered,
+                finished_msk=msk(ended) if ended is not None else None, answered=answered,
                 log=str((path/"run.log").relative_to(HERE)), log_sha256=sha(path/"run.log"),
                 snapshot=str(snapshot.relative_to(HERE)), snapshot_sha256=sha(snapshot), config=cfg)
 
@@ -101,6 +101,9 @@ def main():
         dest=DATA/'orx'/stage/'evidence.tar.gz'
         cohort=[p for p in root.iterdir() if p.is_file() and p.suffix in {
             '.log','.json','.jsonl','.events','.audit','.gz','.npz'}]
+        if info['config']['stage']=='long_mixed':
+            cohort.extend(p for p in (root/'verify').glob('c*.*')
+                          if p.is_file() and p.suffix in {'.json','.jsonl','.log','.events'})
         # A clipped cell must be kept separate. Preserve it for an audit, but
         # never let its answers or elapsed times enter a completed cell.
         excluded=sorted(p for p in (root/'interrupted').rglob('*') if p.is_file())
