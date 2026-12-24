@@ -1,0 +1,353 @@
+{
+  "public": {
+    "repeat_mismatches": {
+      "ar": [],
+      "fr32": [],
+      "gazeta": [],
+      "python": [],
+      "res-augmented": [],
+      "res-fr32": [],
+      "res-gazeta": [],
+      "res-python": [],
+      "res-spanish": [],
+      "res-stock": [],
+      "spanish": [],
+      "stock": []
+    },
+    "router_diffs": {
+      "ar": [
+        {
+          "id": "MGSM-ja/5",
+          "rep": 0,
+          "index": 152,
+          "control_token": 962,
+          "router_token": 24,
+          "control_stop": "eos",
+          "router_stop": "eos",
+          "control_length": 297,
+          "router_length": 196
+        },
+        {
+          "id": "MGSM-ja/5",
+          "rep": 1,
+          "index": 152,
+          "control_token": 962,
+          "router_token": 24,
+          "control_stop": "eos",
+          "router_stop": "eos",
+          "control_length": 297,
+          "router_length": 196
+        }
+      ],
+      "stock": [],
+      "res-stock": [],
+      "fr32": []
+    },
+    "unique_prompts": 60,
+    "identical_prompts": 59,
+    "excluded_from_sensitivity": [
+      "MGSM-ja/5"
+    ],
+    "all": {
+      "ar": {
+        "requests": 120,
+        "counted": 18062,
+        "decode_s": 351.105281,
+        "tps": 51.443259265587635,
+        "cycles": 0,
+        "accepted": 0,
+        "proposed": 0
+      },
+      "fr32": {
+        "requests": 120,
+        "counted": 17860,
+        "decode_s": 338.28067300000004,
+        "tps": 52.796394903707665,
+        "cycles": 8158,
+        "accepted": 9702,
+        "proposed": 32622,
+        "ids_per_cycle": 2.1892620740377544,
+        "cycles_per_second": 24.116068847953365,
+        "acceptance": 0.2974066580835019
+      },
+      "gazeta": {
+        "requests": 120,
+        "counted": 17860,
+        "decode_s": 444.783907,
+        "tps": 40.154330493796394,
+        "cycles": 11262,
+        "accepted": 6672,
+        "proposed": 45032,
+        "ids_per_cycle": 1.5858639673237436,
+        "cycles_per_second": 25.320160695472286,
+        "acceptance": 0.14816130751465625
+      },
+      "python": {
+        "requests": 120,
+        "counted": 17860,
+        "decode_s": 378.809229,
+        "tps": 47.147742538236834,
+        "cycles": 9530,
+        "accepted": 8402,
+        "proposed": 38112,
+        "ids_per_cycle": 1.8740818467995803,
+        "cycles_per_second": 25.157781992687404,
+        "acceptance": 0.2204554995801847
+      },
+      "res-augmented": {
+        "requests": 120,
+        "counted": 17860,
+        "decode_s": 251.66029,
+        "tps": 70.96868560391471,
+        "cycles": 6190,
+        "accepted": 11702,
+        "proposed": 24750,
+        "ids_per_cycle": 2.88529886914378,
+        "cycles_per_second": 24.59664971378679,
+        "acceptance": 0.4728080808080808,
+        "heads": {
+          "stock": 1552,
+          "fr32": 2524,
+          "spanish": 702,
+          "gazeta": 882,
+          "python": 530
+        },
+        "transitions": {
+          "stock->fr32": 276,
+          "fr32->stock": 252,
+          "spanish->stock": 148,
+          "stock->spanish": 118,
+          "spanish->fr32": 78,
+          "fr32->spanish": 80,
+          "stock->gazeta": 122,
+          "gazeta->stock": 118,
+          "gazeta->spanish": 10,
+          "gazeta->fr32": 10,
+          "fr32->gazeta": 8,
+          "fr32->python": 342,
+          "python->fr32": 338,
+          "python->spanish": 10,
+          "spanish->python": 4,
+          "stock->python": 18,
+          "python->stock": 18,
+          "gazeta->python": 8,
+          "python->gazeta": 2,
+          "spanish->gazeta": 4
+        },
+        "switches": 1964,
+        "rows_per_matrix": 1194721280,
+        "projected_fraction_vs_full": 0.37696930533117934
+      },
+      "res-fr32": {
+        "requests": 120,
+        "counted": 17860,
+        "decode_s": 344.868846,
+        "tps": 51.78780341324307,
+        "cycles": 8158,
+        "accepted": 9702,
+        "proposed": 32622,
+        "ids_per_cycle": 2.1892620740377544,
+        "cycles_per_second": 23.655369554604533,
+        "acceptance": 0.2974066580835019,
+        "heads": {
+          "fr32": 8158
+        },
+        "transitions": {},
+        "switches": 0,
+        "rows_per_matrix": 1069285376,
+        "projected_fraction_vs_full": 0.256
+      },
+      "res-gazeta": {
+        "requests": 120,
+        "counted": 17860,
+        "decode_s": 421.26294900000005,
+        "tps": 42.39632287243946,
+        "cycles": 11262,
+        "accepted": 6672,
+        "proposed": 45032,
+        "ids_per_cycle": 1.5858639673237436,
+        "cycles_per_second": 26.73389631519671,
+        "acceptance": 0.14816130751465625,
+        "heads": {
+          "gazeta": 11262
+        },
+        "transitions": {},
+        "switches": 0,
+        "rows_per_matrix": 369033216,
+        "projected_fraction_vs_full": 0.064
+      },
+      "res-python": {
+        "requests": 120,
+        "counted": 17860,
+        "decode_s": 361.348121,
+        "tps": 49.42602150683385,
+        "cycles": 9530,
+        "accepted": 8402,
+        "proposed": 38112,
+        "ids_per_cycle": 1.8740818467995803,
+        "cycles_per_second": 26.37345940426241,
+        "acceptance": 0.2204554995801847,
+        "heads": {
+          "python": 9530
+        },
+        "transitions": {},
+        "switches": 0,
+        "rows_per_matrix": 312279040,
+        "projected_fraction_vs_full": 0.064
+      },
+      "res-spanish": {
+        "requests": 120,
+        "counted": 17860,
+        "decode_s": 418.615801,
+        "tps": 42.66441915793809,
+        "cycles": 11262,
+        "accepted": 6674,
+        "proposed": 45024,
+        "ids_per_cycle": 1.5858639673237436,
+        "cycles_per_second": 26.902950087161187,
+        "acceptance": 0.1482320540156361,
+        "heads": {
+          "spanish": 11262
+        },
+        "transitions": {},
+        "switches": 0,
+        "rows_per_matrix": 369033216,
+        "projected_fraction_vs_full": 0.064
+      },
+      "res-stock": {
+        "requests": 120,
+        "counted": 17860,
+        "decode_s": 260.667714,
+        "tps": 68.51634874889032,
+        "cycles": 5902,
+        "accepted": 12002,
+        "proposed": 23596,
+        "ids_per_cycle": 3.026092849881396,
+        "cycles_per_second": 22.64185276125144,
+        "acceptance": 0.5086455331412104,
+        "heads": {
+          "stock": 5902
+        },
+        "transitions": {},
+        "switches": 0,
+        "rows_per_matrix": 3021824000,
+        "projected_fraction_vs_full": 1.0
+      },
+      "spanish": {
+        "requests": 120,
+        "counted": 17860,
+        "decode_s": 441.540021,
+        "tps": 40.44933448965887,
+        "cycles": 11262,
+        "accepted": 6674,
+        "proposed": 45024,
+        "ids_per_cycle": 1.5858639673237436,
+        "cycles_per_second": 25.506181692191383,
+        "acceptance": 0.1482320540156361
+      },
+      "stock": {
+        "requests": 120,
+        "counted": 17860,
+        "decode_s": 273.079185,
+        "tps": 65.40227516791512,
+        "cycles": 5902,
+        "accepted": 12002,
+        "proposed": 23596,
+        "ids_per_cycle": 3.026092849881396,
+        "cycles_per_second": 21.61277872570185,
+        "acceptance": 0.5086455331412104
+      }
+    },
+    "identical_only": {
+      "ar": {
+        "requests": 118,
+        "counted": 17470,
+        "decode_s": 340.20405200000005,
+        "tps": 51.351534166912266,
+        "cycles": 0,
+        "accepted": 0,
+        "proposed": 0
+      },
+      "stock": {
+        "requests": 118,
+        "counted": 17470,
+        "decode_s": 265.319027,
+        "tps": 65.84525880987796,
+        "cycles": 5728,
+        "accepted": 11786,
+        "proposed": 22900,
+        "ids_per_cycle": 3.0499301675977653,
+        "cycles_per_second": 21.58910374716548,
+        "acceptance": 0.5146724890829695
+      },
+      "res-stock": {
+        "requests": 118,
+        "counted": 17470,
+        "decode_s": 253.237302,
+        "tps": 68.98667716812115,
+        "cycles": 5728,
+        "accepted": 11786,
+        "proposed": 22900,
+        "ids_per_cycle": 3.0499301675977653,
+        "cycles_per_second": 22.61910056204911,
+        "acceptance": 0.5146724890829695,
+        "heads": {
+          "stock": 5728
+        },
+        "transitions": {},
+        "switches": 0,
+        "rows_per_matrix": 2932736000,
+        "projected_fraction_vs_full": 1.0
+      },
+      "res-augmented": {
+        "requests": 118,
+        "counted": 17470,
+        "decode_s": 243.155737,
+        "tps": 71.84695790253964,
+        "cycles": 5982,
+        "accepted": 11520,
+        "proposed": 23918,
+        "ids_per_cycle": 2.920427950518221,
+        "cycles_per_second": 24.60151701047465,
+        "acceptance": 0.4816456225436909,
+        "heads": {
+          "stock": 1426,
+          "fr32": 2442,
+          "spanish": 702,
+          "gazeta": 882,
+          "python": 530
+        },
+        "transitions": {
+          "stock->fr32": 250,
+          "fr32->stock": 226,
+          "spanish->stock": 148,
+          "stock->spanish": 118,
+          "spanish->fr32": 78,
+          "fr32->spanish": 80,
+          "stock->gazeta": 122,
+          "gazeta->stock": 118,
+          "gazeta->spanish": 10,
+          "gazeta->fr32": 10,
+          "fr32->gazeta": 8,
+          "fr32->python": 342,
+          "python->fr32": 338,
+          "python->spanish": 10,
+          "spanish->python": 4,
+          "stock->python": 18,
+          "python->stock": 18,
+          "gazeta->python": 8,
+          "python->gazeta": 2,
+          "spanish->gazeta": 4
+        },
+        "switches": 1912,
+        "rows_per_matrix": 1119461376,
+        "projected_fraction_vs_full": 0.36550451354062186
+      }
+    },
+    "identical_gain_pct": {
+      "ar": 39.91199886844541,
+      "stock": 9.114853827199653,
+      "res-stock": 4.146134952184988
+    }
+  }
+}
