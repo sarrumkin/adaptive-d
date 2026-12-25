@@ -101,7 +101,7 @@ def main():
         dest=DATA/'orx'/stage/'evidence.tar.gz'
         cohort=[p for p in root.iterdir() if p.is_file() and p.suffix in {
             '.log','.json','.jsonl','.events','.audit','.gz','.npz'}]
-        if info['config']['stage']=='long_mixed':
+        if info['config']['stage']=='long_mixed' or info['config'].get('inputs')=='russian-long.json':
             cohort.extend(p for p in (root/'verify').glob('c*.*')
                           if p.is_file() and p.suffix in {'.json','.jsonl','.log','.events'})
         # A clipped cell must be kept separate. Preserve it for an audit, but

@@ -107,6 +107,7 @@
 | 23:35:59 | Живой пилот без дампа скрытых состояний | завершён · 30/30 генераций, 76,37 TPS у сети и 55,71 у резидентного FR32 | `7665ecfb0d` | `fb59dcdf-3b42-4f79-a253-b05a29717f7f` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/pilot/run.log) |
 | 23:40:35 | Калибровка пяти словарей в двух реализациях, Public K4 | завершён · 1 440/1 440 ответов, выбран полный словарь в обоих вариантах | `ba95e337ed` | `1a2fd161-c685-4be7-b01f-2414b14da971` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/cal/run.log) |
 
+<a id="d20261224"></a>
 ## 2026-12-24 · Обученный выбор словаря и стоимость переключения LFM K4
 
 [Протокол](adaptive-dspark/benchmarks/block-head-routing/live-policy/protocol.md) · [Манифест](adaptive-dspark/benchmarks/block-head-routing/live-policy/runs.json) · [Ответы и результаты](adaptive-dspark/benchmarks/block-head-routing/live-policy/results.md)
@@ -122,3 +123,12 @@
 | 11:58:48 | Калибровка постоянной длины и отсечения llama.cpp | 432/432 ответов, штатный L3 61,35 TPS, роутер с L2 66,72, порог 0,25 дал 61,18 | `f6e2c2e324` | `90b19c32-2805-4edc-a9e6-67a80c9b3de5` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/fixed_l/run.log) |
 | 14:51:06 | Динамический выбор длины проверки при K4 | отменён до загрузки моделей, 0/72 генераций, измерений нет | `28f9f5dd6a` | `5fcc8c7a-7430-47b3-8919-1d94cc6f6b62` · [лог](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/adaptive-l-unmeasured/run.log) |
 | 18:57:58 | Два длинных объяснения с Python, выбор словаря раз на запрос или каждый раунд | [36/36 генераций](adaptive-dspark/benchmarks/block-head-routing/live-policy/long-mixed-results.md), 66,32 TPS каждый раунд против 55,63 один раз и 60,76 с полным словарём | `e1c81217ca` | `f429cc83-0fb3-48d4-ab0b-c693e2e1643a` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/long-mixed/run.log) |
+
+<a id="d20261225"></a>
+## 2026-12-25 · Выбор словаря и длины проверки в длинных ответах на русском
+
+[Протокол](adaptive-dspark/benchmarks/block-head-routing/live-policy/russian-long-protocol.md) · [Манифест](adaptive-dspark/benchmarks/block-head-routing/live-policy/runs.json) · [Задания](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/russian-long.json)
+
+| МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
+|---|---|---|---|---|
+| 16:02:36 | Восемь русских задач, выбор словаря и проверка одного–четырёх предложений при K4 | запущен, план 64 ответа | `b395dd3554` | `b6593d29-d56d-4b80-87c6-1a018c011b11` · [начало лога](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/russian-long/run.log) |

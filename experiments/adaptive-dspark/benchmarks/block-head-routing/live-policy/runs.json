@@ -1279,5 +1279,100 @@
     },
     "evidence": "data/orx/long-mixed/evidence.tar.gz",
     "evidence_sha256": "7d1eaff75051b4e33f3573da66b8b91fdbb7af5a63c4cefb1bcd306347623d86"
+  },
+  {
+    "stage": "russian-long",
+    "status": "running",
+    "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
+    "experiment_id": "feac6c1c-aaa6-462c-95ca-68cf271f31d1",
+    "run_id": "b6593d29-d56d-4b80-87c6-1a018c011b11",
+    "branch": "orx/long-russian-tasks-without-code-vocabulary-routi",
+    "commit": "b395dd3554b2693b7698fc8d950ca2e9d1147dce",
+    "command": "python3 run.py",
+    "backend": "local",
+    "created_msk": "2026-12-25T16:02:36+03:00",
+    "finished_msk": null,
+    "answered": false,
+    "log": "data/orx/russian-long/run.log",
+    "log_sha256": "0da71717053f4fafad4dbc7e2ca39472d079bfbbf4556d50a006427939c7f36c",
+    "snapshot": "data/orx/russian-long/source.tar.gz",
+    "snapshot_sha256": "6594ce85203ef2be277277ecd2eeb8910fc3f7b905216095d8a2f6fe553bebfc",
+    "config": {
+      "modes": [
+        "ar",
+        "stock",
+        "fr32",
+        "gazeta",
+        "python",
+        "spanish"
+      ],
+      "engine": {
+        "libggml-base.0.25.3.dylib": "8252a6b490e0f84e0f3601996c0fc7fba25a93bd91f324d60842fedd08fbe928",
+        "libggml-blas.0.25.3.dylib": "857ce1dcb12b0bfe7a149bf598c92fecbf1a5d4e689cef8fa1a5ed8e1734ba0d",
+        "libggml-cpu.0.25.3.dylib": "632429a824274dc11126e00809e71061e568a7c0ac82e8348b48fa76f16d53a2",
+        "libggml-metal.0.25.3.dylib": "ebe084660225ca0cd5f5eb072eeaddcd4f64b997c7fb3e4168529bb92a2ef907",
+        "libggml.0.25.3.dylib": "7776b620aa9da1eb45064b36ae421ecb9e827d676ef3db563506e33724b17f33",
+        "libllama-common.0.5.0.dylib": "f87ca2f8887e5b9dfab7ea21e0bac6dfcddbec769631178c19385de488870d0d",
+        "libllama-server-impl.dylib": "8f1d2db67c61ac20cf604daf8db97f1c968d4a7f4917123cf2fe7500049f9f3c",
+        "libllama.0.5.0.dylib": "2ad35a9e77a48f1b13370f1161cce2c302f9f9142d8cfc28c49f0105bc2657a5",
+        "libmtmd.0.5.0.dylib": "e2c52a499dd3db1891f1911778fd866e6453aed61aba48c655f0714fa1f87f43",
+        "llama-server": "fae837d09a0780cd12b9893d039c3796ea2b8e2ddf1c6ee840035e03bae235ef"
+      },
+      "heads": {
+        "gazeta": "e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae",
+        "python": "e09a7275762e7af272ac8735e41c846756c738847da8315a56588760c40fe2b5",
+        "spanish": "6c987fa595ee324c816f05b65a58b53845a41a437859e478e82a6cc6bd5f051a",
+        "fr32": "9644bbed12082a6119beb2a006e734c0d3de97b8c2846d5852b0872a4593ed88"
+      },
+      "active_fraction": 0.28,
+      "stage": "length_run",
+      "weights_sha256": "54f99c52b6a8297b4fac98ca0613d2a2ec12e4e78b11c3ab9be36d5c494f6ddb",
+      "lexicon_sha256": "11f5fb6e8280614b7577b13c5f7865b801599413b93b2e129303f0c496613bd0",
+      "decision_sha256": "ec02fc358e7f039f162ae2310242ef0aa932480817a2c267b2f74bbbee78a17c",
+      "archive_sha256": "dbc523f59e43c2d4ade94450745c3d6e4e5584191c55c8f78f871a6d438ed3ff",
+      "patches": {
+        "experiments/drafter-pruning/model/dflash-shortlist.patch": "fbbdcc31aaefae143cbbe70f98d336396f0a699028d56b118dd1ca0a619582ea",
+        "experiments/adaptive-dspark/src/resident-vocab.patch": "73202436bf68a84c3e1d5812afd003a3c14eb7e29b332744f85cede7e84ae8d9",
+        "experiments/adaptive-dspark/src/adaptive-generation/adaptive-heads.patch": "af25c85724e9fc26467e8dc4dbce04ea4a687ea481a2e5693f7ce63fa1df1168",
+        "experiments/adaptive-dspark/src/multidomain/spanish-slot.patch": "8cb19a21cd4a0b9cbb4d951f405f5497ef5aa6aec2daba94832b4a0644ccb1c8",
+        "experiments/adaptive-dspark/dynaspec/engine/dynaspec.patch": "7b63cfbe31a98fa76933a5b3f214c74ac84ce6cecef7dcbde60ce094309f133e"
+      },
+      "build_run": "c60bd59c-ace6-4b9a-b29e-38ce35008525",
+      "reference_run": "00925ad2-c616-4feb-a157-2663ccfaec30",
+      "build_sha256": "97291004ee44f736d50620e237e86d4942d87c862255b443db5a459232500e24",
+      "reference_sha256": "53becd5bbec0558dec604a6539ad24de02eb08c481933937365c365f8de5a08d",
+      "phase": "test",
+      "panels": [
+        "ru-long-k4"
+      ],
+      "requests": 64,
+      "inputs": "russian-long.json",
+      "inputs_sha256": "e11cc8daec6344dc1064d463a39608aff36385b257cd317503de62c002fa8278",
+      "protocol_sha256": "4689f302cabf1d7ded8122455c3d091fb8d3642fb225cb6d651272179a6bad3e",
+      "tokenizer": "695be7802a0e4b8a81048f0ff5ebb7fc811a0ba5a6be63dbb24deb5a81096f41",
+      "bundle_sha256": "1b63d51a7275c0fa6b8ba1fbba03fea9fb6c2aed37e4312ff4b113f5042849d4",
+      "length_patch": "1c8f527e5ac696664ce7f291c51ea7080de3da189bb47dcbd0a76644b5c6e4bd",
+      "depth_header": "3fcca8ef791926934f9d1e43521403bb1e171a1638afa0bb0a20bf6f3351d66a",
+      "prices": {
+        "res-augmented": [
+          33547.19849246231,
+          34179.55996758509,
+          39998.93527204502,
+          43949.53353658537,
+          3.0
+        ]
+      },
+      "fixed_l": {
+        "run": "90b19c32-2805-4edc-a9e6-67a80c9b3de5",
+        "sha": "0fd525f03805cf922bb744e4ade39f8dea2cdfb3b79e9d0eaf34edf688c63d4f"
+      },
+      "fixed_vocab": {
+        "run": "1a2fd161-c685-4be7-b01f-2414b14da971",
+        "sha": "53e0f04588fb9629ded837a109fab2e2438db8013e3e4e5a2dac6f43c44e00a6"
+      },
+      "length_source": "28f9f5dd6aa9ea04e5ba8c6dde0055f64df902d2"
+    },
+    "evidence": "data/orx/russian-long/evidence.tar.gz",
+    "evidence_sha256": "026fa3008aca84313536d61890366224875ba1ba478a92567d08ef76dd4dee2c"
   }
 ]

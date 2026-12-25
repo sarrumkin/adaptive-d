@@ -1,0 +1,170 @@
+LFM vocabulary K4 {"run": "b6593d29-d56d-4b80-87c6-1a018c011b11", "experiment": "long-russian-tasks-without-code-vocabulary-routi", "commit": "b395dd3554b2693b7698fc8d950ca2e9d1147dce", "stage": {"modes": ["ar", "stock", "fr32", "gazeta", "python", "spanish"], "engine": {"libggml-base.0.25.3.dylib": "8252a6b490e0f84e0f3601996c0fc7fba25a93bd91f324d60842fedd08fbe928", "libggml-blas.0.25.3.dylib": "857ce1dcb12b0bfe7a149bf598c92fecbf1a5d4e689cef8fa1a5ed8e1734ba0d", "libggml-cpu.0.25.3.dylib": "632429a824274dc11126e00809e71061e568a7c0ac82e8348b48fa76f16d53a2", "libggml-metal.0.25.3.dylib": "ebe084660225ca0cd5f5eb072eeaddcd4f64b997c7fb3e4168529bb92a2ef907", "libggml.0.25.3.dylib": "7776b620aa9da1eb45064b36ae421ecb9e827d676ef3db563506e33724b17f33", "libllama-common.0.5.0.dylib": "f87ca2f8887e5b9dfab7ea21e0bac6dfcddbec769631178c19385de488870d0d", "libllama-server-impl.dylib": "8f1d2db67c61ac20cf604daf8db97f1c968d4a7f4917123cf2fe7500049f9f3c", "libllama.0.5.0.dylib": "2ad35a9e77a48f1b13370f1161cce2c302f9f9142d8cfc28c49f0105bc2657a5", "libmtmd.0.5.0.dylib": "e2c52a499dd3db1891f1911778fd866e6453aed61aba48c655f0714fa1f87f43", "llama-server": "fae837d09a0780cd12b9893d039c3796ea2b8e2ddf1c6ee840035e03bae235ef"}, "heads": {"gazeta": "e314b25df6c8830ae4a94086072531c27b0688a16736b3a67017fb1cb83b9aae", "python": "e09a7275762e7af272ac8735e41c846756c738847da8315a56588760c40fe2b5", "spanish": "6c987fa595ee324c816f05b65a58b53845a41a437859e478e82a6cc6bd5f051a", "fr32": "9644bbed12082a6119beb2a006e734c0d3de97b8c2846d5852b0872a4593ed88"}, "active_fraction": 0.28, "stage": "length_run", "weights_sha256": "54f99c52b6a8297b4fac98ca0613d2a2ec12e4e78b11c3ab9be36d5c494f6ddb", "lexicon_sha256": "11f5fb6e8280614b7577b13c5f7865b801599413b93b2e129303f0c496613bd0", "decision_sha256": "ec02fc358e7f039f162ae2310242ef0aa932480817a2c267b2f74bbbee78a17c", "archive_sha256": "dbc523f59e43c2d4ade94450745c3d6e4e5584191c55c8f78f871a6d438ed3ff", "patches": {"experiments/drafter-pruning/model/dflash-shortlist.patch": "fbbdcc31aaefae143cbbe70f98d336396f0a699028d56b118dd1ca0a619582ea", "experiments/adaptive-dspark/src/resident-vocab.patch": "73202436bf68a84c3e1d5812afd003a3c14eb7e29b332744f85cede7e84ae8d9", "experiments/adaptive-dspark/src/adaptive-generation/adaptive-heads.patch": "af25c85724e9fc26467e8dc4dbce04ea4a687ea481a2e5693f7ce63fa1df1168", "experiments/adaptive-dspark/src/multidomain/spanish-slot.patch": "8cb19a21cd4a0b9cbb4d951f405f5497ef5aa6aec2daba94832b4a0644ccb1c8", "experiments/adaptive-dspark/dynaspec/engine/dynaspec.patch": "7b63cfbe31a98fa76933a5b3f214c74ac84ce6cecef7dcbde60ce094309f133e"}, "build_run": "c60bd59c-ace6-4b9a-b29e-38ce35008525", "reference_run": "00925ad2-c616-4feb-a157-2663ccfaec30", "build_sha256": "97291004ee44f736d50620e237e86d4942d87c862255b443db5a459232500e24", "reference_sha256": "53becd5bbec0558dec604a6539ad24de02eb08c481933937365c365f8de5a08d", "phase": "test", "panels": ["ru-long-k4"], "requests": 64, "inputs": "russian-long.json", "inputs_sha256": "e11cc8daec6344dc1064d463a39608aff36385b257cd317503de62c002fa8278", "protocol_sha256": "4689f302cabf1d7ded8122455c3d091fb8d3642fb225cb6d651272179a6bad3e", "tokenizer": "695be7802a0e4b8a81048f0ff5ebb7fc811a0ba5a6be63dbb24deb5a81096f41", "bundle_sha256": "1b63d51a7275c0fa6b8ba1fbba03fea9fb6c2aed37e4312ff4b113f5042849d4", "length_patch": "1c8f527e5ac696664ce7f291c51ea7080de3da189bb47dcbd0a76644b5c6e4bd", "depth_header": "3fcca8ef791926934f9d1e43521403bb1e171a1638afa0bb0a20bf6f3351d66a", "prices": {"res-augmented": [33547.19849246231, 34179.55996758509, 39998.93527204502, 43949.53353658537, 3.0]}, "fixed_l": {"run": "90b19c32-2805-4edc-a9e6-67a80c9b3de5", "sha": "0fd525f03805cf922bb744e4ade39f8dea2cdfb3b79e9d0eaf34edf688c63d4f"}, "fixed_vocab": {"run": "1a2fd161-c685-4be7-b01f-2414b14da971", "sha": "53e0f04588fb9629ded837a109fab2e2438db8013e3e4e5a2dac6f43c44e00a6"}, "length_source": "28f9f5dd6aa9ea04e5ba8c6dde0055f64df902d2"}, "python": "3.12.7 (main, Oct  1 2024, 02:05:46) [Clang 16.0.0 (clang-1600.0.26.3)]", "nice": 15, "threads": "1"}
+::orx:: {"phase": "pack", "step": 0, "of": 1, "unit": "bundles", "m": {}}
+row parity fr32 32768 both Q8 projections + W1 + ids
+row parity gazeta 8192 both Q8 projections + W1 + ids
+row parity python 8192 both Q8 projections + W1 + ids
+row parity spanish 8192 both Q8 projections + W1 + ids
+::orx:: {"phase": "pack", "step": 1, "of": 1, "unit": "bundles", "m": {"rows": 57344}}
+command ['tar', '-xzf', './tmp/lfm25-local-runtime/llama-source-b11201.tar.gz', '--strip-components=1', '-C', './tmp/ru-long/runtime/base']
+command ['patch', '-s', '-d', './tmp/ru-long/runtime/base', '-p1']
+command ['patch', '-s', '-d', './tmp/ru-long/runtime/base', '-p1']
+command ['patch', '-s', '-d', './tmp/ru-long/runtime/base', '-p1']
+command ['patch', '-s', '-d', './tmp/ru-long/runtime/base', '-p1']
+command ['patch', '-s', '-d', './tmp/ru-long/runtime/base', '-p1']
+command ['patch', '-s', '-d', './tmp/vocab-k4/b6593d29-d56d-4b80-87c6-1a018c011b11/changed', '-p1']
+command ['patch', '-s', '-d', './tmp/vocab-k4/b6593d29-d56d-4b80-87c6-1a018c011b11/changed', '-p1']
+::orx:: {"phase": "build", "step": 0, "of": 100, "unit": "percent", "m": {}}
+command ['cmake', '-S', './tmp/ru-long/runtime/engine', '-B', './tmp/ru-long/runtime/build', '-DCMAKE_BUILD_TYPE=Release', '-DGGML_METAL=ON', '-DGGML_ACCELERATE=ON', '-DLLAMA_BUILD_TESTS=OFF', '-DLLAMA_BUILD_APP=OFF', '-DLLAMA_BUILD_SERVER=ON', '-DLLAMA_BUILD_UI=OFF', '-DLLAMA_USE_PREBUILT_UI=OFF', '-DLLAMA_BUILD_NUMBER=11201', '-DLLAMA_BUILD_COMMIT=2145525a4081d66ff1a87cf43ef809f95a85ac0c']
+-- The C compiler identification is AppleClang 21.0.0.21000101
+-- The CXX compiler identification is AppleClang 21.0.0.21000101
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- llama.cpp version: 0.5.0-dev
+CMAKE_BUILD_TYPE=Release
+-- Found Git: /usr/bin/git (found version "2.50.1 (Apple Git-155)")
+-- The ASM compiler identification is AppleClang
+-- Found assembler: /usr/bin/cc
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF
+-- CMAKE_SYSTEM_PROCESSOR: arm64
+-- GGML_SYSTEM_ARCH: ARM
+-- Could NOT find OpenMP_C (missing: OpenMP_C_FLAGS OpenMP_C_LIB_NAMES) 
+-- Could NOT find OpenMP_CXX (missing: OpenMP_CXX_FLAGS OpenMP_CXX_LIB_NAMES) 
+-- Could NOT find OpenMP (missing: OpenMP_C_FOUND OpenMP_CXX_FOUND) 
+CMake Warning at ggml/src/CMakeLists.txt:347 (message):
+  OpenMP not found
+
+
+-- Including CPU backend
+-- Accelerate framework found
+-- ARM detected
+-- Performing Test GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E
+-- Performing Test GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E - Failed
+CMake Warning at ggml/src/ggml-cpu/CMakeLists.txt:142 (message):
+  ARM -march/-mcpu not found, -mcpu=native will be used
+Call Stack (most recent call first):
+  ggml/src/CMakeLists.txt:586 (ggml_add_cpu_backend_variant_impl)
+
+
+-- Performing Test GGML_MACHINE_SUPPORTS_dotprod
+-- Performing Test GGML_MACHINE_SUPPORTS_dotprod - Success
+-- Performing Test GGML_MACHINE_SUPPORTS_i8mm
+-- Performing Test GGML_MACHINE_SUPPORTS_i8mm - Failed
+-- Performing Test GGML_MACHINE_SUPPORTS_noi8mm
+-- Performing Test GGML_MACHINE_SUPPORTS_noi8mm - Success
+-- Performing Test GGML_MACHINE_SUPPORTS_sve
+-- Performing Test GGML_MACHINE_SUPPORTS_sve - Failed
+-- Performing Test GGML_MACHINE_SUPPORTS_nosve
+-- Performing Test GGML_MACHINE_SUPPORTS_nosve - Success
+-- Performing Test GGML_MACHINE_SUPPORTS_sme
+-- Performing Test GGML_MACHINE_SUPPORTS_sme - Failed
+-- Performing Test GGML_MACHINE_SUPPORTS_nosme
+-- Performing Test GGML_MACHINE_SUPPORTS_nosme - Success
+-- Checking for ARM features using flags:
+--   -U__ARM_FEATURE_MATMUL_INT8
+--   -U__ARM_FEATURE_SVE
+--   -U__ARM_FEATURE_SME
+--   -mcpu=native+dotprod+noi8mm+nosve+nosme
+-- Performing Test HAVE_DOTPROD
+-- Performing Test HAVE_DOTPROD - Success
+-- Performing Test HAVE_SVE
+-- Performing Test HAVE_SVE - Failed
+-- Performing Test HAVE_MATMUL_INT8
+-- Performing Test HAVE_MATMUL_INT8 - Failed
+-- Performing Test HAVE_FMA
+-- Performing Test HAVE_FMA - Success
+-- Performing Test HAVE_FP16_VECTOR_ARITHMETIC
+-- Performing Test HAVE_FP16_VECTOR_ARITHMETIC - Success
+-- Performing Test HAVE_SME
+-- Performing Test HAVE_SME - Failed
+-- Adding CPU backend variant ggml-cpu: -U__ARM_FEATURE_MATMUL_INT8;-U__ARM_FEATURE_SVE;-U__ARM_FEATURE_SME;-mcpu=native+dotprod+noi8mm+nosve+nosme 
+-- Looking for dgemm_
+-- Looking for dgemm_ - found
+-- Found BLAS: /Applications/Xcode-26.6.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/Accelerate.framework
+-- BLAS found, Libraries: /Applications/Xcode-26.6.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/Accelerate.framework
+-- BLAS found, Includes: 
+-- Including BLAS backend
+-- Metal framework found
+-- Including METAL backend
+-- ggml version: 0.25.3
+-- ggml commit:  3800e81a0
+-- Found OpenSSL: /opt/homebrew/Cellar/openssl@3/3.6.3/lib/libcrypto.dylib (found version "3.6.3")
+-- Performing Test OPENSSL_VERSION_SUPPORTED
+-- Performing Test OPENSSL_VERSION_SUPPORTED - Success
+-- OpenSSL found: 3.6.3
+CMake Warning at common/CMakeLists.txt:33 (message):
+  Git repository not found; to enable automatic generation of build info,
+  make sure Git is installed and the project is a Git repository.
+
+
+-- Configuring done (7.5s)
+-- Generating done (0.4s)
+-- Build files have been written to: ./tmp/ru-long/runtime/build
+command ['cmake', '--build', './tmp/ru-long/runtime/build', '--target', 'llama-server', '-j1']
+[  0%] Building CXX object vendor/hash/CMakeFiles/vendor-hash.dir/hash.cpp.o
+[  1%] Building C object vendor/hash/CMakeFiles/vendor-hash.dir/xxhash/xxhash.c.o
+[  1%] Building CXX object vendor/hash/CMakeFiles/vendor-hash.dir/sha1/sha1.c.o
+[  1%] Building C object vendor/hash/CMakeFiles/vendor-hash.dir/sha256/sha256.c.o
+[  2%] Linking CXX static library libvendor-hash.a
+[  2%] Built target vendor-hash
+[  2%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+[  2%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o
+[  4%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o
+::orx:: {"phase": "build", "step": 4, "of": 100, "unit": "percent", "m": {}}
+[  4%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o
+[  4%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o
+[  4%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o
+[  5%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
+[  5%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
+[  5%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
+[  5%] Linking CXX shared library ../../bin/libggml-base.dylib
+[  5%] Built target ggml-base
+[  5%] Generate embedded Metal library for wkv
+[  5%] Generate embedded Metal library for argsort
+[  5%] Generate embedded Metal library for binbcast
+[  5%] Generate embedded Metal library for conv
+[  7%] Generate embedded Metal library for fa_aux
+::orx:: {"phase": "build", "step": 7, "of": 100, "unit": "percent", "m": {}}
+[  7%] Generate embedded Metal library for fa_f16
+[  7%] Generate embedded Metal library for fa_f32
+[  7%] Generate embedded Metal library for fa_q4_0
+[  8%] Generate embedded Metal library for fa_q4_1
+[  8%] Generate embedded Metal library for fa_q5_0
+[  8%] Generate embedded Metal library for fa_q5_1
+[  8%] Generate embedded Metal library for fa_q8_0
+[  9%] Generate embedded Metal library for fa_vec_f16
+[  9%] Generate embedded Metal library for fa_vec_f32
+[  9%] Generate embedded Metal library for fa_vec_q4_0
+[  9%] Generate embedded Metal library for fa_vec_q4_1
+[ 11%] Generate embedded Metal library for fa_vec_q5_0
+::orx:: {"phase": "build", "step": 11, "of": 100, "unit": "percent", "m": {}}
+[ 11%] Generate embedded Metal library for fa_vec_q5_1
+[ 11%] Generate embedded Metal library for fa_vec_q8_0
+[ 11%] Generate embedded Metal library for gated_delta_net
+[ 11%] Generate embedded Metal library for misc
+[ 12%] Generate embedded Metal library for mul_mm
+[ 12%] Generate embedded Metal library for mul_mv
+[ 12%] Generate embedded Metal library for norm
+[ 14%] Generate embedded Metal library for pool
+::orx:: {"phase": "build", "step": 14, "of": 100, "unit": "percent", "m": {}}
+[ 14%] Generate embedded Metal library for quantize
+[ 14%] Generate embedded Metal library for reduce
+[ 15%] Generate embedded Metal library for rope
+[ 15%] Generate embedded Metal library for softmax
+[ 15%] Generate embedded Metal library for solve_tri
+[ 16%] Generate embedded Metal library for ssm
+[ 16%] Generate embedded Metal library for tri
+[ 18%] Generate embedded Metal library for unary
+::orx:: {"phase": "build", "step": 18, "of": 100, "unit": "percent", "m": {}}
+[ 18%] Generate embedded Metal library for upscale
+[ 18%] Building CXX object ggml/src/ggml-metal/CMakeFiles/ggml-metal.dir/ggml-metal.cpp.o
