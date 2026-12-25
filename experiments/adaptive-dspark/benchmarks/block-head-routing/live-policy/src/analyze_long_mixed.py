@@ -102,6 +102,8 @@ def content(tok, row, item):
     start, end = [token_boundary(tok, ids, text[:pos]) for pos in block.span()]
     stats.update(tokens_by_part=counts, prose_tokens=prose, code_interval=[start, end],
                  cyrillic_words=len(re.findall(r'[а-яёА-ЯЁ]+', parts['before']+' '+parts['after'])),
+                 alphabetic_words=len(re.findall(r'[^\W\d_]+(?:[-_][^\W\d_]+)*',
+                                                 parts['before']+' '+parts['after'])),
                  tests=grade_python(item, block[1]),
                  long_mixed=row['native_stop']=='eos' and len(ids)>=1024 and prose>=800
                  and min(counts['before'], counts['after'])>=250)
@@ -134,6 +136,7 @@ def metrics(rows):
     accepted = sum(r['accepted'] for r in rows)
     return dict(answers=len(rows), counted=n, decode_s=seconds, tps=n/seconds,
                 mean_response_s=sum(r['seconds'] for r in rows)/len(rows),
+                ms_per_cycle=1000*seconds/cycles if cycles else None,
                 cycles=cycles, proposed=proposed, accepted=accepted,
                 acceptance=accepted/proposed if proposed else None,
                 ids_per_cycle=n/cycles if cycles else None,
@@ -146,7 +149,44 @@ def compare(rows):
     stats = {mode:metrics(group) for mode,group in groups.items()}
     best = max(FIXED,key=lambda m:stats[m]['tps'])
     return dict(modes=stats, best_fixed=best,
+                once_vs_gazeta_pct=100*(stats[ONCE]['tps']/stats['res-gazeta']['tps']-1),
+                mean_response_saved_s={m:v['mean_response_s']-stats[ROUND]['mean_response_s']
+                                       for m,v in stats.items() if m!=ROUND},
                 round_gains_pct={m:100*(stats[ROUND]['tps']/v['tps']-1) for m,v in stats.items() if m!=ROUND})
+
+
+def paired_checks(pairs, items):
+    """Keep repeated timing data separate from distinct decoding paths."""
+    checks = []
+    for task in items:
+        for rep in (0, 1):
+            sample = {m:pairs[task,rep,m] for m in (ONCE,ROUND,'res-stock','res-gazeta')}
+            once, router = sample[ONCE], sample[ROUND]
+            head = HEADS[once['events'][0][1]]
+            checks.append(dict(prompt=task, repetition=rep, selected=head,
+                once_same_full_trace_as_selected_fixed=once['events']==pairs[task,rep,'res-'+head]['events'],
+                round_trace_repeated=router['events']==pairs[task,1-rep,ROUND]['events'],
+                round_gains_pct={m:100*(metrics([router])['tps']/metrics([sample[m]])['tps']-1)
+                                 for m in (ONCE,'res-stock')},
+                once_vs_gazeta_pct=100*(metrics([once])['tps']/metrics([sample['res-gazeta']])['tps']-1)))
+    return checks
+
+
+def phase_counts(details, rep):
+    """Aggregate anchors, never attributing individual round times to parts of an answer."""
+    result = {}
+    for mode in (ONCE, ROUND, 'res-stock'):
+        selected = [d['routing'] for d in details if d['mode']==mode and d['repetition']==rep]
+        if not all('by_anchor' in r for r in selected):
+            return None
+        summary = {}
+        for part in ('before','code','after'):
+            heads = Counter()
+            for r in selected:
+                heads.update(r['by_anchor'][part]['heads'])
+            summary[part] = dict(rounds=sum(heads.values()), heads=dict(heads))
+        result[mode] = summary
+    return result
 
 
 def assess(rows, tok, design):
@@ -180,8 +220,24 @@ def assess(rows, tok, design):
     overall=compare(rows)
     hindsight=metrics([r for r in rows if r['mode']==tasks[r['id']]['best_fixed']])
     return dict(overall=overall, by_task=tasks, passes=passes, hindsight=hindsight,
+                paired_checks=paired_checks(pairs,items), anchors=[phase_counts(details,i) for i in (0,1)],
+                on_ac=sum(r['health']['ac'] for r in rows),
                 round_vs_hindsight_pct=100*(overall['modes'][ROUND]['tps']/hindsight['tps']-1),
                 differences=comparisons, quality=answers, responses=details), outputs
+
+
+def render_answers(outputs):
+    lines = ['# Длинные ответы с кодом', '',
+             '[Проверка ответов и результаты](../long-mixed-results.md) · '
+             '[Два промпта и тесты](long-mixed.json) · [Исходные записи](orx/long-mixed/evidence.tar.gz)', '',
+             'Показан каждый уникальный ответ один раз. Сохранены ошибки модели. '
+             'Для отображения изменён уровень заголовков и убраны пробелы в конце строк.', '']
+    for key, result in outputs.items():
+        lines += [f"## {result['prompt']} · {key}", '']
+        for line in result['text'].splitlines():
+            lines.append(('##' if line.startswith('#') else '') + line.rstrip())
+        lines.append('')
+    return '\n'.join(lines).rstrip()+'\n'
 
 
 def main():
@@ -200,8 +256,9 @@ def main():
         for mode, rate in saved['tps'].items():
             assert math.isclose(recomputed['modes'][mode]['tps'],rate,rel_tol=1e-10)
         assert math.isclose(recomputed['round_gains_pct'][ONCE],saved['round_vs_once_pct'],abs_tol=1e-9)
-    for path, obj in ((HERE/'long-mixed-results.json',result),(HERE/'data/long-mixed-answers.json',outputs)):
-        data=json.dumps(obj,ensure_ascii=False,allow_nan=False,indent=2)+'\n'
+    summary=json.dumps(result,ensure_ascii=False,allow_nan=False,indent=2)+'\n'
+    for path, data in ((HERE/'long-mixed-results.json',summary),
+                       (HERE/'data/long-mixed-answers.md',render_answers(outputs))):
         if args.save:
             path.write_text(data)
         else:

@@ -1197,7 +1197,7 @@
   },
   {
     "stage": "long-mixed",
-    "status": "running",
+    "status": "done",
     "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
     "experiment_id": "11ce6b7d-7811-4e73-bf1a-3c0d6f2211e1",
     "run_id": "f429cc83-0fb3-48d4-ab0b-c693e2e1643a",
@@ -1206,10 +1206,10 @@
     "command": "python3 run.py",
     "backend": "local",
     "created_msk": "2026-12-24T18:57:58+03:00",
-    "finished_msk": null,
-    "answered": false,
+    "finished_msk": "2026-12-24T21:15:43+03:00",
+    "answered": true,
     "log": "data/orx/long-mixed/run.log",
-    "log_sha256": "cac6c6ebaf0018b6e9c5c9d059c9abf2dffd790dd14726946c2fc9a23d1b3ded",
+    "log_sha256": "8ac0109422befa646b3688cb18848a300c35991aa7f45c53788f3dfb1fcdbfc5",
     "snapshot": "data/orx/long-mixed/source.tar.gz",
     "snapshot_sha256": "6381096ab7d4028907534ba0a299ff6ea1248448af0fb996ed03bdd558cfef65",
     "config": {
@@ -1278,6 +1278,6 @@
       "tokenizer": "695be7802a0e4b8a81048f0ff5ebb7fc811a0ba5a6be63dbb24deb5a81096f41"
     },
     "evidence": "data/orx/long-mixed/evidence.tar.gz",
-    "evidence_sha256": "e51e40e559da1ce0b720a86699f14d2167339941af01721503c345709cd986f5"
+    "evidence_sha256": "7d1eaff75051b4e33f3573da66b8b91fdbb7af5a63c4cefb1bcd306347623d86"
   }
 ]

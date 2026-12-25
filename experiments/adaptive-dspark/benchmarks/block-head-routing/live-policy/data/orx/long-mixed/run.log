@@ -483,3 +483,147 @@ PAUSED power or thermal {"ac": false, "pct": 18, "pressure": 2, "throttled": fal
 PAUSED power or thermal {"ac": false, "pct": 18, "pressure": 2, "throttled": false, "unix_ns": 1798129739232490000}
 PAUSED power or thermal {"ac": false, "pct": 17, "pressure": 2, "throttled": false, "unix_ns": 1798129799279676000}
 PAUSED power or thermal {"ac": false, "pct": 17, "pressure": 2, "throttled": false, "unix_ns": 1798129859323006000}
+PAUSED power or thermal {"ac": false, "pct": 17, "pressure": 2, "throttled": false, "unix_ns": 1798129919363567000}
+PAUSED power or thermal {"ac": false, "pct": 17, "pressure": 2, "throttled": false, "unix_ns": 1798129979410722000}
+PAUSED power or thermal {"ac": false, "pct": 16, "pressure": 2, "throttled": false, "unix_ns": 1798130039455615000}
+PAUSED power or thermal {"ac": false, "pct": 16, "pressure": 2, "throttled": false, "unix_ns": 1798130099494660000}
+PAUSED power or thermal {"ac": false, "pct": 16, "pressure": 2, "throttled": false, "unix_ns": 1798130159546155000}
+PAUSED power or thermal {"ac": false, "pct": 15, "pressure": 2, "throttled": false, "unix_ns": 1798130219595862000}
+PAUSED power or thermal {"ac": false, "pct": 15, "pressure": 2, "throttled": false, "unix_ns": 1798130279645879000}
+PAUSED power or thermal {"ac": false, "pct": 15, "pressure": 2, "throttled": false, "unix_ns": 1798130339678787000}
+PAUSED power or thermal {"ac": false, "pct": 14, "pressure": 2, "throttled": false, "unix_ns": 1798130399721250000}
+PAUSED power or thermal {"ac": false, "pct": 14, "pressure": 2, "throttled": false, "unix_ns": 1798130459781450000}
+PAUSED power or thermal {"ac": false, "pct": 14, "pressure": 2, "throttled": false, "unix_ns": 1798130519832705000}
+PAUSED power or thermal {"ac": false, "pct": 13, "pressure": 2, "throttled": false, "unix_ns": 1798130579884409000}
+PAUSED power or thermal {"ac": false, "pct": 13, "pressure": 2, "throttled": false, "unix_ns": 1798130639934800000}
+PAUSED power or thermal {"ac": false, "pct": 13, "pressure": 2, "throttled": false, "unix_ns": 1798130699990205000}
+PAUSED power or thermal {"ac": false, "pct": 13, "pressure": 2, "throttled": false, "unix_ns": 1798130760025779000}
+PAUSED power or thermal {"ac": false, "pct": 13, "pressure": 2, "throttled": false, "unix_ns": 1798130820078472000}
+PAUSED power or thermal {"ac": false, "pct": 13, "pressure": 2, "throttled": false, "unix_ns": 1798130880113476000}
+PAUSED power or thermal {"ac": false, "pct": 12, "pressure": 2, "throttled": false, "unix_ns": 1798130940161959000}
+PAUSED power or thermal {"ac": false, "pct": 12, "pressure": 2, "throttled": false, "unix_ns": 1798131000199142000}
+PAUSED power or thermal {"ac": false, "pct": 12, "pressure": 2, "throttled": false, "unix_ns": 1798131060249697000}
+PAUSED power or thermal {"ac": false, "pct": 11, "pressure": 2, "throttled": false, "unix_ns": 1798131120290499000}
+PAUSED power or thermal {"ac": false, "pct": 11, "pressure": 2, "throttled": false, "unix_ns": 1798131180321938000}
+PAUSED power or thermal {"ac": false, "pct": 11, "pressure": 2, "throttled": false, "unix_ns": 1798131240364291000}
+PAUSED power or thermal {"ac": false, "pct": 11, "pressure": 2, "throttled": false, "unix_ns": 1798131300397284000}
+PAUSED power or thermal {"ac": false, "pct": 11, "pressure": 2, "throttled": false, "unix_ns": 1798131360440799000}
+PAUSED power or thermal {"ac": false, "pct": 10, "pressure": 2, "throttled": false, "unix_ns": 1798131420482847000}
+PAUSED power or thermal {"ac": false, "pct": 9, "pressure": 2, "throttled": false, "unix_ns": 1798131480557282000}
+PAUSED power or thermal {"ac": false, "pct": 9, "pressure": 2, "throttled": false, "unix_ns": 1798131540609526000}
+CHECK res-once first [(46, 2, 8192, 6699, 6641, 2324, 29261, 573), (33, 4, 8192, 2501, 15954, 28232, 56683, 443), (49, 2, 8192, 1973, 8316, 2720, 805, 49452)] decisions [1, 1, 1]
+::orx:: {"phase": "verify", "step": 1, "of": 2, "unit": "modes", "m": {}}
+CHECK res-augmented first [(46, 2, 8192, 6699, 6641, 2324, 29261, 573), (33, 4, 8192, 2501, 15954, 28232, 56683, 443), (49, 2, 8192, 1973, 8316, 2720, 805, 49452)] decisions [1, 3, 10]
+::orx:: {"phase": "verify", "step": 2, "of": 2, "unit": "modes", "m": {}}
+PASS predictor counter resets per request and initial proposals agree
+::orx:: {"phase": "test", "step": 0, "of": 36, "unit": "requests", "m": {}}
+BEGIN 0 {'mode': 'ar', 'slot': 0, 'repetition': 0, 'block': 0, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 1, "of": 36, "unit": "requests", "m": {"tps": 40.3434128220525, "battery": 11, "completed": 0}}
+::orx:: {"phase": "test", "step": 2, "of": 36, "unit": "requests", "m": {"tps": 41.43164543042148, "battery": 12, "completed": 0}}
+RESPONSE ar sessions 0 1666 eos TPS 40.3434 predictor_calls 0
+RESPONSE ar moving-average 0 1219 eos TPS 43.0179 predictor_calls 0
+COMPLETE 0 ar 2 decode TPS 41.4316 wall 262.92 events 0 file d9e6c21d5f5214cfb0cba8ad73e39298087fc466f0b88b32fc2c278ccd044320
+BEGIN 1 {'mode': 'stock', 'slot': 1, 'repetition': 0, 'block': 0, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 3, "of": 36, "unit": "requests", "m": {"tps": 54.24384632070018, "battery": 13, "completed": 1}}
+::orx:: {"phase": "test", "step": 4, "of": 36, "unit": "requests", "m": {"tps": 54.382440979347976, "battery": 14, "completed": 1}}
+RESPONSE stock sessions 0 1666 eos TPS 54.2438 predictor_calls 0
+RESPONSE stock moving-average 0 1219 eos TPS 54.573 predictor_calls 0
+COMPLETE 1 stock 2 decode TPS 54.3824 wall 205.22 events 0 file 18dff2b9467d53a46e16928741055fa11e82fac825d22091f22aa3008f98afee
+BEGIN 2 {'mode': 'res-stock', 'slot': 2, 'repetition': 0, 'block': 0, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 5, "of": 36, "unit": "requests", "m": {"tps": 63.87958318744617, "battery": 15, "completed": 2}}
+::orx:: {"phase": "test", "step": 6, "of": 36, "unit": "requests", "m": {"tps": 64.41797654354454, "battery": 16, "completed": 2}}
+RESPONSE res-stock sessions 0 1666 eos TPS 63.8796 predictor_calls 0
+RESPONSE res-stock moving-average 0 1219 eos TPS 65.1688 predictor_calls 0
+COMPLETE 2 res-stock 2 decode TPS 64.418 wall 172.94 events 988 file a5e1253c15eb44e2ea551ee21a9ab3cabb60099ced06997e57599123fbaca989
+BEGIN 3 {'mode': 'res-once', 'slot': 3, 'repetition': 0, 'block': 0, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 7, "of": 36, "unit": "requests", "m": {"tps": 56.07355961927771, "battery": 17, "completed": 3}}
+::orx:: {"phase": "test", "step": 8, "of": 36, "unit": "requests", "m": {"tps": 59.046222255264624, "battery": 19, "completed": 3}}
+RESPONSE res-once sessions 0 1666 eos TPS 56.0736 predictor_calls 1
+RESPONSE res-once moving-average 0 1219 eos TPS 63.6596 predictor_calls 1
+COMPLETE 3 res-once 2 decode TPS 59.0462 wall 187.42 events 1251 file a677e5322226327bac902eb79434241a4a757fc16e8791c08f3e9ca7a5dfa5ff
+BEGIN 4 {'mode': 'res-augmented', 'slot': 4, 'repetition': 0, 'block': 0, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 9, "of": 36, "unit": "requests", "m": {"tps": 69.5237837941438, "battery": 20, "completed": 4}}
+::orx:: {"phase": "test", "step": 10, "of": 36, "unit": "requests", "m": {"tps": 70.54203688797993, "battery": 21, "completed": 4}}
+RESPONSE res-augmented sessions 0 1666 eos TPS 69.5238 predictor_calls 588
+RESPONSE res-augmented moving-average 0 1219 eos TPS 71.9832 predictor_calls 417
+COMPLETE 4 res-augmented 2 decode TPS 70.542 wall 158.92 events 1005 file 40cfdee6c16e466321986801be1b085eef213521af56c8020d21b132cff469f7
+BEGIN 5 {'mode': 'res-fr32', 'slot': 5, 'repetition': 0, 'block': 0, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 11, "of": 36, "unit": "requests", "m": {"tps": 37.25925152809925, "battery": 22, "completed": 5}}
+::orx:: {"phase": "test", "step": 12, "of": 36, "unit": "requests", "m": {"tps": 34.850267692485446, "battery": 23, "completed": 5}}
+RESPONSE res-fr32 sessions 0 1666 eos TPS 37.2593 predictor_calls 0
+RESPONSE res-fr32 moving-average 0 1219 eos TPS 32.0202 predictor_calls 0
+COMPLETE 5 res-fr32 2 decode TPS 34.8503 wall 308.99 events 1972 file 389f6d800e3479d4ab6bf6009b721a514da80fc3bb94a057452b9b02b37a6c3f
+BEGIN 6 {'mode': 'res-gazeta', 'slot': 6, 'repetition': 0, 'block': 0, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 13, "of": 36, "unit": "requests", "m": {"tps": 49.541280472796984, "battery": 25, "completed": 6}}
+::orx:: {"phase": "test", "step": 14, "of": 36, "unit": "requests", "m": {"tps": 52.32033138315029, "battery": 26, "completed": 6}}
+RESPONSE res-gazeta sessions 0 1666 eos TPS 49.5413 predictor_calls 0
+RESPONSE res-gazeta moving-average 0 1219 eos TPS 56.6656 predictor_calls 0
+COMPLETE 6 res-gazeta 2 decode TPS 52.3203 wall 211.55 events 1251 file ecb05157280d2a5fedb326453b4d6cfd5b1c6d637c9df194b284b079283f6edb
+BEGIN 7 {'mode': 'res-python', 'slot': 7, 'repetition': 0, 'block': 0, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 15, "of": 36, "unit": "requests", "m": {"tps": 32.93325852637613, "battery": 27, "completed": 7}}
+::orx:: {"phase": "test", "step": 16, "of": 36, "unit": "requests", "m": {"tps": 32.875858670845794, "battery": 29, "completed": 7}}
+RESPONSE res-python sessions 0 1666 eos TPS 32.9333 predictor_calls 0
+RESPONSE res-python moving-average 0 1219 eos TPS 32.7977 predictor_calls 0
+COMPLETE 7 res-python 2 decode TPS 32.8759 wall 328.53 events 2039 file 42a487235e0fe13a023f17b3cf0d6abc93499ffb7181e1e6cbea4b71da589636
+BEGIN 8 {'mode': 'res-spanish', 'slot': 8, 'repetition': 0, 'block': 0, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 17, "of": 36, "unit": "requests", "m": {"tps": 28.558182769248045, "battery": 31, "completed": 8}}
+::orx:: {"phase": "test", "step": 18, "of": 36, "unit": "requests", "m": {"tps": 29.101652870921967, "battery": 33, "completed": 8}}
+RESPONSE res-spanish sessions 0 1666 eos TPS 28.5582 predictor_calls 0
+RESPONSE res-spanish moving-average 0 1219 eos TPS 29.8789 predictor_calls 0
+COMPLETE 8 res-spanish 2 decode TPS 29.1017 wall 368.14 events 2292 file 7b296ecc6264f9f55198db07f43b91fc03f8181325994219d405e8a8f6c25bba
+BEGIN 9 {'mode': 'res-spanish', 'slot': 0, 'repetition': 1, 'block': 1, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 19, "of": 36, "unit": "requests", "m": {"tps": 29.914934011536165, "battery": 35, "completed": 9}}
+::orx:: {"phase": "test", "step": 20, "of": 36, "unit": "requests", "m": {"tps": 29.12685861283331, "battery": 36, "completed": 9}}
+RESPONSE res-spanish moving-average 1 1219 eos TPS 29.9149 predictor_calls 0
+RESPONSE res-spanish sessions 1 1666 eos TPS 28.5762 predictor_calls 0
+COMPLETE 9 res-spanish 2 decode TPS 29.1269 wall 368.66 events 2292 file d358e8b4b03dba0f41a9193b8e9d05d24c74716a31ff9fe3e60cb7f5ffa2c206
+BEGIN 10 {'mode': 'res-python', 'slot': 1, 'repetition': 1, 'block': 1, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 21, "of": 36, "unit": "requests", "m": {"tps": 32.55969136406582, "battery": 39, "completed": 10}}
+::orx:: {"phase": "test", "step": 22, "of": 36, "unit": "requests", "m": {"tps": 32.601144201781345, "battery": 40, "completed": 10}}
+RESPONSE res-python moving-average 1 1219 eos TPS 32.5597 predictor_calls 0
+RESPONSE res-python sessions 1 1666 eos TPS 32.6315 predictor_calls 0
+COMPLETE 10 res-python 2 decode TPS 32.6011 wall 330.15 events 2039 file 7874fe7224c4fccb99eefa0200ddf73c3c96d59046122d5d330dd8e865859fc3
+BEGIN 11 {'mode': 'res-gazeta', 'slot': 2, 'repetition': 1, 'block': 1, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 23, "of": 36, "unit": "requests", "m": {"tps": 54.28828416039023, "battery": 42, "completed": 11}}
+::orx:: {"phase": "test", "step": 24, "of": 36, "unit": "requests", "m": {"tps": 51.61241258651122, "battery": 43, "completed": 11}}
+RESPONSE res-gazeta moving-average 1 1219 eos TPS 54.2883 predictor_calls 0
+RESPONSE res-gazeta sessions 1 1666 eos TPS 49.8162 predictor_calls 0
+COMPLETE 11 res-gazeta 2 decode TPS 51.6124 wall 220.92 events 1251 file 93a1538bfd43e2ecdd23c6e3db4cebf0c84ccb0c783225e9dba3325a2ab77316
+BEGIN 12 {'mode': 'res-fr32', 'slot': 3, 'repetition': 1, 'block': 1, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 25, "of": 36, "unit": "requests", "m": {"tps": 32.29497220047202, "battery": 44, "completed": 12}}
+::orx:: {"phase": "test", "step": 26, "of": 36, "unit": "requests", "m": {"tps": 32.692475389642034, "battery": 46, "completed": 12}}
+RESPONSE res-fr32 moving-average 1 1219 eos TPS 32.295 predictor_calls 0
+RESPONSE res-fr32 sessions 1 1666 eos TPS 32.9895 predictor_calls 0
+COMPLETE 12 res-fr32 2 decode TPS 32.6925 wall 329.11 events 1972 file 7ae4939ba16ce8c5b8c5c2fa44e029f690d6a99ffcaf2a00c7b8387dad3f763e
+BEGIN 13 {'mode': 'res-augmented', 'slot': 4, 'repetition': 1, 'block': 1, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 27, "of": 36, "unit": "requests", "m": {"tps": 64.02463592296165, "battery": 48, "completed": 13}}
+::orx:: {"phase": "test", "step": 28, "of": 36, "unit": "requests", "m": {"tps": 62.5676975760063, "battery": 49, "completed": 13}}
+RESPONSE res-augmented moving-average 1 1219 eos TPS 64.0246 predictor_calls 417
+RESPONSE res-augmented sessions 1 1666 eos TPS 61.5432 predictor_calls 588
+COMPLETE 13 res-augmented 2 decode TPS 62.5677 wall 178.04 events 1005 file f77e01013ef3fe6745bc0595901929f003bc727b9d7352efbb66faf6d1f62a7f
+BEGIN 14 {'mode': 'res-once', 'slot': 5, 'repetition': 1, 'block': 1, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 29, "of": 36, "unit": "requests", "m": {"tps": 56.722635950257136, "battery": 50, "completed": 14}}
+::orx:: {"phase": "test", "step": 30, "of": 36, "unit": "requests", "m": {"tps": 52.58506098727093, "battery": 50, "completed": 14}}
+RESPONSE res-once moving-average 1 1219 eos TPS 56.7226 predictor_calls 1
+RESPONSE res-once sessions 1 1666 eos TPS 49.9212 predictor_calls 1
+COMPLETE 14 res-once 2 decode TPS 52.5851 wall 209.38 events 1251 file badfa916f50a301d223771848a76a746b93910bdea8a4d44c141eea16d270b3e
+BEGIN 15 {'mode': 'res-stock', 'slot': 6, 'repetition': 1, 'block': 1, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 31, "of": 36, "unit": "requests", "m": {"tps": 58.72920983560932, "battery": 52, "completed": 15}}
+::orx:: {"phase": "test", "step": 32, "of": 36, "unit": "requests", "m": {"tps": 57.488838481189944, "battery": 53, "completed": 15}}
+RESPONSE res-stock moving-average 1 1219 eos TPS 58.7292 predictor_calls 0
+RESPONSE res-stock sessions 1 1666 eos TPS 56.6141 predictor_calls 0
+COMPLETE 15 res-stock 2 decode TPS 57.4888 wall 193.18 events 988 file 6ff257ff5a70a6240e62e6cbc29d3274ade5e283681a60ea6aefd6b4c160a831
+BEGIN 16 {'mode': 'stock', 'slot': 7, 'repetition': 1, 'block': 1, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 33, "of": 36, "unit": "requests", "m": {"tps": 57.233009537660195, "battery": 54, "completed": 16}}
+::orx:: {"phase": "test", "step": 34, "of": 36, "unit": "requests", "m": {"tps": 56.405686444486825, "battery": 54, "completed": 16}}
+RESPONSE stock moving-average 1 1219 eos TPS 57.233 predictor_calls 0
+RESPONSE stock sessions 1 1666 eos TPS 55.8155 predictor_calls 0
+COMPLETE 16 stock 2 decode TPS 56.4057 wall 196.73 events 0 file 285a2e5c467f22d783b9a9cbd8e814c638fd85df7c077f88b21ae17377819f59
+BEGIN 17 {'mode': 'ar', 'slot': 8, 'repetition': 1, 'block': 1, 'panels': ['long-mixed-ru-k4']}
+::orx:: {"phase": "test", "step": 35, "of": 36, "unit": "requests", "m": {"tps": 45.10539776072809, "battery": 56, "completed": 17}}
+::orx:: {"phase": "test", "step": 36, "of": 36, "unit": "requests", "m": {"tps": 44.88557657656072, "battery": 57, "completed": 17}}
+RESPONSE ar moving-average 1 1219 eos TPS 45.1054 predictor_calls 0
+RESPONSE ar sessions 1 1666 eos TPS 44.7261 predictor_calls 0
+COMPLETE 17 ar 2 decode TPS 44.8856 wall 242.05 events 0 file 6303db0f376e0c1fda867b91594630af1f77612ed0a49df8fbdcca2d5a3a30df
+FINAL test {"long-mixed-ru-k4": {"ar": {"requests": 4, "ids": 5766, "seconds": 133.814479, "tps": 43.08950752631186, "response_s": 135.84518783300882, "proposed": 0, "accepted": 0, "cycles": 0, "ids_diffs": 0, "tokens_diffs": 0, "native_stop_diffs": 0}, "stock": {"requests": 4, "ids": 5766, "seconds": 104.125303, "tps": 55.37558915914991, "response_s": 106.35666075095651, "proposed": 7904, "accepted": 3792, "cycles": 1976, "ids_diffs": 0, "tokens_diffs": 0, "native_stop_diffs": 0}, "res-stock": {"requests": 4, "ids": 5766, "seconds": 94.90345300000001, "tps": 60.756482696156475, "response_s": 96.9733065829787, "proposed": 7904, "accepted": 3792, "cycles": 1976, "ids_diffs": 0, "tokens_diffs": 0, "native_stop_diffs": 0, "heads": {"stock": 1976}, "switches": 0}, "res-once": {"requests": 4, "ids": 5766, "seconds": 103.651612, "tps": 55.62865727548936, "response_s": 105.69659679100732, "proposed": 10008, "accepted": 3266, "cycles": 2502, "ids_diffs": 0, "tokens_diffs": 0, "native_stop_diffs": 0, "heads": {"gazeta": 2502}, "switches": 0}, "res-augmented": {"requests": 4, "ids": 5766, "seconds": 86.947338, "tps": 66.31600383211271, "response_s": 88.98631049902178, "proposed": 8040, "accepted": 3758, "cycles": 2010, "ids_diffs": 0, "tokens_diffs": 0, "native_stop_diffs": 0, "heads": {"gazeta": 1396, "stock": 370, "python": 66, "fr32": 144, "spanish": 34}, "switches": 668}, "res-fr32": {"requests": 4, "ids": 5766, "seconds": 170.910763, "tps": 33.736903977194224, "response_s": 173.14508291802485, "proposed": 15776, "accepted": 1822, "cycles": 3944, "ids_diffs": 0, "tokens_diffs": 0, "native_stop_diffs": 0, "heads": {"fr32": 3944}, "switches": 0}, "res-gazeta": {"requests": 4, "ids": 5766, "seconds": 110.961518, "tps": 51.96396105539941, "response_s": 113.34592275103205, "proposed": 10008, "accepted": 3266, "cycles": 2502, "ids_diffs": 0, "tokens_diffs": 0, "native_stop_diffs": 0, "heads": {"gazeta": 2502}, "switches": 0}, "res-python": {"requests": 4, "ids": 5766, "seconds": 176.126006, "tps": 32.7379251420713, "response_s": 178.72257395798806, "proposed": 16312, "accepted": 1692, "cycles": 4078, "ids_diffs": 0, "tokens_diffs": 0, "native_stop_diffs": 0, "heads": {"python": 4078}, "switches": 0}, "res-spanish": {"requests": 4, "ids": 5766, "seconds": 198.047346, "tps": 29.11425028639364, "response_s": 200.28379770796164, "proposed": 18336, "accepted": 1186, "cycles": 4584, "ids_diffs": 0, "tokens_diffs": 0, "native_stop_diffs": 0, "heads": {"spanish": 4584}, "switches": 0}}}
+FINAL once-vs-round {"sessions": {"tps": {"ar": 42.42187098413454, "stock": 55.01843373621973, "res-stock": 60.02782154330736, "res-once": 52.81883913803651, "res-augmented": 65.2905305085003, "res-fr32": 34.994625592658416, "res-gazeta": 49.678349840966625, "res-python": 32.78170259638074, "res-spanish": 28.567166904067257}, "round_vs_once_pct": 23.612202717803644}, "moving-average": {"tps": {"ar": 44.036909003801604, "stock": 55.87138791821145, "res-stock": 61.7816613768444, "res-once": 59.991245120016345, "res-augmented": 67.77107930952288, "res-fr32": 32.15701748890286, "res-gazeta": 55.45146896996347, "res-python": 32.67827039495325, "res-spanish": 29.89692226035607}, "round_vs_once_pct": 12.968282578470358}, "overall": {"tps": {"ar": 43.08950752631186, "stock": 55.37558915914991, "res-stock": 60.756482696156475, "res-once": 55.62865727548936, "res-augmented": 66.31600383211271, "res-fr32": 33.736903977194224, "res-gazeta": 51.96396105539941, "res-python": 32.7379251420713, "res-spanish": 29.11425028639364}, "round_vs_once_pct": 19.211944131055493}}
