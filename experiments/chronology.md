@@ -131,4 +131,4 @@
 
 | МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
 |---|---|---|---|---|
-| 16:02:36 | Восемь русских задач, выбор словаря и проверка одного–четырёх предложений при K4 | запущен, план 64 ответа | `b395dd3554` | `b6593d29-d56d-4b80-87c6-1a018c011b11` · [начало лога](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/russian-long/run.log) |
+| 16:02:36 | Восемь русских задач, выбор словаря и проверка одного–четырёх предложений при K4 | [64/64 генерации](adaptive-dspark/benchmarks/block-head-routing/live-policy/russian-long-results.md), 72,60 TPS против 71,13 при L2 и 57,15 у штатного DSpark | `b395dd3554` | `b6593d29-d56d-4b80-87c6-1a018c011b11` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/russian-long/run.log#L670) |

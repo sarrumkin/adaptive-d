@@ -1282,7 +1282,7 @@
   },
   {
     "stage": "russian-long",
-    "status": "running",
+    "status": "done",
     "project_id": "52f16aa2-bac2-4a95-a6e9-abdd5b54c89b",
     "experiment_id": "feac6c1c-aaa6-462c-95ca-68cf271f31d1",
     "run_id": "b6593d29-d56d-4b80-87c6-1a018c011b11",
@@ -1291,10 +1291,10 @@
     "command": "python3 run.py",
     "backend": "local",
     "created_msk": "2026-12-25T16:02:36+03:00",
-    "finished_msk": null,
-    "answered": false,
+    "finished_msk": "2026-12-25T18:12:07+03:00",
+    "answered": true,
     "log": "data/orx/russian-long/run.log",
-    "log_sha256": "0da71717053f4fafad4dbc7e2ca39472d079bfbbf4556d50a006427939c7f36c",
+    "log_sha256": "3fad0475ebd2d8581d3495c47770ed6ece262a78b63d0cc7822d328af27bb3b3",
     "snapshot": "data/orx/russian-long/source.tar.gz",
     "snapshot_sha256": "6594ce85203ef2be277277ecd2eeb8910fc3f7b905216095d8a2f6fe553bebfc",
     "config": {
@@ -1373,6 +1373,6 @@
       "length_source": "28f9f5dd6aa9ea04e5ba8c6dde0055f64df902d2"
     },
     "evidence": "data/orx/russian-long/evidence.tar.gz",
-    "evidence_sha256": "026fa3008aca84313536d61890366224875ba1ba478a92567d08ef76dd4dee2c"
+    "evidence_sha256": "6abb0410c5be5e3e609182ad033ad9ec80bc47ca8c03d079cdbaa23b07aca063"
   }
 ]
