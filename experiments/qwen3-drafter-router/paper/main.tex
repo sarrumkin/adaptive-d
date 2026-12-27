@@ -1,0 +1,38 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=19mm,bottom=22mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{cmunrm.otf}[Scale=0.93,BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]
+\setmonofont{cmuntt.otf}[Scale=0.91,BoldFont=cmuntb.otf,ItalicFont=cmunit.otf,BoldItalicFont=cmuntx.otf]
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,booktabs,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue!38!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Адаптивный выбор словаря драфтера DSpark для Qwen3-1.7B},pdfauthor={Vladislav Enbaev}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{\vspace{-2.8em}Адаптивный выбор словаря драфтера DSpark\\для Qwen3-1.7B на Apple M1 Pro}
+\author{Vladislav Enbaev}
+\date{2026}
+\input{measurements}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract}
+Код, веса роутера и исходные измерения находятся в локальном репозитории
+\href{../README.md}{\texttt{qwen3-drafter-router}}. Для проверки без моделей достаточно Python 3.12, NumPy и команды
+\texttt{python3 reproduce.py check} из корня репозитория.
+\end{abstract}
+\input{introduction}
+\input{method}
+\input{design}
+\input{results}
+\small
+\bibliographystyle{unsrt}
+\bibliography{literature}
+\end{document}

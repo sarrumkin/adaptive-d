@@ -96,12 +96,13 @@ python3 run.py .work data/pilot/stage.json
 .venv/bin/python report/make.py --out .work/report.pdf
 ```
 
-Макет PDF привязывает текстовую интерпретацию к SHA-256 вложенной статистики. При изменении результатов текст требует повторной проверки. Скорости и интервалы восстанавливаются по [коду анализа](src/analyze.py), [сохранённым ID ответов](data/test/responses.jsonl.gz) и [манифесту](runs.json). В архиве каждого запуска `source.tar.gz` сохранены конкретная конфигурация и исходники. Исключён только локальный файл с путём к рабочему каталогу. Логи содержат переносимые обозначения путей.
+[Макет PDF](report/make.py) привязывает текстовую интерпретацию к SHA-256 вложенной статистики. При изменении результатов текст требует повторной проверки. Скорости и интервалы восстанавливаются по [коду анализа](src/analyze.py), [сохранённым ID ответов](data/test/responses.jsonl.gz) и [манифесту](runs.json). В архиве каждого запуска `source.tar.gz` сохранены конкретная конфигурация и исходники. Исключён только локальный файл с путём к рабочему каталогу. Логи содержат переносимые обозначения путей.
 
-Для сборки статьи нужны XeLaTeX, BibTeX, пакет русского языка для Babel и шрифты Times New Roman и Menlo либо DejaVu Serif и DejaVu Sans Mono. Числа для таблиц берутся из двух сводок. Приведённые команды создают новую копию статьи в рабочем каталоге. Вариант без Python собирается непосредственно из файлов TeX и BibTeX при наличии готового measurements.tex.
+Для сборки [статьи](paper/main.pdf) нужны XeLaTeX, BibTeX, пакет русского языка для Babel и комплект шрифтов Computer Modern Unicode из TeX Live (cm-unicode). Системные шрифты macOS не требуются. Числа для таблиц берутся из двух сводок скорости и [анализа логитов](analysis/target.json). Приведённые команды создают новую копию статьи в рабочем каталоге. Вариант без Python собирается непосредственно из файлов TeX и BibTeX при наличии готового measurements.tex. В редакторе с выбором компилятора задайте XeLaTeX, главный файл main.tex.
 
 ```sh
 mkdir -p .work/paper
+cp README.md .work/
 cp paper/*.tex paper/*.bib .work/paper/
 python3 paper/tables.py --out .work/paper/measurements.tex
 (cd .work/paper && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex)

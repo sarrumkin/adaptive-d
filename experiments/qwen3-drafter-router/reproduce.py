@@ -38,6 +38,7 @@ def close(lhs, rhs):
 
 def check():
     import csv
+    import runpy
     from audit import run, load_processes, events_for
     from evidence import rows_for
     from analyze import one_summary, tables
@@ -89,6 +90,10 @@ def check():
         if digest(viewer) != digest(ROOT / "explorer.html"):
             raise RuntimeError("The packaged browser view does not match the evidence")
         print("Verified both panels in explorer.html")
+        compose = runpy.run_path(str(ROOT / "paper/tables.py"))["compose"]
+        if compose() != (ROOT / "paper/measurements.tex").read_text(encoding="utf-8"):
+            raise RuntimeError("The LaTeX tables differ from the measurements")
+        print("Verified the article tables for both panels and the target-only replay")
 
 
 def numeric(value):
