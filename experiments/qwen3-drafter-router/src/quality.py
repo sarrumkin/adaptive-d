@@ -1,6 +1,7 @@
 """Task diagnostics, separate from speed and token parity. Generated code is never executed."""
 import argparse
 import ast
+from functools import cache
 import gzip
 import json
 import os
@@ -9,15 +10,17 @@ import re
 import subprocess
 import unicodedata
 
-from sacrebleu.metrics import CHRF
-from tokenizers import Tokenizer
-
 from evidence import DATA, ROOT, read, rows_for
 from fetch import sha
 
-CHRF2 = CHRF(char_order=6, word_order=0, beta=2, lowercase=False, whitespace=False)
 NUMBER = re.compile(r"[-+]?(?:\d{1,3}(?:[,.\u00a0\u202f ]\d{3})+(?!\d)|\d+)(?:[.,]\d+)?")
 FN = re.compile(r"^(?:function|def)\s+([A-Za-z_]\w*)\s*\(", flags=re.MULTILINE)
+
+
+@cache
+def translation_metric():
+    from sacrebleu.metrics import CHRF
+    return CHRF(char_order=6, word_order=0, beta=2, lowercase=False, whitespace=False)
 
 
 def normalize(text):
@@ -62,7 +65,7 @@ def code_syntax(text, name, python):
 def score(row, prompt, reference, text):
     task = row["family"]
     if task == "translation":
-        return dict(chrf2=CHRF2.sentence_score(text, [reference]).score)
+        return dict(chrf2=translation_metric().sentence_score(text, [reference]).score)
     if task == "qa":
         return dict(exact=any(normalize(text) == normalize(ref) for ref in reference))
     if task == "math":
@@ -85,7 +88,32 @@ def summarize(rows):
     return results
 
 
+def check_stored():
+    """Rebuild the published table from per-response scores, without downloading references."""
+    directory = ROOT / "analysis"
+    records = json.loads(gzip.decompress((directory / "scores.json.gz").read_bytes()))
+    decoded = json.loads(gzip.decompress((directory / "decoded.json.gz").read_bytes()))
+    counts = {m: 0 for m in read(DATA / "test/stage.json")["modes"]}
+    assert set(counts) == set(records) == set(decoded)
+    seen = {}
+    for r in rows_for("test"):
+        mode = r["mode"]
+        i = counts[mode]
+        item, text = records[mode][i], decoded[mode][i]
+        assert all(item[k] == r[k] for k in ("rep", "block", "position", "id", "family", "stop"))
+        key = (item["id"], item["stop"], tuple(r["tokens"]))
+        assert seen.setdefault(key, (text, item["scores"])) == (text, item["scores"])
+        if r["family"] == "math":
+            result = item["scores"]
+            assert last_number(text) == result["given"]
+            assert result["correct"] == (item["stop"] == "eos" and result["given"] == result["gold"])
+        counts[mode] += 1
+    assert all(n == len(records[m]) == len(decoded[m]) == 240 for m, n in counts.items())
+    return {m: summarize([r for r in items if r["rep"] == 0]) for m, items in records.items()}
+
+
 def main(work, dest):
+    from tokenizers import Tokenizer
     tokfile = work / "models/tokenizer/tokenizer.json"
     assert sha(tokfile) == read(ROOT / "models.json")["tokenizer/tokenizer.json"]["sha256"]
     tok = Tokenizer.from_file(str(tokfile))

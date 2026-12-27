@@ -129,5 +129,29 @@
       "data/validation/summary.json": "33526a206ac1fc51cf920245a613efcc63c6137f87b585a94e2fbcf3f649b1e1",
       "data/validation/validation.json": "c511d87f3c8f98f7de4d1292444010270f31adad1102118173bbd36f00e178dd"
     }
+  },
+  "test": {
+    "project_id": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment_id": "ca27c0ac-f2dd-4914-9683-432fefeb947f",
+    "run_id": "aac5e217-ed0e-4a40-99fc-e782e04a3e64",
+    "started": "2026-12-27T04:39:53+03:00",
+    "commit": "abafb0885db78ce31b53b4e8bd72e1cfb3d33c35",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "answered",
+    "config": "data/test/stage.json",
+    "log": "data/test/run.log",
+    "source": "data/test/source.tar.gz",
+    "checksums": {
+      "data/test/provenance.json": "57b4379f16d8582fa7c00515c982db77288a9071718918407e12632dd749a166",
+      "data/test/responses.jsonl.gz": "d4ec1c158241e72adf12e799ea858c8a2569bd38f0c1771be23fcc7fd6c91cef",
+      "data/test/rounds.zip": "82ef587d7525d743575d6ccae457db9e9bc42fbe3f84bad13a963a0b9860d1d8",
+      "data/test/run.log": "6d3a6c8a532d0075311947839cdf8d242257a1237bc09d8914e0dbfa54c3410c",
+      "data/test/servers.json.gz": "cba75a4821f4868eca36eab7856d692e5c66f971a60adc61a906d692e4f93ecf",
+      "data/test/servers.log.gz": "d73267c6e5da4d1ce6573d76cebf7ea48ee32dffeaca0051aaee59c0cb956be2",
+      "data/test/source.tar.gz": "07f9409408e631170ba0f1e4b6ba454418a8671db4c4948fd37125d9bb37ae93",
+      "data/test/stage.json": "56a971ff952fade0be218d43284b0297c595014b6ae04f9b82d12629d383f4ee",
+      "data/test/summary.json": "af7a6ae7376fca8fb03b2586c72409c815290e932f5a8fb21cdaf4f853c6b22a"
+    }
   }
 }

@@ -145,3 +145,4 @@
 | 03:07:57 | Разметка 240 запросов на общих префиксах DSpark K4 | 240/240, пригодны 9 836 из 10 015 раундов | `83244ce010` | `1b40dbe0-a2f0-4051-81bb-50ebcc5bd3c2` · [лог](qwen3-drafter-router/data/train/run.log) |
 | 03:14:50 | Калибровка 26 режимов Qwen3-1.7B | 1 560/1 560, выбраны словарь 32 768, DSpark K3, DFlash2 K4 и EAGLE-3 K1 | `ffabb2a04f` | `fc67ee34-a501-4f5e-96be-af585835ee95` · [лог](qwen3-drafter-router/data/cal/run.log) |
 | 04:08:06 | Обучение сети и сверка C++ с NumPy | 8/8, воспроизведены все 150 решений и 4 ответа AR | `e2979232df` | `2f4aff0c-8a2f-4207-a943-2685b6ec28da` · [лог](qwen3-drafter-router/data/validation/run.log) |
+| 04:39:53 | Qwen3-1.7B, 120 отложенных запросов в двух проходах | 1 440/1 440, роутер 90,07 TPS, словарь 32 768 дал 89,63. Совпало 1 200/1 200 пар с AR | `abafb0885d` | `aac5e217-ed0e-4a40-99fc-e782e04a3e64` · [лог](qwen3-drafter-router/data/test/run.log) |

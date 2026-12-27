@@ -121,7 +121,8 @@ function evaluation(s,stop){
  return "Синтаксис и объявление "+s.name+" · "+(s.syntax?"проверка пройдена":"проверка не пройдена")+". Код не выполнялся."
 }
 const cmp=d.comparison;
-$("finding").textContent="На 120 запросах в двух проходах роутер дал "+fmt(d.metrics.adaptive.tps)+" токена/с. Изменение к лучшему постоянному словарю составило "+signed(cmp.effect_pct)+". Парный 95% интервал от "+signed(cmp.ci95_pct[0])+" до "+signed(cmp.ci95_pct[1])+".";
+const statement=cmp.ci95_pct[0]>0?"Роутер быстрее по основному критерию.":cmp.ci95_pct[1]<0?"Постоянный словарь быстрее.":"Интервал включает ноль, преимущество по скорости не доказано.";
+$("finding").textContent="На 120 запросах в двух проходах роутер дал "+fmt(d.metrics.adaptive.tps)+" токена/с. Разница с лучшим постоянным словарём составила "+signed(cmp.effect_pct)+". Парный 95% интервал от "+signed(cmp.ci95_pct[0])+" до "+signed(cmp.ci95_pct[1])+". "+statement;
 for(const [id,title] of Object.entries(d.modes))if(id!=="ar")choose($("mode"),id,title);
 $("mode").value="adaptive";
 for(const [id,title] of Object.entries({all:"Вся панель",...d.families,no_code:"Без кода"})){
@@ -139,8 +140,9 @@ function draw(){
   const rate=elt("span","");rate.appendChild(elt("b",fmt(value)));
   row.append(elt("span",d.modes[m]),track,rate,elt("span",fmt(value/metric.ar)+"×"));$("bars").appendChild(row);
  }
- const n=d.panel.filter(keep).length;
- $("caption").textContent="Запросов в выборке "+n+", ответов на режим "+n*2+". TPS равен сумме выходных токенов после первого в каждом ответе, делённой на суммарное время декодирования. Переключение задач меняет выборку ответов ниже.";
+ const subset=d.panel.filter(keep),n=subset.length;
+ const exact=subset.reduce((a,x)=>a+x.passes.filter(p=>!cut(p.ar,p.adaptive)).length,0);
+ $("caption").textContent="Запросов в выборке "+n+", ответов на режим "+n*2+". Совпало с AR по всем ID и остановке у роутера "+exact+" из "+n*2+". TPS равен сумме выходных токенов после первого в каждом ответе, делённой на суммарное время декодирования. Выбор группы меняет и список ответов ниже.";
 }
 function refresh(){
  const m=$("mode").value,p=+$("pass").value,current=$("query").value;

@@ -1,0 +1,161 @@
+{
+  "first_pass": {
+    "ar": {
+      "translation": {
+        "n": 36,
+        "limit": 0,
+        "metric": "chrf2",
+        "value": 48.579060074192896
+      },
+      "math": {
+        "n": 36,
+        "limit": 16,
+        "metric": "correct",
+        "value": 16
+      },
+      "qa": {
+        "n": 24,
+        "limit": 1,
+        "metric": "exact",
+        "value": 8
+      },
+      "code": {
+        "n": 24,
+        "limit": 5,
+        "metric": "syntax",
+        "value": 19
+      }
+    },
+    "dspark-3": {
+      "translation": {
+        "n": 36,
+        "limit": 0,
+        "metric": "chrf2",
+        "value": 48.579060074192896
+      },
+      "math": {
+        "n": 36,
+        "limit": 16,
+        "metric": "correct",
+        "value": 16
+      },
+      "qa": {
+        "n": 24,
+        "limit": 1,
+        "metric": "exact",
+        "value": 8
+      },
+      "code": {
+        "n": 24,
+        "limit": 5,
+        "metric": "syntax",
+        "value": 19
+      }
+    },
+    "dflash2-4": {
+      "translation": {
+        "n": 36,
+        "limit": 0,
+        "metric": "chrf2",
+        "value": 48.579060074192896
+      },
+      "math": {
+        "n": 36,
+        "limit": 16,
+        "metric": "correct",
+        "value": 16
+      },
+      "qa": {
+        "n": 24,
+        "limit": 1,
+        "metric": "exact",
+        "value": 8
+      },
+      "code": {
+        "n": 24,
+        "limit": 5,
+        "metric": "syntax",
+        "value": 19
+      }
+    },
+    "eagle3-1": {
+      "translation": {
+        "n": 36,
+        "limit": 0,
+        "metric": "chrf2",
+        "value": 48.579060074192896
+      },
+      "math": {
+        "n": 36,
+        "limit": 16,
+        "metric": "correct",
+        "value": 16
+      },
+      "qa": {
+        "n": 24,
+        "limit": 1,
+        "metric": "exact",
+        "value": 8
+      },
+      "code": {
+        "n": 24,
+        "limit": 5,
+        "metric": "syntax",
+        "value": 19
+      }
+    },
+    "fixed-32768": {
+      "translation": {
+        "n": 36,
+        "limit": 0,
+        "metric": "chrf2",
+        "value": 48.579060074192896
+      },
+      "math": {
+        "n": 36,
+        "limit": 16,
+        "metric": "correct",
+        "value": 16
+      },
+      "qa": {
+        "n": 24,
+        "limit": 1,
+        "metric": "exact",
+        "value": 8
+      },
+      "code": {
+        "n": 24,
+        "limit": 5,
+        "metric": "syntax",
+        "value": 19
+      }
+    },
+    "adaptive": {
+      "translation": {
+        "n": 36,
+        "limit": 0,
+        "metric": "chrf2",
+        "value": 48.579060074192896
+      },
+      "math": {
+        "n": 36,
+        "limit": 16,
+        "metric": "correct",
+        "value": 16
+      },
+      "qa": {
+        "n": 24,
+        "limit": 1,
+        "metric": "exact",
+        "value": 8
+      },
+      "code": {
+        "n": 24,
+        "limit": 5,
+        "metric": "syntax",
+        "value": 19
+      }
+    }
+  },
+  "node": "v26.5.0"
+}

@@ -1,10 +1,6 @@
+import shutil
 import unittest
-try:
-    from quality import code_syntax, last_number, normalize, score
-except ModuleNotFoundError as e:
-    if e.name not in ("sacrebleu", "tokenizers"):
-        raise
-    raise unittest.SkipTest("Optional task diagnostics require sacrebleu and tokenizers")
+from quality import code_syntax, last_number, normalize, score
 
 
 class Quality(unittest.TestCase):
@@ -23,6 +19,9 @@ class Quality(unittest.TestCase):
         self.assertTrue(code_syntax("def g():\n  raise ValueError()", "g", True))
         self.assertFalse(code_syntax("def g():", "g", True))
         self.assertFalse(code_syntax("def h(): pass", "g", True))
+
+    @unittest.skipUnless(shutil.which("node"), "JavaScript syntax checks require Node.js")
+    def test_javascript_syntax_only(self):
         self.assertTrue(code_syntax("function g() {} throw Error('unreachable')", "g", False))
         self.assertFalse(code_syntax("function g(){", "g", False))
         self.assertFalse(code_syntax("function h(){}", "g", False))
