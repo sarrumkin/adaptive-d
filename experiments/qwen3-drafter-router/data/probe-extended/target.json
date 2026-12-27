@@ -1,0 +1,31 @@
+{
+  "vectors": 30,
+  "payload_sha256": "1351a11696fd5ca5eba1515251b60a8300dab558081170edbb7e77c9fb75f55a",
+  "binary_sha256": "6b5b3f4af1426d67e6575485d1a3c2c2070c64426165055deb7e1fb65268af92",
+  "source_sha256": "6dee5b3ad895be3ef49c89915f4b982d6ad7b561ae408824e0a8aa086bb8dd42",
+  "logits_sha256": "94d7fd4489ade335d5bc3a77875db6b30bb5f073c20b91c6667288d31dfb0144",
+  "shape": [
+    6,
+    5,
+    151936
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "command": [
+    "c++",
+    "-std=c++17",
+    "-O2",
+    "-I",
+    "$WORK/patched/include",
+    "-I",
+    "$WORK/patched/ggml/include",
+    "$SOURCE/engine/replay.cpp",
+    "-L",
+    "$WORK/metal/bin",
+    "-Wl,-rpath,$WORK/metal/bin",
+    "-lllama",
+    "-lggml",
+    "-lggml-base",
+    "-o",
+    "$WORK/runs/e54705b9-96c1-4bae-8c8f-e037e242cebc/target-only"
+  ]
+}

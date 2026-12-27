@@ -221,5 +221,32 @@
       "data/replication/stage.json": "320b3a5298418dfd10f0eacad09b652d8b298dde24bd0314f4c30faca8a2a655",
       "data/replication/summary.json": "66e0a04b6c25a6e2d7da6a8449abd5371116f90143ca9a745da306372673d046"
     }
+  },
+  "probe-extended": {
+    "project_id": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment_id": "ff1cdd08-f096-48b9-b2e0-d0976d11c9fb",
+    "run_id": "e54705b9-96c1-4bae-8c8f-e037e242cebc",
+    "started": "2026-12-27T06:59:12+03:00",
+    "commit": "b64ffd5ea203508b20e73cbb3fb9751c37174984",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "answered",
+    "config": "data/probe-extended/stage.json",
+    "log": "data/probe-extended/run.log",
+    "source": "data/probe-extended/source.tar.gz",
+    "checksums": {
+      "data/probe-extended/provenance.json": "f444916262e9987c56bd5a619ac8ac4cbd93f4f906c610c7dbf8f1b0110e5cd0",
+      "data/probe-extended/responses.jsonl.gz": "6d962186609a966cb220fb47a92d39690cb8f6a99b861dbde7c8288b0ce1af64",
+      "data/probe-extended/rounds.zip": "047caa675d9725e9f04705bc4b60976054fd336c508c520bc5000fd3cc2a1fed",
+      "data/probe-extended/run.log": "9d5860edeafa0032345a27a12a11baabeb7effcf5cf87646b6b7f85c3c0840bc",
+      "data/probe-extended/servers.json.gz": "c06a900c4631a8636d476a620deb7103c22e56301d8bd1a8a25f452bd598c324",
+      "data/probe-extended/servers.log.gz": "d31ed898a9db5e978425bbed5bfea9a6a12b95fb2174b19ad1f8dd81d44da34d",
+      "data/probe-extended/source.tar.gz": "ecc64a25f9a37d616c499b4ef91e55b5314e092fbad4086a43c05ee658669e3f",
+      "data/probe-extended/stage.json": "77cce4e0dc03899b5f0521b16aa2078a0b337b11ee022814b9410362595999b0",
+      "data/probe-extended/summary.json": "1a3bc490562d91f49b0b2903761ad111eb6039949b88c27533912662837e0a91",
+      "data/probe-extended/target.json": "8b04efdddac063b6e06dc6c265d41e10ab94b65811450313a3043f6fd01b35bd",
+      "data/probe-extended/target.log.gz": "cdb138c6e8c990855febc0acd525f3b4265ad7636e5a1e0985f9513164c93050",
+      "data/probe-extended/target.npz": "e834b81bb967da7c0aa03865d895e46512b37378a4d44064c2592d5b050e2341"
+    }
   }
 }

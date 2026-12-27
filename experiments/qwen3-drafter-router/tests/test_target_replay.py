@@ -4,6 +4,7 @@ import numpy as np
 
 from target_replay import grouping, history, select
 from traces import EVENT
+from evidence import DATA, read
 
 
 class Verification(unittest.TestCase):
@@ -38,3 +39,22 @@ class Verification(unittest.TestCase):
         self.assertEqual((a["index"], a["ar"], a["draft"]), (80, 16, 5373))
         self.assertEqual(b["index"], 79)
         self.assertEqual(b["ar"], b["draft"])
+
+    def test_six_observed_positions(self):
+        stored = DATA / "probe-extended"
+        plan = read(DATA / "replay.json")
+        self.assertEqual((len(plan["cases"]), plan["exclusions"]), (6, []))
+        matrix = np.load(stored / "target.npz", allow_pickle=False)["logits"]
+        self.assertEqual(matrix.shape, (6, 5, 151936))
+        for case, values in zip(plan["cases"], matrix):
+            self.assertLess(case["groups"][-1][0], len(case["groups"][-1][1]))
+            self.assertEqual(values[3].tobytes(), values[4].tobytes())
+            serial, grouped = values[0], values[3]
+            self.assertEqual(int(serial.argmax()), case["ar"])
+            self.assertEqual(int(grouped.argmax()), case["draft"])
+            if case["role"] == "difference":
+                self.assertNotEqual(case["ar"], case["draft"])
+                for logits in (serial, grouped):
+                    self.assertEqual(set(np.argpartition(logits, -2)[-2:]), {case["ar"], case["draft"]})
+            else:
+                np.testing.assert_array_equal(values.argmax(1), np.full(5, case["ar"]))

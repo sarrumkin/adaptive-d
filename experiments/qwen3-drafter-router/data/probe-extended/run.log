@@ -1,0 +1,29 @@
+study {"config": {"stage": "probe", "build": "metal", "modes": ["ar", "dspark-3", "dflash2-4", "eagle3-1", "fixed-32768", "adaptive"], "binary_reference": "6419ea53-ff45-4a4b-97e1-3e299cf5ab99", "input_sha256": {"cal": "e498851d65cca50fc006593108b82f33019ea8a3fb18860142980a13d7df6984", "replication": "ee017e6fec3604a4f374b81c22f9f271e0a2ecf4236f19a54db1d6869a4bec86"}, "weights": "router.bin", "weights_sha256": "11b5c39972af04dba4f607b7be0467ddbb23cb31939660e2cc83ac4817a01430", "top_n": 3, "cases": [{"split": "cal", "id": "mgsm-ja/131"}, {"split": "replication", "id": "mgsm-ru/114"}, {"split": "replication", "id": "multiple-js/128"}], "replay_sha256": "a8c2181780c6bbd61b38b67598b1abddfe110145f659a79796bb5971cb36a6ab"}, "run": "e54705b9-96c1-4bae-8c8f-e037e242cebc", "revision": "b64ffd5ea203508b20e73cbb3fb9751c37174984", "hardware": "Apple M1 Pro", "macos": "26.5.2", "python": "3.12.7"}
+begin p0-b00-ar-a0 3
+done p0-b00-ar-a0 decode TPS 75.748 accepted 0/0
+::orx:: {"phase":"eval","step":3,"of":18,"unit":"requests","m":{"tps":75.7484}}
+begin p0-b00-dspark-3-a0 3
+done p0-b00-dspark-3-a0 decode TPS 98.734 accepted 197/390
+::orx:: {"phase":"eval","step":6,"of":18,"unit":"requests","m":{"tps":98.7338}}
+begin p0-b00-dflash2-4-a0 3
+done p0-b00-dflash2-4-a0 decode TPS 115.392 accepted 213/452
+::orx:: {"phase":"eval","step":9,"of":18,"unit":"requests","m":{"tps":115.3919}}
+begin p0-b00-eagle3-1-a0 3
+done p0-b00-eagle3-1-a0 decode TPS 80.149 accepted 111/217
+::orx:: {"phase":"eval","step":12,"of":18,"unit":"requests","m":{"tps":80.1489}}
+begin p0-b00-fixed-32768-a0 3
+done p0-b00-fixed-32768-a0 decode TPS 127.345 accepted 208/475
+rounds excluding warmup 119
+::orx:: {"phase":"eval","step":15,"of":18,"unit":"requests","m":{"tps":127.3451}}
+begin p0-b00-adaptive-a0 3
+done p0-b00-adaptive-a0 decode TPS 118.314 accepted 200/504
+rounds excluding warmup 127
+::orx:: {"phase":"eval","step":18,"of":18,"unit":"requests","m":{"tps":118.3138}}
+target-only diagnostic 30 vectors, all logits finite
+pooled ar decode TPS 75.74845 n 3
+pooled dspark-3 decode TPS 98.73379 n 3
+pooled dflash2-4 decode TPS 115.3919 n 3
+pooled eagle3-1 decode TPS 80.14894 n 3
+pooled fixed-32768 decode TPS 127.34513 n 3
+pooled adaptive decode TPS 118.31382 n 3
+completed 18 of 18 failed []
