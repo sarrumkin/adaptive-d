@@ -59,8 +59,33 @@ def question_map(files, lang):
             for a in articles for p in a["paragraphs"] for q in p["qas"]}
 
 
-def cases(files, tokenizer):
-    """Select 42 distinct sources per family. Translations of a source always stay together."""
+def cluster(block):
+    """Five waves of six articles. Different mode rotations for one article."""
+    return (block % 6 + block // 6) % 6
+
+
+def extra_questions(maps, tokenizer, titles):
+    assert len(titles) == len(set(titles)) == 6
+    by_article = {title: [] for title in titles}
+    seen = set()
+    for key in order("xquad", maps[0].keys() & maps[1].keys()):
+        title = maps[0][key][0]
+        assert title == maps[1][key][0]
+        if title not in by_article:
+            continue
+        texts = [m[key][1] for m in maps]
+        if seen.intersection(map(canonical, texts)):
+            continue
+        if max(len(tokenizer.encode(t).ids) for t in texts) > 1200:
+            continue
+        by_article[title].append(key)
+        seen.update(map(canonical, texts))
+    assert all(len(qs) >= 5 for qs in by_article.values())
+    return [by_article[titles[cluster(b)]][b // 6] for b in range(30)]
+
+
+def cases(files, tokenizer, replication=False):
+    """Reserve the initial 42 groups first. Never split translations across partitions."""
     urls, corpus = flores(files, "devtest")
     passages, used = [], set()
     for i in order("flores", range(len(urls) - 1)):
@@ -91,7 +116,10 @@ def cases(files, tokenizer):
         files / "humaneval-js.parquet", columns=["name", "prompt"]).to_pylist()}
     codes = order("code", py.keys() & js.keys())
     assert min(map(len, (passages, questions, nums, codes))) >= N
-    for b in range(N):
+    if replication:
+        questions = extra_questions(maps, tokenizer, [maps[0][k][0] for k in questions[N:]])
+        passages, nums, codes = passages[N:], nums[N:], codes[N:]
+    for b in range(30 if replication else N):
         rows = []
 
         def put(family, cell, source, group, prompt, reference=None):
@@ -113,6 +141,7 @@ def cases(files, tokenizer):
             _, context, query, refs = mapping[qid]
             put("qa", "xquad-" + lang, qid, maps[0][qid][0],
                 f"{header}\n\n{context}\n\n{query}", refs)
+            rows[-1]["context_sha256"] = digest(canonical(context))
         i = nums[b]
         for lang, header in (("ru", "Реши задачу кратко. В конце укажи числовой ответ."),
                              ("es", "Resuelve brevemente y termina con el resultado numérico."),
@@ -123,20 +152,23 @@ def cases(files, tokenizer):
         for data, lang, cell in ((py, "Python", "humaneval-py"), (js, "JavaScript", "multiple-js")):
             header = f"Implement this {lang} function. Return the complete function only, with no explanation."
             put("code", cell, code, code, header + "\n\n" + data[code]["prompt"])
-        random.Random(SEED + b).shuffle(rows)
+        random.Random(SEED + b + (N if replication else 0)).shuffle(rows)
         yield rows
 
 
-def write_panel(files, tok, dest):
-    pool = cases(files, tok)
+def write_panel(files, tok, dest, replication=False):
+    pool = cases(files, tok, replication)
     blocked, seen, groups = set(), set(), set()
     lines = ["split\tblock\tposition\tfamily\tid\tgroup_sha256\tprompt_sha256\tinput_tokens\tids_sha256"]
-    for part, count in SPLITS:
+    if replication:
+        lines[0] += "\tcluster\tcontext_sha256"
+    for part, count in ((("replication", 30),) if replication else SPLITS):
         prompts, refs = [], {}
         for block in range(count):
             cases_b = next(pool)
             sources = {(r["family"], r["group"]) for r in cases_b}
-            assert len(sources) == 4 and len(cases_b) == 10 and sources.isdisjoint(groups)
+            assert len(sources) == 4 and len(cases_b) == 10
+            assert all(replication and family == "qa" for family, _ in sources.intersection(groups))
             groups.update(sources)
             for pos, r in enumerate(cases_b):
                 prompt = r["prompt"]
@@ -148,6 +180,8 @@ def write_panel(files, tok, dest):
                 token_sha = hashlib.sha256(np.asarray(ids, dtype="<i4").tobytes()).hexdigest()
                 fields = [part, block, pos, r["family"], r["id"], digest(r["group"]),
                           digest(prompt), len(ids), token_sha]
+                if replication:
+                    fields.extend([cluster(block), r.get("context_sha256", "-")])
                 lines.append("\t".join(map(str, fields)))
                 prompts.append(dict(block=block, position=pos, id=r["id"], family=r["family"],
                                     prompt=prompt, tokens=ids))
@@ -155,7 +189,7 @@ def write_panel(files, tok, dest):
         for name, data in ((part, prompts), (part + "-refs", refs)):
             (dest / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False) + "\n")
         print(part, len(prompts), "max. input", max(len(r['tokens']) for r in prompts))
-    (dest / "panel.tsv").write_text("\n".join(lines) + "\n")
+    (dest / ("replication.tsv" if replication else "panel.tsv")).write_text("\n".join(lines) + "\n")
     return blocked, {key for family, key in groups if family == "translation"}
 
 
@@ -218,11 +252,15 @@ def main():
     assert sha(path) == json.loads((ROOT / "models.json").read_bytes())["tokenizer/tokenizer.json"]["sha256"]
     tok = Tokenizer.from_file(str(path))
     blocked, urls = write_panel(files, tok, dest)
+    extra, more_urls = write_panel(files, tok, dest, replication=True)
+    assert blocked.isdisjoint(extra) and urls.isdisjoint(more_urls)
+    from evidence import check_replication
+    check_replication(dest)
     if not args.panel_only:
-        rank_vocab(files, tok, blocked, urls, dest)
-    for name in ("panel.tsv", "shortlist.i32"):
+        rank_vocab(files, tok, blocked | extra, urls | more_urls, dest)
+    for name in ("panel.tsv", "replication.tsv", "shortlist.i32"):
         check = ROOT / "data" / name
-        if check.exists() and (name == "panel.tsv" or not args.panel_only):
+        if check.exists() and (name.endswith(".tsv") or not args.panel_only):
             assert sha(check) == sha(dest / name), f"Manifest mismatch: {name}"
 
 

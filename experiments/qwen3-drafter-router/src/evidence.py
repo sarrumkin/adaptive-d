@@ -34,8 +34,8 @@ def tps(rows):
     return n / seconds
 
 
-def check_panel():
-    with (DATA / "panel.tsv").open() as f:
+def check_panel(directory=DATA):
+    with (directory / "panel.tsv").open() as f:
         panel = list(csv.DictReader(f, delimiter="\t"))
     assert Counter(r["split"] for r in panel) == dict(train=240, cal=60, test=120)
     assert all(len({r[k] for r in panel}) == 420 for k in ("id", "prompt_sha256", "ids_sha256"))
@@ -48,6 +48,32 @@ def check_panel():
         assert len({(r["family"], r["group_sha256"]) for r in sub}) == 4
         assert Counter(r["family"] for r in sub) == dict(translation=3, qa=2, math=3, code=2)
     return panel
+
+
+def check_replication(directory=DATA):
+    original = check_panel(directory)
+    with (directory / "replication.tsv").open() as f:
+        rows = list(csv.DictReader(f, delimiter="\t"))
+    assert len(rows) == 300 and {r["split"] for r in rows} == {"replication"}
+    for field in ("id", "prompt_sha256", "ids_sha256"):
+        assert len({r[field] for r in original + rows}) == 720
+    def groups(seq):
+        return {(r["family"], r["group_sha256"]) for r in seq}
+    assert groups(original).isdisjoint(groups(rows))
+    assert Counter(f for f, _ in groups(rows)) == dict(translation=30, qa=6, math=30, code=30)
+    assert len({r["context_sha256"] for r in rows if r["family"] == "qa"} - {"-"}) == 60
+    for b in range(30):
+        sub = [r for r in rows if int(r["block"]) == b]
+        assert [int(r["position"]) for r in sub] == list(range(10))
+        assert {int(r["cluster"]) for r in sub} == {(b % 6 + b // 6) % 6}
+        assert len(groups(sub)) == 4
+        assert Counter(r["family"] for r in sub) == dict(translation=3, qa=2, math=3, code=2)
+    for c in range(6):
+        sub = [r for r in rows if int(r["cluster"]) == c]
+        assert len(sub) == 50 and len(groups(sub)) == 16
+        assert len({r["group_sha256"] for r in sub if r["family"] == "qa"}) == 1
+        assert len({int(r["block"]) % 6 for r in sub}) == 5
+    return rows
 
 
 def check_runs():
@@ -63,7 +89,10 @@ def check_runs():
         with tarfile.open(ROOT / run["source"]) as src:
             assert src.pax_headers.get("comment") == run["commit"]
             assert src.extractfile("stage.json").read() == (ROOT / run["config"]).read_bytes()
-            for path in ["data/panel.tsv", "data/shortlist.i32", "models.json", "data/sources.json"]:
+            paths = ["data/panel.tsv", "data/shortlist.i32", "models.json", "data/sources.json"]
+            if prov["config"]["stage"] == "replication":
+                paths.extend(["data/replication.tsv", "replication/protocol.md"])
+            for path in paths:
                 assert src.extractfile(path).read() == (ROOT / path).read_bytes(), path
         cfg = prov["config"]
         if "binary_reference" in cfg:
@@ -74,9 +103,12 @@ def check_runs():
             assert cfg["cal_reference"] == manifest["cal"]["run_id"]
             assert cfg["training_sha256"] == manifest["train"]["checksums"]["data/train/train.npz"]
             assert cfg["selection_sha256"] == manifest["cal"]["checksums"]["data/cal/selection.json"]
-        if cfg["stage"] == "test":
+        if cfg["stage"] in ("test", "replication"):
             assert cfg["weights_sha256"] == manifest["validation"]["checksums"]["data/validation/router.bin"]
             assert cfg["modes"] == read(DATA / "cal/selection.json")["test_modes"]
+        if cfg["stage"] == "replication":
+            base = read(DATA / "test/stage.json")
+            assert cfg == dict(base, stage="replication", input_sha256=cfg["input_sha256"])
         if run["status"] == "answered":
             summary = read(DATA / name / "summary.json")
             assert summary["completed"] == summary["planned"] and not summary["failed"]

@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 import csv
+import itertools
 import json
 from pathlib import Path
 
@@ -62,7 +63,8 @@ def effects(groups, draws, candidate="adaptive"):
     boot, pooled, block_rate, leave = {}, {}, {}, {}
     for mode, rows in groups.items():
         by_block = group(rows, "block")
-        matrix = np.array([totals(by_block[i]) for i in range(12)])
+        assert set(by_block) == set(range(draws.shape[1]))
+        matrix = np.array([totals(by_block[i]) for i in range(draws.shape[1])])
         summed = matrix.sum(0)
         sample = draws @ matrix
         without = summed - matrix
@@ -116,15 +118,38 @@ def head_stats(rows, evs):
                 decision_s=sum(compute)/1e6, decision_pct=100*sum(compute)/1e6/seconds)
 
 
-def one_summary(rows, modes, evs, processes):
+def resampling(clusters):
+    if clusters is None:
+        rng = np.random.default_rng(SEED)
+        sample = rng.integers(0, 12, size=(ITERATIONS, 12))
+    else:
+        assert set(clusters) == set(range(30)) and set(clusters.values()) == set(range(6))
+        sample = np.array(list(itertools.product(range(6), repeat=6)), dtype=np.int64)
+    draws = np.zeros_like(sample)
+    np.add.at(draws, (np.arange(len(draws))[:, None], sample), 1)
+    assert (draws.sum(axis=1) == draws.shape[1]).all()
+    return draws
+
+
+def one_summary(rows, modes, evs, processes, *, clusters=None):
     groups = group(rows, "mode")
     ref = {iid(r): r for r in groups["ar"]}
-    assert len(ref) == 240
+    expected = 240 if clusters is None else 600
+    assert len(ref) == expected
     totals_by_mode = {}
     mismatches = []
+    draws = resampling(clusters)
+
+    def paired_effects(sub, candidate="adaptive"):
+        if clusters is not None:
+            sub = {k: [dict(r, block=clusters[r["block"]]) for r in part] for k, part in sub.items()}
+        if any(len({r["block"] for r in part}) != draws.shape[1] for part in sub.values()):
+            return {}
+        return effects(sub, draws, candidate)
+
     for mode in modes:
         sub = groups[mode]
-        assert len(sub) == 240 and {iid(r) for r in sub} == set(ref)
+        assert len(sub) == expected and {iid(r) for r in sub} == set(ref)
         details = describe(sub)
         details["vs_ar"] = details["tps"] / tps(groups["ar"])
         proc = [processes[name] for name in sorted(set(map(tag, sub)))]
@@ -136,6 +161,9 @@ def one_summary(rows, modes, evs, processes):
         details["repeat_mismatches"] = sum(not same(r, paired[(1, r["id"])]) for r in by_pass[0])
         details["families"] = {f: describe(part) for f, part in group(sub, "family").items()}
         details["blocks"] = [tps(part) for _, part in sorted(group(sub, "block").items())]
+        if clusters is not None:
+            details["clusters"] = [tps([r for r in sub if clusters[r["block"]] == i])
+                                   for i in range(6)]
         details["token_mismatches"] = sum(r["tokens"] != ref[iid(r)]["tokens"] for r in sub)
         details["stop_mismatches"] = sum(r["stop"] != ref[iid(r)]["stop"] for r in sub)
         details["any_mismatch"] = sum(not same(r, ref[iid(r)]) for r in sub)
@@ -148,12 +176,7 @@ def one_summary(rows, modes, evs, processes):
                                        ar_stop=b["stop"], other_stop=r["stop"],
                                        ar_length=len(b["tokens"]), other_length=len(r["tokens"])))
         totals_by_mode[mode] = details
-    rng = np.random.default_rng(SEED)
-    sample = rng.integers(0, 12, size=(ITERATIONS, 12))
-    draws = np.zeros_like(sample)
-    np.add.at(draws, (np.arange(ITERATIONS)[:, None], sample), 1)
-    assert (draws.sum(axis=1) == 12).all()
-    comp = effects(groups, draws)
+    comp = paired_effects(groups)
     complete = {iid(r) for r in rows if not same(r, ref[iid(r)])}
     for mode, contrast in comp.items():
         router = {iid(r): r for r in groups["adaptive"]}
@@ -172,18 +195,18 @@ def one_summary(rows, modes, evs, processes):
     for name, part in selections.items():
         groups_sub = group(part, "mode")
         estimate = {m: tps(s) for m, s in groups_sub.items()}
-        paired = effects(groups_sub, draws) if len({r["block"] for r in part}) == 12 else {}
+        paired = paired_effects(groups_sub) if groups_sub else {}
         subsets[name] = dict(n=len(part)//len(modes), tps=estimate, effects=paired)
     adaptive = groups["adaptive"]
     heads = {name: head_stats(sub, evs) for name, sub in group(adaptive, "family").items()}
     heads["all"] = head_stats(adaptive, evs)
     fixed = modes[-2]
-    fixed_comparison = effects({m: rows for m, rows in groups.items() if m != "adaptive"},
-                               draws, candidate=fixed)
+    fixed_comparison = paired_effects({m: part for m, part in groups.items() if m != "adaptive"},
+                                      candidate=fixed)
     main = comp[fixed]
     primary = dict(control=fixed, faster=bool(main["effect_pct"] > 0),
                    lower_positive=bool(main["ci95_pct"][0] > 0),
-                   exact=main["both_exact"] == 240)
+                   exact=main["both_exact"] == expected)
     leadership = dict(highest_observed=all(c["effect_pct"] > 0 for c in comp.values()),
                       simultaneous=all(c["ci99_pct"][0] > 0 for c in comp.values()),
                       all_exact=not complete)
@@ -191,7 +214,7 @@ def one_summary(rows, modes, evs, processes):
                 subsets=subsets, heads=heads,
                 primary=primary, leadership=leadership, mismatches=mismatches,
                 unique_divergent_prompts=len(set(m["id"] for m in mismatches)),
-                seed=SEED, draws=ITERATIONS)
+                seed=SEED if clusters is None else None, draws=len(draws))
 
 
 def tables(target, result):

@@ -35,7 +35,12 @@ def validate(work, cfg, out):
         actual = sha(work / "models" / name)
         expected = EAGLE_HASH if name == "eagle3.gguf" else models[name]["sha256"]
         assert actual == expected, name
-    for name in ("panel.tsv", "shortlist.i32"):
+    manifests = ["panel.tsv", "shortlist.i32"]
+    if cfg["stage"] == "replication":
+        from evidence import check_replication
+        check_replication(work / "inputs")
+        manifests.append("replication.tsv")
+    for name in manifests:
         assert sha(work / "inputs" / name) == sha(ROOT / "data" / name), name
     binaries = work / cfg["build"] / "bin"
     identity = {f.name: sha(f) for f in sorted(binaries.iterdir()) if not f.is_symlink() and f.is_file()
@@ -127,7 +132,8 @@ def schedule(work, cfg, tok):
     assert sha(path) == cfg["input_sha256"]
     prompts = json.loads(path.read_bytes())
     modes = cfg["modes"]
-    blocks, passes = {"train": (24, 1), "cal": (6, 1), "test": (12, 2)}[split]
+    blocks, passes = {"train": (24, 1), "cal": (6, 1), "test": (12, 2),
+                      "replication": (30, 2)}[split]
     assert len(prompts) == blocks * 10
     jobs = []
     for rep in range(passes):

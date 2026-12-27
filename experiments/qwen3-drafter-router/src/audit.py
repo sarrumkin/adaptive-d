@@ -9,7 +9,7 @@ from zipfile import ZipFile
 import numpy as np
 
 from calibrate import candidates, select
-from evidence import DATA, check_panel, check_runs, pilot, read, rows_for, tps
+from evidence import DATA, check_panel, check_replication, check_runs, pilot, read, rows_for, tps
 from traces import EVENT, HEADS, F, D, K, buckets, check_trace, histogram
 
 FILES = {"dspark": "Qwen3-1.7B-DSpark-Q8_0.gguf", "dflash2": "qwen3-17b-dflash2-Q8_0.gguf",
@@ -62,9 +62,10 @@ def accepted_per_round(events, response):
 
 
 def expected_jobs(stage, modes, panel):
-    if stage not in ("train", "cal", "test"):
+    if stage not in ("train", "cal", "test", "replication"):
         return
-    blocks, passes = {"train": (24, 1), "cal": (6, 1), "test": (12, 2)}[stage]
+    blocks, passes = {"train": (24, 1), "cal": (6, 1), "test": (12, 2),
+                      "replication": (30, 2)}[stage]
     for rep in range(passes):
         for b in range(blocks):
             first = (b*26 // 6) if stage == "cal" else b % len(modes)
@@ -110,14 +111,16 @@ def audit_stage(key, panel):
     rows = rows_for(key)
     cfg = read(DATA / key / "stage.json")
     stage = cfg["stage"]
-    if stage in ("train", "cal", "test"):
+    if stage == "replication":
+        panel = check_replication()
+    if stage in ("train", "cal", "test", "replication"):
         actual = [(r["rep"], r["block"], r["mode"], r["position"], r["id"], r["family"],
                    r["timings"]["prompt_n"]) for r in rows]
         assert actual == list(expected_jobs(stage, cfg["modes"], panel))
     if stage == "cal":
         assert cfg["modes"] == candidates()
         assert select(rows) == read(DATA / key / "selection.json")
-    if stage == "test":
+    if stage in ("test", "replication"):
         assert cfg["modes"] == read(DATA / "cal/selection.json")["test_modes"]
         assert cfg["weights_sha256"] == read(DATA / "validation/fits.json")["weights_sha256"]
     summaries, logs = load_processes(key), logs_for(key)
