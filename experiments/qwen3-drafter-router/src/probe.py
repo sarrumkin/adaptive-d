@@ -1,4 +1,5 @@
 """Inspect the first mismatching token on a fresh diagnostic decode without timing claims."""
+import argparse
 import json
 from itertools import groupby
 
@@ -6,10 +7,10 @@ from analyze import divergence, same
 from evidence import DATA, ROOT, read, rows_for
 
 
-def examples():
+def examples(splits=("cal", "test")):
     # Key by prompt, not by pass. One diagnostic decode can verify both original replicates.
     result = []
-    for split in ("cal", "test"):
+    for split in splits:
         rows = rows_for(split)
         refs = {(r["id"], r["rep"]): r for r in rows if r["mode"] == "ar"}
         cases = {r["id"] for r in rows if not same(r, refs[(r["id"], r["rep"])])}
@@ -17,10 +18,14 @@ def examples():
     return result
 
 
-def configuration():
+def configuration(extended=False):
     cfg = read(DATA / "test/stage.json")
-    cfg.update(stage="probe", top_n=3, cases=examples(),
-               input_sha256={k: read(DATA / k / "stage.json")["input_sha256"] for k in ("cal", "test")})
+    splits = ("cal", "replication") if extended else ("cal", "test")
+    cfg.update(stage="probe", top_n=3, cases=examples(splits),
+               input_sha256={k: read(DATA / k / "stage.json")["input_sha256"] for k in splits})
+    if extended:
+        from fetch import sha
+        cfg["replay_sha256"] = sha(DATA / "replay.json")
     return cfg
 
 
@@ -33,10 +38,11 @@ def top(row, pos):
                 is_top=row["tokens"][pos] == ranked[0][0])
 
 
-def discrepancies():
-    cfg = read(DATA / "probe/stage.json")
-    assert cfg == configuration()
-    rows = rows_for("probe")
+def discrepancies(extended=False):
+    key = "probe-extended" if extended else "probe"
+    cfg = read(DATA / key / "stage.json")
+    assert cfg == configuration(extended)
+    rows = rows_for(key)
     for r in rows:
         assert len(r["top"]) == len(r["tokens"])
         assert r["probability_ids"] == [i for i, topk in zip(r["tokens"], r["top"]) if topk is not None]
@@ -45,7 +51,7 @@ def discrepancies():
     assert [(r["mode"], r["id"]) for r in rows] == [(m, i) for m in modes for i in ids]
     check = {(r["id"], r["mode"]): r for r in rows}
     pairs, n, matched, seen = [], 0, 0, set()
-    for split in ("cal", "test"):
+    for split in cfg["input_sha256"]:
         original = rows_for(split)
         reference = {(r["id"], r["rep"]): r for r in original if r["mode"] == "ar"}
         for r in original:
@@ -79,8 +85,11 @@ def discrepancies():
 
 
 if __name__ == "__main__":
-    report = discrepancies()
-    path = ROOT / "analysis/probe.json"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--extended", action="store_true")
+    args = parser.parse_args()
+    report = discrepancies(args.extended)
+    path = ROOT / "analysis" / ("probe-extended.json" if args.extended else "probe.json")
     path.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print({k: v for k, v in report.items() if k != "pairs"})
     for key, group in groupby(sorted(report["pairs"], key=lambda r: r["id"]), key=lambda r: r["id"]):

@@ -206,6 +206,9 @@ def main(work, config):
         from policy import validate_native
         adaptive = [r for r in collected if r["mode"] == "adaptive"]
         save(out / "validation.json", validate_native(work, out, jobs[0][-1], adaptive, out / "router.bin"))
+    if not failures and "replay_sha256" in cfg:
+        from target_replay import run
+        run(work, cfg, out)
     for mode in cfg["modes"]:
         group = [r for r in collected if r["mode"] == mode]
         if group and mode not in scores:
