@@ -76,27 +76,28 @@ def score(row, prompt, reference, text):
     return dict(name=name, syntax=code_syntax(text, name, row["id"].startswith("humaneval-py/")))
 
 
-def summarize(rows):
+def summarize(rows, split="test"):
     results = {}
+    blocks = {"test": 12, "replication": 30}[split]
     for family, metric in (("translation", "chrf2"), ("math", "correct"),
                            ("qa", "exact"), ("code", "syntax")):
         subset = [r for r in rows if r["family"] == family]
-        assert len(subset) == (36 if family in ("translation", "math") else 24)
+        assert len(subset) == blocks * (3 if family in ("translation", "math") else 2)
         total = sum(r["scores"][metric] for r in subset)
         results[family] = dict(n=len(subset), limit=sum(r["stop"] == "limit" for r in subset),
                                metric=metric, value=total / len(subset) if family == "translation" else total)
     return results
 
 
-def check_stored():
+def check_stored(split="test"):
     """Rebuild the published table from per-response scores, without downloading references."""
-    directory = ROOT / "analysis"
+    directory = ROOT / "analysis" / ("replication" if split == "replication" else "")
     records = json.loads(gzip.decompress((directory / "scores.json.gz").read_bytes()))
     decoded = json.loads(gzip.decompress((directory / "decoded.json.gz").read_bytes()))
-    counts = {m: 0 for m in read(DATA / "test/stage.json")["modes"]}
+    counts = {m: 0 for m in read(DATA / split / "stage.json")["modes"]}
     assert set(counts) == set(records) == set(decoded)
     seen = {}
-    for r in rows_for("test"):
+    for r in rows_for(split):
         mode = r["mode"]
         i = counts[mode]
         item, text = records[mode][i], decoded[mode][i]
@@ -108,22 +109,25 @@ def check_stored():
             assert last_number(text) == result["given"]
             assert result["correct"] == (item["stop"] == "eos" and result["given"] == result["gold"])
         counts[mode] += 1
-    assert all(n == len(records[m]) == len(decoded[m]) == 240 for m, n in counts.items())
-    return {m: summarize([r for r in items if r["rep"] == 0]) for m, items in records.items()}
+    expected = {"test": 240, "replication": 600}[split]
+    assert all(n == len(records[m]) == len(decoded[m]) == expected for m, n in counts.items())
+    return {m: summarize([r for r in items if r["rep"] == 0], split) for m, items in records.items()}
 
 
-def main(work, dest):
+def main(work, dest, split="test"):
     from tokenizers import Tokenizer
     tokfile = work / "models/tokenizer/tokenizer.json"
     assert sha(tokfile) == read(ROOT / "models.json")["tokenizer/tokenizer.json"]["sha256"]
     tok = Tokenizer.from_file(str(tokfile))
-    inputs = work / "inputs/test.json"
-    assert sha(inputs) == read(DATA / "test/stage.json")["input_sha256"]
-    refs = work / "inputs/test-refs.json"
-    assert sha(refs) == "4c3e53a84b3c5be07f8123f7360ccd50c20ab14864bf623c64d090566046f525"
+    inputs = work / "inputs" / (split + ".json")
+    assert sha(inputs) == read(DATA / split / "stage.json")["input_sha256"]
+    refs = work / "inputs" / (split + "-refs.json")
+    ref_sha = {"test": "4c3e53a84b3c5be07f8123f7360ccd50c20ab14864bf623c64d090566046f525",
+               "replication": "49e089340b1d4ed5f0a1f44da7116af40877e271a1a30447232dbc22c1db88a1"}
+    assert sha(refs) == ref_sha[split]
     prompts, refs = {r["id"]: r["prompt"] for r in read(inputs)}, read(refs)
     output, decoded, cache = {}, {}, {}
-    for r in rows_for("test"):
+    for r in rows_for(split):
         ident = r["id"]
         key = (ident, r["stop"], tuple(r["tokens"]))
         if key not in cache:
@@ -134,7 +138,7 @@ def main(work, dest):
         item["scores"] = metrics
         decoded.setdefault(r["mode"], []).append(text)
         output.setdefault(r["mode"], []).append(item)
-    overview = {mode: summarize([r for r in part if r["rep"] == 0]) for mode, part in output.items()}
+    overview = {mode: summarize([r for r in part if r["rep"] == 0], split) for mode, part in output.items()}
     node_version = subprocess.check_output(["node", "--version"], text=True).strip()
     results = dict(first_pass=overview, node=node_version, measurements=output)
     dest.mkdir(exist_ok=True, parents=True)
@@ -149,6 +153,8 @@ def main(work, dest):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
-    parser.add_argument("--out", type=Path, default=ROOT / "analysis")
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--split", choices=("test", "replication"), default="test")
     args = parser.parse_args()
-    main(args.work, args.out)
+    out = args.out or ROOT / "analysis" / ("replication" if args.split == "replication" else "")
+    main(args.work, out, args.split)

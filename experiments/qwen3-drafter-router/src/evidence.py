@@ -92,6 +92,9 @@ def check_runs():
             paths = ["data/panel.tsv", "data/shortlist.i32", "models.json", "data/sources.json"]
             if prov["config"]["stage"] == "replication":
                 paths.extend(["data/replication.tsv", "replication/protocol.md"])
+            if "replay_sha256" in prov["config"]:
+                paths.extend(["data/replication.tsv", "data/replay.json", "replication/diagnostic.md",
+                              "engine/replay.cpp"])
             for path in paths:
                 assert src.extractfile(path).read() == (ROOT / path).read_bytes(), path
         cfg = prov["config"]
@@ -145,13 +148,14 @@ def pilot():
         print(f"{mode:12} {n} / {sec:.6f}s = {n/sec:.3f} TPS, accepted {a}/{d}, 4/4 match")
 
 
-def held_out(panel):
+def held_out(panel, split="test"):
     """Rebuild the six rates directly in pure Python, independently of the inference script."""
-    measurements = rows_for("test")
-    modes = read(DATA / "test/stage.json")["modes"]
-    expected = {(p, r["id"]) for p in (0, 1) for r in panel if r["split"] == "test"}
-    assert modes[0] == "ar" and len(modes) == 6 and len(measurements) == 1440 and len(expected) == 240
-    print("Held-out comparison. Counts refer to token IDs after the first token of each response.")
+    measurements = rows_for(split)
+    modes = read(DATA / split / "stage.json")["modes"]
+    expected = {(p, r["id"]) for p in (0, 1) for r in panel if r["split"] == split}
+    size = {"test": 240, "replication": 600}[split]
+    assert modes[0] == "ar" and len(modes) == 6 and len(measurements) == 6*size and len(expected) == size
+    print(split, "counts refer to token IDs after the first token of each response.")
     for mode in modes:
         cases = {(r["rep"], r["id"]): r for r in measurements if r["mode"] == mode}
         assert set(cases) == expected
@@ -162,7 +166,7 @@ def held_out(panel):
         steps = sum(len(r["tokens"]) for r in cases.values()) - len(cases)
         seconds = math.fsum(r["timings"]["predicted_ms"] for r in cases.values()) / 1000
         print(f"{mode:16} {steps} / {seconds:.6f}s = {steps/seconds:.3f} TPS, "
-              f"different IDs {ids}/240, different stops {stops}/240")
+              f"different IDs {ids}/{size}, different stops {stops}/{size}")
 
 
 if __name__ == "__main__":
@@ -173,3 +177,5 @@ if __name__ == "__main__":
     pilot()
     if "test" in manifest and manifest["test"]["status"] == "answered":
         held_out(panel)
+    if "replication" in manifest and manifest["replication"]["status"] == "answered":
+        held_out(check_replication(), "replication")

@@ -233,8 +233,15 @@ def tables(target, result):
     with (target/"blocks.tsv").open("w") as f:
         writer = csv.writer(f, delimiter="\t", lineterminator="\n")
         writer.writerow(["block", *result["methods"].keys()])
-        for b in range(12):
+        for b in range(len(result["methods"]["ar"]["blocks"])):
             writer.writerow([b, *[r["blocks"][b] for r in result["methods"].values()]])
+    if "cluster_by_block" in result:
+        with (target/"clusters.tsv").open("w") as f:
+            writer = csv.writer(f, delimiter="\t", lineterminator="\n")
+            writer.writerow(["cluster", "blocks", *result["methods"].keys()])
+            for cluster in range(6):
+                blocks = [str(i) for i, g in enumerate(result["cluster_by_block"]) if g == cluster]
+                writer.writerow([cluster, ",".join(blocks), *[r["clusters"][cluster] for r in result["methods"].values()]])
     with (target/"families.tsv").open("w") as f:
         writer = csv.writer(f, delimiter="\t", lineterminator="\n")
         writer.writerow(["family", "n_per_mode", *result["methods"].keys(),

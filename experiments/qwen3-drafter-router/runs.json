@@ -197,5 +197,29 @@
       "data/probe/stage.json": "1f8e3baa18a566038611331597a847e60d49b55f8bd61cd33088287877421767",
       "data/probe/summary.json": "792d3b41ae66ce117f85236e65ea9b7805629308b772572620854fe6ac4053e6"
     }
+  },
+  "replication": {
+    "project_id": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment_id": "84ed311a-0a7e-4138-b9e6-3c28451e6f6b",
+    "run_id": "63091b4a-57f4-41e5-9170-436e0b2a7413",
+    "started": "2026-12-27T05:21:01+03:00",
+    "commit": "d8ed2febc89e6d34784198ec701a746d34245f1b",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "answered",
+    "config": "data/replication/stage.json",
+    "log": "data/replication/run.log",
+    "source": "data/replication/source.tar.gz",
+    "checksums": {
+      "data/replication/provenance.json": "cc95898fbae06aa4303dceeecf742060479486cda39f858031a8cec8b943fb89",
+      "data/replication/responses.jsonl.gz": "d67cdba5568d6fda1191edeb408af540cfbb6b81392cfbbf345abab77afb8320",
+      "data/replication/rounds.zip": "06d482dd3b7846f2b87b8bfb3230cb3a89099d52c3597a480cab8fc6dd148430",
+      "data/replication/run.log": "b72124a3e7fcec0b3a3498f4ad5a88d57c9a040c30f8e75a438225e647a89fd5",
+      "data/replication/servers.json.gz": "001df8397835bef01309e2d29d0613caa8a450cc4c3f009b4251ca2cd0861681",
+      "data/replication/servers.log.gz": "75fc37697b126678501d5b2931e4331f0f3b7534a02f59a5ab37e1ea98fb1aa0",
+      "data/replication/source.tar.gz": "4e2b24faa77f5d051adf6097ed8445f7000c1ac57044cf88a528abe169277369",
+      "data/replication/stage.json": "320b3a5298418dfd10f0eacad09b652d8b298dde24bd0314f4c30faca8a2a655",
+      "data/replication/summary.json": "66e0a04b6c25a6e2d7da6a8449abd5371116f90143ca9a745da306372673d046"
+    }
   }
 }

@@ -11,6 +11,10 @@ from fetch import sha
 NAMES = {"ar": "Greedy AR", "dspark": "DSpark", "dflash2": "DFlash2", "eagle3": "EAGLE-3",
          "adaptive": "Роутер K4"}
 FAMILY = {"translation": "Перевод", "qa": "Вопросы", "math": "Математика", "code": "Код"}
+EXAMPLES = {
+    "test": {"xquad-ru/57114e8d50c2381900b54a5f": "Верная фраза о КПД", "mgsm-ru/52": "Ошибка в расчёте времени"},
+    "replication": {"mgsm-ru/114": "Два объяснения одного числа", "multiple-js/128": "Код на границе лимита"},
+}
 
 
 def title(mode):
@@ -22,15 +26,17 @@ def title(mode):
     return NAMES[method] + " K" + value
 
 
-def pack(inputs=None):
-    modes = read(DATA / "test/stage.json")["modes"]
-    result = read(ROOT / "analysis/summary.json")
-    evs = events_for("test")
-    decoded = json.loads(gzip.decompress((ROOT / "analysis/decoded.json.gz").read_bytes()))
-    quality = json.loads(gzip.decompress((ROOT / "analysis/scores.json.gz").read_bytes()))
+def pack(inputs=None, split="test"):
+    cfg = read(DATA / split / "stage.json")
+    modes = cfg["modes"]
+    directory = ROOT / "analysis" / ("replication" if split == "replication" else "")
+    result = read(directory / "summary.json")
+    evs = events_for(split)
+    decoded = json.loads(gzip.decompress((directory / "decoded.json.gz").read_bytes()))
+    quality = json.loads(gzip.decompress((directory / "scores.json.gz").read_bytes()))
     ranks = {k: 0 for k in modes}
     data, pool, cards = {}, {}, []
-    for r in rows_for("test"):
+    for r in rows_for(split):
         mode, i, p = r["mode"], r["id"], r["rep"]
         text = decoded[mode][ranks[mode]]
         evaluation = quality[mode][ranks[mode]]
@@ -53,17 +59,33 @@ def pack(inputs=None):
         for n, e in zip(accepted_per_round(ev, r), ev):
             entry["rounds"][p].append([int(e["pos"] - t["prompt_n"]), int(e["chosen"]), int(n),
                                        *[round(float(x), 2) for x in e["score"]], int(e["decision_us"])])
-    assert len(data) == 120 and set(ranks.values()) == {240}
+    size = {"test": 120, "replication": 300}[split]
+    assert len(data) == size and set(ranks.values()) == {2*size}
     fixed = result["primary"]["control"]
     prompts = {}
     if inputs:
-        assert sha(inputs) == read(DATA / "test/stage.json")["input_sha256"]
+        assert sha(inputs) == cfg["input_sha256"]
         prompts = {item["id"]: item["prompt"] for item in read(inputs)}
         assert list(prompts) == list(data)
+    assert set(EXAMPLES[split]).issubset(data)
     return dict(modes={m: title(m) for m in modes}, families=FAMILY, fixed=fixed, cards=cards,
-                prompts=prompts,
+                examples=EXAMPLES[split],
+                prompts=prompts, split=split, sha256=cfg["input_sha256"],
                 panel=list(data.values()), metrics=result["methods"], comparison=result["comparison"][fixed],
+                comparisons={"all": result["comparison"],
+                             **{k: v["effects"] for k, v in result["subsets"].items()}},
+                clusters=result.get("cluster_by_block"),
                 splits={k: v["tps"] for k, v in result["subsets"].items()})
+
+
+def panels(inputs=None):
+    results = {"test": pack(inputs)}
+    if (ROOT / "analysis/replication/summary.json").exists():
+        extra = inputs.with_name("replication.json") if inputs else None
+        results["replication"] = pack(extra, "replication")
+        for key in ("modes", "fixed", "families"):
+            assert results["test"][key] == results["replication"][key]
+    return results
 
 
 def write(payload, out):
@@ -81,4 +103,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.inputs and args.out.resolve() == ROOT / "explorer.html":
         parser.error("Choose a separate output path for the local version with prompts.")
-    write(pack(args.inputs), args.out)
+    write(panels(args.inputs), args.out)

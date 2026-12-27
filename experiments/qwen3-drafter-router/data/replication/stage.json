@@ -1,0 +1,16 @@
+{
+  "stage": "replication",
+  "build": "metal",
+  "modes": [
+    "ar",
+    "dspark-3",
+    "dflash2-4",
+    "eagle3-1",
+    "fixed-32768",
+    "adaptive"
+  ],
+  "binary_reference": "6419ea53-ff45-4a4b-97e1-3e299cf5ab99",
+  "input_sha256": "ee017e6fec3604a4f374b81c22f9f271e0a2ecf4236f19a54db1d6869a4bec86",
+  "weights": "router.bin",
+  "weights_sha256": "11b5c39972af04dba4f607b7be0467ddbb23cb31939660e2cc83ac4817a01430"
+}

@@ -15,7 +15,10 @@ nav a,.label,summary{color:var(--teal);font-weight:bold;text-decoration:none}
 nav a:hover{text-decoration:underline}nav div{display:flex;gap:22px}
 h1,h2,h3,p{margin:0}h1,h2{font-family:"PT Serif",Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.03em}
 h1{font-size:clamp(34px,5vw,53px);margin:28px 0 12px}h2{font-size:33px;margin-bottom:12px}h3{font-size:19px}
-.lead{max-width:870px;font-size:19px}.muted,.note,footer{color:var(--muted);font-size:15px}
+.lead{max-width:900px;font-size:19px}.muted,.note,footer{color:var(--muted);font-size:15px}
+#panelChoice{margin-bottom:13px}#panelNote{margin-top:7px;max-width:94ch}
+.inference{margin:18px 0 0;padding:16px 19px;background:#edf3f0;display:grid;grid-template-columns:215px 1fr;gap:12px 23px;align-items:center}
+.inference strong{font-size:20px}.inference .note{margin-top:4px}#contrast{width:100%}
 section{padding:35px 0;border-bottom:1px solid var(--hair);scroll-margin-top:8px}
 .controls{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
 button,select,input{font:inherit;color:var(--fg);background:var(--paper);border:1px solid #b5c5c6;border-radius:6px;padding:8px 12px;max-width:100%;min-height:40px}
@@ -39,6 +42,8 @@ button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visi
 .score{font-size:15px;color:var(--muted);padding:12px 0 0;border-top:1px solid var(--hair);margin-top:14px;overflow-wrap:anywhere}
 #prompt{padding:10px 0 14px;max-width:90ch}
 #idInfo,#roundInfo{overflow-wrap:anywhere}
+#featured{display:flex;gap:8px 18px;flex-wrap:wrap;margin:8px 0}
+#featured button{padding:0;background:transparent;border:none;min-height:28px;color:var(--teal);font-size:15px;text-align:left;text-decoration:underline;text-underline-offset:3px}
 pre{margin:0;font:14px/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
 .details{padding-top:12px}summary{font-size:15px;padding:6px 0}.ids{font:13px/1.65 ui-monospace,monospace;overflow-wrap:anywhere}
 .good{color:var(--teal)}.bad{color:var(--rust)}#match{font-weight:bold;margin:4px 0}mark{color:#822607;background:#ffddcc}
@@ -49,7 +54,8 @@ th{position:sticky;top:0;background:#e9efee;color:var(--muted)}td.chosen{color:v
 [hidden]{display:none!important}footer{padding-top:22px;padding-bottom:38px}footer p{max-width:890px}
 @media(max-width:680px){
  main,header,footer{padding-left:17px;padding-right:17px}nav{gap:7px}nav div{gap:14px}
- .compare{grid-template-columns:1fr}.bar{grid-template-columns:minmax(115px,145px) 1fr 46px 43px;gap:7px;font-size:13px;line-height:1.2}
+ .compare{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(110px,140px) 1fr 46px 43px;gap:7px;font-size:13px;line-height:1.2}
+ .inference{grid-template-columns:minmax(0,1fr);padding:14px}.inference strong{font-size:18px}
  .bar b{font-size:15px}.field.grow{flex-basis:100%}.toolbar{align-items:flex-end;gap:8px}.field{max-width:100%}
  .controls{gap:4px}.controls button{padding:4px 8px}section{padding:26px 0}.stepper button{padding:7px 11px}h2{font-size:28px}
  th,td{padding:7px 10px}.answer{padding:14px}nav a{font-size:14px}#query{width:100%}
@@ -60,7 +66,12 @@ th{position:sticky;top:0;background:#e9efee;color:var(--muted)}td.chosen{color:v
 <header>
 <nav><strong>Qwen3-1.7B &nbsp; / &nbsp; Apple M1 Pro</strong><div><a href="#speed">Скорость</a><a href="#examples">Ответы</a><a href="#rounds">Раунды</a></div></nav>
 <h1>Выбор словаря DSpark</h1>
-<p class="lead" id="finding"></p>
+<div class="controls" role="group" id="panelChoice" aria-label="Выборка">
+<button type="button" data-panel="test">Основной тест · 120</button>
+<button type="button" data-panel="replication">Повторная проверка · 300</button>
+</div>
+<p class="lead" id="finding" aria-live="polite"></p>
+<p class="muted" id="panelNote"></p>
 </header>
 <main>
 <section id="speed">
@@ -68,11 +79,16 @@ th{position:sticky;top:0;background:#e9efee;color:var(--muted)}td.chosen{color:v
 <div class="controls" role="group" aria-label="Состав выборки" id="family"></div>
 <div class="bar top"><span>Режим</span><span></span><span>TPS</span><span>к AR</span></div>
 <div id="bars" aria-live="polite"></div>
+<div class="inference">
+<label class="field">Сравнить роутер с режимом<select id="contrast"></select></label>
+<div aria-live="polite"><strong id="delta"></strong><p id="interval" class="note"></p></div>
+</div>
 <p class="muted" id="caption"></p>
 </section>
 <section id="examples">
 <div class="row"><h2>Проверка ответов</h2><span class="label" id="numerator"></span></div>
-<p class="muted">Слева обычная генерация Qwen. Справа ответ выбранного драфтера на тот же запрос в том же проходе.</p>
+<p class="muted">Сравните обычную генерацию Qwen с ответом выбранного драфтера на тот же запрос в том же проходе.</p>
+<div id="featured" role="group" aria-label="Примеры из отчёта"></div>
 <div class="toolbar">
 <label class="field grow">Запрос<select id="query"></select></label>
 <div class="stepper"><button id="prev" aria-label="Предыдущий запрос">←</button><button id="next" aria-label="Следующий запрос">→</button></div>
@@ -82,7 +98,7 @@ th{position:sticky;top:0;background:#e9efee;color:var(--muted)}td.chosen{color:v
 <label class="check"><input type="checkbox" id="onlyDiff">Показать только расхождения с AR</label>
 <p id="idInfo" class="muted"></p>
 <div id="content">
-<details id="promptDetails"><summary>Исходный запрос</summary><p id="fileHint" class="note">Загрузите локальный файл inputs/test.json, полученный командой panel. Страница читает его в памяти и не отправляет в сеть.</p>
+<details id="promptDetails"><summary>Исходный запрос</summary><p id="fileHint" class="note"></p>
 <input id="file" type="file" accept=".json,application/json" aria-label="Выбрать локальный файл запросов"><p id="fileState" class="note"></p><pre id="prompt"></pre></details>
 <p id="match" role="status"></p>
 <div class="compare">
@@ -102,29 +118,54 @@ th{position:sticky;top:0;background:#e9efee;color:var(--muted)}td.chosen{color:v
 <p class="note">Позиция отсчитывается с единицы в выходной последовательности. Принятые токены черновика указаны без дополнительного токена цели. Время решения измерено на CPU. Прогнозы не являются замерами скорости альтернативных словарей.</p>
 </section>
 </main>
-<footer><p>Один активный слот · Q8_0 · Metal · лимит 128 токенов. У всех режимов одни и те же 120 запросов в двух проходах. Источники и протокол входят в репозиторий. Страница работает без подключения к сети.</p></footer>
+<footer><p>Один активный слот · Q8_0 · Metal · лимит 128 токенов. На каждой панели у всех режимов одни и те же запросы в двух проходах. Источники и протоколы входят в репозиторий. Страница работает без подключения к сети.</p></footer>
 <script id="data" type="application/json">__PAYLOAD__</script>
 <script>
 "use strict";
-const d=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id);
+const panels=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id);
+let d=panels.test;
 const fmt=(n,dec=2)=>n.toLocaleString("ru-RU",{minimumFractionDigits:dec,maximumFractionDigits:dec});
-const signed=n=>(n>0?"+":"")+fmt(n)+"%";
+const signed=n=>(n>0?"+":"")+fmt(n).replace("-","−")+"%";
 const cut=(a,b)=>a[0]!==b[0]||a[1]!==b[1];
 const choose=(node,key,label)=>node.appendChild(new Option(label,key));
 function elt(tag,text,cls=""){const el=document.createElement(tag);el.className=cls;el.textContent=text;return el}
-let family="all",visible=[],prompts=new Map(Object.entries(d.prompts));
-if(prompts.size){$("file").hidden=$("fileHint").hidden=true;$("promptDetails").open=true}
+let family="all",visible=[],prompts;
+const restored=new Map(Object.values(panels).map(data=>[data.split,new Map(Object.entries(data.prompts))]));
 function evaluation(s,stop){
  if("chrf2" in s)return "Сходство с эталонным переводом по chrF2 · "+fmt(s.chrf2)+" из 100";
  if("exact" in s)return s.exact?"Фраза совпала с эталоном после нормализации.":"Точного совпадения с эталонной фразой нет.";
  if("correct" in s)return "Эталон "+s.gold+" · последнее число "+(s.given??"не найдено")+(stop==="limit"?" · достигнут лимит, ответ не засчитан":s.correct?" · ответ засчитан":" · ответ не засчитан");
  return "Синтаксис и объявление "+s.name+" · "+(s.syntax?"проверка пройдена":"проверка не пройдена")+". Код не выполнялся."
 }
-const cmp=d.comparison;
-const statement=cmp.ci95_pct[0]>0?"Роутер быстрее по основному критерию.":cmp.ci95_pct[1]<0?"Постоянный словарь быстрее.":"Интервал включает ноль, преимущество по скорости не доказано.";
-$("finding").textContent="На 120 запросах в двух проходах роутер дал "+fmt(d.metrics.adaptive.tps)+" токена/с. Разница с лучшим постоянным словарём составила "+signed(cmp.effect_pct)+". Парный 95% интервал от "+signed(cmp.ci95_pct[0])+" до "+signed(cmp.ci95_pct[1])+". "+statement;
+function readPanel(key){
+ d=panels[key];prompts=restored.get(key);family="all";
+ $("file").value="";$("fileState").textContent="";
+ $("file").hidden=$("fileHint").hidden=prompts.size>0;
+ $("promptDetails").open=prompts.size>0;
+ $("fileHint").textContent="Выберите inputs/"+key+".json после команды python3 reproduce.py panel. Файл останется только в памяти браузера.";
+ for(const b of $("panelChoice").children)b.setAttribute("aria-pressed",b.dataset.panel===key);
+ $("onlyDiff").checked=false;
+ const cmp=d.comparison;
+ const statement=cmp.ci95_pct[0]>0?"По скорости роутер опередил постоянный словарь.":cmp.ci95_pct[1]<0?"Постоянный словарь быстрее.":"Интервал включает ноль. Преимущество над постоянным словарём не доказано.";
+ $("finding").textContent="На "+d.panel.length+" запросах в двух проходах роутер дал "+fmt(d.metrics.adaptive.tps)+" токена/с. Разница с лучшим постоянным словарём составила "+signed(cmp.effect_pct)+". Парный 95%-й интервал от "+signed(cmp.ci95_pct[0])+" до "+signed(cmp.ci95_pct[1])+". "+statement;
+ $("panelNote").textContent=(key==="test"?"Основная оценка по 12 блокам. Веса и режимы выбраны до открытия теста.":"Новые запросы, те же веса и режимы. Вопросы по одной статье объединены в группу. Всего шесть групп. Результаты считаются отдельно.")+
+ " Оба варианта точно воспроизвели AR на "+cmp.both_exact+" из "+2*d.panel.length+" пар.";
+ $("featured").replaceChildren();
+ for(const [id,title] of Object.entries(d.examples)){
+  const b=elt("button",title);b.type="button";b.onclick=()=>{
+   family="all";$("mode").value="adaptive";$("pass").value="0";$("onlyDiff").checked=false;
+   draw();refresh();$("query").value=id;$("promptDetails").open=prompts.size>0;render();
+  };
+  $("featured").appendChild(b)
+ }
+ draw();refresh();
+}
+$("panelChoice").hidden=!panels.replication;
+for(const b of $("panelChoice").children)b.onclick=()=>readPanel(b.dataset.panel);
 for(const [id,title] of Object.entries(d.modes))if(id!=="ar")choose($("mode"),id,title);
 $("mode").value="adaptive";
+for(const id of [d.fixed,...Object.keys(d.modes).filter(x=>x!==d.fixed&&x!=="adaptive")])choose($("contrast"),id,d.modes[id]);
+$("contrast").onchange=draw;
 for(const [id,title] of Object.entries({all:"Вся панель",...d.families,no_code:"Без кода"})){
  const item=elt("button",title);item.type="button";item.dataset.family=id;
  item.onclick=()=>{family=id;draw();refresh()};$("family").appendChild(item)
@@ -142,7 +183,13 @@ function draw(){
  }
  const subset=d.panel.filter(keep),n=subset.length;
  const exact=subset.reduce((a,x)=>a+x.passes.filter(p=>!cut(p.ar,p.adaptive)).length,0);
- $("caption").textContent="Запросов в выборке "+n+", ответов на режим "+n*2+". Совпало с AR по всем ID и остановке у роутера "+exact+" из "+n*2+". TPS равен сумме выходных токенов после первого в каждом ответе, делённой на суммарное время декодирования. Выбор группы меняет и список ответов ниже.";
+ const m=$("contrast").value,c=d.comparisons[family][m],nUnits=c.block_effect_pct.length;
+ const both=subset.reduce((a,x)=>a+x.passes.filter(p=>!cut(p.ar,p.adaptive)&&!cut(p.ar,p[m])).length,0);
+ $("delta").textContent="Изменение скорости "+signed(c.effect_pct)+" · роутер выиграл в "+c.wins+" из "+nUnits+(d.clusters?" групп":" блоков");
+ const bounds=pair=>"от "+signed(pair[0])+" до "+signed(pair[1]);
+ const ci=family==="all"?"95%-й интервал "+bounds(c.ci95_pct)+". С поправкой на пять сравнений "+bounds(c.ci99_pct)+".":"Описательный 95%-й интервал "+bounds(c.ci95_pct)+".";
+ $("interval").textContent=ci+" Оба ответа совпали с AR в "+both+" из "+2*n+" пар.";
+ $("caption").textContent="Запросов в выборке "+n+", ответов на режим "+n*2+". У роутера совпали с обычной генерацией (AR) все ID и причина остановки в "+exact+" из "+n*2+" ответов. TPS равен сумме выходных токенов после первого в каждом ответе, делённой на суммарное время декодирования. Выбор группы меняет и список ответов ниже.";
 }
 function refresh(){
  const m=$("mode").value,p=+$("pass").value,current=$("query").value;
@@ -152,6 +199,14 @@ function refresh(){
  if(visible.some(x=>x.id===current))$("query").value=current;
  render()
 }
+function showText(node,text,other){
+ if(!text||text===other){node.textContent=text||"Пустой ответ";return}
+ const a=Array.from(text),b=Array.from(other),n=Math.min(a.length,b.length);
+ let i=0,j=0;
+ while(i<n&&a[i]===b[i])i++;
+ while(i+j<n&&a[a.length-1-j]===b[b.length-1-j])j++;
+ node.replaceChildren(a.slice(0,i).join(""),elt("mark",a.slice(i,a.length-j).join("")),a.slice(a.length-j).join(""));
+}
 function render(){
  const m=$("mode").value,p=+$("pass").value,loc=visible.findIndex(x=>x.id===$("query").value);
  $("prev").disabled=loc<=0;$("next").disabled=loc<0||loc>=visible.length-1;
@@ -160,15 +215,15 @@ function render(){
  if(!visible.length){$("idInfo").textContent="В выбранной группе все ID и причины остановки совпали. Чтобы увидеть ответы, снимите фильтр.";return}
  const x=visible[loc],a=x.passes[p].ar,b=x.passes[p][m];
  $("prompt").textContent=prompts.get(x.id)||"";
- $("idInfo").textContent="Блок "+(x.block+1)+" из 12 · вход "+x.prompt_n+" ток. · "+x.id;
+ $("idInfo").textContent="Блок "+(x.block+1)+" из "+d.panel.length/10+(d.clusters?" · группа "+(d.clusters[x.block]+1):"")+" · вход "+x.prompt_n+" ток. · "+x.id;
  $("match").className=cut(a,b)?"bad":"good";
  $("rightTitle").textContent=d.modes[m];
  const left=d.cards[a[0]][1],right=d.cards[b[0]][1];
  let i=0;while(i<Math.max(left.length,right.length)&&left[i]===right[i])i++;
- const message=(a[0]===b[0]?"Все ID совпали":"Первое отличие на позиции "+(i+1))+(a[1]===b[1]?". Причины остановки совпали.":". Причины остановки различаются.");
+ const message=(a[0]===b[0]?"Все ID совпали":"Первое отличие на позиции "+(i+1)+" · "+(left[i]??"конец")+" и "+(right[i]??"конец"))+(a[1]===b[1]?". Причины остановки совпали.":". Причины остановки различаются.");
  $("match").textContent=message;
  for(const [side,r] of [["left",a],["right",b]]){
-  const [text,tokens]=d.cards[r[0]];$(side).textContent=text||"Пустой ответ";
+  const [text,tokens]=d.cards[r[0]];showText($(side),text,d.cards[(side==="left"?b:a)[0]][0]);
   $(side+"Score").textContent=evaluation(r[4],r[1]);
   $(side+"Meta").textContent=tokens.length+" ток. · "+(r[1]==="eos"?"EOS":"лимит")+" · "+fmt(1000*(tokens.length-1)/r[2],1)+" TPS · "+fmt(r[3])+" с";
   const ids=$(side+"Ids");ids.replaceChildren();
@@ -188,14 +243,20 @@ $("next").onclick=()=>{$("query").selectedIndex++;render()};
 for(const id of ["pass","mode","onlyDiff"])$(id).onchange=refresh;
 $("query").onchange=render;
 $("file").onchange=async()=>{
+ const chosen=d;
  try{
   const file=$("file").files[0];if(!file)return;if(file.size>3000000)throw Error();
+  if(!globalThis.crypto?.subtle){$("fileState").textContent="Браузер не поддерживает проверку файла. Откройте готовый .work/explorer.html с запросами.";return}
+  const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",await file.arrayBuffer()));
+  if(Array.from(hash,b=>b.toString(16).padStart(2,"0")).join("")!==chosen.sha256)throw Error();
   const entries=JSON.parse(await file.text());
+  if(d!==chosen)return;
   if(entries.length!==d.panel.length||!entries.every((e,i)=>e.id===d.panel[i].id&&typeof e.prompt==="string"&&e.tokens.length===d.panel[i].prompt_n))throw Error();
   prompts=new Map(entries.map(e=>[e.id,e.prompt]));
-  $("fileState").textContent="Загружено 120 запросов. Совпали ID, порядок и длины входов.";render()
- }catch{prompts.clear();$("prompt").textContent="";$("fileState").textContent="Файл не соответствует панели. Выберите inputs/test.json."}
+  restored.set(d.split,prompts);
+  $("fileState").textContent="Загружено "+entries.length+" запросов. SHA-256 файла совпал с исходным.";render()
+ }catch{if(d!==chosen)return;prompts.clear();$("prompt").textContent="";$("fileState").textContent="Файл не соответствует панели. Выберите inputs/"+d.split+".json."}
 };
-draw();refresh();
+readPanel("test");
 </script>
 </body></html>
