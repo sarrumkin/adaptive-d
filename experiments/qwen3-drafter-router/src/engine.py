@@ -113,9 +113,11 @@ def verify_template(url, row):
         raise ValueError(f"{row['id']} template tail {templated[-80:]!r}, expected {text[-80:]!r}")
 
 
-def complete(url, row, cap=128):
+def complete(url, row, cap=128, top_n=0, tokenizer=None):
     body = {"prompt": row["tokens"], "n_predict": cap, "cache_prompt": False,
             "return_tokens": True, "temperature": 0.0, "seed": 42, "stream": False}
+    if top_n:
+        body.update(n_probs=top_n, post_sampling_probs=False)
     start = time.perf_counter_ns()
     res = post(url, "completion", body)
     elapsed = (time.perf_counter_ns() - start) / 1e9
@@ -124,8 +126,21 @@ def complete(url, row, cap=128):
     assert len(tokens) == res["tokens_predicted"] == timing["predicted_n"] <= cap, res
     assert len(row["tokens"]) == timing["prompt_n"] and timing["predicted_ms"] > 0, res
     assert res["stop_type"] in ("eos", "limit") and len(tokens) > 0, res
-    return dict(id=row["id"], family=row["family"], position=row["position"], tokens=tokens,
-                stop=res["stop_type"], slot=res["id_slot"], timings=timing, wall_s=elapsed)
+    record = dict(id=row["id"], family=row["family"], position=row["position"], tokens=tokens,
+                  stop=res["stop_type"], slot=res["id_slot"], timings=timing, wall_s=elapsed)
+    if top_n:
+        predictions = res["completion_probabilities"]
+        # server_context::process_token retains all IDs, but only appends probability
+        # records at complete UTF-8 boundaries. Never shift later records by guessing.
+        assert "\ufffd" not in tokenizer.decode(tokens, skip_special_tokens=False)
+        positions = [i for i in range(len(tokens)) if not tokenizer.decode(
+            tokens[:i+1], skip_special_tokens=False).endswith("\ufffd")]
+        record["probability_ids"] = [p["id"] for p in predictions]
+        assert record["probability_ids"] == [tokens[i] for i in positions], (positions, record["probability_ids"])
+        record["top"] = [None] * len(tokens)
+        for i, p in zip(positions, predictions):
+            record["top"][i] = [[c["id"], c["logprob"]] for c in p["top_logprobs"]]
+    return record
 
 
 def input_row(tok, text, i):

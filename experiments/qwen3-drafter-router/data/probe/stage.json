@@ -1,0 +1,26 @@
+{
+  "stage": "probe",
+  "build": "metal",
+  "modes": [
+    "ar",
+    "dspark-3",
+    "dflash2-4",
+    "eagle3-1",
+    "fixed-32768",
+    "adaptive"
+  ],
+  "binary_reference": "6419ea53-ff45-4a4b-97e1-3e299cf5ab99",
+  "input_sha256": {
+    "cal": "e498851d65cca50fc006593108b82f33019ea8a3fb18860142980a13d7df6984",
+    "test": "960c48e73c365bbe61994223272d93df8584faa3303f5e41e05bafaea291b520"
+  },
+  "weights": "router.bin",
+  "weights_sha256": "11b5c39972af04dba4f607b7be0467ddbb23cb31939660e2cc83ac4817a01430",
+  "top_n": 3,
+  "cases": [
+    {
+      "split": "cal",
+      "id": "mgsm-ja/131"
+    }
+  ]
+}

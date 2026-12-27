@@ -1,0 +1,32 @@
+study {"config": {"stage": "probe", "build": "metal", "modes": ["ar", "dspark-3", "dflash2-4", "eagle3-1", "fixed-32768", "adaptive"], "binary_reference": "6419ea53-ff45-4a4b-97e1-3e299cf5ab99", "input_sha256": {"cal": "e498851d65cca50fc006593108b82f33019ea8a3fb18860142980a13d7df6984", "test": "960c48e73c365bbe61994223272d93df8584faa3303f5e41e05bafaea291b520"}, "weights": "router.bin", "weights_sha256": "11b5c39972af04dba4f607b7be0467ddbb23cb31939660e2cc83ac4817a01430", "top_n": 3, "cases": [{"split": "cal", "id": "mgsm-ja/131"}]}, "run": "d33d1fc9-3e5a-4480-9047-960d3895ea09", "revision": "6b44efb52512c5a5aa04d251e0a86eeaed1df2c8", "hardware": "Apple M1 Pro", "macos": "26.5.2", "python": "3.12.7"}
+begin p0-b00-ar-a0 1
+Traceback (most recent call last):
+  File "$HOME/.local/share/openresearch/local-runs/d33d1fc9-3e5a-4480-9047-960d3895ea09/repo/src/stage.py", line 168, in main
+    rows, meta = run_cell(work, cfg, out, tok, mode, rep, block, prompts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$HOME/.local/share/openresearch/local-runs/d33d1fc9-3e5a-4480-9047-960d3895ea09/repo/src/stage.py", line 99, in run_cell
+    rows, meta = cell(work, cfg, out, tok, mode, rep, block, prompts, attempt)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$HOME/.local/share/openresearch/local-runs/d33d1fc9-3e5a-4480-9047-960d3895ea09/repo/src/stage.py", line 75, in cell
+    result = complete(url, row, top_n=cfg.get("top_n", 0))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$HOME/.local/share/openresearch/local-runs/d33d1fc9-3e5a-4480-9047-960d3895ea09/repo/src/engine.py", line 133, in complete
+    assert [p["id"] for p in predictions] == tokens[:len(predictions)]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "$HOME/.local/share/openresearch/local-runs/d33d1fc9-3e5a-4480-9047-960d3895ea09/repo/src/stage.py", line 215, in <module>
+    main(Path(sys.argv[1]), Path(sys.argv[2]))
+  File "$HOME/.local/share/openresearch/local-runs/d33d1fc9-3e5a-4480-9047-960d3895ea09/repo/src/stage.py", line 168, in main
+    rows, meta = run_cell(work, cfg, out, tok, mode, rep, block, prompts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$HOME/.local/share/openresearch/local-runs/d33d1fc9-3e5a-4480-9047-960d3895ea09/repo/src/stage.py", line 99, in run_cell
+    rows, meta = cell(work, cfg, out, tok, mode, rep, block, prompts, attempt)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$HOME/.local/share/openresearch/local-runs/d33d1fc9-3e5a-4480-9047-960d3895ea09/repo/src/stage.py", line 75, in cell
+    result = complete(url, row, top_n=cfg.get("top_n", 0))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$HOME/.local/share/openresearch/local-runs/d33d1fc9-3e5a-4480-9047-960d3895ea09/repo/src/engine.py", line 133, in complete
+    assert [p["id"] for p in predictions] == tokens[:len(predictions)]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -72,7 +72,7 @@ def cell(work, cfg, out, tok, mode, rep, block, prompts, attempt=0):
                 verify_template(url, row)
         warm = complete(url, warm_row, 24)
         for row in prompts:
-            result = complete(url, row)
+            result = complete(url, row, top_n=cfg.get("top_n", 0), tokenizer=tok)
             rows.append(dict(mode=mode, rep=rep, block=block, attempt=attempt, **result))
     drafts = sum(r["timings"].get("draft_n", 0) for r in rows)
     accepted = sum(r["timings"].get("draft_n_accepted", 0) for r in rows)
@@ -109,6 +109,16 @@ def run_cell(work, cfg, out, tok, mode, rep, block, prompts):
 
 
 def schedule(work, cfg, tok):
+    if cfg["stage"] == "probe":
+        records = {}
+        for split, expected in cfg["input_sha256"].items():
+            path = work / "inputs" / (split + ".json")
+            assert sha(path) == expected
+            records.update({(split, r["id"]): r for r in json.loads(path.read_bytes())})
+        panel = [dict(records[r["split"], r["id"]], position=i)
+                 for i, r in enumerate(cfg["cases"])]
+        assert panel and len({r["id"] for r in panel}) == len(panel)
+        return [(m, 0, 0, panel) for m in cfg["modes"]]
     if cfg["stage"] in ("pilot", "verify", "validate"):
         dev = [input_row(tok, text, i) for i, text in enumerate(DEV)]
         return [(m, 0, 0, dev) for m in cfg["modes"]]
@@ -134,6 +144,7 @@ def schedule(work, cfg, tok):
 
 def main(work, config):
     cfg = json.loads(config.read_bytes())
+    assert (cfg.get("top_n", 0) > 0) == (cfg["stage"] == "probe")
     rid = os.environ.get("ORX_RUN_ID") or os.environ.get("LOCAL_QWEN_STUDY_ID") or f"{cfg['stage']}-{time.time_ns()}"
     assert Path(rid).name == rid and rid not in (".", "..")
     out = work / "runs" / rid

@@ -1,0 +1,216 @@
+{
+  "distinct_prompts": 1,
+  "decodes": 6,
+  "reference_checks": 5,
+  "matching_rechecks": 5,
+  "distinct_positions": 1,
+  "original_disagreements": 4,
+  "reproduced": 4,
+  "top_two_reversed": 4,
+  "pairs": [
+    {
+      "split": "cal",
+      "id": "mgsm-ja/131",
+      "rep": 0,
+      "mode": "eagle3-1",
+      "index": 80,
+      "original_ids": [
+        16,
+        5373
+      ],
+      "both_reproduced": true,
+      "ar": {
+        "token": 16,
+        "candidates": [
+          [
+            16,
+            -0.8228040337562561
+          ],
+          [
+            5373,
+            -0.8232942223548889
+          ],
+          [
+            100260,
+            -2.2471203804016113
+          ]
+        ],
+        "gap": 0.0004901885986328125,
+        "is_top": true
+      },
+      "draft": {
+        "token": 5373,
+        "candidates": [
+          [
+            5373,
+            -0.8210010528564453
+          ],
+          [
+            16,
+            -0.824430525302887
+          ],
+          [
+            100260,
+            -2.250192642211914
+          ]
+        ],
+        "gap": 0.0034294724464416504,
+        "is_top": true
+      },
+      "top_two_reversed": true
+    },
+    {
+      "split": "cal",
+      "id": "mgsm-ja/131",
+      "rep": 0,
+      "mode": "fixed-32768",
+      "index": 80,
+      "original_ids": [
+        16,
+        5373
+      ],
+      "both_reproduced": true,
+      "ar": {
+        "token": 16,
+        "candidates": [
+          [
+            16,
+            -0.8228040337562561
+          ],
+          [
+            5373,
+            -0.8232942223548889
+          ],
+          [
+            100260,
+            -2.2471203804016113
+          ]
+        ],
+        "gap": 0.0004901885986328125,
+        "is_top": true
+      },
+      "draft": {
+        "token": 5373,
+        "candidates": [
+          [
+            5373,
+            -0.8210010528564453
+          ],
+          [
+            16,
+            -0.824430525302887
+          ],
+          [
+            100260,
+            -2.250192642211914
+          ]
+        ],
+        "gap": 0.0034294724464416504,
+        "is_top": true
+      },
+      "top_two_reversed": true
+    },
+    {
+      "split": "cal",
+      "id": "mgsm-ja/131",
+      "rep": 0,
+      "mode": "dspark-3",
+      "index": 80,
+      "original_ids": [
+        16,
+        5373
+      ],
+      "both_reproduced": true,
+      "ar": {
+        "token": 16,
+        "candidates": [
+          [
+            16,
+            -0.8228040337562561
+          ],
+          [
+            5373,
+            -0.8232942223548889
+          ],
+          [
+            100260,
+            -2.2471203804016113
+          ]
+        ],
+        "gap": 0.0004901885986328125,
+        "is_top": true
+      },
+      "draft": {
+        "token": 5373,
+        "candidates": [
+          [
+            5373,
+            -0.8210010528564453
+          ],
+          [
+            16,
+            -0.824430525302887
+          ],
+          [
+            100260,
+            -2.250192642211914
+          ]
+        ],
+        "gap": 0.0034294724464416504,
+        "is_top": true
+      },
+      "top_two_reversed": true
+    },
+    {
+      "split": "cal",
+      "id": "mgsm-ja/131",
+      "rep": 0,
+      "mode": "dflash2-4",
+      "index": 80,
+      "original_ids": [
+        16,
+        5373
+      ],
+      "both_reproduced": true,
+      "ar": {
+        "token": 16,
+        "candidates": [
+          [
+            16,
+            -0.8228040337562561
+          ],
+          [
+            5373,
+            -0.8232942223548889
+          ],
+          [
+            100260,
+            -2.2471203804016113
+          ]
+        ],
+        "gap": 0.0004901885986328125,
+        "is_top": true
+      },
+      "draft": {
+        "token": 5373,
+        "candidates": [
+          [
+            5373,
+            -0.8210010528564453
+          ],
+          [
+            16,
+            -0.824430525302887
+          ],
+          [
+            100260,
+            -2.250192642211914
+          ]
+        ],
+        "gap": 0.0034294724464416504,
+        "is_top": true
+      },
+      "top_two_reversed": true
+    }
+  ]
+}

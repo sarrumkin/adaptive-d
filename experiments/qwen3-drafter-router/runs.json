@@ -153,5 +153,49 @@
       "data/test/stage.json": "56a971ff952fade0be218d43284b0297c595014b6ae04f9b82d12629d383f4ee",
       "data/test/summary.json": "af7a6ae7376fca8fb03b2586c72409c815290e932f5a8fb21cdaf4f853c6b22a"
     }
+  },
+  "probe-setup": {
+    "project_id": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment_id": "0888d523-1431-419d-afb1-5b5606fe491b",
+    "run_id": "d33d1fc9-3e5a-4480-9047-960d3895ea09",
+    "started": "2026-12-27T05:13:23+03:00",
+    "commit": "6b44efb52512c5a5aa04d251e0a86eeaed1df2c8",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "failed",
+    "config": "data/probe-setup/stage.json",
+    "log": "data/probe-setup/run.log",
+    "source": "data/probe-setup/source.tar.gz",
+    "checksums": {
+      "data/probe-setup/provenance.json": "aee9d259d568ac154305cb3c8881b9681a485148efc1cc851cdf2c7f9f53fcd8",
+      "data/probe-setup/run.log": "093e6dc018ae0c1289000df3b114d9ac41d4069c47b00ac7af52a064b6e383be",
+      "data/probe-setup/servers.log.gz": "8d0b3bd8b004467bbbc3be4805bea6617772e61a595fb0fc3eca6fbbd7638e11",
+      "data/probe-setup/source.tar.gz": "7a9d98c32ce448f537e322e3cea51d7777a0b9e34131c57d7d3704ac1e75a9f7",
+      "data/probe-setup/stage.json": "1f8e3baa18a566038611331597a847e60d49b55f8bd61cd33088287877421767"
+    }
+  },
+  "probe": {
+    "project_id": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment_id": "0888d523-1431-419d-afb1-5b5606fe491b",
+    "run_id": "784080f0-b470-4885-8333-8314fca42e0e",
+    "started": "2026-12-27T05:14:26+03:00",
+    "commit": "e050327e8ac79e66e993a2e3f8d0fb0f64e22989",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "answered",
+    "config": "data/probe/stage.json",
+    "log": "data/probe/run.log",
+    "source": "data/probe/source.tar.gz",
+    "checksums": {
+      "data/probe/provenance.json": "818eb898a2005b1680d5f9ffc17a89f705956490e1b78e2049b4d97ecd183437",
+      "data/probe/responses.jsonl.gz": "aaeda24410982a09067e3257e540c629dae2ccad7bf9caca2a9266cee1009d23",
+      "data/probe/rounds.zip": "0d4e7dceabd82f0286b32c9dda499a40832c5082b7c62fd7d0103eb72bd31520",
+      "data/probe/run.log": "c48f280cd623f1f78f6e78be8e19cd70959ec3857582817e3f21c9c2b0424a15",
+      "data/probe/servers.json.gz": "e0b043cbfe4d5359e669f658909d3139570159e944f42ecc65b24bc6507b98c9",
+      "data/probe/servers.log.gz": "bd325a209202f13c1b0c46aeb6b82c5ff2115a9b69e228a8a3498b5133a2059e",
+      "data/probe/source.tar.gz": "17337148cb6b463ac1dad072cbcdd2f6deaf3985102c87fa0b0bc0623d25534e",
+      "data/probe/stage.json": "1f8e3baa18a566038611331597a847e60d49b55f8bd61cd33088287877421767",
+      "data/probe/summary.json": "792d3b41ae66ce117f85236e65ea9b7805629308b772572620854fe6ac4053e6"
+    }
   }
 }

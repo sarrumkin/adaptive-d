@@ -1,0 +1,28 @@
+study {"config": {"stage": "probe", "build": "metal", "modes": ["ar", "dspark-3", "dflash2-4", "eagle3-1", "fixed-32768", "adaptive"], "binary_reference": "6419ea53-ff45-4a4b-97e1-3e299cf5ab99", "input_sha256": {"cal": "e498851d65cca50fc006593108b82f33019ea8a3fb18860142980a13d7df6984", "test": "960c48e73c365bbe61994223272d93df8584faa3303f5e41e05bafaea291b520"}, "weights": "router.bin", "weights_sha256": "11b5c39972af04dba4f607b7be0467ddbb23cb31939660e2cc83ac4817a01430", "top_n": 3, "cases": [{"split": "cal", "id": "mgsm-ja/131"}]}, "run": "784080f0-b470-4885-8333-8314fca42e0e", "revision": "e050327e8ac79e66e993a2e3f8d0fb0f64e22989", "hardware": "Apple M1 Pro", "macos": "26.5.2", "python": "3.12.7"}
+begin p0-b00-ar-a0 1
+done p0-b00-ar-a0 decode TPS 76.079 accepted 0/0
+::orx:: {"phase":"eval","step":1,"of":6,"unit":"requests","m":{"tps":76.0792}}
+begin p0-b00-dspark-3-a0 1
+done p0-b00-dspark-3-a0 decode TPS 87.955 accepted 68/162
+::orx:: {"phase":"eval","step":2,"of":6,"unit":"requests","m":{"tps":87.9551}}
+begin p0-b00-dflash2-4-a0 1
+done p0-b00-dflash2-4-a0 decode TPS 109.446 accepted 76/184
+::orx:: {"phase":"eval","step":3,"of":6,"unit":"requests","m":{"tps":109.446}}
+begin p0-b00-eagle3-1-a0 1
+done p0-b00-eagle3-1-a0 decode TPS 73.578 accepted 34/89
+::orx:: {"phase":"eval","step":4,"of":6,"unit":"requests","m":{"tps":73.5785}}
+begin p0-b00-fixed-32768-a0 1
+done p0-b00-fixed-32768-a0 decode TPS 114.474 accepted 73/196
+rounds excluding warmup 49
+::orx:: {"phase":"eval","step":5,"of":6,"unit":"requests","m":{"tps":114.4744}}
+begin p0-b00-adaptive-a0 1
+done p0-b00-adaptive-a0 decode TPS 106.897 accepted 70/208
+rounds excluding warmup 52
+::orx:: {"phase":"eval","step":6,"of":6,"unit":"requests","m":{"tps":106.8968}}
+pooled ar decode TPS 76.07919 n 1
+pooled dspark-3 decode TPS 87.95506 n 1
+pooled dflash2-4 decode TPS 109.446 n 1
+pooled eagle3-1 decode TPS 73.57846 n 1
+pooled fixed-32768 decode TPS 114.47445 n 1
+pooled adaptive decode TPS 106.89677 n 1
+completed 6 of 6 failed []

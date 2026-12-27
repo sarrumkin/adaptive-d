@@ -50,6 +50,10 @@ def check():
         raise RuntimeError("The recalculated statistics differ from analysis/summary.json")
     if not close(details(), read(ROOT / "analysis/diagnostics.json")):
         raise RuntimeError("The training or calibration diagnostics do not match")
+    from probe import discrepancies
+    if not close(discrepancies(), read(ROOT / "analysis/probe.json")):
+        raise RuntimeError("The restored top token comparisons do not match")
+
     if not close(check_stored(), read(ROOT / "analysis/quality.json")["first_pass"]):
         raise RuntimeError("The bundled per-answer scores do not reproduce the quality table")
 
@@ -121,7 +125,7 @@ def setup(work, panel_only=False):
         print("Local viewer with the original prompts", work / "explorer.html")
 
 
-def live(work, frozen, verify_only=False):
+def live(work, frozen, verify_only=False, probe=False):
     """Each step gets a private output directory. New timings never overwrite the originals."""
     from analyze import one_summary, tables
     from audit import tag
@@ -170,6 +174,10 @@ def live(work, frozen, verify_only=False):
     weights = work / "weights" / (session + ".bin")
     weights.parent.mkdir(exist_ok=True)
     shutil.copyfile(model, weights)
+    if probe:
+        out = launch("probe", modes=modes, weights=weights.name, weights_sha256=digest(weights))
+        print("New pre-sampling probabilities for divergent prompts", out / "responses.jsonl")
+        return
     test = launch("test", modes=modes, weights=weights.name, weights_sha256=digest(weights))
     rows = list(map(json.loads, (test / "responses.jsonl").read_text().splitlines()))
     events = {tag(r): read_trace(test / (tag(r)+".events")) for r in rows
@@ -183,7 +191,7 @@ def main():
     if not __debug__:
         raise SystemExit("Enable Python assertions for the validation checks.")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("check", "train", "panel", "prepare", "verify", "benchmark", "full"))
+    parser.add_argument("operation", choices=("check", "train", "panel", "prepare", "verify", "benchmark", "full", "probe"))
     parser.add_argument("--work", type=Path, default=ROOT / ".work")
     args = parser.parse_args()
     work = args.work.resolve()
@@ -194,7 +202,7 @@ def main():
     elif args.operation in ("panel", "prepare"):
         setup(work, args.operation == "panel")
     else:
-        live(work, args.operation == "benchmark", verify_only=args.operation == "verify")
+        live(work, args.operation != "full", verify_only=args.operation == "verify", probe=args.operation == "probe")
 
 
 if __name__ == "__main__":
