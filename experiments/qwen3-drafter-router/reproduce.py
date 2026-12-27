@@ -43,35 +43,52 @@ def check():
     from analyze import one_summary, tables
     from diagnostics import details, grid
     from quality import check_stored
+    from replication import aggregate
+    from explorer import panels, write
     run()
     modes = read(DATA / "test/stage.json")["modes"]
     result = one_summary(rows_for("test"), modes, events_for("test"), load_processes("test"))
-    if not close(result, read(ROOT / "analysis/summary.json")):
-        raise RuntimeError("The recalculated statistics differ from analysis/summary.json")
+    replica = aggregate(rows_for("replication"), modes, events_for("replication"), load_processes("replication"))
     if not close(details(), read(ROOT / "analysis/diagnostics.json")):
         raise RuntimeError("The training or calibration diagnostics do not match")
     from probe import discrepancies
     if not close(discrepancies(), read(ROOT / "analysis/probe.json")):
         raise RuntimeError("The restored top token comparisons do not match")
-
-    if not close(check_stored(), read(ROOT / "analysis/quality.json")["first_pass"]):
-        raise RuntimeError("The bundled per-answer scores do not reproduce the quality table")
+    if not close(discrepancies(extended=True), read(ROOT / "analysis/probe-extended.json")):
+        raise RuntimeError("The repeated verification of divergent cases does not match")
+    from target_replay import summarize
+    if not close(summarize(), read(ROOT / "analysis/target.json")):
+        raise RuntimeError("Target-only score vectors disagree with the reported maxima")
 
     def values(path):
         with path.open() as stream:
             return [[float(v) if numeric(v) else v for v in row]
                     for row in csv.reader(stream, delimiter="\t")]
     with tempfile.TemporaryDirectory() as tmp:
-        tables(Path(tmp), result)
         grid(Path(tmp) / "calibration.tsv")
-        for part in ("methods", "comparison", "blocks", "families", "calibration"):
-            f = part + ".tsv"
-            if not close(values(Path(tmp)/f), values(ROOT / "analysis" / f)):
-                raise RuntimeError(f"Different table {f}")
-    print("Replay verified. Pooled decode TPS")
-    for mode, r in result["methods"].items():
-        print(f"{mode:16} {r['tps']:7.3f}   ID differences {r['token_mismatches']}/{r['n']}, "
-              f"stop differences {r['stop_mismatches']}/{r['n']}")
+        for split, totals in (("test", result), ("replication", replica)):
+            tail = "" if split == "test" else split
+            directory = ROOT / "analysis" / tail
+            if not close(totals, read(directory / "summary.json")):
+                raise RuntimeError(f"The recalculated statistics differ for {split}")
+            if not close(check_stored(split), read(directory / "quality.json")["first_pass"]):
+                raise RuntimeError(f"The bundled per-answer scores differ for {split}")
+            tables(Path(tmp) / tail, totals)
+            for f in (Path(tmp) / tail).glob("*.tsv"):
+                if not close(values(f), values(directory / f.name)):
+                    raise RuntimeError(f"Different table for {split} in {f.name}")
+            print(f"{split} verified. Pooled decode TPS")
+            for mode, r in totals["methods"].items():
+                print(f"{mode:16} {r['tps']:7.3f}   ID differences {r['token_mismatches']}/{r['n']}, "
+                      f"stop differences {r['stop_mismatches']}/{r['n']}")
+            pair = totals["comparison"][totals["primary"]["control"]]
+            lo, hi = pair["ci95_pct"]
+            print(f"Router vs fixed {pair['effect_pct']:+.3f}% (95% interval {lo:+.3f}% to {hi:+.3f}%)")
+        viewer = Path(tmp) / "explorer.html"
+        write(panels(), viewer)
+        if digest(viewer) != digest(ROOT / "explorer.html"):
+            raise RuntimeError("The packaged browser view does not match the evidence")
+        print("Verified both panels in explorer.html")
 
 
 def numeric(value):
@@ -125,7 +142,7 @@ def setup(work, panel_only=False):
         print("Local viewer with the original prompts", work / "explorer.html")
 
 
-def live(work, frozen, verify_only=False, probe=False):
+def live(work, frozen, verify_only=False, probe=False, replication=False):
     """Each step gets a private output directory. New timings never overwrite the originals."""
     from analyze import one_summary, tables
     from audit import tag
@@ -175,15 +192,20 @@ def live(work, frozen, verify_only=False, probe=False):
     weights.parent.mkdir(exist_ok=True)
     shutil.copyfile(model, weights)
     if probe:
-        out = launch("probe", modes=modes, weights=weights.name, weights_sha256=digest(weights))
+        out = launch(probe, modes=modes, weights=weights.name, weights_sha256=digest(weights))
         print("New pre-sampling probabilities for divergent prompts", out / "responses.jsonl")
+        if probe == "probe-extended":
+            print("Controlled target logits", out / "target.npz")
         return
-    test = launch("test", modes=modes, weights=weights.name, weights_sha256=digest(weights))
+    test = launch("replication" if replication else "test", modes=modes,
+                  weights=weights.name, weights_sha256=digest(weights))
     rows = list(map(json.loads, (test / "responses.jsonl").read_text().splitlines()))
     events = {tag(r): read_trace(test / (tag(r)+".events")) for r in rows
               if r["mode"] == "adaptive" and r["position"] == 0}
     procs = {p.stem: read(p) for p in test.glob("p*-a*.json")}
-    tables(test / "analysis", one_summary(rows, modes, events, procs))
+    from replication import aggregate
+    calculate = aggregate if replication else one_summary
+    tables(test / "analysis", calculate(rows, modes, events, procs))
     print("New test results", test / "analysis")
 
 
@@ -191,7 +213,8 @@ def main():
     if not __debug__:
         raise SystemExit("Enable Python assertions for the validation checks.")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("check", "train", "panel", "prepare", "verify", "benchmark", "full", "probe"))
+    parser.add_argument("operation", choices=("check", "train", "panel", "prepare", "verify",
+                                               "benchmark", "full", "probe", "probe-extended", "replication"))
     parser.add_argument("--work", type=Path, default=ROOT / ".work")
     args = parser.parse_args()
     work = args.work.resolve()
@@ -202,7 +225,9 @@ def main():
     elif args.operation in ("panel", "prepare"):
         setup(work, args.operation == "panel")
     else:
-        live(work, args.operation != "full", verify_only=args.operation == "verify", probe=args.operation == "probe")
+        live(work, args.operation != "full", verify_only=args.operation == "verify",
+             probe=args.operation if args.operation.startswith("probe") else None,
+             replication=args.operation == "replication")
 
 
 if __name__ == "__main__":
