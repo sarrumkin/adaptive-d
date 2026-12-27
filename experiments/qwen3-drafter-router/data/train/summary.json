@@ -1,0 +1,11 @@
+{
+  "completed": 240,
+  "planned": 240,
+  "failed": [],
+  "scores": {
+    "teacher": {
+      "tps": 64.74927725872259,
+      "n": 240
+    }
+  }
+}

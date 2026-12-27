@@ -1,0 +1,12 @@
+{
+  "stage": "verify",
+  "build": "metal",
+  "modes": [
+    "ar",
+    "dspark-4",
+    "fixed-151936",
+    "teacher",
+    "fixed-4096",
+    "fixed-32768"
+  ]
+}

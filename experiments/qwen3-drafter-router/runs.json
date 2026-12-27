@@ -21,5 +21,58 @@
       "data/pilot/stage.json": "6a26c8701ed947081fa1d528b5c753e38e48c2903ced904aa6d31b5857d066d3",
       "data/pilot/summary.json": "5cbb67ac780e1a197f3ff61b417727dac57e2b58523842e76d5eb5d2b5e68097"
     }
+  },
+  "verify": {
+    "project_id": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment_id": "cd3c6ed2-d969-4315-b409-d40420edf093",
+    "run_id": "6419ea53-ff45-4a4b-97e1-3e299cf5ab99",
+    "started": "2026-12-27T03:05:23+03:00",
+    "commit": "6bb87622ea9087b81eaa6bd7bc2ddfa3b940dd47",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "answered",
+    "config": "data/verify/stage.json",
+    "log": "data/verify/run.log",
+    "source": "data/verify/source.tar.gz",
+    "checksums": {
+      "data/verify/p0-b00-teacher-a0.f32.gz": "30c82b0d6327f6b53e6a31990a45c1e6f6da9e5b7619b3e5e317c60192e96663",
+      "data/verify/provenance.json": "a977b3e8802451ee19b6f452340b4c6f39588d838a13fc09eafd61cf3c6937b9",
+      "data/verify/responses.jsonl.gz": "548bbf03ec93254427fdb566e8b1ccc6f71007cfa42837012aaef04cafe29a98",
+      "data/verify/rounds.zip": "c358aae129edbe2d988788c359705a5719917d967a16c32d07342b55f4a67f36",
+      "data/verify/run.log": "2552a739fa4668451f3a06978d78cb299577ac0ce0dc71a9c2dbc0997b2febb8",
+      "data/verify/servers.json.gz": "16b21bc5c1aaa3cb0f178a2cefb091a860712b5acaa1e3b20d2dceb930fa48c6",
+      "data/verify/servers.log.gz": "7670856167413efd263e82ba35a7b7dd55541428030a577ca33eb5a5747e21f8",
+      "data/verify/source.tar.gz": "1ef9057000a86055169d085b89208c259682910b3720612f3f1f7c9ed2541c50",
+      "data/verify/stage.json": "a545f9e198bb94548c82857b1c0da566f2cb51987b417ebcef69918ca668129e",
+      "data/verify/summary.json": "d6ab89085e5e5ce684239fc5ec744b54a7b610c792322a7b777d47ad3fb7b85f",
+      "data/verify/validation.json": "b91a2f102cf39762314177acab64f2be3d1bb78c7ec5d5db76492ceb59f79406"
+    }
+  },
+  "train": {
+    "project_id": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment_id": "e70b36dd-850d-4689-89bc-83053fb01016",
+    "run_id": "1b40dbe0-a2f0-4051-81bb-50ebcc5bd3c2",
+    "started": "2026-12-27T03:07:57+03:00",
+    "commit": "83244ce0101dec21716c9b89d1915a6eaff8d6b3",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "answered",
+    "config": "data/train/stage.json",
+    "log": "data/train/run.log",
+    "source": "data/train/source.tar.gz",
+    "checksums": {
+      "data/train/labels.tsv.gz": "782310f8027f53061bb1461f9da37b46fba6965ba989b7b823e8802d67610f85",
+      "data/train/provenance.json": "a7877539990588d4fce5f23b491f02c1f8b416157251b992692429931e0c95c1",
+      "data/train/reference.json": "6c004acce9d4f546b6685f04d1cf68a13876f4e0dc480ce1df0718418dfb1b03",
+      "data/train/responses.jsonl.gz": "ab172ae726f795dc198fd67a08ae0b9cab5dff8b87045db1f8132c0e29382e59",
+      "data/train/rounds.zip": "7eb71695ae5007abb92d2298c44e0ae6d0ce089c451845758df34bf3d40ce7a3",
+      "data/train/run.log": "c4c798157e47942ce69e9169be3e8560ec75c8dd6cfad9b24e38f29495f6cb69",
+      "data/train/servers.json.gz": "bbf22c669c1a3d6330737a44d9789117ccb6a20170976dad327b3fd92fb9b95c",
+      "data/train/servers.log.gz": "c9110eda87900651a56b79841ccd106e907080e7376f650df3056bfff0a7d0f7",
+      "data/train/source.tar.gz": "3a7a65bcc5d7e2a5729adacf4d86cb3967ad85a818e1c6e72405c70350c50856",
+      "data/train/stage.json": "eda9bf1798ceb1940fab34177ad7c0881c818abbf0f9b7501475fa04a72b38c3",
+      "data/train/summary.json": "8c599a8d3cfed84cfd75ef7a9b158933cc0d9ba9d85e56588f028577478c0d25",
+      "data/train/train.npz": "fff05ad15549a0b1cefa8ff74dcecf07952402dc925621e1360bd9b99893279d"
+    }
   }
 }

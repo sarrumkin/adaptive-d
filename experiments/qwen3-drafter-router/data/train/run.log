@@ -1,0 +1,100 @@
+study {"config": {"stage": "train", "build": "metal", "modes": ["teacher"], "binary_reference": "6419ea53-ff45-4a4b-97e1-3e299cf5ab99", "input_sha256": "b6781a99348502acc37ea33efd759226613396add24b6b92a44effbff7b323f5"}, "run": "1b40dbe0-a2f0-4051-81bb-50ebcc5bd3c2", "revision": "83244ce0101dec21716c9b89d1915a6eaff8d6b3", "hardware": "Apple M1 Pro", "macos": "26.5.2", "python": "3.12.7"}
+begin p0-b00-teacher-a0 10
+done p0-b00-teacher-a0 decode TPS 63.009 accepted 387/1633
+rounds excluding warmup 409
+::orx:: {"phase":"eval","step":10,"of":240,"unit":"requests","m":{"tps":63.0092}}
+begin p0-b01-teacher-a0 10
+done p0-b01-teacher-a0 decode TPS 65.937 accepted 407/1675
+rounds excluding warmup 419
+::orx:: {"phase":"eval","step":20,"of":240,"unit":"requests","m":{"tps":65.9374}}
+begin p0-b02-teacher-a0 10
+done p0-b02-teacher-a0 decode TPS 60.023 accepted 332/1630
+rounds excluding warmup 408
+::orx:: {"phase":"eval","step":30,"of":240,"unit":"requests","m":{"tps":60.0235}}
+begin p0-b03-teacher-a0 10
+done p0-b03-teacher-a0 decode TPS 60.247 accepted 390/1915
+rounds excluding warmup 482
+::orx:: {"phase":"eval","step":40,"of":240,"unit":"requests","m":{"tps":60.2473}}
+begin p0-b04-teacher-a0 10
+done p0-b04-teacher-a0 decode TPS 67.438 accepted 321/1304
+rounds excluding warmup 326
+::orx:: {"phase":"eval","step":50,"of":240,"unit":"requests","m":{"tps":67.4377}}
+begin p0-b05-teacher-a0 10
+done p0-b05-teacher-a0 decode TPS 56.398 accepted 354/2084
+rounds excluding warmup 524
+::orx:: {"phase":"eval","step":60,"of":240,"unit":"requests","m":{"tps":56.3979}}
+begin p0-b06-teacher-a0 10
+done p0-b06-teacher-a0 decode TPS 76.345 accepted 466/1448
+rounds excluding warmup 364
+::orx:: {"phase":"eval","step":70,"of":240,"unit":"requests","m":{"tps":76.3454}}
+begin p0-b07-teacher-a0 10
+done p0-b07-teacher-a0 decode TPS 63.168 accepted 444/2024
+rounds excluding warmup 508
+::orx:: {"phase":"eval","step":80,"of":240,"unit":"requests","m":{"tps":63.1677}}
+begin p0-b08-teacher-a0 10
+done p0-b08-teacher-a0 decode TPS 61.140 accepted 244/1252
+rounds excluding warmup 313
+::orx:: {"phase":"eval","step":90,"of":240,"unit":"requests","m":{"tps":61.1399}}
+begin p0-b09-teacher-a0 10
+done p0-b09-teacher-a0 decode TPS 62.867 accepted 375/1708
+rounds excluding warmup 428
+::orx:: {"phase":"eval","step":100,"of":240,"unit":"requests","m":{"tps":62.8675}}
+begin p0-b10-teacher-a0 10
+done p0-b10-teacher-a0 decode TPS 59.115 accepted 355/1882
+rounds excluding warmup 472
+::orx:: {"phase":"eval","step":110,"of":240,"unit":"requests","m":{"tps":59.1152}}
+begin p0-b11-teacher-a0 10
+done p0-b11-teacher-a0 decode TPS 63.999 accepted 407/1665
+rounds excluding warmup 418
+::orx:: {"phase":"eval","step":120,"of":240,"unit":"requests","m":{"tps":63.999}}
+begin p0-b12-teacher-a0 10
+done p0-b12-teacher-a0 decode TPS 67.833 accepted 424/1667
+rounds excluding warmup 418
+::orx:: {"phase":"eval","step":130,"of":240,"unit":"requests","m":{"tps":67.8333}}
+begin p0-b13-teacher-a0 10
+done p0-b13-teacher-a0 decode TPS 64.055 accepted 308/1420
+rounds excluding warmup 355
+::orx:: {"phase":"eval","step":140,"of":240,"unit":"requests","m":{"tps":64.0547}}
+begin p0-b14-teacher-a0 10
+done p0-b14-teacher-a0 decode TPS 61.603 accepted 360/1649
+rounds excluding warmup 415
+::orx:: {"phase":"eval","step":150,"of":240,"unit":"requests","m":{"tps":61.6032}}
+begin p0-b15-teacher-a0 10
+done p0-b15-teacher-a0 decode TPS 68.788 accepted 490/1906
+rounds excluding warmup 478
+::orx:: {"phase":"eval","step":160,"of":240,"unit":"requests","m":{"tps":68.7879}}
+begin p0-b16-teacher-a0 10
+done p0-b16-teacher-a0 decode TPS 69.833 accepted 447/1640
+rounds excluding warmup 410
+::orx:: {"phase":"eval","step":170,"of":240,"unit":"requests","m":{"tps":69.8329}}
+begin p0-b17-teacher-a0 10
+done p0-b17-teacher-a0 decode TPS 70.360 accepted 456/1700
+rounds excluding warmup 426
+::orx:: {"phase":"eval","step":180,"of":240,"unit":"requests","m":{"tps":70.3603}}
+begin p0-b18-teacher-a0 10
+done p0-b18-teacher-a0 decode TPS 67.196 accepted 497/1927
+rounds excluding warmup 485
+::orx:: {"phase":"eval","step":190,"of":240,"unit":"requests","m":{"tps":67.1964}}
+begin p0-b19-teacher-a0 10
+done p0-b19-teacher-a0 decode TPS 63.460 accepted 384/1794
+rounds excluding warmup 450
+::orx:: {"phase":"eval","step":200,"of":240,"unit":"requests","m":{"tps":63.4595}}
+begin p0-b20-teacher-a0 10
+done p0-b20-teacher-a0 decode TPS 66.084 accepted 371/1524
+rounds excluding warmup 382
+::orx:: {"phase":"eval","step":210,"of":240,"unit":"requests","m":{"tps":66.0841}}
+begin p0-b21-teacher-a0 10
+done p0-b21-teacher-a0 decode TPS 72.910 accepted 447/1480
+rounds excluding warmup 370
+::orx:: {"phase":"eval","step":220,"of":240,"unit":"requests","m":{"tps":72.9101}}
+begin p0-b22-teacher-a0 10
+done p0-b22-teacher-a0 decode TPS 64.889 accepted 339/1437
+rounds excluding warmup 362
+::orx:: {"phase":"eval","step":230,"of":240,"unit":"requests","m":{"tps":64.8886}}
+begin p0-b23-teacher-a0 10
+done p0-b23-teacher-a0 decode TPS 62.172 accepted 334/1571
+rounds excluding warmup 393
+::orx:: {"phase":"eval","step":240,"of":240,"unit":"requests","m":{"tps":62.1716}}
+matched prefixes 9836 / 10015 mean accepted [0.5519520130134201, 0.8202521350142334, 0.9361529076860512]
+pooled teacher decode TPS 64.74928 n 240
+completed 240 of 240 failed []

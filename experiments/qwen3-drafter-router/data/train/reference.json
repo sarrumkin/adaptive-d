@@ -1,0 +1,43 @@
+{
+  "requests": 240,
+  "rounds": 10015,
+  "used": 9836,
+  "censored": 179,
+  "input_dimension": 8208,
+  "avg_length": [
+    0.5519520130134201,
+    0.8202521350142334,
+    0.9361529076860512
+  ],
+  "paired_difference_count": [
+    2066,
+    671
+  ],
+  "raw_state_sha256": {
+    "p0-b00-teacher-a0.f32": "7660833678920826b4e78ee29d306c3c1206190dbe65aa56a5baaed7fd8018d9",
+    "p0-b01-teacher-a0.f32": "ec0d5ca340a81e709264225a3dd7e733bb88c767b96028da66073fe72168aa3e",
+    "p0-b02-teacher-a0.f32": "02c561ebfa57a1f8a3e5c56fbf68e2655d3229f8acb840e90b6a5f90ee870abb",
+    "p0-b03-teacher-a0.f32": "83a7c14cb21f1e6d8f74c5398e460f36e63c5665b57c9c7082a944381c5a21b5",
+    "p0-b04-teacher-a0.f32": "514d2222ea5b45532e53b83d352d57ed4019ce0bae7bb4668f2efd7ad566410d",
+    "p0-b05-teacher-a0.f32": "c9b2a90baca1f8054f2d630a68ea5db638b04a7322d714a89ff5d6f321f54a20",
+    "p0-b06-teacher-a0.f32": "9d6ddbcde770cfe7bb0858a6384aeb30ed0c96c5a7b5b19b75992ca57c1d3ebd",
+    "p0-b07-teacher-a0.f32": "9dbf9115e45e17b95016c945bcd6e9a6a39afa820e11b6bafba34dca0634a38c",
+    "p0-b08-teacher-a0.f32": "b29e5e1cea67964751139d46d6ea25e10d77b82af50af2f0de3e46f9405ce077",
+    "p0-b09-teacher-a0.f32": "37f99005e8d20086e0984df957eb0e339a41f86087943fb4e76664e17028196b",
+    "p0-b10-teacher-a0.f32": "0176cbaf893760ac2093492a11aea96b6f61fcc061848b6f296bd198b63889a9",
+    "p0-b11-teacher-a0.f32": "738763361ffc928aecbaec8eb8361c711ddfbc90e7386530a9b803a01e8051fa",
+    "p0-b12-teacher-a0.f32": "49f49a197dd908513dbe0b20c314c029fa74caa3d9f2a7033d1b94c4a5dbfe38",
+    "p0-b13-teacher-a0.f32": "84e03cde145d56f69069f6986cba556868ce81ae1796b42a20af4f57b79bc97e",
+    "p0-b14-teacher-a0.f32": "4cd6a3c337d062b494ae6db21a8b00c4409d29afc9cb2b7f1f4ef0bbc7ded819",
+    "p0-b15-teacher-a0.f32": "f36f81d08d7157e76f6f2cd5c78571d82bafd90f4ff52e7a9e85ada39ce8d9b3",
+    "p0-b16-teacher-a0.f32": "8aa7d9070d129b02feda2225d33f0227c35e015248ae051ec3c9c244e7d99203",
+    "p0-b17-teacher-a0.f32": "66f36997f6401b84116db9d20c39b985e33a4137ab32c825e770da8794b5bb10",
+    "p0-b18-teacher-a0.f32": "6dab3749bca01bb0d8d5da9892e3c0d4271819cd18a2faa1a88ecb6802f51d77",
+    "p0-b19-teacher-a0.f32": "f7dfebaed420cd40ed493179ef8cbf243855114f68f995175793a4a4bff1cf83",
+    "p0-b20-teacher-a0.f32": "fa3c9d7833ab9a0eadf53b0e12009a5dbd537aa6e954c56aed96a6cadaa3a419",
+    "p0-b21-teacher-a0.f32": "daa56286a6faed465075aec87390eab6aed203f3624dd400d65381eabfc93f36",
+    "p0-b22-teacher-a0.f32": "6014a191e3ea9c19b20a13ce6dfb276560ec5d342aa7aab2ce85856358a96e18",
+    "p0-b23-teacher-a0.f32": "66f5f16e0b94e8e6a68a937e5500cdfd34905a9754535b417de23353374f5a8e"
+  },
+  "training_sha256": "fff05ad15549a0b1cefa8ff74dcecf07952402dc925621e1360bd9b99893279d"
+}

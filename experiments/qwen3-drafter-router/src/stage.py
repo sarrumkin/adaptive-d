@@ -12,6 +12,8 @@ from tokenizers import Tokenizer
 from engine import (DRAFT, TARGET, WARM, complete, input_row, ready, server, status, tps,
                     verify_template)
 from fetch import sha
+from traces import check_trace, env_for, read_trace
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 DEV = (
@@ -38,6 +40,11 @@ def validate(work, cfg, out):
     binaries = work / cfg["build"] / "bin"
     identity = {f.name: sha(f) for f in sorted(binaries.iterdir()) if not f.is_symlink() and f.is_file()
                 and (f.name.endswith(".dylib") or f.name == "llama-server")}
+    if "binary_reference" in cfg:
+        ref = json.loads((work / "runs" / cfg["binary_reference"] / "provenance.json").read_bytes())
+        assert identity == ref["binaries"], "Different engine binaries"
+    if "weights" in cfg:
+        assert sha(work / "weights" / cfg["weights"]) == cfg["weights_sha256"]
     info = dict(config=cfg, run=out.name, revision=os.environ.get("ORX_COMMIT"),
                 hardware=subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"],
                                                  text=True).strip(),
@@ -56,17 +63,17 @@ def cell(work, cfg, out, tok, mode, rep, block, prompts, attempt=0):
     print("begin", tag, len(prompts))
     state = ready()
     log = out / (tag + ".log")
-    extra = {}
+    extra = env_for(work, cfg, out, tag, mode)
     rows = []
     with server(work, cfg["build"], mode, log, extra) as (url, startup):
         warm_row = input_row(tok, WARM, -1)
-        if cfg["stage"] == "pilot" or mode == "ar":
+        if cfg["stage"] in ("pilot", "verify") or mode in ("ar", "teacher"):
             for row in [warm_row] + prompts:
                 verify_template(url, row)
         warm = complete(url, warm_row, 24)
         for row in prompts:
             result = complete(url, row)
-            rows.append(dict(mode=mode, rep=rep, block=block, **result))
+            rows.append(dict(mode=mode, rep=rep, block=block, attempt=attempt, **result))
     drafts = sum(r["timings"].get("draft_n", 0) for r in rows)
     accepted = sum(r["timings"].get("draft_n_accepted", 0) for r in rows)
     meta = dict(tag=tag, before=state, after=status(), startup_s=startup, warm=warm,
@@ -74,14 +81,55 @@ def cell(work, cfg, out, tok, mode, rep, block, prompts, attempt=0):
     save(out / (tag + ".json"), meta)
     print("done", tag, f"decode TPS {tps(rows):.3f} accepted {accepted}/{drafts}")
     assert (drafts > 0) == (mode != "ar") and accepted <= drafts
+    if cfg["build"] == "metal":
+        actual = max(r["timings"].get("draft_max_actual", 0) for r in rows)
+        expected = 0 if mode == "ar" else (int(mode.split("-")[1])
+                    if mode.split("-")[0] in DRAFT else 4)
+        assert actual == expected, (mode, actual, expected)
+        if extra:
+            ev = read_trace(extra["QROUTER_EVENTS"])
+            check_trace(ev, mode, [warm, *rows], np.fromfile(work / "inputs/shortlist.i32", "<i4"))
+            print("rounds excluding warmup", int((ev["request"] > 0).sum()))
     return rows, meta
 
 
+def run_cell(work, cfg, out, tok, mode, rep, block, prompts):
+    for attempt in range(3):
+        try:
+            rows, meta = cell(work, cfg, out, tok, mode, rep, block, prompts, attempt)
+            after = meta["after"]
+            if not after["ac"] or after["pressure"] >= 4 or after["cpu_limit"] < 100:
+                raise RuntimeError(f"Resource pause {after}")
+            return rows, meta
+        except (OSError, RuntimeError) as err:
+            print("cell interrupted", mode, rep, block, attempt, type(err).__name__, err)
+            if attempt == 2:
+                raise
+            time.sleep(5)
+
+
 def schedule(work, cfg, tok):
-    if cfg["stage"] == "pilot":
+    if cfg["stage"] in ("pilot", "verify", "validate"):
         dev = [input_row(tok, text, i) for i, text in enumerate(DEV)]
         return [(m, 0, 0, dev) for m in cfg["modes"]]
-    raise ValueError(cfg["stage"])
+    split = cfg["stage"]
+    path = work / "inputs" / (split + ".json")
+    assert sha(path) == cfg["input_sha256"]
+    prompts = json.loads(path.read_bytes())
+    modes = cfg["modes"]
+    blocks, passes = {"train": (24, 1), "cal": (6, 1), "test": (12, 2)}[split]
+    assert len(prompts) == blocks * 10
+    jobs = []
+    for rep in range(passes):
+        for b in range(blocks):
+            batch = [r for r in prompts if r["block"] == b]
+            assert [r["position"] for r in batch] == list(range(10))
+            shift = b * len(modes) // blocks if split == "cal" else b % len(modes)
+            order = modes[shift:] + modes[:shift]
+            if rep == 1:
+                order.reverse()
+            jobs.extend((m, rep, b, batch) for m in order)
+    return jobs
 
 
 def main(work, config):
@@ -90,24 +138,31 @@ def main(work, config):
     out = work / "runs" / rid
     out.mkdir(parents=True, exist_ok=False)
     validate(work, cfg, out)
+    if cfg["stage"] == "validate":
+        from learn import train
+        training = work / "runs" / cfg["train_reference"] / "train.npz"
+        calibrate = work / "runs" / cfg["cal_reference"] / "selection.json"
+        assert sha(training) == cfg["training_sha256"] and sha(calibrate) == cfg["selection_sha256"]
+        train(training, json.loads(calibrate.read_bytes())["cost_s"], out)
     tok = Tokenizer.from_file(str(work / "models/tokenizer/tokenizer.json"))
     jobs = schedule(work, cfg, tok)
     total = sum(len(job[-1]) for job in jobs)
     done, failures = 0, []
-    base, scores = {}, {}
+    base, scores, collected = {}, {}, []
     for mode, rep, block, prompts in jobs:
         try:
-            rows, meta = cell(work, cfg, out, tok, mode, rep, block, prompts)
+            rows, meta = run_cell(work, cfg, out, tok, mode, rep, block, prompts)
         except Exception:
             failures.append([mode, rep, block])
             traceback.print_exc()
-            if cfg["stage"] == "pilot":
+            if cfg["stage"] in ("pilot", "verify"):
                 continue
             raise
         with (out / "responses.jsonl").open("a") as f:
             for row in rows:
                 f.write(json.dumps(row, separators=(",", ":")) + "\n")
-        if cfg["stage"] == "pilot":
+        collected.extend(rows)
+        if cfg["stage"] in ("pilot", "verify", "validate"):
             if mode == "ar":
                 base = {r["id"]: r for r in rows}
             matches = sum(all(base.get(r["id"], {}).get(k) == r[k] for k in ("tokens", "stop"))
@@ -116,6 +171,26 @@ def main(work, config):
             scores[mode] = dict(tps=tps(rows), same=matches, n=len(rows))
         done += len(rows)
         progress(done, total, meta["tps"])
+    if not failures and cfg["stage"] == "verify":
+        from verify import verify
+        save(out / "validation.json", verify(work, out, collected))
+    if not failures and cfg["stage"] == "train":
+        from labels import examples
+        save(out / "reference.json", examples(work, out, collected))
+    if not failures and cfg["stage"] == "cal":
+        from calibrate import select
+        selection = select(collected)
+        save(out / "selection.json", selection)
+        print("selected", selection["selected"], "seconds per round", selection["cost_s"])
+    if not failures and cfg["stage"] == "validate":
+        from policy import validate_native
+        adaptive = [r for r in collected if r["mode"] == "adaptive"]
+        save(out / "validation.json", validate_native(work, out, jobs[0][-1], adaptive, out / "router.bin"))
+    for mode in cfg["modes"]:
+        group = [r for r in collected if r["mode"] == mode]
+        if group and mode not in scores:
+            scores[mode] = dict(tps=tps(group), n=len(group))
+            print("pooled", mode, "decode TPS", round(tps(group), 5), "n", len(group))
     save(out / "summary.json", dict(completed=done, planned=total, failed=failures, scores=scores))
     print("completed", done, "of", total, "failed", failures)
     if failures or done != total:

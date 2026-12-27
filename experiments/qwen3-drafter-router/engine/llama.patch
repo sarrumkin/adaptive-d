@@ -1,0 +1,139 @@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -70,7 +70,9 @@
+ target_compile_features   (llama PRIVATE cxx_std_17) # don't bump
+
+ find_package(Threads REQUIRED)
+-target_link_libraries(llama PUBLIC ggml PRIVATE Threads::Threads)
++target_link_libraries(llama PUBLIC ggml PRIVATE Threads::Threads "-framework Accelerate")
++target_sources(llama PRIVATE qrouter.cpp)
++set_source_files_properties(qrouter.cpp PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)
+
+ if (BUILD_SHARED_LIBS)
+     set_target_properties(llama PROPERTIES POSITION_INDEPENDENT_CODE ON)
+--- a/src/models/dspark.cpp
++++ b/src/models/dspark.cpp
+@@ -1,4 +1,5 @@
+ #include "models.h"
++#include <cstdlib>
+
+ #include "llama-impl.h"
+ #include "llama-kv-cache.h"
+@@ -532,6 +533,12 @@
+
+     ggml_tensor * cur = build_layers(inp_tokens);
+
++    if (std::getenv("QROUTER_MODE")) {
++        // The speculative driver will run one of three resident projections.
++        res->t_h_nextn = cur;
++        ggml_build_forward_expand(gf, cur);
++        return;
++    }
+     build_logits(cur);
+
+     // bias the draft logits with the Markov head
+--- a/common/speculative.cpp
++++ b/common/speculative.cpp
+@@ -1,4 +1,6 @@
+ #include "speculative.h"
++#include "../src/qrouter.h"
++#include <cstdlib>
+
+ #include "common.h"
+ #include "ggml.h"
+@@ -1404,6 +1406,10 @@
+ struct common_speculative_impl_draft_dspark final : public common_speculative_impl_draft_dflash {
+     // bonus anchor (SpecForge exports) when false: slot 0 is a bonus token, not a prediction slot
+     bool sample_from_anchor = true;
++    qrouter * qr = nullptr;
++    bool use_router = false;
++
++    ~common_speculative_impl_draft_dspark() override { qr_close(qr); }
+
+     // the Markov head reads the context state of the last committed token (Inkling2 f_rnn)
+     // it comes back from the injection as h_nextn, kept for the last ctx_rows positions of each sequence
+@@ -1455,12 +1461,19 @@
+         LOG_INF("%s: - sample_from_anchor=%s, has_markov_context=%s\n", __func__,
+                 sample_from_anchor ? "true" : "false", has_markov_context ? "true" : "false");
+
++        use_router = std::getenv("QROUTER_MODE") != nullptr;
++        if (use_router || std::getenv("QROUTER_AUDIT")) {
++            GGML_ASSERT(n_seq == 1 && sample_from_anchor && !has_markov_context && n_embd_dec == 2048);
++            GGML_ASSERT(this->params.n_max == 4 && this->params.p_min == 0 && !this->params.probabilistic);
++            qr = qr_open(llama_get_model(this->params.ctx_tgt), model_dft);
++        }
++
+         // anchor-first DSpark yields a full block_size draft tokens
+         // the context state is read back from h_nextn at every injected row
+         // the markov context head returns its draft tokens in h_nextn, so its block logits are not sampled
+         init({
+             /* .n_draft_max      = */ sample_from_anchor ? block_size : block_size - 1,
+-            /* .backend_sampling = */ !has_markov_context,
++            /* .backend_sampling = */ !has_markov_context && !use_router,
+             /* .dev_features     = */ true,
+             /* .nextn_masked     = */ !has_markov_context,
+         });
+@@ -1498,6 +1511,7 @@
+
+ public:
+     void begin(llama_seq_id seq_id, const llama_tokens & prompt) override {
++        if (qr) { qr_begin(qr); }
+         // the markov context draws: reseed per request rather than per round, or two identical requests differ
+         if (has_markov_context && seq_id >= 0 && seq_id < (llama_seq_id) n_seq) {
+             draw_seed[seq_id] = -1;
+@@ -1599,6 +1613,13 @@
+
+             auto & result = *dp.result;
+
++            if (use_router) {
++                GGML_ASSERT(beg == 0 && n_block_tokens == 4 && dp.prompt->size() == (size_t) dp.pos0);
++                result.resize(4);
++                qr_predict(qr, dp.pos0, dp.id_last, dp.prompt->data(), llama_get_embeddings_nextn(ctx_dft), result.data());
++                continue;
++            }
++
+             // bonus-anchor drafts read the mask positions only, like DFlash
+             const int32_t i_draft_beg = sample_from_anchor ? 0 : 1;
+
+@@ -1660,6 +1681,10 @@
+                 common_sampler_accept(smpl, id, true);
+
+                 result.push_back(id);
++            }
++            if (qr) {
++                GGML_ASSERT(result.size() == 4);
++                qr_record(qr, dp.pos0, dp.id_last, result.data());
+             }
+
+             if (result.size() < (size_t) params.n_min) {
+--- a/tools/server/server-common.h
++++ b/tools/server/server-common.h
+@@ -445,6 +445,7 @@
+     // note: the per-position breakdown lives in server_slot, it is not needed in a task result
+     uint64_t n_draft_tokens      = 0;
+     uint64_t n_draft_accepted    = 0;
++    uint64_t n_draft_max_actual  = 0;
+     uint64_t n_draft_verif_steps = 0;
+
+     // these are absolute timestamps (in us)
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -3944,6 +3944,7 @@
+             auto & ckpt  = slot.spec_ckpt;
+
+             slot.stats.n_draft_tokens += draft.size();
++            slot.stats.n_draft_max_actual = std::max<uint64_t>(slot.stats.n_draft_max_actual, draft.size());
+
+             // TODO: avoid restoring the draft context and re-evaluating the drafted tokens when not needed [TAG_SPEC_AVOID_DRAFT_REEVAL]
+             const bool use_ckpt_dft = ctx_dft_seq_rm_type == COMMON_CONTEXT_SEQ_RM_TYPE_FULL;
+--- a/tools/server/server-common.cpp
++++ b/tools/server/server-common.cpp
+@@ -163,6 +163,8 @@
+     if (n_draft_tokens > 0) {
+         base["draft_n"]          = n_draft_tokens;
+         base["draft_n_accepted"] = n_draft_accepted;
++        base["draft_rounds"]     = n_draft_verif_steps;
++        base["draft_max_actual"] = n_draft_max_actual;
+     }
+
+     return base;

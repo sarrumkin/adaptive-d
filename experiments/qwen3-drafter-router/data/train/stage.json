@@ -1,0 +1,9 @@
+{
+  "stage": "train",
+  "build": "metal",
+  "modes": [
+    "teacher"
+  ],
+  "binary_reference": "6419ea53-ff45-4a4b-97e1-3e299cf5ab99",
+  "input_sha256": "b6781a99348502acc37ea33efd759226613396add24b6b92a44effbff7b323f5"
+}

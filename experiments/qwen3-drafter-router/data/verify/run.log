@@ -1,0 +1,32 @@
+study {"config": {"stage": "verify", "build": "metal", "modes": ["ar", "dspark-4", "fixed-151936", "teacher", "fixed-4096", "fixed-32768"]}, "run": "6419ea53-ff45-4a4b-97e1-3e299cf5ab99", "revision": "6bb87622ea9087b81eaa6bd7bc2ddfa3b940dd47", "hardware": "Apple M1 Pro", "macos": "26.5.2", "python": "3.12.7"}
+begin p0-b00-ar-a0 4
+done p0-b00-ar-a0 decode TPS 74.091 accepted 0/0
+same tokens and stop as AR 4 / 4
+::orx:: {"phase":"eval","step":4,"of":24,"unit":"requests","m":{"tps":74.0905}}
+begin p0-b00-dspark-4-a0 4
+done p0-b00-dspark-4-a0 decode TPS 75.660 accepted 157/546
+rounds excluding warmup 137
+same tokens and stop as AR 4 / 4
+::orx:: {"phase":"eval","step":8,"of":24,"unit":"requests","m":{"tps":75.6603}}
+begin p0-b00-fixed-151936-a0 4
+done p0-b00-fixed-151936-a0 decode TPS 80.193 accepted 157/546
+rounds excluding warmup 137
+same tokens and stop as AR 4 / 4
+::orx:: {"phase":"eval","step":12,"of":24,"unit":"requests","m":{"tps":80.1929}}
+begin p0-b00-teacher-a0 4
+done p0-b00-teacher-a0 decode TPS 71.350 accepted 157/546
+rounds excluding warmup 137
+same tokens and stop as AR 4 / 4
+::orx:: {"phase":"eval","step":16,"of":24,"unit":"requests","m":{"tps":71.3496}}
+begin p0-b00-fixed-4096-a0 4
+done p0-b00-fixed-4096-a0 decode TPS 73.320 accepted 111/722
+rounds excluding warmup 182
+same tokens and stop as AR 4 / 4
+::orx:: {"phase":"eval","step":20,"of":24,"unit":"requests","m":{"tps":73.3201}}
+begin p0-b00-fixed-32768-a0 4
+done p0-b00-fixed-32768-a0 decode TPS 86.330 accepted 145/592
+rounds excluding warmup 149
+same tokens and stop as AR 4 / 4
+::orx:: {"phase":"eval","step":24,"of":24,"unit":"requests","m":{"tps":86.3297}}
+full vs stock exact proposal rounds 145 CPU compact differences 0 / 96
+completed 24 of 24 failed []
