@@ -25,6 +25,18 @@ uv pip install --python .venv/bin/python -r requirements-audit.txt
 .venv/bin/python -m unittest tests.test_independent -v
 ```
 
+## Сверить протоколы с версиями до замеров
+
+В отдельном Git-репозитории и его копии в формате bundle есть три метки. Первая фиксирует основной протокол, данные, выбор настроек и веса до теста. Вторая фиксирует план и входы повторной проверки. Третья фиксирует условия опыта с одной целевой моделью. Каждая команда ниже должна завершиться без различий.
+
+```sh
+git diff --exit-code pretest HEAD -- protocol.md data/panel.tsv data/cal/selection.json data/validation/router.bin
+git diff --exit-code pre-replication HEAD -- replication/protocol.md data/replication.tsv
+git diff --exit-code pre-diagnostic HEAD -- replication/diagnostic.md
+```
+
+Это метки локальной истории исследования. В ZIP хранится только итоговая версия. Ревизии в [манифесте](runs.json) относятся к исполняемому коду ORX, отдельному для каждого запуска. Его снимки находятся внутри соответствующих каталогов данных.
+
 ## Обучить роутер без генерации
 
 ```sh
