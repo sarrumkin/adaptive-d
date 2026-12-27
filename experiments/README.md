@@ -1,6 +1,6 @@
 # Эксперименты по исследовательским вопросам
 
-[**Qwen3-1.7B · выбор словаря драфтера**](qwen3-drafter-router/README.md). На четырёх отладочных запросах DFlash2 K4 дал 88,38 TPS, DSpark K4 — 75,00, AR — 68,09, EAGLE-3 K4 — 61,56. В 12 из 12 ответов драфтеров совпали токены и остановки. [Проверка совместимости](qwen3-drafter-router/results.md) не определяет победителя на отложенных данных.
+[**Qwen3-1.7B · выбор словаря драфтера**](qwen3-drafter-router/README.md). На 60 калибровочных запросах лучший постоянный словарь 32 768 дал 92,78 TPS, DFlash2 K4 — 86,08, DSpark K3 — 77,76, AR — 77,39, EAGLE-3 K1 — 71,16. На 240 отдельных запросах обучен роутер. [Выбор режимов и проверка сети](qwen3-drafter-router/results.md) задают условия основного сравнения.
 
 [**Adaptive DSpark · версии v1.0–v2.1**](adaptive-dspark/README.md) · [Различия и запуски ORX](adaptive-dspark/CHANGELOG.md) · [Сравнения в одном движке](adaptive-dspark/docs/results.md) · [Обучение единой сети для v2.0 и v2.1](adaptive-dspark/docs/training.md)
 

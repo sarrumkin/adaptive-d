@@ -134,7 +134,8 @@ def schedule(work, cfg, tok):
 
 def main(work, config):
     cfg = json.loads(config.read_bytes())
-    rid = os.environ.get("ORX_RUN_ID") or f"{cfg['stage']}-{time.time_ns()}"
+    rid = os.environ.get("ORX_RUN_ID") or os.environ.get("LOCAL_QWEN_STUDY_ID") or f"{cfg['stage']}-{time.time_ns()}"
+    assert Path(rid).name == rid and rid not in (".", "..")
     out = work / "runs" / rid
     out.mkdir(parents=True, exist_ok=False)
     validate(work, cfg, out)
@@ -146,6 +147,8 @@ def main(work, config):
         train(training, json.loads(calibrate.read_bytes())["cost_s"], out)
     tok = Tokenizer.from_file(str(work / "models/tokenizer/tokenizer.json"))
     jobs = schedule(work, cfg, tok)
+    if cfg["stage"] == "validate":
+        save(out / "dev.json", jobs[0][-1])
     total = sum(len(job[-1]) for job in jobs)
     done, failures = 0, []
     base, scores, collected = {}, {}, []

@@ -1,0 +1,17 @@
+{
+  "completed": 8,
+  "planned": 8,
+  "failed": [],
+  "scores": {
+    "ar": {
+      "tps": 78.79747547897608,
+      "same": 4,
+      "n": 4
+    },
+    "adaptive": {
+      "tps": 94.93928406737977,
+      "same": 4,
+      "n": 4
+    }
+  }
+}

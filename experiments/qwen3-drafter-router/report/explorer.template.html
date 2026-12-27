@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Qwen3-1.7B · Разбор эксперимента</title>
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--paper:#fff;--fg:#142d39;--muted:#506472;--hair:#d3dcd9;--teal:#006857;--faint:#e0f0ec;--rust:#a23f20;--gold:#805318;--blue:#355979}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);background:var(--bg);font:17px/1.48 "PT Sans","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1130px;margin:auto;padding:0 40px}header{padding-top:30px}
+nav,.row,.toolbar,.labels{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav{padding-bottom:17px;border-bottom:1px solid var(--hair);font-size:15px}
+nav a,.label,summary{color:var(--teal);font-weight:bold;text-decoration:none}
+nav a:hover{text-decoration:underline}nav div{display:flex;gap:22px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"PT Serif",Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.03em}
+h1{font-size:clamp(34px,5vw,53px);margin:28px 0 12px}h2{font-size:33px;margin-bottom:12px}h3{font-size:19px}
+.lead{max-width:870px;font-size:19px}.muted,.note,footer{color:var(--muted);font-size:15px}
+section{padding:35px 0;border-bottom:1px solid var(--hair);scroll-margin-top:8px}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+button,select,input{font:inherit;color:var(--fg);background:var(--paper);border:1px solid #b5c5c6;border-radius:6px;padding:8px 12px;max-width:100%;min-height:40px}
+button,select,summary,label.check{cursor:pointer}button:disabled{opacity:.42;cursor:default}
+button:hover:enabled,select:hover{border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e6a759;outline-offset:3px}
+.controls button{font-size:15px;font-weight:bold;min-height:36px;padding:6px 12px}
+.bar{display:grid;grid-template-columns:184px 1fr 66px 72px;gap:13px;align-items:center;padding:8px 0;font-size:16px}
+.bar>span:nth-last-child(-n+2){text-align:right}.bar b{font-size:18px}.bar.active{color:var(--teal);font-weight:bold}
+.track{height:14px;background:#e8ebe7}.fill{height:100%;background:#a5b7c1}.active .fill{background:var(--teal)}
+.base .fill{background:var(--blue)}.fixed .fill{background:#668d91}
+.bar.top{padding:0 0 5px;color:var(--muted);font-size:13px}
+#caption{margin-top:16px;max-width:890px}.toolbar{margin:15px 0;justify-content:flex-start}
+.field{display:grid;gap:4px;font-size:15px;color:var(--muted);min-width:0}.field select{font-size:16px}
+.field.grow{flex:1;min-width:210px}.check{display:flex;align-items:center;gap:7px}.check input{min-height:0;width:17px;height:17px;accent-color:var(--teal)}
+.stepper{display:flex;gap:6px;align-self:end}.stepper button{padding:7px 15px}
+#idInfo,#roundInfo{margin:10px 0}.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:17px 0}
+.answer{background:var(--paper);border:1px solid var(--hair);border-top:3px solid var(--blue);padding:17px}
+.answer+article{border-top-color:var(--teal)}
+.meta{font-size:15px;color:var(--muted);padding:7px 0 12px;font-variant-numeric:tabular-nums}
+.score{font-size:15px;color:var(--muted);padding:12px 0 0;border-top:1px solid var(--hair);margin-top:14px;overflow-wrap:anywhere}
+#prompt{padding:10px 0 14px;max-width:90ch}
+#idInfo,#roundInfo{overflow-wrap:anywhere}
+pre{margin:0;font:14px/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.details{padding-top:12px}summary{font-size:15px;padding:6px 0}.ids{font:13px/1.65 ui-monospace,monospace;overflow-wrap:anywhere}
+.good{color:var(--teal)}.bad{color:var(--rust)}#match{font-weight:bold;margin:4px 0}mark{color:#822607;background:#ffddcc}
+.pane{max-height:395px;overflow:auto;border:1px solid var(--hair);background:var(--paper)}table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;text-align:right}
+th,td{padding:8px 14px;white-space:nowrap;border-bottom:1px solid #e6eceb}
+th{position:sticky;top:0;background:#e9efee;color:var(--muted)}td.chosen{color:var(--teal);font-weight:bold;background:var(--faint)}tr:hover{background:#f2f6f7}
+.note{margin-top:12px}.label{font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+[hidden]{display:none!important}footer{padding-top:22px;padding-bottom:38px}footer p{max-width:890px}
+@media(max-width:680px){
+ main,header,footer{padding-left:17px;padding-right:17px}nav{gap:7px}nav div{gap:14px}
+ .compare{grid-template-columns:1fr}.bar{grid-template-columns:minmax(115px,145px) 1fr 46px 43px;gap:7px;font-size:13px;line-height:1.2}
+ .bar b{font-size:15px}.field.grow{flex-basis:100%}.toolbar{align-items:flex-end;gap:8px}.field{max-width:100%}
+ .controls{gap:4px}.controls button{padding:4px 8px}section{padding:26px 0}.stepper button{padding:7px 11px}h2{font-size:28px}
+ th,td{padding:7px 10px}.answer{padding:14px}nav a{font-size:14px}#query{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+<nav><strong>Qwen3-1.7B &nbsp; / &nbsp; Apple M1 Pro</strong><div><a href="#speed">Скорость</a><a href="#examples">Ответы</a><a href="#rounds">Раунды</a></div></nav>
+<h1>Выбор словаря DSpark</h1>
+<p class="lead" id="finding"></p>
+</header>
+<main>
+<section id="speed">
+<h2>Скорость декодирования</h2>
+<div class="controls" role="group" aria-label="Состав выборки" id="family"></div>
+<div class="bar top"><span>Режим</span><span></span><span>TPS</span><span>к AR</span></div>
+<div id="bars" aria-live="polite"></div>
+<p class="muted" id="caption"></p>
+</section>
+<section id="examples">
+<div class="row"><h2>Проверка ответов</h2><span class="label" id="numerator"></span></div>
+<p class="muted">Слева обычная генерация Qwen. Справа ответ выбранного драфтера на тот же запрос в том же проходе.</p>
+<div class="toolbar">
+<label class="field grow">Запрос<select id="query"></select></label>
+<div class="stepper"><button id="prev" aria-label="Предыдущий запрос">←</button><button id="next" aria-label="Следующий запрос">→</button></div>
+<label class="field">Проход<select id="pass"><option value="0">Первый</option><option value="1">Второй</option></select></label>
+<label class="field">Сравнение с AR<select id="mode"></select></label>
+</div>
+<label class="check"><input type="checkbox" id="onlyDiff">Показать только расхождения с AR</label>
+<p id="idInfo" class="muted"></p>
+<div id="content">
+<details id="promptDetails"><summary>Исходный запрос</summary><p id="fileHint" class="note">Загрузите локальный файл inputs/test.json, полученный командой panel. Страница читает его в памяти и не отправляет в сеть.</p>
+<input id="file" type="file" accept=".json,application/json" aria-label="Выбрать локальный файл запросов"><p id="fileState" class="note"></p><pre id="prompt"></pre></details>
+<p id="match" role="status"></p>
+<div class="compare">
+<article class="answer"><h3>Greedy AR</h3><div class="meta" id="leftMeta"></div><pre id="left"></pre><p class="score" id="leftScore"></p>
+<details class="details"><summary>ID токенов</summary><div id="leftIds" class="ids"></div></details></article>
+<article class="answer"><h3 id="rightTitle"></h3><div class="meta" id="rightMeta"></div><pre id="right"></pre><p class="score" id="rightScore"></p>
+<details class="details"><summary>ID токенов</summary><div id="rightIds" class="ids"></div></details></article>
+</div><p class="note">Для каждого ответа указаны общее число ID, причина завершения, скорость после первого токена и время получения ответа. В тексте скрыты служебные ID. Совпадение с AR не гарантирует правильного ответа.</p></div>
+</section>
+<section id="rounds">
+<h2>Решения роутера</h2>
+<p class="muted">Для выбранного запроса показан запуск роутера, независимо от режима в правой колонке. Три числовых столбца содержат прогнозы TPS. Зелёным выделен выбранный словарь. Каждый раунд вычислял только одну из трёх проекций.</p>
+<p id="roundInfo"></p>
+<div class="pane" id="roundPane" tabindex="0" aria-label="Все решения роутера">
+<table><thead><tr><th>Раунд</th><th>Позиция</th><th>4 096</th><th>32 768</th><th>151 936</th><th>Принято</th><th>Выбор, мкс</th></tr></thead><tbody id="roundData"></tbody></table>
+</div>
+<p class="note">Позиция отсчитывается с единицы в выходной последовательности. Принятые токены черновика указаны без дополнительного токена цели. Время решения измерено на CPU. Прогнозы не являются замерами скорости альтернативных словарей.</p>
+</section>
+</main>
+<footer><p>Один активный слот · Q8_0 · Metal · лимит 128 токенов. У всех режимов одни и те же 120 запросов в двух проходах. Источники и протокол входят в репозиторий. Страница работает без подключения к сети.</p></footer>
+<script id="data" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const d=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id);
+const fmt=(n,dec=2)=>n.toLocaleString("ru-RU",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const signed=n=>(n>0?"+":"")+fmt(n)+"%";
+const cut=(a,b)=>a[0]!==b[0]||a[1]!==b[1];
+const choose=(node,key,label)=>node.appendChild(new Option(label,key));
+function elt(tag,text,cls=""){const el=document.createElement(tag);el.className=cls;el.textContent=text;return el}
+let family="all",visible=[],prompts=new Map(Object.entries(d.prompts));
+if(prompts.size){$("file").hidden=$("fileHint").hidden=true;$("promptDetails").open=true}
+function evaluation(s,stop){
+ if("chrf2" in s)return "Сходство с эталонным переводом по chrF2 · "+fmt(s.chrf2)+" из 100";
+ if("exact" in s)return s.exact?"Фраза совпала с эталоном после нормализации.":"Точного совпадения с эталонной фразой нет.";
+ if("correct" in s)return "Эталон "+s.gold+" · последнее число "+(s.given??"не найдено")+(stop==="limit"?" · достигнут лимит, ответ не засчитан":s.correct?" · ответ засчитан":" · ответ не засчитан");
+ return "Синтаксис и объявление "+s.name+" · "+(s.syntax?"проверка пройдена":"проверка не пройдена")+". Код не выполнялся."
+}
+const cmp=d.comparison;
+$("finding").textContent="На 120 запросах в двух проходах роутер дал "+fmt(d.metrics.adaptive.tps)+" токена/с. Изменение к лучшему постоянному словарю составило "+signed(cmp.effect_pct)+". Парный 95% интервал от "+signed(cmp.ci95_pct[0])+" до "+signed(cmp.ci95_pct[1])+".";
+for(const [id,title] of Object.entries(d.modes))if(id!=="ar")choose($("mode"),id,title);
+$("mode").value="adaptive";
+for(const [id,title] of Object.entries({all:"Вся панель",...d.families,no_code:"Без кода"})){
+ const item=elt("button",title);item.type="button";item.dataset.family=id;
+ item.onclick=()=>{family=id;draw();refresh()};$("family").appendChild(item)
+}
+function keep(x){return family==="all"||(family==="no_code"?x.family!=="code":x.family===family)}
+function draw(){
+ for(const b of $("family").children)b.setAttribute("aria-pressed",b.dataset.family===family);
+ const metric={};for(const m in d.modes)metric[m]=family==="all"?d.metrics[m].tps:d.splits[family][m];
+ const max=Math.max(...Object.values(metric));$("bars").replaceChildren();
+ for(const [m,value] of Object.entries(metric).sort((a,b)=>b[1]-a[1])){
+  const row=elt("div","","bar "+(m==="adaptive"?"active":m==="ar"?"base":m===d.fixed?"fixed":""));
+  const track=elt("div","","track"),fill=elt("div","","fill");fill.style.width=(100*value/max)+"%";track.appendChild(fill);
+  const rate=elt("span","");rate.appendChild(elt("b",fmt(value)));
+  row.append(elt("span",d.modes[m]),track,rate,elt("span",fmt(value/metric.ar)+"×"));$("bars").appendChild(row);
+ }
+ const n=d.panel.filter(keep).length;
+ $("caption").textContent="Запросов в выборке "+n+", ответов на режим "+n*2+". TPS равен сумме выходных токенов после первого в каждом ответе, делённой на суммарное время декодирования. Переключение задач меняет выборку ответов ниже.";
+}
+function refresh(){
+ const m=$("mode").value,p=+$("pass").value,current=$("query").value;
+ visible=d.panel.filter(x=>keep(x)&&(!$("onlyDiff").checked||cut(x.passes[p].ar,x.passes[p][m])));
+ $("query").replaceChildren();
+ for(const x of visible)choose($("query"),x.id,d.families[x.family]+" · "+x.id);
+ if(visible.some(x=>x.id===current))$("query").value=current;
+ render()
+}
+function render(){
+ const m=$("mode").value,p=+$("pass").value,loc=visible.findIndex(x=>x.id===$("query").value);
+ $("prev").disabled=loc<=0;$("next").disabled=loc<0||loc>=visible.length-1;
+ $("numerator").textContent=visible.length?(loc+1)+" из "+visible.length:"Нет расхождений";
+ $("query").disabled=!visible.length;$("content").hidden=$("rounds").hidden=!visible.length;
+ if(!visible.length){$("idInfo").textContent="В выбранной группе все ID и причины остановки совпали. Чтобы увидеть ответы, снимите фильтр.";return}
+ const x=visible[loc],a=x.passes[p].ar,b=x.passes[p][m];
+ $("prompt").textContent=prompts.get(x.id)||"";
+ $("idInfo").textContent="Блок "+(x.block+1)+" из 12 · вход "+x.prompt_n+" ток. · "+x.id;
+ $("match").className=cut(a,b)?"bad":"good";
+ $("rightTitle").textContent=d.modes[m];
+ const left=d.cards[a[0]][1],right=d.cards[b[0]][1];
+ let i=0;while(i<Math.max(left.length,right.length)&&left[i]===right[i])i++;
+ const message=(a[0]===b[0]?"Все ID совпали":"Первое отличие на позиции "+(i+1))+(a[1]===b[1]?". Причины остановки совпали.":". Причины остановки различаются.");
+ $("match").textContent=message;
+ for(const [side,r] of [["left",a],["right",b]]){
+  const [text,tokens]=d.cards[r[0]];$(side).textContent=text||"Пустой ответ";
+  $(side+"Score").textContent=evaluation(r[4],r[1]);
+  $(side+"Meta").textContent=tokens.length+" ток. · "+(r[1]==="eos"?"EOS":"лимит")+" · "+fmt(1000*(tokens.length-1)/r[2],1)+" TPS · "+fmt(r[3])+" с";
+  const ids=$(side+"Ids");ids.replaceChildren();
+  tokens.forEach((v,j)=>ids.appendChild(elt(j===i?"mark":"span",v+" ")));
+ }
+ const ev=x.rounds[p],sw=ev.filter((r,i)=>i>0&&r[1]!==ev[i-1][1]).length;
+ $("roundInfo").textContent=x.id+" · раундов "+ev.length+" · смен словаря "+sw+" · принято "+ev.reduce((a,r)=>a+r[2],0);
+ $("roundData").replaceChildren();$("roundPane").scrollTop=0;
+ ev.forEach((r,j)=>{
+  const row=elt("tr","");row.append(elt("td",j+1),elt("td",r[0]+1));
+  for(let k=0;k<3;k++)row.appendChild(elt("td",fmt(r[3+k]),k===r[1]?"chosen":""));
+  row.append(elt("td",r[2]),elt("td",r[6]));$("roundData").appendChild(row);
+ })
+}
+$("prev").onclick=()=>{$("query").selectedIndex--;render()};
+$("next").onclick=()=>{$("query").selectedIndex++;render()};
+for(const id of ["pass","mode","onlyDiff"])$(id).onchange=refresh;
+$("query").onchange=render;
+$("file").onchange=async()=>{
+ try{
+  const file=$("file").files[0];if(!file)return;if(file.size>3000000)throw Error();
+  const entries=JSON.parse(await file.text());
+  if(entries.length!==d.panel.length||!entries.every((e,i)=>e.id===d.panel[i].id&&typeof e.prompt==="string"&&e.tokens.length===d.panel[i].prompt_n))throw Error();
+  prompts=new Map(entries.map(e=>[e.id,e.prompt]));
+  $("fileState").textContent="Загружено 120 запросов. Совпали ID, порядок и длины входов.";render()
+ }catch{prompts.clear();$("prompt").textContent="";$("fileState").textContent="Файл не соответствует панели. Выберите inputs/test.json."}
+};
+draw();refresh();
+</script>
+</body></html>

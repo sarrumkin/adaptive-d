@@ -6,8 +6,6 @@ import json
 from pathlib import Path
 import time
 
-import requests
-
 
 def sha(path):
     with path.open('rb') as f:
@@ -15,6 +13,7 @@ def sha(path):
 
 
 def fetch(dest, relative, spec):
+    import requests
     path = dest / relative
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists() and sha(path) == spec['sha256']:
@@ -43,8 +42,11 @@ def fetch(dest, relative, spec):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination', type=Path)
+    parser.add_argument('--tokenizer-only', action='store_true')
     args = parser.parse_args()
     files = json.loads((Path(__file__).resolve().parents[1] / 'models.json').read_text())
+    if args.tokenizer_only:
+        files = {k: v for k, v in files.items() if k == 'tokenizer/tokenizer.json'}
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
         jobs = [pool.submit(fetch, args.destination, key, spec) for key, spec in files.items()]
         for job in jobs:

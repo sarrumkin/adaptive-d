@@ -143,3 +143,5 @@
 | 02:57:41 | AR и проверка трёх драфтеров K4 | 16/16, совпали все 12 ответов с драфтерами | `591e811141` | `f24d1c69-6661-4214-9f04-2aa4f6ccf58e` · [лог](qwen3-drafter-router/data/pilot/run.log) |
 | 03:05:23 | Сокращённые проекции DSpark K4 и независимая проверка на CPU | 24/24, совпали 548 предложений полного словаря и 96 проверенных ID двух сокращённых | `6bb87622ea` | `6419ea53-ff45-4a4b-97e1-3e299cf5ab99` · [лог](qwen3-drafter-router/data/verify/run.log) |
 | 03:07:57 | Разметка 240 запросов на общих префиксах DSpark K4 | 240/240, пригодны 9 836 из 10 015 раундов | `83244ce010` | `1b40dbe0-a2f0-4051-81bb-50ebcc5bd3c2` · [лог](qwen3-drafter-router/data/train/run.log) |
+| 03:14:50 | Калибровка 26 режимов Qwen3-1.7B | 1 560/1 560, выбраны словарь 32 768, DSpark K3, DFlash2 K4 и EAGLE-3 K1 | `ffabb2a04f` | `fc67ee34-a501-4f5e-96be-af585835ee95` · [лог](qwen3-drafter-router/data/cal/run.log) |
+| 04:08:06 | Обучение сети и сверка C++ с NumPy | 8/8, воспроизведены все 150 решений и 4 ответа AR | `e2979232df` | `2f4aff0c-8a2f-4207-a943-2685b6ec28da` · [лог](qwen3-drafter-router/data/validation/run.log) |

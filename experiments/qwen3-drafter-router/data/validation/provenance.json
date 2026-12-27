@@ -1,0 +1,32 @@
+{
+  "config": {
+    "stage": "validate",
+    "build": "metal",
+    "modes": [
+      "ar",
+      "adaptive"
+    ],
+    "binary_reference": "6419ea53-ff45-4a4b-97e1-3e299cf5ab99",
+    "train_reference": "1b40dbe0-a2f0-4051-81bb-50ebcc5bd3c2",
+    "cal_reference": "fc67ee34-a501-4f5e-96be-af585835ee95",
+    "training_sha256": "fff05ad15549a0b1cefa8ff74dcecf07952402dc925621e1360bd9b99893279d",
+    "selection_sha256": "6f47d852793b53e7cf78fd226e3a0bd05b84f60504c2e867ef6e015b2a536a28"
+  },
+  "run": "2f4aff0c-8a2f-4207-a943-2685b6ec28da",
+  "revision": "e2979232df3f818109f54029dd6b422c6c97db47",
+  "hardware": "Apple M1 Pro",
+  "macos": "26.5.2",
+  "python": "3.12.7",
+  "binaries": {
+    "libggml-base.1.3.0.dylib": "fe8ec33dcd3c06618f0ef70a8459aa9132f724469f8db93107aa26914ae5f073",
+    "libggml-blas.1.3.0.dylib": "8203bab94ee3ce784e5b7df33c0b4001a2c390fcdc6732e4f2a3e7516dd295b2",
+    "libggml-cpu.1.3.0.dylib": "965eb2f7ee9647eca3a3d0660d526ed810b1699d359f4e4a4a7efd52735cb814",
+    "libggml-metal.1.3.0.dylib": "c4f79d67510d81776f52027e6289bbd73770c375e36970d3da7ccdbc408ad4bf",
+    "libggml.1.3.0.dylib": "909c9867fd605b96c7a839a07f4fd486f364f1e1803edbdde392832776dfafac",
+    "libllama-common.1.2.0.dylib": "e6ba84839f89589515e2e9d060f7f3cad6cd081c6c16c1c12ca46c09d29581ec",
+    "libllama-server-impl.dylib": "135739fc18024e910d7c2285e7767d48d822c2b9808b14b6f9bdc62dc59b2b90",
+    "libllama.1.2.0.dylib": "77cd37134dd01e2e7bf040c9500be8c48d62a307ebc0f43c34d6a241287cba0e",
+    "libmtmd.1.2.0.dylib": "04c4a9842e19b308f2fafd1b8881fd50114f45d6de8cd1e830a2f5d5bf75ae35",
+    "llama-server": "f0c5dd7a4c9e90f360709d15a07af9b2a374238160065b041c9d59e411aa9e43"
+  }
+}

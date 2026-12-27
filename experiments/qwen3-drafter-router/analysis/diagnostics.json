@@ -1,0 +1,423 @@
+{
+  "training_contrasts": {
+    "all": [
+      {
+        "n": 9836,
+        "shorter": 1897,
+        "same": 7770,
+        "longer": 169,
+        "delta": -0.38420089467263113
+      },
+      {
+        "n": 9836,
+        "shorter": 588,
+        "same": 9165,
+        "longer": 83,
+        "delta": -0.11590077267181781
+      }
+    ],
+    "code": [
+      {
+        "n": 1161,
+        "shorter": 417,
+        "same": 715,
+        "longer": 29,
+        "delta": -0.8837209302325582
+      },
+      {
+        "n": 1161,
+        "shorter": 128,
+        "same": 1025,
+        "longer": 8,
+        "delta": -0.268733850129199
+      }
+    ],
+    "math": [
+      {
+        "n": 3325,
+        "shorter": 1083,
+        "same": 2167,
+        "longer": 75,
+        "delta": -0.6640601503759398
+      },
+      {
+        "n": 3325,
+        "shorter": 365,
+        "same": 2907,
+        "longer": 53,
+        "delta": -0.2111278195488722
+      }
+    ],
+    "qa": [
+      {
+        "n": 472,
+        "shorter": 201,
+        "same": 263,
+        "longer": 8,
+        "delta": -0.7902542372881356
+      },
+      {
+        "n": 472,
+        "shorter": 47,
+        "same": 424,
+        "longer": 1,
+        "delta": -0.1885593220338983
+      }
+    ],
+    "translation": [
+      {
+        "n": 4878,
+        "shorter": 196,
+        "same": 4625,
+        "longer": 57,
+        "delta": -0.035260352603526036
+      },
+      {
+        "n": 4878,
+        "shorter": 48,
+        "same": 4809,
+        "longer": 21,
+        "delta": -0.007585075850758507
+      }
+    ]
+  },
+  "training_replay": {
+    "4096": {
+      "counts": [
+        9836,
+        0,
+        0
+      ],
+      "accepted": 0.5519520130134201,
+      "estimated_ms": 19.635881420199933,
+      "proxy_tps": 79.03653417956005
+    },
+    "32768": {
+      "counts": [
+        0,
+        9836,
+        0
+      ],
+      "accepted": 0.8202521350142334,
+      "estimated_ms": 20.767394502829433,
+      "proxy_tps": 87.64951880536748
+    },
+    "151936": {
+      "counts": [
+        0,
+        0,
+        9836
+      ],
+      "accepted": 0.9361529076860512,
+      "estimated_ms": 25.240846055437096,
+      "proxy_tps": 76.70713190174492
+    },
+    "internal": {
+      "counts": [
+        4855,
+        4302,
+        679
+      ],
+      "accepted": 0.8610207401382676,
+      "estimated_ms": 20.517697226299784,
+      "proxy_tps": 90.7031973233718
+    },
+    "clairvoyant": {
+      "counts": [
+        7907,
+        1351,
+        578
+      ],
+      "accepted": 0.9658397722651484,
+      "estimated_ms": 20.12066626503518,
+      "proxy_tps": 97.70251871237978
+    }
+  },
+  "calibration_sensitivity": {
+    "dspark": {
+      "leader": "dspark-3",
+      "leave_block_out": [
+        "dspark-3",
+        "dspark-3",
+        "dspark-3",
+        "dspark-3",
+        "dspark-3",
+        "dspark-3"
+      ],
+      "retained": 6,
+      "runner_up": "dspark-2",
+      "margin_pct": 0.1530968178442338
+    },
+    "dflash2": {
+      "leader": "dflash2-4",
+      "leave_block_out": [
+        "dflash2-4",
+        "dflash2-4",
+        "dflash2-4",
+        "dflash2-4",
+        "dflash2-4",
+        "dflash2-4"
+      ],
+      "retained": 6,
+      "runner_up": "dflash2-3",
+      "margin_pct": 1.215940001479976
+    },
+    "eagle3": {
+      "leader": "eagle3-1",
+      "leave_block_out": [
+        "eagle3-1",
+        "eagle3-1",
+        "eagle3-1",
+        "eagle3-1",
+        "eagle3-1",
+        "eagle3-1"
+      ],
+      "retained": 6,
+      "runner_up": "eagle3-2",
+      "margin_pct": 2.1314064795220355
+    },
+    "fixed": {
+      "leader": "fixed-32768",
+      "leave_block_out": [
+        "fixed-32768",
+        "fixed-32768",
+        "fixed-32768",
+        "fixed-32768",
+        "fixed-32768",
+        "fixed-32768"
+      ],
+      "retained": 6,
+      "runner_up": "fixed-4096",
+      "margin_pct": 10.870606000552696
+    }
+  },
+  "calibration_mismatches": {
+    "mgsm-ja/131": {
+      "dflash2-5": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "dflash2-6": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "dflash2-7": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "eagle3-1": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "eagle3-2": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "eagle3-3": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "eagle3-4": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "eagle3-5": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "eagle3-6": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "eagle3-7": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "fixed-4096": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "fixed-32768": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "fixed-151936": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "dspark-1": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "dspark-2": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "dspark-3": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "dspark-4": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "dspark-5": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "dspark-6": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "dspark-7": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "dspark-8": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "dflash2-1": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "dflash2-2": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "dflash2-3": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      },
+      "dflash2-4": {
+        "index": 80,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos",
+        "ar_id": 16,
+        "id": 5373
+      }
+    }
+  }
+}

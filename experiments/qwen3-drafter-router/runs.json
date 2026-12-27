@@ -74,5 +74,60 @@
       "data/train/summary.json": "8c599a8d3cfed84cfd75ef7a9b158933cc0d9ba9d85e56588f028577478c0d25",
       "data/train/train.npz": "fff05ad15549a0b1cefa8ff74dcecf07952402dc925621e1360bd9b99893279d"
     }
+  },
+  "cal": {
+    "project_id": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment_id": "db8228e9-ea74-4903-a2fa-4dc26c1fc16b",
+    "run_id": "fc67ee34-a501-4f5e-96be-af585835ee95",
+    "started": "2026-12-27T03:14:50+03:00",
+    "commit": "ffabb2a04fb90780cfdaa7b313bbf5c50ccab33a",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "answered",
+    "config": "data/cal/stage.json",
+    "log": "data/cal/run.log",
+    "source": "data/cal/source.tar.gz",
+    "checksums": {
+      "data/cal/provenance.json": "3555b52c51425b5690e96ac1df2fe92181469c630e4a17d6a4b8ba84bc7456b6",
+      "data/cal/responses.jsonl.gz": "a28885a18a6b437b109f412f1243654e5b416ebb7740ec0174f32555ff9ce8eb",
+      "data/cal/rounds.zip": "7e9593c911a410727cf2f16f3f955c581f37ce7443ce2b2c5c4e79791b7b32c9",
+      "data/cal/run.log": "f3a5a20df5d5faea7d3c3d3e57c780569f222d4458d1df0b00795278914452c1",
+      "data/cal/selection.json": "6f47d852793b53e7cf78fd226e3a0bd05b84f60504c2e867ef6e015b2a536a28",
+      "data/cal/servers.json.gz": "4a2325e2695ef6556ef089c198736fa342bf93809d2f95ed355ae3c4f94a874d",
+      "data/cal/servers.log.gz": "a5b8ac124409ebfd9645cb62771cef4ee9cd4276718b4a3e607061bc00be5d29",
+      "data/cal/source.tar.gz": "a100af2100ea4158753a94e7920d7b9dc88295fb100ce9fd084c6275be54cec3",
+      "data/cal/stage.json": "8544a9bc7f1661367d0a7815ad9e4b8e016229912347e8085267e21031dc23a5",
+      "data/cal/summary.json": "2511ed2fda7814d1cdbd6ec7d1d376545322e7abb1579faf79b7e0fd304a1e98"
+    }
+  },
+  "validation": {
+    "project_id": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment_id": "7f4dd916-87b5-401f-9c6b-97e66e250310",
+    "run_id": "2f4aff0c-8a2f-4207-a943-2685b6ec28da",
+    "started": "2026-12-27T04:08:06+03:00",
+    "commit": "e2979232df3f818109f54029dd6b422c6c97db47",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "answered",
+    "config": "data/validation/stage.json",
+    "log": "data/validation/run.log",
+    "source": "data/validation/source.tar.gz",
+    "checksums": {
+      "data/validation/dev.json": "78af16da26a2f8aeb8924edaa714694fefa1221f0f0892012e1e9fe770646a0b",
+      "data/validation/fits.json": "9c47590e305641678b04dbfb078017ec7c0a0768d0bb2b62ca59f3d389874633",
+      "data/validation/oof.npz": "b6891f7ed6f012615273ffd59bd42e338daa308505294eec9f5aeb2eb9486b5b",
+      "data/validation/p0-b00-adaptive-a0.f32.gz": "fb7f58c3e135997fc5fb698354c42537c094e9ddfc66744706357caff20a10b7",
+      "data/validation/provenance.json": "54052736a11a2c8461b8678c65a5c4bce1585b12b80497e19c2fc9bda086f84f",
+      "data/validation/responses.jsonl.gz": "69eb07f34f4327a2214ca233a8b9b4372523ad314eac366af8ca7ed4e92a9beb",
+      "data/validation/rounds.zip": "ee85b45b2423975661cdcae6910abdbc897e2c76f28602096af815989598e2d8",
+      "data/validation/router.bin": "11b5c39972af04dba4f607b7be0467ddbb23cb31939660e2cc83ac4817a01430",
+      "data/validation/run.log": "138465c2fe607456d36af0c07d1f861301fb28bab79e5707c9837c8540651851",
+      "data/validation/servers.json.gz": "41250c854fedf02c30aa0a66ecaca99b299c900442d3dc565b291bb5644293a7",
+      "data/validation/servers.log.gz": "a0aa9a7aee72dd3b5257a5ac59ea1fc50c85d2343e7130165a1d13ad4795ff59",
+      "data/validation/source.tar.gz": "ab26d11cbcd439e68b449a3b8440fd186a98b2e9b528f679bb245217ace2185f",
+      "data/validation/stage.json": "d995841c4ba108b2227ff9e26691a84521687d983121798d58002dfa7de6a063",
+      "data/validation/summary.json": "33526a206ac1fc51cf920245a613efcc63c6137f87b585a94e2fbcf3f649b1e1",
+      "data/validation/validation.json": "c511d87f3c8f98f7de4d1292444010270f31adad1102118173bbd36f00e178dd"
+    }
   }
 }

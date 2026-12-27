@@ -1,0 +1,10 @@
+{
+  "rounds": 150,
+  "choices_different": 0,
+  "max_abs_tps_delta": 0.0001678466796875,
+  "chosen": [
+    67,
+    66,
+    17
+  ]
+}

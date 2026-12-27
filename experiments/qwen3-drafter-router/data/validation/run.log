@@ -1,0 +1,17 @@
+study {"config": {"stage": "validate", "build": "metal", "modes": ["ar", "adaptive"], "binary_reference": "6419ea53-ff45-4a4b-97e1-3e299cf5ab99", "train_reference": "1b40dbe0-a2f0-4051-81bb-50ebcc5bd3c2", "cal_reference": "fc67ee34-a501-4f5e-96be-af585835ee95", "training_sha256": "fff05ad15549a0b1cefa8ff74dcecf07952402dc925621e1360bd9b99893279d", "selection_sha256": "6f47d852793b53e7cf78fd226e3a0bd05b84f60504c2e867ef6e015b2a536a28"}, "run": "2f4aff0c-8a2f-4207-a943-2685b6ec28da", "revision": "e2979232df3f818109f54029dd6b422c6c97db47", "hardware": "Apple M1 Pro", "macos": "26.5.2", "python": "3.12.7"}
+training folds 1 / 4
+training folds 2 / 4
+training folds 3 / 4
+training folds 4 / 4
+router 525571 learned parameters, epoch 2 11b5c39972af04dba4f607b7be0467ddbb23cb31939660e2cc83ac4817a01430
+begin p0-b00-ar-a0 4
+done p0-b00-ar-a0 decode TPS 78.797 accepted 0/0
+same tokens and stop as AR 4 / 4
+::orx:: {"phase":"eval","step":4,"of":8,"unit":"requests","m":{"tps":78.7975}}
+begin p0-b00-adaptive-a0 4
+done p0-b00-adaptive-a0 decode TPS 94.939 accepted 144/596
+rounds excluding warmup 150
+same tokens and stop as AR 4 / 4
+::orx:: {"phase":"eval","step":8,"of":8,"unit":"requests","m":{"tps":94.9393}}
+C++ vs NumPy {'rounds': 150, 'choices_different': 0, 'max_abs_tps_delta': 0.0001678466796875, 'chosen': [67, 66, 17]}
+completed 8 of 8 failed []

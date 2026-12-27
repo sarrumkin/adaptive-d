@@ -1,7 +1,6 @@
 """Create matched-prefix supervision, with the full draft driving generation."""
 import gzip
 import json
-from pathlib import Path
 
 import numpy as np
 
