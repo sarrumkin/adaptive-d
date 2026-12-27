@@ -1,6 +1,7 @@
 """Audit inputs, order, engine, traces, labels, calibration and live policy without model files."""
 import csv
 import gzip
+import hashlib
 from itertools import groupby
 import json
 import re
@@ -77,11 +78,17 @@ def expected_jobs(stage, modes, panel):
                                int(r["input_tokens"]))
 
 
+def command(log):
+    cmd = json.loads(next(l for l in log.splitlines() if l.startswith('["$WORK/')))
+    cmd[cmd.index("--port")+1] = "$PORT"
+    return cmd
+
+
 def check_command(log, mode, build, size):
     assert "n_slots = 1, n_ctx_slot = 2048" in log
     slots = re.findall(r"slot launch_slot_:\s+id\s+(\d+) .*processing task", log)
     assert slots == ["0"] * (size + 1), (mode, slots)
-    cmd = json.loads(next(l for l in log.splitlines() if l.startswith('["$WORK/')))
+    cmd = command(log)
     assert cmd[0] == "$WORK/" + build + "/bin/llama-server"
 
     def val(flag):
@@ -238,6 +245,45 @@ def verify_policy(rows, traces):
     print("replayed native router decisions", len(s))
 
 
+def check_placement(manifest):
+    """Non-timing diagnostic. Check the original calibration inputs and every discrete result."""
+    cfg = read(DATA / "placement/stage.json")
+    assert read(DATA / "placement/provenance.json")["hardware"] == "Apple M1 Pro"
+    assert cfg["cal_reference"] == manifest["cal"]["run_id"]
+    assert cfg["input_sha256"] == read(DATA / "cal/stage.json")["input_sha256"]
+    with gzip.open(DATA / "cal/responses.jsonl.gz") as f:
+        assert hashlib.file_digest(f, "sha256").hexdigest() == cfg["cal_response_sha256"]
+    modes = ["ar", "dspark-3", "eagle3-1"]
+    positions = [3, 5, 7, 9]
+    assert cfg["positions"] == positions and cfg["modes"] == modes and cfg["verbosity"] == 4
+    expected = {(r["mode"], r["position"]): r for r in rows_for("cal") if r["block"] == 0}
+    rows = rows_for("placement")
+    assert [(r["mode"], r["position"]) for r in rows] == [(m, i) for m in modes for i in positions]
+    logs, original = logs_for("placement"), logs_for("cal")
+    meta = load_processes("placement")
+    scores = read(DATA / "placement/summary.json")["scores"]
+    for mode, layers in zip(modes, [["29/29"], ["29/29", "5/5"], ["29/29", "2/2"]]):
+        part = [r for r in rows if r["mode"] == mode]
+        name = tag(part[0])
+        log = logs[name]
+        assert command(log) == command(original[name]) + ["--verbosity", "4"]
+        k = check_command(log, mode, cfg["build"], len(part))
+        assert len(re.findall(r"using device MTL0 \(Apple M1 Pro\)", log)) == len(layers)
+        assert len(re.findall(r"flash_attn\s+= enabled", log)) == len(layers)
+        assert re.findall(r"offloaded (\d+/\d+) layers to GPU", log) == layers
+        assert meta[name]["layers"] == scores[mode]["layers"] == layers
+        assert meta[name]["responses"] == scores[mode]["same"] == scores[mode]["ar"] == len(part)
+        assert all(not meta[name][side]["ac"] for side in ("before", "after"))
+        assert max(r["timings"].get("draft_max_actual", 0) for r in part) == k
+        for r in part:
+            ref, ar = (expected[m, r["position"]] for m in (mode, "ar"))
+            assert tag(r) == tag(ref) == name
+            assert all(r[key] == ref[key] == ar[key] for key in ("id", "family", "tokens", "stop"))
+            for key in ("prompt_n", "draft_n", "draft_n_accepted", "draft_max_actual", "draft_rounds"):
+                assert r["timings"].get(key) == ref["timings"].get(key)
+    print("Placement verified. 12 calibration matches. Timing excluded.")
+
+
 def run():
     panel = check_panel()
     manifest = check_runs()
@@ -245,6 +291,9 @@ def run():
     binary = None
     for key, entry in manifest.items():
         if entry["status"] != "answered":
+            continue
+        if key == "placement":
+            check_placement(manifest)
             continue
         rows, traces = audit_stage(key, panel)
         if key == "pilot":

@@ -52,6 +52,10 @@ def check():
     replica = aggregate(rows_for("replication"), modes, events_for("replication"), load_processes("replication"))
     if not close(details(), read(ROOT / "analysis/diagnostics.json")):
         raise RuntimeError("The training or calibration diagnostics do not match")
+    from slowdown import summarize as cost_breakdown
+    if not close(cost_breakdown(), read(ROOT / "diagnosis/summary.json")):
+        raise RuntimeError("The round costs, time differences or vocabulary coverage differ")
+    print("Verified stock drafter diagnostics on both panels")
     from probe import discrepancies
     if not close(discrepancies(), read(ROOT / "analysis/probe.json")):
         raise RuntimeError("The restored top token comparisons do not match")

@@ -1,0 +1,8 @@
+study {"config": {"stage": "placement", "build": "metal", "modes": ["ar", "dspark-3", "eagle3-1"], "binary_reference": "6419ea53-ff45-4a4b-97e1-3e299cf5ab99", "cal_reference": "fc67ee34-a501-4f5e-96be-af585835ee95", "cal_response_sha256": "50724e9f65dfd4b698ad8212781a1377bb9e8b7dcc49113357c6d9cbb923da3f", "input_sha256": "e498851d65cca50fc006593108b82f33019ea8a3fb18860142980a13d7df6984", "positions": [3, 5, 7, 9], "verbosity": 4}, "run": "4818d075-3ea8-4311-a898-d116c518a2a9", "revision": "4ca59fe440841fc20181c68ed0e6ccc7899ce0c4", "hardware": "Apple M1 Pro", "macos": "26.5.2", "python": "3.12.7"}
+ar offload ['29/29'] calibration matches 4 AR matches 4 actual K 0 power battery
+::orx:: {"phase": "eval", "step": 4, "of": 12, "unit": "requests", "m": {"matches": 4}}
+dspark-3 offload ['29/29', '5/5'] calibration matches 4 AR matches 4 actual K 3 power battery
+::orx:: {"phase": "eval", "step": 8, "of": 12, "unit": "requests", "m": {"matches": 8}}
+eagle3-1 offload ['29/29', '2/2'] calibration matches 4 AR matches 4 actual K 1 power battery
+::orx:: {"phase": "eval", "step": 12, "of": 12, "unit": "requests", "m": {"matches": 12}}
+completed 12 of 12 matched 12 diagnostic only

@@ -248,5 +248,28 @@
       "data/probe-extended/target.log.gz": "cdb138c6e8c990855febc0acd525f3b4265ad7636e5a1e0985f9513164c93050",
       "data/probe-extended/target.npz": "e834b81bb967da7c0aa03865d895e46512b37378a4d44064c2592d5b050e2341"
     }
+  },
+  "placement": {
+    "project_id": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment_id": "227d5008-e96b-4827-82dd-c81c1e45e3ee",
+    "run_id": "4818d075-3ea8-4311-a898-d116c518a2a9",
+    "started": "2026-12-27T10:23:54+03:00",
+    "commit": "4ca59fe440841fc20181c68ed0e6ccc7899ce0c4",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "answered",
+    "config": "data/placement/stage.json",
+    "log": "data/placement/run.log",
+    "source": "data/placement/source.tar.gz",
+    "checksums": {
+      "data/placement/provenance.json": "b006ac8419d459e837c65dae1280fa4df2283537f1a025c2d032d7a3b2c0b5ad",
+      "data/placement/responses.jsonl.gz": "c5e15445df98910043e1424430dea3982dc39260645d7417095d322874bd9bc1",
+      "data/placement/run.log": "f1fb9924c0da023e43fd0ccedd6c527d891cf73712c2875955658be9dbe0b847",
+      "data/placement/servers.json.gz": "6a6bc30d74b634293303bb58eb711b637d1e25b77553009226ea6e221c8084a3",
+      "data/placement/servers.log.gz": "000a3a8e3164380415e6f4fd269d20c5610aded7e2c1ab84efaf4fb416bd0be9",
+      "data/placement/source.tar.gz": "8db20c7f2adf3209e894151e3fd26e5a8352dc224770cb132f3d1199d4342ef7",
+      "data/placement/stage.json": "2b182123c4c830bd3acfa9f2cd5c09d58c6f6775b73ad7bf70e55f976fa3a11c",
+      "data/placement/summary.json": "0dcebbc0ffb1c8bd5e1ec2767fb21f1ed67b296aedf3474f98fa9b767d283e75"
+    }
   }
 }

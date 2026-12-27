@@ -42,6 +42,7 @@ DSpark предлагает четыре токена, Qwen проверяет �
 | Данные для каждого числа | [Запуски, версии и хеши](runs.json) · [Ответы](data/test/responses.jsonl.gz) · [Раунды](data/test/rounds.zip) · [Анализ](src/analyze.py) |
 | Вторая проверка на 300 новых запросах | [Протокол](replication/protocol.md) · [Панель](data/replication.tsv) · [Ответы](data/replication/responses.jsonl.gz) · [Расчёт](src/replication.py) |
 | Почему на трёх примерах изменились ID | [Опыт на одной Qwen](replication/token-check.md) · [Векторы логитов](data/probe-extended/target.npz) · [Программа](engine/replay.cpp) |
+| Почему штатные DSpark и EAGLE-3 замедлили генерацию | [Разбор](diagnosis/results.md) · [Протокол](diagnosis/protocol.md) · [Проверка GPU](data/placement/run.log) · [Расчёт](src/slowdown.py) |
 
 ## Быстрая проверка
 

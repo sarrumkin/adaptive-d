@@ -1,0 +1,20 @@
+{
+  "stage": "placement",
+  "build": "metal",
+  "modes": [
+    "ar",
+    "dspark-3",
+    "eagle3-1"
+  ],
+  "binary_reference": "6419ea53-ff45-4a4b-97e1-3e299cf5ab99",
+  "cal_reference": "fc67ee34-a501-4f5e-96be-af585835ee95",
+  "cal_response_sha256": "50724e9f65dfd4b698ad8212781a1377bb9e8b7dcc49113357c6d9cbb923da3f",
+  "input_sha256": "e498851d65cca50fc006593108b82f33019ea8a3fb18860142980a13d7df6984",
+  "positions": [
+    3,
+    5,
+    7,
+    9
+  ],
+  "verbosity": 4
+}

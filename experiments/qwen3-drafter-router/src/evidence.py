@@ -92,6 +92,8 @@ def check_runs():
             paths = ["data/panel.tsv", "data/shortlist.i32", "models.json", "data/sources.json"]
             if prov["config"]["stage"] == "replication":
                 paths.extend(["data/replication.tsv", "replication/protocol.md"])
+            if prov["config"]["stage"] == "placement":
+                paths.append("diagnosis/protocol.md")
             if "replay_sha256" in prov["config"]:
                 paths.extend(["data/replication.tsv", "data/replay.json", "replication/diagnostic.md",
                               "engine/replay.cpp"])
