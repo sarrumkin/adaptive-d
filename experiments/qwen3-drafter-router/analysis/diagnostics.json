@@ -133,6 +133,24 @@
       "proxy_tps": 97.70251871237978
     }
   },
+  "calibration_path": [
+    {
+      "before": "dspark-4",
+      "after": "fixed-151936",
+      "pairs": 60,
+      "same_outputs": 60,
+      "same_counts": 60,
+      "change_pct": 8.083019867077045
+    },
+    {
+      "before": "fixed-151936",
+      "after": "fixed-32768",
+      "pairs": 60,
+      "same_outputs": 60,
+      "same_counts": 17,
+      "change_pct": 15.203333750238968
+    }
+  ],
   "calibration_sensitivity": {
     "dspark": {
       "leader": "dspark-3",

@@ -66,7 +66,18 @@ def details():
         best_rate, second = [selection["scores"][mode]["tps"] for mode in ranked[:2]]
         sensitivity[group] = dict(leader=best, leave_block_out=trials, retained=trials.count(best),
                                   runner_up=ranked[1], margin_pct=100*(best_rate/second-1))
-    return dict(training_contrasts=differences, training_replay=replay,
+    # Descriptive decomposition within calibration only. All three use K=4.
+    path = []
+    for left, right in (("dspark-4", "fixed-151936"), ("fixed-151936", "fixed-32768")):
+        a, b = [{r["id"]: r for r in cal if r["mode"] == m} for m in (left, right)]
+        assert len(a) == 60 and set(a) == set(b)
+        counters = ("draft_n", "draft_n_accepted", "draft_rounds")
+        path.append(dict(before=left, after=right, pairs=len(a),
+                         same_outputs=sum(same(a[i], b[i]) for i in a),
+                         same_counts=sum(all(a[i]["timings"][k] == b[i]["timings"][k] for k in counters)
+                                         for i in a),
+                         change_pct=100*(tps(b.values())/tps(a.values())-1)))
+    return dict(training_contrasts=differences, training_replay=replay, calibration_path=path,
                 calibration_sensitivity=sensitivity, calibration_mismatches=disagreements)
 
 
