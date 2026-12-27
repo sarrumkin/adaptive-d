@@ -1,0 +1,56 @@
+{
+  "Qwen3-1.7B-Q8_0.gguf": {
+    "repo": "Qwen/Qwen3-1.7B-GGUF",
+    "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "name": "Qwen3-1.7B-Q8_0.gguf",
+    "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a"
+  },
+  "Qwen3-1.7B-DSpark-Q8_0.gguf": {
+    "repo": "rasyosef/Qwen3-1.7B-DSpark-GGUF",
+    "revision": "1642c6244a61c8ea7c3f9732070af0a8082efe21",
+    "name": "Qwen3-1.7B-DSpark-Q8_0.gguf",
+    "sha256": "edec591b6481ea2801eec1bd94f711a1abf6cbc1811de7f5521fdefc64a90441"
+  },
+  "qwen3-17b-dflash2-Q8_0.gguf": {
+    "repo": "oneiron-dev/Qwen3-1.7B-DFlash2-GGUF",
+    "revision": "318bfc12faa23bc1b434592ca22c9df1552d9fb3",
+    "name": "qwen3-17b-dflash2-Q8_0.gguf",
+    "sha256": "4355225608bd73ddcc23d4c0d33451b7bc44043d36dfc5e57c0039e62b588c86"
+  },
+  "eagle3/config.json": {
+    "repo": "Lichen-Creator/Qwen3-1.7B_eagle3",
+    "revision": "f9fd44e62c364b133fb7d096a6bb92e31be925fa",
+    "name": "config.json",
+    "sha256": "b0d36b39e558f4ba57e115c749fac56b42d6e18a7a3890bbdfde557fd9055d76"
+  },
+  "eagle3/model.safetensors": {
+    "repo": "Lichen-Creator/Qwen3-1.7B_eagle3",
+    "revision": "f9fd44e62c364b133fb7d096a6bb92e31be925fa",
+    "name": "model.safetensors",
+    "sha256": "43abac3a2ed66764d8b00e8dd41666ee2a4a23e562401f958af7d9ba100f2992"
+  },
+  "tokenizer/config.json": {
+    "repo": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "name": "config.json",
+    "sha256": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197"
+  },
+  "tokenizer/generation_config.json": {
+    "repo": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "name": "generation_config.json",
+    "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+  },
+  "tokenizer/tokenizer.json": {
+    "repo": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "name": "tokenizer.json",
+    "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  },
+  "tokenizer/tokenizer_config.json": {
+    "repo": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "name": "tokenizer_config.json",
+    "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+  }
+}

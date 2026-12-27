@@ -132,3 +132,12 @@
 | МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
 |---|---|---|---|---|
 | 16:02:36 | Восемь русских задач, выбор словаря и проверка одного–четырёх предложений при K4 | [64/64 генерации](adaptive-dspark/benchmarks/block-head-routing/live-policy/russian-long-results.md), 72,60 TPS против 71,13 при L2 и 57,15 у штатного DSpark | `b395dd3554` | `b6593d29-d56d-4b80-87c6-1a018c011b11` · [лог](adaptive-dspark/benchmarks/block-head-routing/live-policy/data/orx/russian-long/run.log#L670) |
+
+<a id="d20261227"></a>
+## 2026-12-27 · Выбор словаря DSpark и сравнение драфтеров на Qwen3-1.7B
+
+[Протокол](qwen3-drafter-router/protocol.md) · [Манифест](qwen3-drafter-router/runs.json) · [Входы](qwen3-drafter-router/data/panel.tsv) · [Результаты](qwen3-drafter-router/results.md)
+
+| МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
+|---|---|---|---|---|
+| 02:57:41 | AR и проверка трёх драфтеров K4 | 16/16, совпали все 12 ответов с драфтерами | `591e811141` | `f24d1c69-6661-4214-9f04-2aa4f6ccf58e` · [лог](qwen3-drafter-router/data/pilot/run.log) |

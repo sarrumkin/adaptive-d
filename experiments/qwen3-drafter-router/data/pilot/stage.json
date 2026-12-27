@@ -1,0 +1,10 @@
+{
+  "stage": "pilot",
+  "build": "build",
+  "modes": [
+    "ar",
+    "dspark-4",
+    "dflash2-4",
+    "eagle3-4"
+  ]
+}

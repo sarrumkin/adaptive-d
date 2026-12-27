@@ -1,0 +1,25 @@
+{
+  "pilot": {
+    "project_id": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment_id": "ee129fa8-0ecb-4135-aa7b-fb3f32068c0f",
+    "run_id": "f24d1c69-6661-4214-9f04-2aa4f6ccf58e",
+    "started": "2026-12-27T02:57:41+03:00",
+    "commit": "591e81114158518d55296573966dae18fb9fd409",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "answered",
+    "config": "data/pilot/stage.json",
+    "log": "data/pilot/run.log",
+    "source": "data/pilot/source.tar.gz",
+    "checksums": {
+      "data/pilot/provenance.json": "4d1ec207f10ec35899912a2f16c97a458cf3cbbf0f54df8a11364771f22e9f14",
+      "data/pilot/responses.jsonl.gz": "2c858083ef6c7d01aeced0b04320e18191129d5a1a3238f770f5e44ce80114c4",
+      "data/pilot/run.log": "4b5f53306b09a3ca3255fee719ea1c968a38be7d888416af56392bcb32ffd832",
+      "data/pilot/servers.json.gz": "da48f5a595dc89e18517fc7bb416ce4953fb0c7ffaed1f3962cd338d68143e81",
+      "data/pilot/servers.log.gz": "e39f186fafec1a936b59e9cca7aca12e6e67b81ea11c982208a8aa27f83a9b31",
+      "data/pilot/source.tar.gz": "136493b02a76d15630ac2aa003524c0be0b84b6dc668e80696ef4ca0ca3db6a6",
+      "data/pilot/stage.json": "6a26c8701ed947081fa1d528b5c753e38e48c2903ced904aa6d31b5857d066d3",
+      "data/pilot/summary.json": "5cbb67ac780e1a197f3ff61b417727dac57e2b58523842e76d5eb5d2b5e68097"
+    }
+  }
+}

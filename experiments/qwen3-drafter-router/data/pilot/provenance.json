@@ -1,0 +1,29 @@
+{
+  "config": {
+    "stage": "pilot",
+    "build": "build",
+    "modes": [
+      "ar",
+      "dspark-4",
+      "dflash2-4",
+      "eagle3-4"
+    ]
+  },
+  "run": "f24d1c69-6661-4214-9f04-2aa4f6ccf58e",
+  "revision": "591e81114158518d55296573966dae18fb9fd409",
+  "hardware": "Apple M1 Pro",
+  "macos": "26.5.2",
+  "python": "3.12.7",
+  "binaries": {
+    "libggml-base.1.3.0.dylib": "c7b050d3b2d2db2c194c618f7faba27e145900c2b997d375bb4b487d38412338",
+    "libggml-blas.1.3.0.dylib": "4a8c9ecce7bf3dafc00323ad062e642020cef5a1df46d599f3f909f5c0c8876e",
+    "libggml-cpu.1.3.0.dylib": "ba3fc1a5a155426890f24071fdc6a51a113d1a1fbdc9e2ebe5863b072d2f2224",
+    "libggml-metal.1.3.0.dylib": "ff96d593fb2bdca1d565da3733e62079a261fac100ca1ff49ddec85f45a37190",
+    "libggml.1.3.0.dylib": "6dd5fce4fd28e70416c1f8fed520ac8e1137c2bf9b9571a01ead1fc1b18203e5",
+    "libllama-common.1.2.0.dylib": "239e72a0c172bf2d67fdd4ba4d88499e05ac26d8c5cd8ce74def2f4f8bef31ac",
+    "libllama-server-impl.dylib": "659f0be8806cab059066cd1b34624655355632436f6cbd4ee3f3dfc3a2653b5b",
+    "libllama.1.2.0.dylib": "fd62388d97cf40538ed5964d2794d20e08143531e86635ee242a696b1e7b8fe8",
+    "libmtmd.1.2.0.dylib": "2b95cb81f87ff4ecc1f5bd837ab003a0093a6266a2891830a67e077ec4de9f74",
+    "llama-server": "2f9c25a5be575fe63b63a1d42d9a59b31b2e256f37a6d5cb617a25cf9298f409"
+  }
+}

@@ -1,0 +1,18 @@
+study {"config": {"stage": "pilot", "build": "build", "modes": ["ar", "dspark-4", "dflash2-4", "eagle3-4"]}, "run": "f24d1c69-6661-4214-9f04-2aa4f6ccf58e", "revision": "591e81114158518d55296573966dae18fb9fd409", "hardware": "Apple M1 Pro", "macos": "26.5.2", "python": "3.12.7"}
+begin p0-b00-ar-a0 4
+done p0-b00-ar-a0 decode TPS 68.091 accepted 0/0
+same tokens and stop as AR 4 / 4
+::orx:: {"phase":"eval","step":4,"of":16,"unit":"requests","m":{"tps":68.0905}}
+begin p0-b00-dspark-4-a0 4
+done p0-b00-dspark-4-a0 decode TPS 75.002 accepted 157/546
+same tokens and stop as AR 4 / 4
+::orx:: {"phase":"eval","step":8,"of":16,"unit":"requests","m":{"tps":75.0017}}
+begin p0-b00-dflash2-4-a0 4
+done p0-b00-dflash2-4-a0 decode TPS 88.380 accepted 160/532
+same tokens and stop as AR 4 / 4
+::orx:: {"phase":"eval","step":12,"of":16,"unit":"requests","m":{"tps":88.3799}}
+begin p0-b00-eagle3-4-a0 4
+done p0-b00-eagle3-4-a0 decode TPS 61.558 accepted 123/683
+same tokens and stop as AR 4 / 4
+::orx:: {"phase":"eval","step":16,"of":16,"unit":"requests","m":{"tps":61.5581}}
+completed 16 of 16 failed []
