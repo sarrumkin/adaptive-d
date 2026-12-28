@@ -14,13 +14,18 @@ python3 -m evaluation.analyze --timing-only
 
 ## Пересчитать и проверить ответы
 
+Для проверки синтаксиса JavaScript нужен Node.js в `PATH`. При подготовке результатов использован Node.js 26.5.0 с `--check`. Для Python используется `ast.parse`.
+
 ```sh
 python3 -m pip install -r evaluation/scoring-requirements.txt
 python3 evaluation/data/prepare.py --download
 python3 -m evaluation.analyze
+python3 -m evaluation.publish
 ```
 
 Первый шаг подготовки загружает исходные наборы заданий и токенизатор. Подготовленные входы, эталоны и токенизатор сверяются с SHA-256. Эта команда не запускает языковые модели. Результат в `build/analysis/summary.json` включает [оценку заданий](quality.py) на первом проходе и распределение выбора словарей по частям Mixed. В каталогах `test/` и `mixed/` лежат построчные оценки `quality.jsonl.gz`. Позиции в `mixed/rounds.json` позволяют сопоставить решение с первым токеном после опоры. Разделы определены по границам блока Python. Отсутствие однозначных границ отмечено как `unclassified`. Сгенерированный код не выполняется.
+
+[Генератор таблиц и графика](publish.py) читает `summary.json` и записывает `measurements.md` и `task-speed.svg` рядом с ним. Для таблиц и графика в статье см. сборку LaTeX.
 
 ## Повторить все шесть этапов на Apple Silicon
 

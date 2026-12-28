@@ -1,3 +1,7 @@
 *.npz binary
 *.i32 binary
+*.bin binary
+*.zip binary
+*.gz binary
+*.pdf binary
 *.patch whitespace=-blank-at-eol
