@@ -164,5 +164,46 @@
       "summary.json": "ebf3fc4db283121ab6db0023ea5cb9e57762cc7d8c765afb309db8114fb5196c",
       "validation.json": "11d685daec556d5825044bf734734138b0628985482b9db7418823083dae553d"
     }
+  },
+  "test": {
+    "project": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment": "9be9f689-8c3c-4adb-bb9e-d390c970b16d",
+    "run": "9c83715b-40d9-49d7-bcac-b944c5fc5d59",
+    "commit": "e020b9845f15df46382a4f0ac19c3ef18b6f80bb",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "done",
+    "conditions": [
+      "ar",
+      "ngram-2-4",
+      "dspark-3",
+      "dflash2-4",
+      "eagle3-1",
+      "full",
+      "fr32",
+      "russian",
+      "python",
+      "spanish",
+      "once",
+      "round",
+      "general",
+      "specialists"
+    ],
+    "completed": 3360,
+    "planned": 3360,
+    "excluded_attempts": [],
+    "source_log_sha256": "5e54c034004b5ec840117c849cf1c5815f05532d27b1ae85edf9f98ed5daa413",
+    "log": "data/test/run.log",
+    "config": "data/test/stage.json",
+    "sha256": {
+      "provenance.json": "09dba13e4fad23945f46e9b0c6a8e78874ac51426fbe5c05cd10fa54d085ae91",
+      "responses.jsonl.gz": "2366bf72c69b910dba01797a949bfc89eb15ff8effc5918a13ef87f4d09ac3ac",
+      "rounds.zip": "5dd7fef142bb3d0572d905fb253025b8004fd33778c7d19bcccbc3ac5f6beb55",
+      "run.log": "5e54c034004b5ec840117c849cf1c5815f05532d27b1ae85edf9f98ed5daa413",
+      "servers.json.gz": "c71dc4756f0b2ebcb1a817171359f15b861e0adfaf60178df30d9c9e76f76bb0",
+      "source.tar.gz": "b828da28e0084d1971a70fc6cd0af76f2d1c13f3654d299d2344927bc74667a4",
+      "stage.json": "defd671c00b1ebf88b675b0fa9dff697fa362d6da5084d939ff27669e93bf90a",
+      "summary.json": "fb8e4f56e2dde759e64716dc26dda1a6edbcc146856b3760746bcb801d9344bb"
+    }
   }
 }

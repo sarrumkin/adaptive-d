@@ -163,3 +163,4 @@
 | 21:16:41 | Пять черновиков на одном префиксе | 300/300. Train 9 839 и calibration 2 303 пригодных раунда | `c204f6fba6` | [517fde43-f7e3-447d-a677-69f768e7d3e2](qwen3-retention/data/teacher/run.log) |
 | 21:26:56 | Калибровка 31 режима | 1 860/1 860. Fixed FR32 88,29 TPS, Python 76,32 среди 8K, n-gram 91,78 | `4cccd4e1fc` | [728f9f54-a160-4ffb-86f5-960fd6c70b44](qwen3-retention/data/calibrate/run.log) |
 | 22:14:04 | Обучение и проверка пяти режимов | 305/305. Round 92,68 TPS, FR32 88,44, Once 85,43. Эпоха 8 | `277e9f3c81` | [b4ec47e4-91e9-444e-91e5-63632da54220](qwen3-retention/data/train/run.log) |
+| 22:24:18 | Независимый тест 14 режимов | 3 360/3 360. Round 90,53 TPS, FR32 86,33. Прирост 4,86%, 12/12 блоков. n-gram 94,17 | `e020b9845f` | [9c83715b-40d9-49d7-bcac-b944c5fc5d59](qwen3-retention/data/test/run.log) |
