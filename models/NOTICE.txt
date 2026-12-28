@@ -6,3 +6,15 @@ draft Markov W2 tensors. It adds four local-to-global token maps, lexical
 features and a learned router. The original GGUF files remain unchanged.
 See assets.json for source revisions and SHA-256 digests and
 LICENSE-LiquidAI.txt for the LFM Open License v1.0.
+
+Qwen3-1.7B experiment
+
+The Qwen3 target is provided by Qwen. The DSpark and DFlash2 GGUFs are
+distributed by rasyosef and oneiron-dev. EAGLE-3 uses the Lichen-Creator
+checkpoint and the Qwen tokenizer. See assets.json for the pinned upstream
+URLs and checksums. These model checkpoints and the generated GGUF files
+are not part of this repository. Their upstream terms apply.
+
+The Qwen demo reconstructs candidate rows from the model tensors at startup.
+Only the small routing policy, token lists and lexical features are included.
+See evaluation/data/README.md for the vocabulary and evaluation sources.
