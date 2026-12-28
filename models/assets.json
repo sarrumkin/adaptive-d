@@ -1,0 +1,16 @@
+{
+  "target": {
+    "url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B-GGUF/resolve/b421ad1d549afeda6a0fb2ad3a697cb5a7879adc/LFM2.5-2.6B-Q8_0.gguf",
+    "sha256": "36587fdf27bdfc69caf2637273679a0870ec155162161bde6fd16e8c70bdb757"
+  },
+  "drafter": {
+    "url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B-DSpark-GGUF/resolve/7bc2896af56d82ccc7e156800197408db464d63b/LFM2.5-2.6B-DSpark-Q8_0.gguf",
+    "sha256": "85a98fafdaf1328b6876fd1360d7ed69e74c6cefc14dd07fb6306e1940386c87"
+  },
+  "source": {
+    "url": "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/2145525a4081d66ff1a87cf43ef809f95a85ac0c",
+    "sha256": "dbc523f59e43c2d4ade94450745c3d6e4e5584191c55c8f78f871a6d438ed3ff"
+  },
+  "bundle_sha256": "1b63d51a7275c0fa6b8ba1fbba03fea9fb6c2aed37e4312ff4b113f5042849d4",
+  "lexicon_sha256": "11f5fb6e8280614b7577b13c5f7865b801599413b93b2e129303f0c496613bd0"
+}

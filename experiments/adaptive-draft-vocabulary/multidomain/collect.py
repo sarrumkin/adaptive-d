@@ -1,1 +1,0 @@
-../../adaptive-dspark/src/multidomain/collect.py

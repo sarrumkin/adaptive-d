@@ -1,0 +1,130 @@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -69,6 +69,9 @@
+ target_compile_features   (llama PRIVATE cxx_std_17) # don't bump
+ 
+ target_link_libraries(llama PUBLIC ggml)
++target_sources(llama PRIVATE live-k4.cpp)
++set_source_files_properties(live-k4.cpp PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)
++target_link_libraries(llama PRIVATE "-framework Accelerate")
+ 
+ if (BUILD_SHARED_LIBS)
+     set_target_properties(llama PROPERTIES POSITION_INDEPENDENT_CODE ON)
+--- a/src/models/dflash.cpp
++++ b/src/models/dflash.cpp
+@@ -1,6 +1,7 @@
+ #include "models.h"
+ 
+ #include "llama-impl.h"
++#include <cstdlib>
+ #include "llama-kv-cache.h"
+ #include "llama-kv-cache-iswa.h"
+ 
+@@ -796,6 +797,13 @@
+ 
+     res->t_embd = cur;
+ 
++    if (model.dspark_markov_w1 && std::getenv("ADAPTIVE_BUNDLE")) {
++        // Expose the four states before applying any output projection.
++        res->t_h_nextn = cur;
++        ggml_build_forward_expand(gf, cur);
++        return;
++    }
++
+     // lm_head from the target model (shared via ctx_other)
+     auto * output   = model.output;
+     auto * output_s = model.output_s;
+--- a/common/speculative.cpp
++++ b/common/speculative.cpp
+@@ -7,6 +7,9 @@
+ #include "log.h"
+ #include "ngram-cache.h"
+ #include "ngram-map.h"
++#include "../src/live-k4.h"
++#include <array>
++#include <cstdlib>
+ #include "ngram-mod.h"
+ #include "sampling.h"
+ 
+@@ -930,6 +933,15 @@
+     // draft-dspark: the draft carries a Markov head and uses an anchor-first block layout
+     const bool is_dspark;
+ 
++    live_k4 * live = nullptr;
++    // Keep the deepest target state by absolute position across rejected suffixes.
++    std::array<llama_pos, 16> route_positions;
++    std::vector<float> route_prefix;
++    float * prefix_at(llama_pos pos) {
++        GGML_ASSERT(pos >= 0 && route_positions[pos % route_positions.size()] == pos);
++        return route_prefix.data() + (pos % route_positions.size()) * n_embd_dec;
++    }
++
+     // dspark speculators
+     bool sample_from_anchor = true;
+ 
+@@ -1024,9 +1036,17 @@
+             s.reset(common_sampler_init(model_dft, sparams));
+         }
+ 
++        if (is_dspark && std::getenv("ADAPTIVE_BUNDLE")) {
++            GGML_ASSERT(n_seq == 1 && !is_dflash2 && sample_from_anchor);
++            GGML_ASSERT(n_embd_dec == 2048 && n_embd_tgt == n_embd_dec);
++            GGML_ASSERT(this->params.p_min == 0 && this->params.n_max == 4);
++            live = live_open(model_tgt, model_dft);
++            route_positions.fill(-1);
++            route_prefix.resize(route_positions.size() * n_embd_dec);
++        }
+         // offload draft sampling to the backend
+         backend_chains.assign(n_seq, nullptr);
+-        if (this->params.backend_sampling && !is_dflash2) {
++        if (this->params.backend_sampling && !is_dflash2 && !live) {
+             for (llama_seq_id seq_id = 0; seq_id < (llama_seq_id) n_seq; ++seq_id) {
+                 llama_sampler * chain = llama_sampler_chain_init(llama_sampler_chain_default_params());
+                 llama_sampler_chain_add(chain, llama_sampler_init_top_k(10));
+@@ -1051,6 +1071,7 @@
+     }
+ 
+     ~common_speculative_impl_draft_dflash() override {
++        live_close(live);
+         auto * ctx_dft = this->params.ctx_dft;
+         for (llama_seq_id seq_id = 0; seq_id < (llama_seq_id) backend_chains.size(); ++seq_id) {
+             if (backend_chains[seq_id] == nullptr) {
+@@ -1077,6 +1098,7 @@
+             return;
+         }
+ 
++        if (live) live_begin(live, prompt.data(), N);
+         const llama_pos pos_max = llama_memory_seq_pos_max(llama_get_memory(params.ctx_dft), seq_id);
+         if (pos_max < N - 1) {
+             LOG_WRN("%s: ctx_dft pos_max=%d < N-1=%d - process() did not run on every prefill ubatch. "
+@@ -1150,6 +1172,12 @@
+                         float       * dst = batch_inject.embd + (size_t) i * n_embd_enc + k * (size_t) n_embd_tgt;
+                         const float * src = layer + (size_t) (i_batch_beg[seq_id] + offset + i) * n_embd_tgt;
+                         std::memcpy(dst, src, (size_t) n_embd_tgt * sizeof(float));
++                        if (live && k + 1 == target_layer_ids_n && i + int(route_positions.size()) >= n_chunk) {
++                            const llama_pos pos = batch_in.pos[i_batch_beg[seq_id] + offset + i];
++                            GGML_ASSERT(pos >= 0);
++                            route_positions[pos % route_positions.size()] = pos;
++                            std::copy_n(src, n_embd_dec, prefix_at(pos));
++                        }
+                     }
+                 }
+ 
+@@ -1230,6 +1258,17 @@
+             auto * smpl = smpls[seq_id].get();
+ 
+             auto & result = *dp.result;
++
++            if (live) {
++                const float * states = llama_get_embeddings_nextn(ctx_dft);
++                GGML_ASSERT(states && beg == 0 && n_block_tokens == 4 && dp.prompt);
++                GGML_ASSERT(int(dp.prompt->size()) == dp.pos0 && result.empty());
++                result.resize(4);
++                const int length = live_predict(live, dp.prompt->data(), dp.pos0, dp.id_last,
++                        prefix_at(dp.pos0 - 1), states, result.data(), dp.n_max);
++                result.resize(length);
++                continue;
++            }
+ 
+             if (is_dflash2) {
+                 const float * lattice = llama_get_embeddings_nextn(ctx_dft);

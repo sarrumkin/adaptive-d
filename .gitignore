@@ -1,0 +1,12 @@
+/build/
+/tmp/
+.venv/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*.gguf
+*.trace
+.DS_Store
+.env
+.env.*
+!.env.example

@@ -1,4 +1,0 @@
-Modified checkpoint: LFM2.5-2.6B-DSpark-shortlist-8192.gguf
-Base: Liquid AI LFM2.5-2.6B-DSpark Q8_0, with output rows from Liquid AI LFM2.5-2.6B Q8_0.
-This study changed the output vocabulary, copied 8,192 output and W2 rows, and added a map from local to global token IDs. Source revisions and hashes are recorded in assets.json. The original target model is distributed by Liquid AI.
-LFM Open License v1.0 applies. See LICENSE-LiquidAI.txt.

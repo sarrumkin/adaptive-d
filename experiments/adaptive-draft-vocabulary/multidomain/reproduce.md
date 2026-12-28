@@ -1,1 +1,0 @@
-../../adaptive-dspark/docs/benchmarks/multidomain/reproduce.md
