@@ -1,0 +1,41 @@
+{
+  "stage": "train",
+  "modes": [
+    "fr32",
+    "once",
+    "round",
+    "general",
+    "specialists"
+  ],
+  "inputs": {
+    "cal.json": "e498851d65cca50fc006593108b82f33019ea8a3fb18860142980a13d7df6984"
+  },
+  "dependencies": {
+    "selection.json": {
+      "run": "728f9f54-a160-4ffb-86f5-960fd6c70b44",
+      "sha256": "38270496a029ae7675a2629578eb576ec7298da24b2976e7e4b9d7445536a16e"
+    },
+    "train.npz": {
+      "run": "517fde43-f7e3-447d-a677-69f768e7d3e2",
+      "sha256": "6c8a9f31d48990569cb16d704eec027111751810e9ed9e87144139f8ef912412"
+    },
+    "cal.npz": {
+      "run": "517fde43-f7e3-447d-a677-69f768e7d3e2",
+      "sha256": "9765b3b8da2d77d9b51384f10b6c05d7ab9a96cd81beb99b4c4f22355ca16b3c"
+    }
+  },
+  "panel_sha256": "ddbe46f92a979f7a99ef1db448965a880884acc7f154778aeec61f1c61f2d2fe",
+  "requests": 305,
+  "binaries": {
+    "libggml-base.1.3.0.dylib": "c330fbe391c6b268b5c0107e206aa68343417f96797ff8068a6287d3ba2c44ae",
+    "libggml-blas.1.3.0.dylib": "0d48d858d49be876df5787785cbb472e2d4d2c4544ca50730aa5ac886ffa5009",
+    "libggml-cpu.1.3.0.dylib": "aa2a576fcd498131949bbca610082e588522c681ca9239e0bafe1ac19ca9458e",
+    "libggml-metal.1.3.0.dylib": "b82b2c99299f6287797c06e458735bc1b52d058d258ac5926eb05252546691f3",
+    "libggml.1.3.0.dylib": "085b99c8bb808c16d0b1ee0738abccc14ab042fdf6f3de24f6269823c16e0f5b",
+    "libllama-common.1.2.0.dylib": "40d309fe8629613bebe760ee8e45e613ee24a400818dc9e466a6b3368a59e973",
+    "libllama-server-impl.dylib": "c4c240a38434b30f19bbc9dadb1e98fcd40bd5e79caafae53df8a8844e66d94e",
+    "libllama.1.2.0.dylib": "b042b1dcbc5d3a049c03a275688ad544b4e533d95e663c68a24ddba9b9bea71e",
+    "libmtmd.1.2.0.dylib": "27a8b4810079edef1a9f743cd9f79943a55256c01d4ab4b57c506b6d858792c7",
+    "llama-server": "685766c9a78a61c378af2947b758192a5e04574e8a742c04c3c0c86d5771c6b9"
+  }
+}
