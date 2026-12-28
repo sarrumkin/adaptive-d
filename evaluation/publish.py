@@ -145,12 +145,16 @@ def measurements(data):
                              *(f'{q[k]["value"]}/{q[k]["n"]}' for k in ("qa", "math", "code"))]
                             for m, q in result["quality"].items()))
         else:
-            lines += table(["Method", "Explanation, Python function and walkthrough"],
+            lines += ["A structural pass requires letters on both sides of one Python block and a "
+                      "parseable function with the requested name. Language, meaning and behavior "
+                      "on example inputs are unchecked.", ""]
+            lines += table(["Method", "Text, Python function, text"],
                            ([name(m), f'{q["mixed"]["value"]}/{q["mixed"]["n"]}']
                             for m, q in result["quality"].items()))
             lines += ["#### Round decisions by response section", "",
-                      "The section is determined by the first position after each anchor. "
-                      "Unmatched code fences and out-of-range positions remain unclassified.", ""]
+                      "First pass only. The first position after each anchor determines the section. "
+                      "One pair of fences defines the code span even if a structural check fails. "
+                      "Ambiguous fences and out-of-range positions remain unclassified.", ""]
             lines += table(["Section", *(name(h) for h in HEADS)],
                            ([section, *(counts.get(h, 0) for h in HEADS)]
                             for section, counts in result["section_choices"].items()))
