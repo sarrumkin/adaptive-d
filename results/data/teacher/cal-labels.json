@@ -1,0 +1,45 @@
+{
+  "requests": 60,
+  "rounds": 2345,
+  "used": 2303,
+  "censored_stock": 42,
+  "input_dimension": 8315,
+  "mean_bounds": [
+    [
+      1.0373425966131133,
+      1.0373425966131133
+    ],
+    [
+      0.8844984802431611,
+      0.8853669127225359
+    ],
+    [
+      0.5488493269648285,
+      0.5497177594442032
+    ],
+    [
+      0.6404689535388624,
+      0.6422058184976118
+    ],
+    [
+      0.5293095961788971,
+      0.5301780286582718
+    ]
+  ],
+  "censored_heads": [
+    0,
+    1,
+    1,
+    2,
+    1
+  ],
+  "raw_state_sha256": {
+    "cal-p0-b00-teacher-a0.f32": "6e3cc84246b11f21040679d2ec9cdb8cf70078cd786dd94be5535951ca71e506",
+    "cal-p0-b01-teacher-a0.f32": "28eb285f49f8d3b73ace9b110d5b138a29098c7e694a17b281e9704f4ebd9cf5",
+    "cal-p0-b02-teacher-a0.f32": "013c47142e4cf0502a9a83d265d78ce1be4132c9c290a34d6699423443dd1ea0",
+    "cal-p0-b03-teacher-a0.f32": "43b2afeeffb660cb00dc0388addd42736e10fb9ff27cb48634b645e570ed8ba0",
+    "cal-p0-b04-teacher-a0.f32": "e913d997035e5607b914c590a33175c970807d161d50ada0dd0b3f7228944944",
+    "cal-p0-b05-teacher-a0.f32": "5011895ff9637bbec79684ff9d4eb4c7a1c2a8ed3a8db12ca58ad037f2a518aa"
+  },
+  "matrix_sha256": "9765b3b8da2d77d9b51384f10b6c05d7ab9a96cd81beb99b4c4f22355ca16b3c"
+}

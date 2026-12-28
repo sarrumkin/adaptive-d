@@ -1,0 +1,19 @@
+{
+  "stage": "verify",
+  "modes": [
+    "ar",
+    "dspark-4",
+    "full",
+    "fr32",
+    "russian",
+    "python",
+    "spanish",
+    "teacher",
+    "teacher-host",
+    "ngram-2-4"
+  ],
+  "inputs": {},
+  "dependencies": {},
+  "panel_sha256": "ddbe46f92a979f7a99ef1db448965a880884acc7f154778aeec61f1c61f2d2fe",
+  "requests": 50
+}

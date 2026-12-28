@@ -2,7 +2,7 @@
 
 **Choose a draft vocabulary on every decoding round.** An answer can start in Russian, switch to Python, then return to prose. A small router uses the current prefix and hidden states to select one of five vocabulary heads. All heads share a DSpark backbone and its KV cache. The target model always verifies with its full vocabulary.
 
-Paper · Results and measurements · [Reproduce the study](evaluation/README.md) · [LFM setup](docs/usage.md#lfm25-26b)
+Paper · [Results and measurements](results/README.md) · [Reproduce the study](evaluation/README.md) · [LFM setup](docs/usage.md#lfm25-26b)
 
 ## Quick start
 
@@ -125,7 +125,7 @@ flowchart TD
 | [scripts/](scripts/) | Build, prepare and run each model |
 | [training/](training/) | Shared retention loss, Qwen labels, fitting and export |
 | [evaluation/](evaluation/) | Data, experiment protocol, runners, scoring and paired statistics |
-| results/, [paper/](paper/) | Measured results, portable records, figures, report and source |
+| [results/](results/), [paper/](paper/) | Measured results, portable records, figures, report and source |
 | [tests/](tests/) | Offline checks and Metal regressions |
 
 ## Licensing

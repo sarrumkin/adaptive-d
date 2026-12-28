@@ -1,0 +1,68 @@
+{
+  "verify": {
+    "project": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment": "b9de2be6-3a56-4bd6-9a53-76af3fd9ebfc",
+    "run": "8fbae9f7-57f7-4151-ab5f-990f6b763b77",
+    "commit": "e84326a289bdd0e1ec66c98aa048809accc43ff6",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "done",
+    "conditions": [
+      "ar",
+      "dspark-4",
+      "full",
+      "fr32",
+      "russian",
+      "python",
+      "spanish",
+      "teacher",
+      "teacher-host",
+      "ngram-2-4"
+    ],
+    "completed": 50,
+    "planned": 50,
+    "excluded_attempts": [
+      "dev-p0-b00-ar-a0"
+    ],
+    "source_log_sha256": "d3abc615aecb1d8f3ea4b55beae4008db070daaadb0985c54001d57cb8463628",
+    "config": "data/verify/stage.json",
+    "research_branch": "research/qwen-retention",
+    "research_log": "experiments/qwen3-retention/data/verify/run.log",
+    "sha256": {
+      "provenance.json": "3a024c1dcb750e350eb72c6d9520e820d7787b6fbc941f1c6b9cede983d03511",
+      "responses.jsonl.gz": "6bef0f6b5850b68fd01e39a3022e384501bcb01f74b65f66713ef7a9132306be",
+      "servers.json.gz": "2eb6266374474e15cd0b61879bea83b18554f9eb1834b027f68266f613a4377e",
+      "stage.json": "60c023db75f0a6de1c78ae51b2e0b5184de8f70bb096e9fb602a99a55ece5721",
+      "summary.json": "ffa9d2463f50dd1e8421d6df22907ba67981ca1e35d7cab53f1055868a4d6080",
+      "verification.json": "a53e54bf849a1ef08d90c92797f2cd4aaa05e65a778e3539dc3a8e38f9384476"
+    }
+  },
+  "teacher": {
+    "project": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment": "73a1e288-9478-428b-aaec-890720a1c053",
+    "run": "517fde43-f7e3-447d-a677-69f768e7d3e2",
+    "commit": "c204f6fba63ede62c78cd32e7ab4a991ff290cb0",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "done",
+    "conditions": [
+      "teacher"
+    ],
+    "completed": 300,
+    "planned": 300,
+    "excluded_attempts": [],
+    "source_log_sha256": "16da2cc9a0ec2e986d76824ebdf8576434ca32a0ae477124e789212dcff6097e",
+    "config": "data/teacher/stage.json",
+    "research_branch": "research/qwen-retention",
+    "research_log": "experiments/qwen3-retention/data/teacher/run.log",
+    "sha256": {
+      "cal-labels.json": "b26dbe86da5ff2c890255de9c7728913606333227fc7ff2432c807b76f9aa160",
+      "provenance.json": "4a51c9e02dc04325ae4e9a8eed6502f2b0b688332a4b9c45c8da76a39e532a9f",
+      "responses.jsonl.gz": "64c8968d761de774a2564ed7f1c3c1dcc974f8671871c5440372a76483a3f648",
+      "servers.json.gz": "ef104c02bf35aba529f14eca6a62dd2e5a739fa7846b283378b8bc8bf67b2625",
+      "stage.json": "305bec37c1a1836e8ba8c62a63e3b002294660805355a277a0ee88d834a82549",
+      "summary.json": "c18662b8f37a50b90cf5b48c49d33743dd0137584b13494d1c2c1d1094dbadbe",
+      "train-labels.json": "89b93fd32358ed28bec750c01bf332636db1b14bec4e56add465c384a0c976a4"
+    }
+  }
+}
