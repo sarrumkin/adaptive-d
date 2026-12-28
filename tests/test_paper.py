@@ -89,6 +89,9 @@ class MeasurementTest(unittest.TestCase):
                 self.assertIn(r"1.00 & 4.00 & 2.00 & 1.000$\times$", tex)
                 self.assertIn(r"\newcommand{\chosenEpoch}{2}", tex)
                 self.assertIn(r"\newcommand{\mixedComplete}{9}", tex)
+                self.assertIn(r"\newcommand{\vsNgram}{0,00}", tex)
+                self.assertIn(r"\newcommand{\fixedVsFull}{0,00}", tex)
+                self.assertIn(r"\newcommand{\fullThreshold}{1,000}", tex)
                 self.assertEqual(list(measure.task_speedups(summary).values()), [(2, 3), (3, 4), (4, 5), (5, 6)])
 
     def test_incomplete_or_inconsistent_results_fail(self):
