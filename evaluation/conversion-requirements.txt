@@ -1,0 +1,10 @@
+# Optional EAGLE-3 conversion with the pinned llama.cpp converter, Python 3.12.
+gguf==0.19.0
+huggingface-hub==0.36.2
+numpy==2.2.6
+protobuf==4.25.9
+safetensors==0.8.0
+sentencepiece==0.2.3
+tokenizers==0.22.2
+torch==2.11.0
+transformers==4.57.6
