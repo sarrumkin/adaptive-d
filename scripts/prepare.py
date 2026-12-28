@@ -5,10 +5,11 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-from assets import ASSETS, BUILD, BUNDLE, MODELS, ROOT, model_path, obtain, verify
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-sys.path.insert(0, str(ROOT / "src"))
-from vocabulary.pack import pack
+from scripts.assets import ASSETS, BUILD, BUNDLE, MODELS, model_path, obtain, verify
+from src.vocabulary.pack import pack
 
 
 def main():

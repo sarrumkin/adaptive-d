@@ -4,12 +4,12 @@ import io
 import json
 from pathlib import Path
 import re
-import sys
 import unittest
 
+from scripts.assets import BUNDLE, SERVER
+from scripts.run import generate, server
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from run import BUNDLE, SERVER, generate, server
 
 
 @unittest.skipUnless(BUNDLE.exists() and SERVER.exists(), "build the server and prepare the models first")

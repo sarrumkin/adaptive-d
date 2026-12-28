@@ -114,8 +114,8 @@ class CalibrationTest(unittest.TestCase):
             loaded, cost, rate = load(path)
             self.assertEqual(rate, .1)
             self.assertEqual(cost.tolist(), prices)
-            for name in model:
-                np.testing.assert_array_equal(model[name], loaded[name])
+            for name, original in model.items():
+                np.testing.assert_array_equal(original, loaded[name])
             with path.open("ab") as stream:
                 stream.write(b"extra")
             with self.assertRaises(ValueError):

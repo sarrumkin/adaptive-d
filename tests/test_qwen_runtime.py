@@ -7,9 +7,9 @@ import unittest
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
 from src.vocabulary.qwen import pack
+
+ROOT = Path(__file__).resolve().parents[1]
 
 N, D = 8315, 2048
 DIRECT = [151667, 271, 151668, 271]

@@ -1,14 +1,13 @@
 """Offline checks for the released feature tables and training labels."""
 import json
 from pathlib import Path
-import sys
 import unittest
 
 import numpy as np
 
+from training.train import targets
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "training"))
-from train import targets
 
 
 class RouterTest(unittest.TestCase):

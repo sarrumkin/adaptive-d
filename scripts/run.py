@@ -11,7 +11,10 @@ import tempfile
 import time
 import urllib.request
 
-from assets import ASSETS, BUNDLE, SERVER, model_path, verify
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.assets import ASSETS, BUNDLE, SERVER, model_path, verify
 
 VERIFICATION_MODES = ("l4", "l2")
 
