@@ -21,6 +21,14 @@ HAS_DATA_LIBS = all(importlib.util.find_spec(lib) for lib in ("pyarrow", "tokeni
 
 
 class VocabularyTest(unittest.TestCase):
+    def test_equal_width_specialists_change_membership(self):
+        ids = {name: set(read_head(DEFAULT, name)) for name in HEADS}
+        self.assertEqual(len(ids["russian"] & ids["python"]), 948)
+        self.assertEqual(len(ids["python"] - ids["fr32"]), 3731)
+        specialists = [ids[head] for head in ("russian", "python", "spanish")]
+        self.assertEqual(len(set.intersection(*specialists)), 575)
+        self.assertEqual(len(set.union(*specialists)), 21288)
+
     def test_packed_rows_match_all_four_heads(self):
         names = ("fr32", "russian", "python", "spanish")
         self.assertEqual(list(HEADS.items()), list(zip(names, (32768, 8192, 8192, 8192))))
