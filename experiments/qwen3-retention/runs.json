@@ -38,5 +38,37 @@
       "summary.json": "ffa9d2463f50dd1e8421d6df22907ba67981ca1e35d7cab53f1055868a4d6080",
       "verification.json": "a53e54bf849a1ef08d90c92797f2cd4aaa05e65a778e3539dc3a8e38f9384476"
     }
+  },
+  "teacher": {
+    "project": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment": "73a1e288-9478-428b-aaec-890720a1c053",
+    "run": "517fde43-f7e3-447d-a677-69f768e7d3e2",
+    "commit": "c204f6fba63ede62c78cd32e7ab4a991ff290cb0",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "done",
+    "conditions": [
+      "teacher"
+    ],
+    "completed": 300,
+    "planned": 300,
+    "excluded_attempts": [],
+    "source_log_sha256": "16da2cc9a0ec2e986d76824ebdf8576434ca32a0ae477124e789212dcff6097e",
+    "log": "data/teacher/run.log",
+    "config": "data/teacher/stage.json",
+    "sha256": {
+      "cal-labels.json": "b26dbe86da5ff2c890255de9c7728913606333227fc7ff2432c807b76f9aa160",
+      "cal-labels.tsv.gz": "5e3e346f6425f4514e7bfef8c176d9286d994a107f0c86e1a845c379245e3b72",
+      "provenance.json": "4a51c9e02dc04325ae4e9a8eed6502f2b0b688332a4b9c45c8da76a39e532a9f",
+      "responses.jsonl.gz": "64c8968d761de774a2564ed7f1c3c1dcc974f8671871c5440372a76483a3f648",
+      "rounds.zip": "b3a2645b6ccbd80063a2a9bee49d4ed86868da706e43fd391a2a84abc2f2a993",
+      "run.log": "16da2cc9a0ec2e986d76824ebdf8576434ca32a0ae477124e789212dcff6097e",
+      "servers.json.gz": "ef104c02bf35aba529f14eca6a62dd2e5a739fa7846b283378b8bc8bf67b2625",
+      "source.tar.gz": "ceec87bfe71044d56504531b862454d27472cb74b2be30c8855c494ef0868f70",
+      "stage.json": "305bec37c1a1836e8ba8c62a63e3b002294660805355a277a0ee88d834a82549",
+      "summary.json": "c18662b8f37a50b90cf5b48c49d33743dd0137584b13494d1c2c1d1094dbadbe",
+      "train-labels.json": "89b93fd32358ed28bec750c01bf332636db1b14bec4e56add465c384a0c976a4",
+      "train-labels.tsv.gz": "e2b44f69ae7b4b75948e9b666bed210ded396935dad343d8ada89d72ee87624f"
+    }
   }
 }
