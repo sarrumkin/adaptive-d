@@ -1,0 +1,82 @@
+{
+  "protocol_sha256": "50697493dc6b12d4114ccaf861e2fbb33815770c4a8375f8817590c4df989a10",
+  "teacher": "517fde43-f7e3-447d-a677-69f768e7d3e2",
+  "calibrate": "728f9f54-a160-4ffb-86f5-960fd6c70b44",
+  "train": "b4ec47e4-91e9-444e-91e5-63632da54220",
+  "engine": {
+    "drafter": "DSpark",
+    "k": 4,
+    "verification": "l4",
+    "slots": 1,
+    "greedy": true
+  },
+  "policy": {
+    "heads": [
+      "full",
+      "fr32",
+      "russian",
+      "python",
+      "spanish"
+    ],
+    "prices_ms": [
+      26.389791897654582,
+      21.824683508488278,
+      21.148768685988234,
+      21.148768685988234,
+      21.148768685988234
+    ],
+    "lambda": 0.09798010403273612
+  },
+  "epoch": 8,
+  "selected": {
+    "ngram": "ngram-2-4",
+    "dspark": "dspark-3",
+    "dflash2": "dflash2-4",
+    "eagle3": "eagle3-1",
+    "fixed": "fr32",
+    "fixed8": "python"
+  },
+  "weights_sha256": "843761cf33271573595f6f21b63ffdb7d9472bfa1f55442922b7fd9636855355",
+  "model_sha256": "d66921bab9601759e20a1f9ddf9106558f7f23adede2cfc16372d598c9d85e31",
+  "vocabularies_manifest_sha256": "425d0fca7c49dcc064aaed185c94d15ff25cec09fa6ead15a1d471bf22849f9d",
+  "selection_sha256": "38270496a029ae7675a2629578eb576ec7298da24b2976e7e4b9d7445536a16e",
+  "test": {
+    "stage_sha256": "defd671c00b1ebf88b675b0fa9dff697fa362d6da5084d939ff27669e93bf90a",
+    "modes": [
+      "ar",
+      "ngram-2-4",
+      "dspark-3",
+      "dflash2-4",
+      "eagle3-1",
+      "full",
+      "fr32",
+      "russian",
+      "python",
+      "spanish",
+      "once",
+      "round",
+      "general",
+      "specialists"
+    ],
+    "requests": 3360,
+    "inputs": {
+      "test.json": "10b50c65310ba49a0bbd38c280a65ca47ea7c186260cc53c37bcd94bd180c35a"
+    }
+  },
+  "mixed": {
+    "stage_sha256": "d28a3cce8b1945dd85fcc469da700913814e7579bc6f1c5c66675de6224161b9",
+    "modes": [
+      "ar",
+      "fr32",
+      "python",
+      "once",
+      "round",
+      "general",
+      "specialists"
+    ],
+    "requests": 168,
+    "inputs": {
+      "mixed.json": "b4c7d6b9fa3e90c805105c04b8de3238c443a37f1ec1dcbcc0c491c9b21ab068"
+    }
+  }
+}

@@ -1,0 +1,174 @@
+::orx:: {"phase":"setup","step":0,"of":1,"unit":"checks"}
+study {"config": {"stage": "train", "modes": ["fr32", "once", "round", "general", "specialists"], "inputs": {"cal.json": "e498851d65cca50fc006593108b82f33019ea8a3fb18860142980a13d7df6984"}, "dependencies": {"selection.json": {"run": "728f9f54-a160-4ffb-86f5-960fd6c70b44", "sha256": "38270496a029ae7675a2629578eb576ec7298da24b2976e7e4b9d7445536a16e"}, "train.npz": {"run": "517fde43-f7e3-447d-a677-69f768e7d3e2", "sha256": "6c8a9f31d48990569cb16d704eec027111751810e9ed9e87144139f8ef912412"}, "cal.npz": {"run": "517fde43-f7e3-447d-a677-69f768e7d3e2", "sha256": "9765b3b8da2d77d9b51384f10b6c05d7ab9a96cd81beb99b4c4f22355ca16b3c"}}, "panel_sha256": "ddbe46f92a979f7a99ef1db448965a880884acc7f154778aeec61f1c61f2d2fe", "requests": 305, "binaries": {"libggml-base.1.3.0.dylib": "c330fbe391c6b268b5c0107e206aa68343417f96797ff8068a6287d3ba2c44ae", "libggml-blas.1.3.0.dylib": "0d48d858d49be876df5787785cbb472e2d4d2c4544ca50730aa5ac886ffa5009", "libggml-cpu.1.3.0.dylib": "aa2a576fcd498131949bbca610082e588522c681ca9239e0bafe1ac19ca9458e", "libggml-metal.1.3.0.dylib": "b82b2c99299f6287797c06e458735bc1b52d058d258ac5926eb05252546691f3", "libggml.1.3.0.dylib": "085b99c8bb808c16d0b1ee0738abccc14ab042fdf6f3de24f6269823c16e0f5b", "libllama-common.1.2.0.dylib": "40d309fe8629613bebe760ee8e45e613ee24a400818dc9e466a6b3368a59e973", "libllama-server-impl.dylib": "c4c240a38434b30f19bbc9dadb1e98fcd40bd5e79caafae53df8a8844e66d94e", "libllama.1.2.0.dylib": "b042b1dcbc5d3a049c03a275688ad544b4e533d95e663c68a24ddba9b9bea71e", "libmtmd.1.2.0.dylib": "27a8b4810079edef1a9f743cd9f79943a55256c01d4ab4b57c506b6d858792c7", "llama-server": "685766c9a78a61c378af2947b758192a5e04574e8a742c04c3c0c86d5771c6b9"}}, "run": "b4ec47e4-91e9-444e-91e5-63632da54220", "revision": "277e9f3c81701f903ce8d338bf8e3499aad30588", "experiment": "qwen3-1-7b-fit-and-validate-round-retention-mlp", "hardware": "Apple M1 Pro", "macos": "26.5.2", "python": "3.12.7", "binaries": {"libggml-base.1.3.0.dylib": "c330fbe391c6b268b5c0107e206aa68343417f96797ff8068a6287d3ba2c44ae", "libggml-blas.1.3.0.dylib": "0d48d858d49be876df5787785cbb472e2d4d2c4544ca50730aa5ac886ffa5009", "libggml-cpu.1.3.0.dylib": "aa2a576fcd498131949bbca610082e588522c681ca9239e0bafe1ac19ca9458e", "libggml-metal.1.3.0.dylib": "b82b2c99299f6287797c06e458735bc1b52d058d258ac5926eb05252546691f3", "libggml.1.3.0.dylib": "085b99c8bb808c16d0b1ee0738abccc14ab042fdf6f3de24f6269823c16e0f5b", "libllama-common.1.2.0.dylib": "40d309fe8629613bebe760ee8e45e613ee24a400818dc9e466a6b3368a59e973", "libllama-server-impl.dylib": "c4c240a38434b30f19bbc9dadb1e98fcd40bd5e79caafae53df8a8844e66d94e", "libllama.1.2.0.dylib": "b042b1dcbc5d3a049c03a275688ad544b4e533d95e663c68a24ddba9b9bea71e", "libmtmd.1.2.0.dylib": "27a8b4810079edef1a9f743cd9f79943a55256c01d4ab4b57c506b6d858792c7", "llama-server": "685766c9a78a61c378af2947b758192a5e04574e8a742c04c3c0c86d5771c6b9"}}
+::orx:: {"phase":"setup","step":1,"of":1,"unit":"checks"}
+epoch 1, loss 0.107039
+::orx:: {"phase":"train","step":1,"of":16,"unit":"epochs","m":{"loss":0.107039134445496}}
+epoch 2, loss 0.073262
+::orx:: {"phase":"train","step":2,"of":16,"unit":"epochs","m":{"loss":0.07326229075743229}}
+calibration proxy {'epoch': 2, 'loss': 0.07326229075743229, 'rate': 0.09359643847435507, 'proxy_ratio': 1.0589613656532368, 'selections': [103, 600, 740, 188, 672]}
+epoch 3, loss 0.056079
+::orx:: {"phase":"train","step":3,"of":16,"unit":"epochs","m":{"loss":0.056078784446055865}}
+epoch 4, loss 0.044889
+::orx:: {"phase":"train","step":4,"of":16,"unit":"epochs","m":{"loss":0.04488919330233601}}
+calibration proxy {'epoch': 4, 'loss': 0.04488919330233601, 'rate': 0.0969068384098515, 'proxy_ratio': 1.061117973132058, 'selections': [103, 483, 722, 392, 603]}
+epoch 5, loss 0.037933
+::orx:: {"phase":"train","step":5,"of":16,"unit":"epochs","m":{"loss":0.03793274555728256}}
+epoch 6, loss 0.032232
+::orx:: {"phase":"train","step":6,"of":16,"unit":"epochs","m":{"loss":0.03223167359109562}}
+epoch 7, loss 0.029078
+::orx:: {"phase":"train","step":7,"of":16,"unit":"epochs","m":{"loss":0.02907767821819314}}
+epoch 8, loss 0.026650
+::orx:: {"phase":"train","step":8,"of":16,"unit":"epochs","m":{"loss":0.026649900405292033}}
+calibration proxy {'epoch': 8, 'loss': 0.026649900405292033, 'rate': 0.09798010403273612, 'proxy_ratio': 1.0611384108192148, 'selections': [103, 417, 724, 395, 664]}
+epoch 9, loss 0.024549
+::orx:: {"phase":"train","step":9,"of":16,"unit":"epochs","m":{"loss":0.024549436823536205}}
+epoch 10, loss 0.021862
+::orx:: {"phase":"train","step":10,"of":16,"unit":"epochs","m":{"loss":0.02186241058498509}}
+epoch 11, loss 0.020675
+::orx:: {"phase":"train","step":11,"of":16,"unit":"epochs","m":{"loss":0.020674933970091135}}
+epoch 12, loss 0.019309
+::orx:: {"phase":"train","step":12,"of":16,"unit":"epochs","m":{"loss":0.019309263412030122}}
+calibration proxy {'epoch': 12, 'loss': 0.019309263412030122, 'rate': 0.09629866947022016, 'proxy_ratio': 1.0579304216699568, 'selections': [79, 388, 685, 443, 708]}
+epoch 13, loss 0.018867
+::orx:: {"phase":"train","step":13,"of":16,"unit":"epochs","m":{"loss":0.0188673969896989}}
+epoch 14, loss 0.017949
+::orx:: {"phase":"train","step":14,"of":16,"unit":"epochs","m":{"loss":0.017948726762136512}}
+epoch 15, loss 0.017303
+::orx:: {"phase":"train","step":15,"of":16,"unit":"epochs","m":{"loss":0.01730337344785479}}
+epoch 16, loss 0.016645
+::orx:: {"phase":"train","step":16,"of":16,"unit":"epochs","m":{"loss":0.016645148695227045}}
+calibration proxy {'epoch': 16, 'loss': 0.016645148695227045, 'rate': 0.09784679361673344, 'proxy_ratio': 1.0573728745308508, 'selections': [85, 380, 693, 438, 707]}
+locked epoch 8 lambda 0.09798010403273612 prices [26.389791897654582, 21.824683508488278, 21.148768685988234, 21.148768685988234, 21.148768685988234]
+begin dev-p0-b00-round-a0 5
+done dev-p0-b00-round-a0 decode TPS 94.4664 accepted 160/614
+rounds excluding warmup 154
+::orx:: {"phase":"eval","step":5,"of":305,"unit":"requests","m":{"tps":94.4664}}
+begin cal-p0-b00-fr32-a0 10
+done cal-p0-b00-fr32-a0 decode TPS 77.9677 accepted 410/2096
+rounds excluding warmup 525
+::orx:: {"phase":"eval","step":15,"of":305,"unit":"requests","m":{"tps":77.9677}}
+begin cal-p0-b00-once-a0 10
+done cal-p0-b00-once-a0 decode TPS 71.8101 accepted 407/2109
+rounds excluding warmup 528
+::orx:: {"phase":"eval","step":25,"of":305,"unit":"requests","m":{"tps":71.8101}}
+begin cal-p0-b00-round-a0 10
+done cal-p0-b00-round-a0 decode TPS 81.6115 accepted 428/2025
+rounds excluding warmup 507
+::orx:: {"phase":"eval","step":35,"of":305,"unit":"requests","m":{"tps":81.6115}}
+begin cal-p0-b00-general-a0 10
+done cal-p0-b00-general-a0 decode TPS 80.4487 accepted 422/2048
+rounds excluding warmup 513
+::orx:: {"phase":"eval","step":45,"of":305,"unit":"requests","m":{"tps":80.4487}}
+begin cal-p0-b00-specialists-a0 10
+done cal-p0-b00-specialists-a0 decode TPS 83.3641 accepted 401/2133
+rounds excluding warmup 534
+::orx:: {"phase":"eval","step":55,"of":305,"unit":"requests","m":{"tps":83.3641}}
+begin cal-p0-b01-fr32-a0 10
+done cal-p0-b01-fr32-a0 decode TPS 90.1895 accepted 445/1831
+rounds excluding warmup 459
+::orx:: {"phase":"eval","step":65,"of":305,"unit":"requests","m":{"tps":90.1895}}
+begin cal-p0-b01-once-a0 10
+done cal-p0-b01-once-a0 decode TPS 86.5906 accepted 412/1956
+rounds excluding warmup 491
+::orx:: {"phase":"eval","step":75,"of":305,"unit":"requests","m":{"tps":86.5906}}
+begin cal-p0-b01-round-a0 10
+done cal-p0-b01-round-a0 decode TPS 90.9800 accepted 447/1821
+rounds excluding warmup 456
+::orx:: {"phase":"eval","step":85,"of":305,"unit":"requests","m":{"tps":90.98}}
+begin cal-p0-b01-general-a0 10
+done cal-p0-b01-general-a0 decode TPS 89.6400 accepted 451/1809
+rounds excluding warmup 453
+::orx:: {"phase":"eval","step":95,"of":305,"unit":"requests","m":{"tps":89.64}}
+begin cal-p0-b01-specialists-a0 10
+done cal-p0-b01-specialists-a0 decode TPS 87.5841 accepted 408/1975
+rounds excluding warmup 495
+::orx:: {"phase":"eval","step":105,"of":305,"unit":"requests","m":{"tps":87.5841}}
+begin cal-p0-b02-once-a0 10
+done cal-p0-b02-once-a0 decode TPS 85.0718 accepted 296/1454
+rounds excluding warmup 366
+::orx:: {"phase":"eval","step":115,"of":305,"unit":"requests","m":{"tps":85.0718}}
+begin cal-p0-b02-round-a0 10
+done cal-p0-b02-round-a0 decode TPS 91.1901 accepted 332/1318
+rounds excluding warmup 330
+::orx:: {"phase":"eval","step":125,"of":305,"unit":"requests","m":{"tps":91.1901}}
+begin cal-p0-b02-general-a0 10
+done cal-p0-b02-general-a0 decode TPS 89.1144 accepted 329/1330
+rounds excluding warmup 333
+::orx:: {"phase":"eval","step":135,"of":305,"unit":"requests","m":{"tps":89.1144}}
+begin cal-p0-b02-specialists-a0 10
+done cal-p0-b02-specialists-a0 decode TPS 85.2500 accepted 297/1454
+rounds excluding warmup 365
+::orx:: {"phase":"eval","step":145,"of":305,"unit":"requests","m":{"tps":85.25}}
+begin cal-p0-b02-fr32-a0 10
+done cal-p0-b02-fr32-a0 decode TPS 87.6852 accepted 315/1383
+rounds excluding warmup 347
+::orx:: {"phase":"eval","step":155,"of":305,"unit":"requests","m":{"tps":87.6852}}
+begin cal-p0-b03-round-a0 10
+done cal-p0-b03-round-a0 decode TPS 107.1329 accepted 363/1184
+rounds excluding warmup 296
+::orx:: {"phase":"eval","step":165,"of":305,"unit":"requests","m":{"tps":107.1329}}
+begin cal-p0-b03-general-a0 10
+done cal-p0-b03-general-a0 decode TPS 104.5738 accepted 367/1164
+rounds excluding warmup 291
+::orx:: {"phase":"eval","step":175,"of":305,"unit":"requests","m":{"tps":104.5738}}
+begin cal-p0-b03-specialists-a0 10
+done cal-p0-b03-specialists-a0 decode TPS 99.5776 accepted 330/1314
+rounds excluding warmup 329
+::orx:: {"phase":"eval","step":185,"of":305,"unit":"requests","m":{"tps":99.5776}}
+begin cal-p0-b03-fr32-a0 10
+done cal-p0-b03-fr32-a0 decode TPS 104.7230 accepted 357/1204
+rounds excluding warmup 301
+::orx:: {"phase":"eval","step":195,"of":305,"unit":"requests","m":{"tps":104.723}}
+begin cal-p0-b03-once-a0 10
+done cal-p0-b03-once-a0 decode TPS 95.6364 accepted 316/1370
+rounds excluding warmup 343
+::orx:: {"phase":"eval","step":205,"of":305,"unit":"requests","m":{"tps":95.6364}}
+begin cal-p0-b04-general-a0 10
+done cal-p0-b04-general-a0 decode TPS 93.2368 accepted 384/1532
+rounds excluding warmup 385
+::orx:: {"phase":"eval","step":215,"of":305,"unit":"requests","m":{"tps":93.2368}}
+begin cal-p0-b04-specialists-a0 10
+done cal-p0-b04-specialists-a0 decode TPS 88.3186 accepted 338/1706
+rounds excluding warmup 430
+::orx:: {"phase":"eval","step":225,"of":305,"unit":"requests","m":{"tps":88.3186}}
+begin cal-p0-b04-fr32-a0 10
+done cal-p0-b04-fr32-a0 decode TPS 90.1846 accepted 362/1611
+rounds excluding warmup 406
+::orx:: {"phase":"eval","step":235,"of":305,"unit":"requests","m":{"tps":90.1846}}
+begin cal-p0-b04-once-a0 10
+done cal-p0-b04-once-a0 decode TPS 92.7358 accepted 361/1620
+rounds excluding warmup 409
+::orx:: {"phase":"eval","step":245,"of":305,"unit":"requests","m":{"tps":92.7358}}
+begin cal-p0-b04-round-a0 10
+done cal-p0-b04-round-a0 decode TPS 95.2375 accepted 379/1552
+rounds excluding warmup 390
+::orx:: {"phase":"eval","step":255,"of":305,"unit":"requests","m":{"tps":95.2375}}
+begin cal-p0-b05-specialists-a0 10
+done cal-p0-b05-specialists-a0 decode TPS 92.1438 accepted 388/1791
+rounds excluding warmup 449
+::orx:: {"phase":"eval","step":265,"of":305,"unit":"requests","m":{"tps":92.1438}}
+begin cal-p0-b05-fr32-a0 10
+done cal-p0-b05-fr32-a0 decode TPS 88.0549 accepted 402/1736
+rounds excluding warmup 436
+::orx:: {"phase":"eval","step":275,"of":305,"unit":"requests","m":{"tps":88.0549}}
+begin cal-p0-b05-once-a0 10
+done cal-p0-b05-once-a0 decode TPS 89.3682 accepted 387/1796
+rounds excluding warmup 451
+::orx:: {"phase":"eval","step":285,"of":305,"unit":"requests","m":{"tps":89.3682}}
+begin cal-p0-b05-round-a0 10
+done cal-p0-b05-round-a0 decode TPS 97.9213 accepted 419/1671
+rounds excluding warmup 419
+::orx:: {"phase":"eval","step":295,"of":305,"unit":"requests","m":{"tps":97.9213}}
+begin cal-p0-b05-general-a0 10
+done cal-p0-b05-general-a0 decode TPS 94.3244 accepted 418/1675
+rounds excluding warmup 420
+::orx:: {"phase":"eval","step":305,"of":305,"unit":"requests","m":{"tps":94.3244}}
+::orx:: {"phase":"audit","step":0,"of":1,"unit":"checks"}
+Python vs native policy {'rounds': 163, 'disagreements': 0, 'max_abs': 4.21667329986164e-06}
+pooled fr32 decode TPS 88.438743 n 60
+pooled once decode TPS 85.429007 n 60
+pooled round decode TPS 92.680143 n 60
+pooled general decode TPS 90.68163 n 60
+pooled specialists decode TPS 88.735708 n 60
+completed 305 of 305
+::orx:: {"phase":"audit","step":1,"of":1,"unit":"checks"}

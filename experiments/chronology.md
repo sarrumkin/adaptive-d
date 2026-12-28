@@ -162,3 +162,4 @@
 | 21:12:05 | Проверка пяти голов и признаков | 50/50. Совпало 153/153 раундов Full и 192/192 компактных ID | `e84326a289` | [8fbae9f7-57f7-4151-ab5f-990f6b763b77](qwen3-retention/data/verify/run.log) |
 | 21:16:41 | Пять черновиков на одном префиксе | 300/300. Train 9 839 и calibration 2 303 пригодных раунда | `c204f6fba6` | [517fde43-f7e3-447d-a677-69f768e7d3e2](qwen3-retention/data/teacher/run.log) |
 | 21:26:56 | Калибровка 31 режима | 1 860/1 860. Fixed FR32 88,29 TPS, Python 76,32 среди 8K, n-gram 91,78 | `4cccd4e1fc` | [728f9f54-a160-4ffb-86f5-960fd6c70b44](qwen3-retention/data/calibrate/run.log) |
+| 22:14:04 | Обучение и проверка пяти режимов | 305/305. Round 92,68 TPS, FR32 88,44, Once 85,43. Эпоха 8 | `277e9f3c81` | [b4ec47e4-91e9-444e-91e5-63632da54220](qwen3-retention/data/train/run.log) |
