@@ -5,10 +5,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from evaluation.analyze import analyze
+from evaluation.analyze import analyze, responses, rounds_for
 from evaluation.design import ROOT, read, sha
 from evaluation.publish import chart, measurements
 from evaluation.reproduce import STAGES
+from evaluation.traces import vocabulary_ids
 
 RESULTS = ROOT / "results"
 DATA = RESULTS / "data"
@@ -77,3 +78,27 @@ class ResultsTest(unittest.TestCase):
         data = read(RESULTS / "summary.json")
         self.assertEqual(chart(data), (RESULTS / "task-speed.svg").read_text())
         self.assertEqual(measurements(data), (RESULTS / "measurements.md").read_text())
+
+    def test_paper_example_replays_from_the_first_mixed_prompt(self):
+        rows, servers = responses(DATA, "mixed")
+        first = next(r for r in rows if r["rep"] == r["block"] == 0 and r["mode"] == "round")
+        self.assertEqual(first["id"], "mixed-ru/count_restarts")
+        policy = read(RESULTS / "locked.json")["policy"]
+        vocab = vocabulary_ids(ROOT / "models/qwen")
+        events = [event for _, event in rounds_for(DATA, "mixed", [first], servers, vocab, policy)]
+        self.assertEqual(len(events), 196)
+        switches = sum(a["head"] != b["head"] for a, b in zip(events, events[1:]))
+        self.assertEqual(switches, 82)
+        # Half-open spans from the original output IDs, including the code fences.
+        for start, end, head, hits, total in ((0, 88, "russian", 52, 58),
+                                             (88, 171, "python", 15, 30),
+                                             (171, 406, "russian", 57, 108)):
+            heads = [e["head"] for e in events if start <= e["anchor"] + 1 < end]
+            self.assertEqual((heads.count(head), len(heads)), (hits, total))
+        for i, anchor, head, predicted, actual in (
+                (35, 46, "russian", 0.17, 0), (65, 101, "python", 3.52, 4),
+                (68, 110, "python", 3.99, 4), (86, 165, "python", 1.88, 0),
+                (127, 251, "russian", 1.15, 1)):
+            event = events[i]
+            self.assertEqual((event["anchor"], event["head"], event["accepted"]), (anchor, head, actual))
+            self.assertEqual(round(event["expected"], 2), predicted)
