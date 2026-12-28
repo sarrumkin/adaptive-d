@@ -63,12 +63,14 @@ def example_results(fixed):
         contrasts = [dict(pair, candidate="round", reference=key) for key in modes if key != "round"]
         contrasts.append(dict(pair, candidate="specialists", reference="russian"))
         families = {key: {"ar": dict(tps=1, versus_ar=1), fixed: dict(tps=v, versus_ar=v),
-                          "round": dict(tps=v+1, versus_ar=v+1)}
+                          "round": dict(tps=v+1, versus_ar=v+1, accepted_per_round=0.25)}
                     for key, v in zip(measure.TASKS, (2, 3, 4, 5))}
         return dict(methods=methods, families=families, contrasts=contrasts)
 
     modes = ["ar", chosen["ngram"], *(chosen[k] for k in measure.DRAFTERS), *measure.HEADS, *measure.ROUTED]
     test = panel(240, modes)
+    test["routing"] = {"round": {"switched_responses": 20, "by_workload": {
+        "flores-ru-es": {"spanish": 3, "russian": 1}, "humaneval-py": {"python": 2, "full": 2}}}}
     mixed = panel(24, {"ar", fixed, "russian", *measure.ROUTED})
     mixed["quality"] = {"round": {"mixed": dict(n=12, metric="structure", value=9)}}
     summary = dict(selected=chosen, policy=policy, test=test, mixed=mixed, calibration=dict(full_vs_stock=pair))
@@ -92,6 +94,8 @@ class MeasurementTest(unittest.TestCase):
                 self.assertIn(r"\newcommand{\vsNgram}{0,00}", tex)
                 self.assertIn(r"\newcommand{\fixedVsFull}{0,00}", tex)
                 self.assertIn(r"\newcommand{\fullThreshold}{1,000}", tex)
+                self.assertIn(r"\newcommand{\spanishShare}{75}", tex)
+                self.assertIn(r"\newcommand{\pythonShare}{50}", tex)
                 self.assertEqual(list(measure.task_speedups(summary).values()), [(2, 3), (3, 4), (4, 5), (5, 6)])
 
     def test_incomplete_or_inconsistent_results_fail(self):
@@ -108,19 +112,13 @@ class MeasurementTest(unittest.TestCase):
             measure.render(summary, model, selection)
 
     def test_tex_matches_audited_inputs(self):
-        summary = measure.RESULTS / "summary.json"
-        self.assertEqual(summary.exists(), measure.OUTPUT.exists())
-        if summary.exists():
-            self.assertEqual(measure.OUTPUT.read_text(encoding="utf-8"), measure.source())
+        self.assertEqual(measure.OUTPUT.read_text(encoding="utf-8"), measure.source())
 
     @unittest.skipUnless(shutil.which("pdftotext"), "Poppler is needed to inspect the rendered PDF")
     def test_pdf_matches_table_and_chart(self):
         text = subprocess.check_output(["pdftotext", "-layout", str(PAPER / "main.pdf"), "-"],
                                        encoding="utf-8")
         summary = measure.RESULTS / "summary.json"
-        if not summary.exists():
-            self.assertIn("Measurements pending", text)
-            return
         data = json.loads(summary.read_bytes())
         self.assertNotIn("pending", text)
         table = " ".join(text.split("Table 2.")[1].split("Ablation Study")[0].split())

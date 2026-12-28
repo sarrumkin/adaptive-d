@@ -1,0 +1,134 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=21mm,bottom=22mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{cmunrm.otf}[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]
+\setsansfont{cmunss.otf}[BoldFont=cmunsx.otf,ItalicFont=cmunsi.otf,BoldItalicFont=cmunso.otf]
+\setmonofont{cmuntt.otf}[Scale=0.93,BoldFont=cmuntb.otf,ItalicFont=cmunit.otf,BoldItalicFont=cmuntx.otf]
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,booktabs,graphicx,tabularx,xcolor,fancyhdr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[unicode,colorlinks,bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{152F40}
+\definecolor{accent}{HTML}{076E68}
+\definecolor{secondary}{HTML}{4D6677}
+\definecolor{faint}{HTML}{C5D2D7}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,
+  pdftitle={Adaptive DSpark: Context-Aware Vocabulary Selection for Speculative Decoding},
+  pdfsubject={Выбор словаря DSpark для Qwen3-1.7B на Apple M1 Pro},
+  pdfauthor={Владислав Енбаев},pdflang={ru-RU}}
+\addto\captionsrussian{\renewcommand{\abstractname}{Abstract}\renewcommand{\refname}{References}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{secondary}Adaptive DSpark}
+\fancyhead[R]{\small\sffamily\color{secondary}Владислав Енбаев}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrule}{\color{faint}\hrule width\headwidth height0.45pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.1ex plus -.5ex minus -.2ex}
+  {0.8ex plus .2ex}{\normalfont\Large\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.7ex plus -.5ex minus -.2ex}
+  {0.5ex plus .2ex}{\normalfont\large\sffamily\bfseries\color{ink}}}
+\makeatother
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.6pt plus .5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\tabletitle}[2]{\par\medskip\refstepcounter{table}\label{#1}%
+  \noindent{\small\sffamily\color{ink}\textbf{Table \thetable.}\enspace #2\par}\vspace{2pt}}
+\newcommand{\legendtext}[2]{\par\refstepcounter{figure}\label{#1}%
+  \noindent{\small\sffamily\color{ink}\textbf{Figure \thefigure.}\enspace #2\par}\smallskip}
+\newcommand{\diagram}[4]{\par\smallskip{\centering\includegraphics[#1]{#2.pdf}\par}%
+  \nobreak\smallskip\nobreak\legendtext{#3}{#4}}
+\newcommand{\mone}{\mbox{M1 Pro}}
+\newcommand{\qwen}{\mbox{Qwen3-1.7B}}
+\newcommand{\eagle}{\mbox{EAGLE-3}}
+\newcommand{\llama}{\href{https://github.com/ggml-org/llama.cpp/tree/7b923e60af99239b876f33c192b736623ab573cf}{llama.cpp}}
+\newcommand{\method}[1]{\textsf{#1}}
+\newcommand{\lead}[1]{\par\noindent\textbf{#1}\enspace}
+\input{numbers}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\sffamily\bfseries\fontsize{20}{23}\selectfont\color{ink}%
+  Adaptive DSpark: Context-Aware Vocabulary\\Selection for Speculative Decoding\par}
+  \vspace{4pt}
+  {\large Владислав Енбаев}\quad{\color{secondary}December 2026}
+\end{center}
+\pdfbookmark[1]{Abstract}{abstract}
+\begin{abstract}
+Короткий словарь ускоряет построение черновика, но может исключить нужные
+токены. Как выбрать его размер и состав, если по ходу ответа текст сменяется
+кодом? В Adaptive DSpark перед каждым раундом небольшая сеть прогнозирует
+длину принятого префикса для пяти готовых словарей. Роутер сопоставляет
+прогноз со стоимостью вычислений на устройстве. Три словаря равного размера
+позволяют отдельно проверить влияние состава. На 120 новых запросах к
+\qwen{} на Apple \mone{} метод дал \roundTPS{} токена/с. Это на
+\vsAR\% быстрее авторегрессионной генерации, на \vsDrafter\% быстрее
+\bestDrafter{}, лучшего из трёх готовых нейросетевых драфтеров, и на
+\vsFixed\% быстрее лучшего постоянного словаря, выбранного на калибровке.
+Наибольшую среднюю скорость показал поиск повторов n-gram.
+Код и измерения доступны в приложенном
+\href{../README.md}{репозитории Adaptive DSpark}.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The Cost of Speculative Decoding}
+Большая языковая модель обычно генерирует ответ по одному токену. При спекулятивном
+декодировании меньшая модель (драфтер) предлагает блок токенов, а более крупная
+целевая модель проверяет его за один проход~\cite{leviathan}. Чем длиннее принятый
+префикс, тем больше токенов приходится на одну проверку. Чтобы ускорить декодирование,
+нужно сэкономить на проходах целевой модели больше времени, чем уходит на черновик.
+
+Авторегрессионный драфтер, например \eagle{}, делает отдельный проход для каждого
+следующего токена на ветви дерева черновиков~\cite{eagle}. Блочный диффузионный
+драфтер параллельно вычисляет представления для нескольких будущих позиций~\cite{dflash}.
+В DSpark лёгкая марковская голова уточняет каждый прогноз по предыдущему
+токену~\cite{dspark}. Можно ли ускорить сам раунд DSpark, оценивая меньше кандидатов?
+
+\subsection{Pruning the Draft Vocabulary}
+При сокращении словаря выходная проекция драфтера охватывает лишь часть токенов,
+а целевая модель сохраняет полный словарь~\cite{frspec,vocabtrim}. Цена пропуска
+зависит от позиции. Если в списке нет первого нужного токена, жадная проверка
+отклонит весь черновик. Если нет только второго, драфтер ещё может угадать первый.
+
+Два пользователя пишут по-русски. Один просит перевести текст на испанский,
+другой~--- написать функцию на Python. По языку запроса оба получили бы один и тот же
+словарь. Тип ответа заранее подсказывает, какие токены понадобятся драфтеру. Даже один
+ответ может начаться с объяснения алгоритма на русском и закончиться его реализацией
+на Python.
+
+\subsection{Adaptive Vocabulary Selection}
+Предлагаем заранее собрать словари для разных языков и задач. Перед каждым
+раундом роутер выбирает один из них по текущему контексту. Сколько даёт
+постоянное сокращение словаря? Что добавляет выбор между списками одинакового
+размера? Когда стоит пересматривать решение по ходу ответа?
+
+\subsection{Team}
+Владислав Енбаев предложил метод и спланировал эксперимент. Реализация, проведение
+экспериментов, проверка расчётов и подготовка текста выполнены с помощью Codex.
+
+\newpage
+\input{related}
+\newpage
+\input{model}
+\input{experiment}
+\input{results}
+\newpage
+\begingroup
+\selectlanguage{english}
+\small
+\setlength{\bibsep}{4pt plus 1pt}
+\pdfbookmark[1]{References}{references}
+\bibliographystyle{unsrtnat}
+\bibliography{lit}
+\endgroup
+\end{document}

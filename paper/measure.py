@@ -80,6 +80,23 @@ def number(value, digits=2):
     return f"{value:.{digits}f}".replace(".", ",")
 
 
+def routing_example(test):
+    """Trace the two examples in the introduction to actual first- and second-pass decisions."""
+    route = test["routing"]["round"]
+
+    def share(workload, head):
+        counts = route["by_workload"][workload]
+        return number(100 * counts.get(head, 0) / sum(counts.values()), 0)
+
+    return {
+        "switchedAnswers": route["switched_responses"],
+        "spanishShare": share("flores-ru-es", "spanish"),
+        "pythonShare": share("humaneval-py", "python"),
+        "acceptedCode": number(test["families"]["code"]["round"]["accepted_per_round"]),
+        "acceptedTranslation": number(test["families"]["translation"]["round"]["accepted_per_round"]),
+    }
+
+
 def table_line(mode, label, stats):
     first, second = stats["tps_by_pass"]
     if mode == "round":
@@ -118,6 +135,9 @@ def render(summary, model, selection):
         "fixedSeconds": number(methods[chosen["fixed"]]["mean_response_s"], 3),
         "roundDifferences": methods["round"]["mismatched_pairs"],
         "mixedComplete": structure["value"],
+        "mixedRoundTPS": number(mixed["methods"]["round"]["tps"]),
+        "mixedOnceTPS": number(mixed["methods"]["once"]["tps"]),
+        **routing_example(test),
     }
     for key, macro in (("dspark", "dsparkK"), ("dflash2", "dflashK"), ("eagle3", "eagleK")):
         values[macro] = int(chosen[key].removeprefix(key + "-"))
@@ -130,6 +150,7 @@ def render(summary, model, selection):
         "vsAR": contrast(test, "round", "ar"),
         "vsNgram": contrast(test, "round", chosen["ngram"]),
         "vsDrafter": contrast(test, "round", chosen[best]),
+        "mixedVsFixed": contrast(mixed, "round", chosen["fixed"]),
         "mixedVsOnce": contrast(mixed, "round", "once"),
         "fullVsStock": summary["calibration"]["full_vs_stock"],
     }
