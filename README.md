@@ -28,10 +28,19 @@ source .venv/bin/activate
 python3 -m pip install numpy==2.2.6
 sh src/qwen/build.sh
 python3 scripts/qwen.py prepare --download
-python3 scripts/qwen.py run "Write a Python function and explain it in Russian." --trace
+python3 scripts/qwen.py run "Show the Python code for is_even(n) in a fenced block. In Russian, explain the result for 7 in one short sentence." --trace
 ```
 
-The answer goes to stdout. The trace on stderr shows the anchor position, selected head and verification limit per round. Use `--mode once` to keep the first decision or `--mode python` to force a particular head. The default is Round with four draft positions and up to four verifications (K4/L4). Set `--verification l2` for a fixed two-position limit. [Other modes, offline setup and tests](docs/usage.md)
+The answer goes to stdout. The trace on stderr shows the anchor position, selected head and verification limit per round. For example, these four consecutive decisions came from the command above on the M1 Pro.
+
+```text
+adaptive pos=68 head=python L=4
+adaptive pos=69 head=python L=4
+adaptive pos=72 head=russian L=4
+adaptive pos=73 head=russian L=4
+```
+
+Each head names a set of candidate tokens. A switch can happen even within a sentence. Use `--mode once` to keep the first decision or `--mode python` to force a particular head. The default is Round with four draft positions and up to four verifications (K4/L4). Set `--verification l2` for a fixed two-position limit. [Other modes, offline setup and tests](docs/usage.md)
 
 ## What changes during decoding
 

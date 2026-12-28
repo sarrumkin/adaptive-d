@@ -13,7 +13,7 @@ python3 -m pip install numpy==2.2.6
 ```sh
 sh src/qwen/build.sh
 python3 scripts/qwen.py prepare --download
-python3 scripts/qwen.py run "Напиши функцию сортировки на Python и объясни её работу." --trace
+python3 scripts/qwen.py run "Приведи код функции is_even(n) в блоке Python. Затем в одном предложении по-русски объясни, что вернёт is_even(7)." --trace
 ```
 
 Сборка использует собственную [ревизию llama.cpp](../models/assets.json) и [патч](../src/qwen/llama.patch). В `build/qwen/` находятся модели, сервер и распакованные таблицы. После первого запуска достаточно последней команды. Две модели Q8_0 загружаются в один локальный процесс. Укороченные головы готовятся из их строк при старте. Веса роутера, списки ID и лексические признаки входят в проект.
