@@ -25,7 +25,11 @@ def model_path(role):
 
 
 def obtain(role, path, *, download):
-    entry = ASSETS[role]
+    return obtain_file(ASSETS[role], path, download=download)
+
+
+def obtain_file(entry, path, *, download):
+    """Verify a pinned file and install it atomically if downloads are enabled."""
     if not path.exists():
         if not download:
             raise FileNotFoundError(f"Missing {path}. Supply the pinned file or use --download.")
