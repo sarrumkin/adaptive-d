@@ -1,0 +1,24 @@
+{
+  "archive": {
+    "commit": "aef67b502a161fd921ac0ebcd8f600e9aeb704ab",
+    "directory": "experiments/qwen3-drafter-router/data",
+    "sha256": {
+      "panel.tsv": "592fa6815ea3550a5f5fc976f58f656a155af79beaee163e69fc6a55cead6ddf",
+      "replication.tsv": "f3acc71444f6478f1b0b61ccf1cc9c79bbddf515a407b2f35ddc51ae750f4ea1",
+      "cutoff.tsv": "ce0b1a758c7bed2edd418e5ed8a5dd1e7833393898674a4af149d3d5190a6b5b"
+    },
+    "groups_and_prompts_sha256": "8060ca135c372866b7bd0637470becf7b0436d2cf28bca323747f716af2a2804"
+  },
+  "previous_sha256": "d3e8b9bafb858f4f39e78c714d82005f16b87c9175166c687850fd93fa7a90eb",
+  "inputs": {
+    "cal-refs.json": "28f79f9ee1f1fca3f2d0ba7acc72d50ee9883f53b75fb57e119a2ba9b20b4f33",
+    "cal.json": "e498851d65cca50fc006593108b82f33019ea8a3fb18860142980a13d7df6984",
+    "mixed-refs.json": "cde48501ecae3c1fdbe44c09c8084229ef34eb041a9aa933db8a3adeea9de667",
+    "mixed.json": "b4c7d6b9fa3e90c805105c04b8de3238c443a37f1ec1dcbcc0c491c9b21ab068",
+    "panel.tsv": "ddbe46f92a979f7a99ef1db448965a880884acc7f154778aeec61f1c61f2d2fe",
+    "test-refs.json": "015fb1bae87c32f2a34bc58394e2c33befe877e274934346af7526cfc1a34ca9",
+    "test.json": "10b50c65310ba49a0bbd38c280a65ca47ea7c186260cc53c37bcd94bd180c35a",
+    "train-refs.json": "57827e996dd1dee2affa5a1665401b48d769f0f1b8990224515d8ac937124dde",
+    "train.json": "b6781a99348502acc37ea33efd759226613396add24b6b92a44effbff7b323f5"
+  }
+}

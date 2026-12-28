@@ -1,0 +1,50 @@
+{
+  "HumanEval.jsonl.gz": {
+    "sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+    "url": "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz"
+  },
+  "Python-3.13.0.tar.xz": {
+    "sha256": "086de5882e3cb310d4dca48457522e2e48018ecd43da9cdf827f6a0759efb07d",
+    "url": "https://www.python.org/ftp/python/3.13.0/Python-3.13.0.tar.xz"
+  },
+  "es_gsd-ud-train.conllu": {
+    "sha256": "f8e0c5ba75d33f78ab7299355924ea9923067a4554a5eff4e04b71064b1835fd",
+    "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Spanish-GSD/1b694f5c6bbeed3b130c6eeae75d70836a360832/es_gsd-ud-train.conllu"
+  },
+  "flores.tgz": {
+    "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+    "url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz"
+  },
+  "gazeta_train.jsonl": {
+    "sha256": "678ce0eab9b3026c9f3388c6f8b2e5a48c84590819e175a462cf15749bc0c60e",
+    "url": "https://huggingface.co/datasets/IlyaGusev/gazeta/resolve/70cad039d54b8ed89225179d3398143c249a1879/gazeta_train.jsonl"
+  },
+  "humaneval-js.parquet": {
+    "sha256": "037debd61e3e98ee9da684054ef522d45200ce622ae36b2fab3bbb27769fa51d",
+    "url": "https://huggingface.co/datasets/nuprl/MultiPL-E/resolve/28441b6024e71d4a1c1c0f6bf171c935cd5a43f2/humaneval-js/test-00000-of-00001.parquet"
+  },
+  "mgsm_es.tsv": {
+    "sha256": "5bd27ebdf00140cec845c5298dc17715f5cd57d8edda6df1976db40bf3f0750a",
+    "url": "https://raw.githubusercontent.com/google-research/url-nlp/452a21ad3dae5668c06ceeac21ff073e1e40f9be/mgsm/mgsm_es.tsv"
+  },
+  "mgsm_ja.tsv": {
+    "sha256": "59a2b50debe77981fd784cb3b2bef1505e3abf2a37116dc9d7a366ab029b4637",
+    "url": "https://raw.githubusercontent.com/google-research/url-nlp/452a21ad3dae5668c06ceeac21ff073e1e40f9be/mgsm/mgsm_ja.tsv"
+  },
+  "mgsm_ru.tsv": {
+    "sha256": "6bd30fd2e80c5bac23f566fb4ae0e6a55a19578401fbf9a01fb21beb3645fef8",
+    "url": "https://raw.githubusercontent.com/google-research/url-nlp/452a21ad3dae5668c06ceeac21ff073e1e40f9be/mgsm/mgsm_ru.tsv"
+  },
+  "ultrachat.parquet": {
+    "sha256": "afa8fa7426081b2a0e732fb50dbb5cd402a28ad5f0dbe66c0d996d63e7220727",
+    "url": "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k/resolve/8049631c405ae6576f93f445c6b8166f76f5505a/data/train_sft-00000-of-00003-a3ecf92756993583.parquet"
+  },
+  "xquad.de.json": {
+    "sha256": "990b5d746746ed65ed4702ea5f35f99ffa4e2f1c390c07d003642acd937916f9",
+    "url": "https://raw.githubusercontent.com/google-deepmind/xquad/7d30520c717524000f0d9d2f9c10a069acd9d285/xquad.de.json"
+  },
+  "xquad.ru.json": {
+    "sha256": "208d5b1aa154c52b1b5c5eda16281e455e8fd198cdb9af3f469f0d6037d973bf",
+    "url": "https://raw.githubusercontent.com/google-deepmind/xquad/7d30520c717524000f0d9d2f9c10a069acd9d285/xquad.ru.json"
+  }
+}

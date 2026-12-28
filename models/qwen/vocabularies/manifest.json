@@ -1,0 +1,59 @@
+{
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "model_size": 151936,
+  "token_count": 151669,
+  "special": [
+    151643,
+    151644,
+    151645,
+    151646,
+    151647,
+    151648,
+    151649,
+    151650,
+    151651,
+    151652,
+    151653,
+    151654,
+    151655,
+    151656
+  ],
+  "sizes": {
+    "fr32": 32768,
+    "russian": 8192,
+    "python": 8192,
+    "spanish": 8192
+  },
+  "counts": {
+    "fr32": {
+      "chats": 4096,
+      "sentences": 4985,
+      "documents": 30723,
+      "tokens": 4901718,
+      "distinct": 59351
+    },
+    "russian": {
+      "documents": 60964,
+      "tokens": 6669645,
+      "distinct": 9300
+    },
+    "python": {
+      "documents": 167,
+      "tokens": 1088129,
+      "distinct": 22861
+    },
+    "spanish": {
+      "documents": 14186,
+      "tokens": 556536,
+      "distinct": 17481
+    }
+  },
+  "sha256": {
+    "fr32.i32": "34605ced3ad8465014f39a4de84ded4f12ba9fc1d7e81866c6b3a491cfc81e11",
+    "russian.i32": "dcfeb0fbcc833e939c34c6ef464a53fb40eabfd09bbde676280c29f01038f9ba",
+    "python.i32": "72cb801085b99640a71ace23c599e2fcdf19bbd44afff66490468c0e8e7bf85a",
+    "spanish.i32": "26b260ff6baf6c1e745592194bfbc0fb51baed498ba0347068b85b3b45f15a5a",
+    "lexicon.npz": "66cb203d0c8594154f35e10691473f0882aee5397224d8320d882469b5708e0b",
+    "lexicon.bin": "1d0498c146991c1c456707ab6d11a258da6fc613ce655ec54302898185291efc"
+  }
+}
