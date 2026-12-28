@@ -1,23 +1,106 @@
 # Adaptive DSpark
 
-Adaptive DSpark chooses a draft vocabulary **on every decoding round**. A response can start in Russian, switch to Python and return to prose without reloading the drafter. The target model always verifies against its full vocabulary.
+**Choose a draft vocabulary on every decoding round.** An answer can start in Russian, switch to Python, then return to prose. A small router uses the current prefix and hidden states to select one of five vocabulary heads. All heads share a DSpark backbone and its KV cache. The target model always verifies with its full vocabulary.
 
-One DSpark backbone proposes four tokens. A small network estimates how many tokens each vocabulary will get right and accounts for the cost of using it. Only the selected output head runs. The five heads cover the full vocabulary (128,000 tokens), frequent tokens (32,768), Russian news, Python and Spanish (8,192 each).
+Paper · Results and measurements · [Reproduce the study](evaluation/README.md) · [LFM setup](docs/usage.md#lfm25-26b)
 
 ## Quick start
 
-For Apple Silicon with Metal, Xcode Command Line Tools, CMake and Python 3.11+. The scripts fetch pinned llama.cpp b11201 sources and two Liquid AI Q8_0 models (3.23 GB total). The trained router is included.
+The main example uses Qwen3-1.7B and its DSpark drafter, both Q8_0. Use an Apple Silicon Mac with Metal, Xcode Command Line Tools, CMake and Python 3.12. The two GGUFs and the pinned llama.cpp sources are downloaded on demand. The small router and candidate lists ship with this project.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install numpy
-python3 scripts/build.py
-python3 scripts/prepare.py --download
-python3 scripts/run.py "Write a Python function and explain it in Russian." --trace
+python3 -m pip install numpy==2.2.6
+sh src/qwen/build.sh
+python3 scripts/qwen.py prepare --download
+python3 scripts/qwen.py run "Write a Python function and explain it in Russian." --trace
 ```
 
-The answer goes to stdout. With `--trace`, stderr shows the selected vocabulary and verification length for each round. [Offline setup and checks](docs/usage.md)
+The answer goes to stdout. The trace on stderr shows the anchor position, selected head and verification limit per round. Use `--mode once` to keep the first decision or `--mode python` to force a particular head. The default is Round with four draft positions and up to four verifications (K4/L4). Set `--verification l2` for a fixed two-position limit. [Other modes, offline setup and tests](docs/usage.md)
+
+## What changes during decoding
+
+| Draft vocabulary | Qwen3-1.7B | LFM2.5-2.6B |
+|---|---:|---:|
+| Full | 151,936 | 128,000 |
+| FR32 | 32,768 | 32,768 |
+| Russian | 8,192 | 8,192 |
+| Python | 8,192 | 8,192 |
+| Spanish | 8,192 | 8,192 |
+
+Russian, Python and Spanish have the same width and different token IDs. Switching between them changes which tokens can be proposed at a given cost. Only the chosen head runs during generation. The router sees no task label.
+
+### One DSpark round
+
+The vocabulary determines the rows used by both projections and the map back to global token IDs. The diagram shows one draft position. Each subsequent Markov correction uses the preceding proposal.
+
+```mermaid
+flowchart TD
+    P["Prefix"] --> D["Draft Backbone"]
+    D --> H["Hidden States"]
+    P --> R["Router"]
+    H --> R
+    R --> V["Selected Vocabulary"]
+
+    T["Previous Token"] --> E["Token Embedding"]
+    E --> M["Markov Projection"]
+    H --> O["Output Projection"]
+
+    V -.-> M
+    V -.-> O
+    V -.-> I["Token ID Map"]
+
+    M -->|Correction| S(("+"))
+    O -->|Base Scores| S
+    S --> L["Logits"]
+    L --> A["Argmax"]
+    A --> ID["ID Lookup"]
+    I -.-> ID
+    ID --> B["Draft Block"]
+    B --> F["Target Verification"]
+
+    classDef router fill:#e8eeff,stroke:#5274d9,color:#19356f
+    classDef modified fill:#e4f5eb,stroke:#309564,color:#164d32
+    class R,V router
+    class M,O,I,ID modified
+```
+
+### The router
+
+The network predicts how many consecutive proposals each head is likely to retain. The expected progress is one target token plus that length. The router subtracts the calibrated cost penalty and picks the largest utility. The three 8K heads share a cost.
+
+```mermaid
+flowchart TD
+    A["Prefix"] --> F["Token Features"]
+    B["Draft States"] --> N["Router MLP"]
+    T["Target State"] --> N
+    F --> N
+
+    N --> V1["l₁"]
+    N --> V2["l₂"]
+    N --> V3["l₃"]
+    N --> V4["l₄"]
+    N --> V5["l₅"]
+
+    V1 --> U["Expected Utility"]
+    V2 --> U
+    V3 --> U
+    V4 --> U
+    V5 --> U
+    C["Calibrated Costs"] --> U
+    U --> D["Argmax"]
+    D --> V["Selected Vocabulary"]
+
+    classDef network fill:#e8eeff,stroke:#5274d9,color:#19356f
+    classDef output fill:#e4f5eb,stroke:#309564,color:#164d32
+    classDef candidate fill:#f1f3f5,stroke:#9ca3af,color:#374151
+    class N,U network
+    class V output
+    class V1,V2,V3,V4,V5 candidate
+```
+
+[Architecture](docs/architecture.md) · [Token lists](docs/pruning.md) · [Training and calibration](docs/training.md)
 
 ## Versions
 
@@ -27,21 +110,23 @@ The answer goes to stdout. With `--trace`, stderr shows the selected vocabulary 
 | [v1.1](versions/v1.1/README.md) | By task and language | Historical |
 | [v1.2](versions/v1.2/README.md) | By language, domain and output format | Historical |
 | [v2.0](versions/v2.0/README.md) | A learned router chooses again each round | **Default** · verify up to four proposals (`l4`) or two (`l2`) |
-| [v2.1](versions/v2.1/README.md) | Same router, plus adaptive verification | Experimental · verify one to four proposals (`dynamic`) |
+| [v2.1](versions/v2.1/README.md) | Same router, plus adaptive verification | Separate LFM branch `release/v2.1` |
 
-This implementation targets LFM2.5-2.6B and DSpark Q8_0 with one active request and greedy sampling. Speed varies by task. Some outputs differed from greedy autoregressive decoding in the original experiments. [Version history and evidence](CHANGELOG.md)
+[Version history and original evidence](CHANGELOG.md)
 
 ## Repository structure
 
 | Path | Contents |
 |---|---|
-| [src/](src/) | C++ router, verification policy, vocabulary packing and llama.cpp patch |
-| [models/](models/) | Router weights, token lists and pinned assets |
-| [scripts/](scripts/) | Build, prepare and run |
-| [training/](training/) | Fit the router from labelled rounds with MLX |
-| [tests/](tests/) | Correctness checks and a Metal regression test |
-| [docs/](docs/) | [Architecture](docs/architecture.md) · [Vocabulary pruning](docs/pruning.md) · [Training](docs/training.md) · [Usage](docs/usage.md) |
-| [versions/](versions/) | Design, findings and limits of each version |
+| [src/qwen/](src/qwen/) | Qwen policy, resident projections, pinned patch and Metal build |
+| [src/router/](src/router/), [src/verification/](src/verification/), [src/patches/](src/patches/) | LFM policy, fixed verification limits and pinned llama.cpp patch |
+| [src/vocabulary/](src/vocabulary/) | Model-specific vocabulary packers |
+| [models/](models/) | Router weights, token lists and pinned asset hashes |
+| [scripts/](scripts/) | Build, prepare and run each model |
+| [training/](training/) | Shared retention loss, Qwen labels, fitting and export |
+| [evaluation/](evaluation/) | Data, experiment protocol, runners, scoring and paired statistics |
+| results/, [paper/](paper/) | Measured results, portable records, figures, report and source |
+| [tests/](tests/) | Offline checks and Metal regressions |
 
 ## Licensing
 

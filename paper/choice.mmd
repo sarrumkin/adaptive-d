@@ -1,0 +1,27 @@
+flowchart TD
+    A["Prefix"] --> F["Token Features"]
+    B["Draft States"] --> N["Router MLP"]
+    T["Target State"] --> N
+    F --> N
+
+    N --> V1["l₁"]
+    N --> V2["l₂"]
+    N --> V3["l₃"]
+    N --> V4["l₄"]
+    N --> V5["l₅"]
+
+    V1 --> U["Expected Utility"]
+    V2 --> U
+    V3 --> U
+    V4 --> U
+    V5 --> U
+    C["Calibrated Costs"] --> U
+    U --> D["Argmax"]
+    D --> V["Selected Vocabulary"]
+
+    classDef network fill:#e8eeff,stroke:#5274d9,color:#19356f
+    classDef output fill:#e4f5eb,stroke:#309564,color:#164d32
+    classDef candidate fill:#f1f3f5,stroke:#9ca3af,color:#374151
+    class N,U network
+    class V output
+    class V1,V2,V3,V4,V5 candidate

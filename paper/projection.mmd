@@ -1,0 +1,28 @@
+flowchart TD
+    P["Prefix"] --> D["Draft Backbone"]
+    D --> H["Hidden States"]
+    P --> R["Router"]
+    H --> R
+    R --> V["Selected Vocabulary"]
+
+    T["Previous Token"] --> E["Token Embedding"]
+    E --> M["Markov Projection"]
+    H --> O["Output Projection"]
+
+    V -.-> M
+    V -.-> O
+    V -.-> I["Token ID Map"]
+
+    M -->|Correction| S(("+"))
+    O -->|Base Scores| S
+    S --> L["Logits"]
+    L --> A["Argmax"]
+    A --> ID["ID Lookup"]
+    I -.-> ID
+    ID --> B["Draft Block"]
+    B --> F["Target Verification"]
+
+    classDef router fill:#e8eeff,stroke:#5274d9,color:#19356f
+    classDef modified fill:#e4f5eb,stroke:#309564,color:#164d32
+    class R,V router
+    class M,O,I,ID modified
