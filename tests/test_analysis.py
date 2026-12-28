@@ -65,3 +65,40 @@ class AnalysisTest(unittest.TestCase):
         self.assertEqual(weights.shape, (50_000, 12))
         self.assertTrue((weights.sum(axis=1) == 12).all())
         np.testing.assert_array_equal(weights, resample(12))
+
+    def test_ngram_has_no_progress_per_round_on_fallback_steps(self):
+        from evaluation.comparisons import summarize_method
+        ar = [row for row in panel() if row["mode"] == "ar"]
+        rows = deepcopy(ar)
+        for row in rows:
+            row["mode"] = "ngram-2-4"
+        rows[0]["timings"].update(draft_rounds=1, draft_n=4, draft_n_accepted=1)
+        result = summarize_method(rows, ar)
+        self.assertIsNone(result["tokens_per_round"])
+        self.assertEqual(result["rounds"], 1)
+        self.assertEqual(result["acceptance"], .25)
+        self.assertEqual(result["tps"], tps(ar))
+
+    def test_same_prefix_must_yield_the_same_scores_and_first_choice(self):
+        from evaluation.analyze import compare_first_actions
+        from evaluation.traces import EVENT, ROUTED
+        group = {mode: np.zeros(1, dtype=EVENT)[0] for mode in ROUTED}
+        before = {(0, "example"): group}
+        group["specialists"]["chosen"] = 2
+        self.assertEqual(compare_first_actions(before), dict(compared=1, max_abs=0.))
+        group["general"]["score"][1] = 0.3
+        with self.assertRaisesRegex(ValueError, "utilities"):
+            compare_first_actions(before)
+        group["general"]["score"][1] = 0.
+        group["once"]["chosen"] = 1
+        with self.assertRaisesRegex(ValueError, "Once"):
+            compare_first_actions(before)
+
+    def test_panel_hash_alone_does_not_replace_matching_each_request(self):
+        from evaluation.evidence import check_rows
+        rows = panel()
+        index = {("mixed", b, 0): (f"sample{b}", "mixed", 10) for b in range(12)}
+        check_rows(rows, "mixed", SELECTED, index)
+        index["mixed", 3, 0] = ("other", "mixed", 10)
+        with self.assertRaisesRegex(ValueError, "Unexpected mixed"):
+            check_rows(rows, "mixed", SELECTED, index)

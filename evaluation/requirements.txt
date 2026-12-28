@@ -1,5 +1,4 @@
--r data/requirements.txt
+-r scoring-requirements.txt
 gguf==0.19.0
 mlx==0.32.4
 mlx-metal==0.32.4
-sacrebleu==2.5.1

@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 import sys
 from tempfile import TemporaryDirectory
 
@@ -59,6 +60,14 @@ def prepare(out, cache, *, download=False, rebuild_vocab=False):
             recomputed = Path(stage) / "vocabularies"
             rebuild(cache, tokenizer, banned, urls, recomputed)
             compare_vocabularies(recomputed)
+        # A CPU-only analysis uses the same tokenizer as inference but no GGUFs.
+        dest = out / "models/tokenizer/tokenizer.json"
+        if dest.exists():
+            verify(dest, ASSETS["qwen"]["files"]["tokenizer/tokenizer.json"]["sha256"])
+        else:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cache / "tokenizer.json", Path(stage) / "tokenizer.json")
+            (Path(stage) / "tokenizer.json").replace(dest)
         # Keep identical binary ranks on machines with different implementations of log().
         pack(out / "vocabularies")
         target = out / "inputs"

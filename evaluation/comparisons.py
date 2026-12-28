@@ -82,13 +82,16 @@ def summarize_method(rows, ar):
     rounds = sum(t.get("draft_rounds", 0) for t in timing)
     proposed = sum(t.get("draft_n", 0) for t in timing)
     accepted = sum(t.get("draft_n_accepted", 0) for t in timing)
+    # n-gram falls back to single-token decoding on misses. Its draft_rounds
+    # excludes those steps while counted_tokens still includes their tokens.
+    continuous = rounds and not rows[0]["mode"].startswith("ngram-")
     return dict(responses=len(rows), counted_tokens=counted, decode_s=seconds, tps=counted / seconds,
                 versus_ar=tps(rows)/tps(ar), mean_response_s=float(wall.mean()),
                 p95_response_s=float(np.quantile(wall, .95)), completion_s=float(wall.sum()),
                 tps_by_pass=[tps([r for r in rows if r["rep"] == rep]) for rep in (0, 1)],
                 rounds=rounds, proposed=proposed, accepted=accepted,
                 acceptance=accepted/proposed if proposed else None,
-                tokens_per_round=counted/rounds if rounds else None,
+                tokens_per_round=counted/rounds if continuous else None,
                 mismatched_ids=sum(d["tokens"] for d in diffs), mismatched_stops=sum(d["stop"] for d in diffs),
                 mismatched_pairs=len(diffs), differences=diffs)
 
