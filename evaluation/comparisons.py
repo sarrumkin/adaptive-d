@@ -31,7 +31,7 @@ def check_design(rows, split, selected):
         if (r["slot"] != 0 or r["timings"]["cache_n"] != 0 or
                 len(r["tokens"]) != r["timings"]["predicted_n"] or not r["tokens"]):
             raise ValueError("Inconsistent token counts, slot or cache")
-    if len(set(v[0] for v in inputs.values())) != BLOCKS[split] * size(split):
+    if len({v[0] for v in inputs.values()}) != BLOCKS[split] * size(split):
         raise ValueError("Duplicated requests")
 
 
@@ -67,6 +67,12 @@ def paired(left, right, draws):
                 blocks=len(blocks), wins=int((rates > 1).sum()), by_block_pct=((rates - 1) * 100).tolist())
 
 
+def draft_counts(rows):
+    timing = [r["timings"] for r in rows]
+    return tuple(sum(t.get(key, 0) for t in timing)
+                 for key in ("draft_rounds", "draft_n", "draft_n_accepted"))
+
+
 def summarize_method(rows, ar):
     counted, seconds = totals(rows)
     reference = {key(r): r for r in ar}
@@ -78,10 +84,7 @@ def summarize_method(rows, ar):
         if ids or stop:
             diffs.append(dict(id=row["id"], rep=row["rep"], tokens=ids, stop=stop))
     wall = np.array([r["wall_s"] for r in rows])
-    timing = [r["timings"] for r in rows]
-    rounds = sum(t.get("draft_rounds", 0) for t in timing)
-    proposed = sum(t.get("draft_n", 0) for t in timing)
-    accepted = sum(t.get("draft_n_accepted", 0) for t in timing)
+    rounds, proposed, accepted = draft_counts(rows)
     # n-gram falls back to single-token decoding on misses. Its draft_rounds
     # excludes those steps while counted_tokens still includes their tokens.
     continuous = rounds and not rows[0]["mode"].startswith("ngram-")
@@ -112,6 +115,13 @@ def analyze_panel(rows, split, selected):
     contrasts = [paired(groups[a], groups[b], draws) for a, b in pairs]
     families = {}
     for family in sorted({r["family"] for r in rows}):
-        rates = {m: tps([r for r in group if r["family"] == family]) for m, group in groups.items()}
-        families[family] = {m: dict(tps=rate, versus_ar=rate/rates["ar"]) for m, rate in rates.items()}
+        samples = {m: [r for r in group if r["family"] == family] for m, group in groups.items()}
+        ar = tps(samples["ar"])
+        families[family] = {}
+        for mode, sample in samples.items():
+            rate = tps(sample)
+            rounds, proposed, accepted = draft_counts(sample)
+            families[family][mode] = dict(tps=rate, versus_ar=rate/ar, rounds=rounds,
+                                          proposed=proposed, accepted=accepted,
+                                          accepted_per_round=accepted/rounds if rounds else None)
     return dict(methods=summaries, contrasts=contrasts, families=families)

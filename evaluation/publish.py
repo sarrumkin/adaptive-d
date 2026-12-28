@@ -120,9 +120,24 @@ def measurements(data):
         lines += ["### Routing", "", "Head columns count actual rounds over both passes. "
                   "A response with a switch used at least two heads.", ""]
         stats = result["routing"]
-        lines += table(["Method", *(name(h) for h in HEADS), "Switches", "Responses with a switch"],
+        lines += table(["Method", *(name(h) for h in HEADS), "Switches", "Responses with a switch", "µs/round"],
                        ([name(m), *(stats[m]["choices"].get(h, 0) for h in HEADS), stats[m]["switches"],
-                         f'{stats[m]["switched_responses"]}/{stats[m]["responses"]}'] for m in ROUTED))
+                         f'{stats[m]["switched_responses"]}/{stats[m]["responses"]}',
+                         f'{stats[m]["mean_decision_us_per_round"]:.1f}'] for m in ROUTED))
+        lines += ["Decision time includes reading the target state, features and the MLP. "
+                  "Once records zero for rounds that reuse its first decision.", ""]
+        if key == "test":
+            lines += ["#### Round choices by workload", "",
+                      "Counts describe the observed decisions. Language direction and task labels "
+                      "come from the input index after decoding and are never passed to the router.", ""]
+            lines += table(["Workload", *(name(h) for h in HEADS)],
+                           ([label, *(counts.get(h, 0) for h in HEADS)]
+                            for label, counts in sorted(stats["round"]["by_workload"].items())))
+            lines += ["#### Mean accepted draft tokens per verification", ""]
+            baseline = data["selected"]["fixed"]
+            lines += table(["Task", f"Fixed ({fixed})", "Once", "Round"],
+                           ([label, *(f'{result["families"][task][m]["accepted_per_round"]:.2f}'
+                                      for m in (baseline, "once", "round"))] for task, label in TASKS))
         lines += ["### Task checks", "", "First pass only. Code checks do not execute model outputs.", ""]
         if key == "test":
             lines += table(["Method", "Mean sentence chrF2", "QA exact", "Math exact", "Code syntax + name"],

@@ -102,8 +102,9 @@ def compare_first_actions(first_actions):
 def decisions(root, split, rows, servers, vocab, policy, scores):
     counts = Counter(r["mode"] for r in rows if r["mode"] in ROUTED)
     observed = {mode: dict(rounds=0, switches=0, switched_responses=0,
-                                  choices=Counter(), by_family=defaultdict(Counter),
-                                  accepted=Counter(), decision_us=0.0, responses=n, no_draft=n)
+                           choices=Counter(), by_family=defaultdict(Counter),
+                           by_workload=defaultdict(Counter), accepted=Counter(),
+                           decision_us=0.0, responses=n, no_draft=n)
                 for mode, n in counts.items()}
     sections = {(r["mode"], r["id"]): r.get("segments") for r in scores}
     regions = defaultdict(Counter)
@@ -126,6 +127,8 @@ def decisions(root, split, rows, servers, vocab, policy, scores):
         previous = head
         stat["choices"][head] += 1
         stat["by_family"][row["family"]][head] += 1
+        # Source IDs are used only after generation to separate language directions.
+        stat["by_workload"][row["id"].partition("/")[0]][head] += 1
         stat["accepted"][head] += event["accepted"]
         stat["decision_us"] += event["decision_us"]
         stat["rounds"] += 1
