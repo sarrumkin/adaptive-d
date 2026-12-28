@@ -94,7 +94,7 @@ struct head_graph {
 struct live_k4 {
     ggml_backend_ptr backend;
     std::array<head_graph, 5> heads;
-    int fixed_length = 4, previous = 0;
+    const FixedVerification verification{std::getenv("ADAPTIVE_VERIFICATION")};
     bool trace = false;
     double price[6]; // Five head costs in ms, followed by the calibrated cost multiplier.
     floats mean, sd, scale, a, b, c, d, rows;
@@ -105,13 +105,6 @@ struct live_k4 {
     float pmean[E], recent[E], x[N], z[N];
     bool direct = false;
     live_k4(const llama_model *target, const llama_model *draft) {
-        const char *mode = std::getenv("ADAPTIVE_VERIFICATION");
-        if (mode && !std::strcmp(mode, "dynamic"))
-            fixed_length = 0;
-        else if (mode && !std::strcmp(mode, "l2"))
-            fixed_length = 2;
-        else
-            GGML_ASSERT(!mode || !std::strcmp(mode, "l4"));
         trace = std::getenv("ADAPTIVE_TRACE") != nullptr;
         std::ifstream stream(std::getenv("ADAPTIVE_BUNDLE"), std::ios::binary);
         char magic[8];
@@ -139,8 +132,8 @@ struct live_k4 {
         for (int h = 0; h < 5; h++)
             heads[h].init(backend.get(), target, draft, h, stream);
         GGML_ASSERT(stream.peek() == std::ifstream::traits_type::eof());
-        std::fprintf(stderr, "Adaptive DSpark K4 on %s, verification=%s\n", ggml_backend_name(backend.get()),
-                     mode ? mode : "l4");
+        std::fprintf(stderr, "Adaptive DSpark K4 on %s, verification=l%d\n", ggml_backend_name(backend.get()),
+                     verification.width);
     }
     void average(const ids &values, int window, float *dest) {
         int n = std::min(int(values.size()), window);
@@ -156,7 +149,6 @@ struct live_k4 {
     void begin(const llama_token *data, int n) {
         GGML_ASSERT(n >= 3);
         prompt.assign(data, data + n);
-        previous = 0;
         seen.fill(0);
         for (auto id : prompt) {
             GGML_ASSERT(id >= 0 && id < V);
@@ -243,7 +235,7 @@ struct live_k4 {
         std::copy_n(lfm, D, x + i);
         std::copy_n(shared, 3 * D, x + i + D);
     }
-    int choose(int limit) {
+    int choose() {
         for (int i = 0; i < N; i++) {
             float v = std::max(-5.f, std::min(5.f, (x[i] - mean[i]) / sd[i]));
             z[i] = float(static_cast<__fp16>(v * scale[i]));
@@ -257,32 +249,32 @@ struct live_k4 {
         for (int i = 0; i < O; i++)
             p[i] = 1. / (1. + std::exp(-std::clamp(double(logits[i] + d[i]), -80., 80.)));
         // Each group has four positions. Groups are full, four misses, four rescues.
-        double raw[5][4] = {}, mu[5] = {};
+        double mu[5] = {};
         int best = 0;
         for (int h = 0; h < 5; h++) {
             mu[h] = 1.;
             for (int j = 0; j < 4; j++) {
-                raw[h][j] = h ? p[j] * (1. - p[h * 4 + j]) + (1. - p[j]) * p[(h + 4) * 4 + j] : p[j];
-                mu[h] += raw[h][j];
+                const double accepted =
+                    h ? p[j] * (1. - p[h * 4 + j]) + (1. - p[j]) * p[(h + 4) * 4 + j] : p[j];
+                mu[h] += accepted;
             }
             if (mu[h] - price[5] * price[h] > mu[best] - price[5] * price[best])
                 best = h;
         }
-        previous =
-            fixed_length ? std::min(fixed_length, limit) : verification_length(raw[best], previous, limit);
         return best;
     }
     int predict(const llama_token *history, int pos, llama_token anchor, const float *lfm,
                 const float *shared, llama_token *result, int limit) {
         GGML_ASSERT(!prompt.empty() && pos >= int(prompt.size()) && anchor >= 0 && anchor < V && limit > 0);
         features(history, pos, anchor, lfm, shared);
-        int selected = choose(limit);
+        const int selected = choose();
+        const int length = verification.length(limit);
         heads[selected].run(backend.get(), anchor, shared, result);
         if (trace) {
-            static const char *names[] = {"full", "fr32", "gazeta", "python", "spanish"};
-            std::fprintf(stderr, "adaptive pos=%d head=%s L=%d\n", pos, names[selected], previous);
+            static const char *names[] = {"full", "fr32", "russian", "python", "spanish"};
+            std::fprintf(stderr, "adaptive pos=%d head=%s L=%d\n", pos, names[selected], length);
         }
-        return previous;
+        return length;
     }
 };
 live_k4 *live_open(const llama_model *target, const llama_model *draft) { return new live_k4(target, draft); }

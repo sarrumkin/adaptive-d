@@ -16,6 +16,7 @@ from run import BUNDLE, SERVER, generate, server
 class InferenceTest(unittest.TestCase):
     def test_round_decisions_and_output(self):
         fixture = json.loads((ROOT / "tests/rounds.json").read_text())
+        self.assertEqual(set(fixture["rounds"]), {"l4", "l2"})
         for mode, expected in fixture["rounds"].items():
             with self.subTest(mode=mode):
                 trace = io.StringIO()

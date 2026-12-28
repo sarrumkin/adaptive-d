@@ -29,6 +29,6 @@ class RouterTest(unittest.TestCase):
         self.assertEqual(policy["heads"], list(range(5)))
         with np.load(vocab / "lexicon.npz") as data:
             masks = data["masks"]
-        for index, name in enumerate(("fr32", "gazeta", "python", "spanish"), 1):
+        for index, name in enumerate(("fr32", "russian", "python", "spanish"), 1):
             ids = np.fromfile(vocab / f"{name}.i32", dtype="<i4")
             np.testing.assert_array_equal(np.sort(ids), np.flatnonzero(masks[index]))

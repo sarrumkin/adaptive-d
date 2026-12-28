@@ -4,7 +4,7 @@ from pathlib import Path
 import struct
 import numpy as np
 
-HEADS = {"fr32": 32768, "gazeta": 8192, "python": 8192, "spanish": 8192}
+HEADS = {"fr32": 32768, "russian": 8192, "python": 8192, "spanish": 8192}
 
 
 class GGUF:

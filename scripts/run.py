@@ -13,9 +13,13 @@ import urllib.request
 
 from assets import ASSETS, BUNDLE, SERVER, model_path, verify
 
+VERIFICATION_MODES = ("l4", "l2")
+
 
 @contextmanager
-def server(mode, trace=False):
+def server(mode="l4", trace=False):
+    if mode not in VERIFICATION_MODES:
+        raise ValueError("Verification mode must be l4 or l2")
     for path in (SERVER, BUNDLE, model_path("target"), model_path("drafter")):
         if not path.is_file():
             raise FileNotFoundError(f"Missing {path}. Run scripts/build.py and scripts/prepare.py first.")
@@ -90,8 +94,8 @@ def generate(api, prompt, limit):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("prompt")
-    parser.add_argument("--verification", choices=["l4", "l2", "dynamic"], default="l4",
-                        help="v2.0 verifies up to 4 (default) or 2 proposals, v2.1 selects 1–4")
+    parser.add_argument("--verification", choices=VERIFICATION_MODES, default="l4",
+                        help="Verify up to 4 (default) or 2 proposals per DSpark round")
     parser.add_argument("--max-tokens", type=int, default=256)
     parser.add_argument("--trace", action="store_true", help="Print round decisions to stderr")
     args = parser.parse_args()
