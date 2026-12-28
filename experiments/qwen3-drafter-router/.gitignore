@@ -12,3 +12,12 @@ paper/*.xdv
 paper/*.synctex.gz
 paper/*.fls
 paper/*.fdb_latexmk
+article/*.aux
+article/*.log
+article/*.bbl
+article/*.blg
+article/*.out
+article/*.xdv
+article/*.synctex.gz
+article/*.fls
+article/*.fdb_latexmk

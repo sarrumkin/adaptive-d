@@ -1,0 +1,23 @@
+{
+  "look": "classic",
+  "layout": "dagre",
+  "theme": "base",
+  "fontFamily": "Arial, Helvetica, sans-serif",
+  "themeVariables": {
+    "fontSize": "19px",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "primaryColor": "#F4F7FA",
+    "primaryTextColor": "#152F40",
+    "primaryBorderColor": "#8CA1AE",
+    "lineColor": "#577181"
+  },
+  "flowchart": {
+    "wrappingWidth": 270,
+    "nodeSpacing": 15,
+    "rankSpacing": 34,
+    "curve": "linear",
+    "padding": 13,
+    "diagramPadding": 5,
+    "useMaxWidth": false
+  }
+}

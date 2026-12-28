@@ -1,0 +1,10 @@
+flowchart LR
+    states["4 состояния draft model<br/>и частоты в префиксе"]
+    network["Сколько токенов<br/>примет target model"]:::key
+    costs["Время раунда<br/>по калибровке"]
+    choice["Максимум скорости<br/>по прогнозу"]:::key
+    head["Один словарь<br/>на 4 позиции"]
+    states --> network
+    network & costs --> choice
+    choice --> head
+    classDef key fill:#E4F3F0,stroke:#16766F,color:#064C4A,stroke-width:1.6px

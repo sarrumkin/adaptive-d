@@ -1,0 +1,30 @@
+% Quantitative plot. Each bar starts at the speed of autoregressive decoding.
+\par\medskip
+{\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=0.874\linewidth, height=72mm,
+  xmin=-43,xmax=107,ymin=-0.55,ymax=3.55,
+  ytick={0,1,2,3}, yticklabels={Код,Математика,Вопросы по тексту,Перевод},
+  xtick={-25,0,25,50,75,100},xticklabel={\pgfmathprintnumber{\tick}\%},
+  axis x line*=bottom,axis y line*=left,axis line style={draw=none},
+  tick style={draw=none},xmajorgrids=true,major grid style={draw=faint,thin},
+  tick label style={font=\small\sffamily,text=ink},
+  yticklabel style={align=right,font=\small\sffamily},
+  bar width=9pt,
+  nodes near coords={\pgfmathprintnumber[fixed,precision=1,fixed zerofill,use comma,showpos]{\pgfplotspointmeta}},
+  every node near coord/.append style={font=\footnotesize\sffamily,text=ink,inner sep=2pt},
+  point meta=x,
+  legend image code/.code={\draw[#1] (0pt,0pt) rectangle (12pt,5pt);},
+  legend style={at={(0.5,1.005)},anchor=south,legend columns=2,draw=none,font=\small\sffamily,
+                /tikz/every even column/.append style={column sep=11pt}},
+  legend cell align={left}
+]
+\addplot[fill=accent,draw=none,bar shift=5.25pt] coordinates {\plotA};
+\addlegendentry{120 запросов}
+\addplot[fill=secondary,draw=none,bar shift=-5.25pt] coordinates {\plotB};
+\addlegendentry{300 новых запросов}
+\draw[ink,thin] (axis cs:0,-0.52) -- (axis cs:0,3.52);
+\end{axis}
+\end{tikzpicture}\par}
+\legendtext{fig:tasks}{Изменение скорости с роутером для \mbox{draft model}. За ноль принята скорость \mbox{target model} без черновика на тех же запросах.}

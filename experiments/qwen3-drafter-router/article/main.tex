@@ -1,0 +1,135 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=21mm,bottom=22mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{cmunrm.otf}[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]
+\setsansfont{cmunss.otf}[BoldFont=cmunsx.otf,ItalicFont=cmunsi.otf,BoldItalicFont=cmunso.otf]
+\setmonofont{cmuntt.otf}[Scale=0.93,BoldFont=cmuntb.otf,ItalicFont=cmunit.otf,BoldItalicFont=cmuntx.otf]
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,booktabs,graphicx,tabularx,xcolor,fancyhdr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[unicode,colorlinks,bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{152F40}
+\definecolor{accent}{HTML}{076E68}
+\definecolor{secondary}{HTML}{4D6677}
+\definecolor{faint}{HTML}{C5D2D7}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,
+  pdftitle={Адаптивное сокращение словаря для спекулятивного декодирования},
+  pdfsubject={Выбор словаря DSpark для Qwen3-1.7B на Apple M1 Pro},
+  pdfauthor={Владислав Енбаев},pdflang={ru-RU}}
+\addto\captionsrussian{\renewcommand{\abstractname}{Abstract}\renewcommand{\refname}{References}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{secondary}Адаптивное сокращение словаря}
+\fancyhead[R]{\small\sffamily\color{secondary}Владислав Енбаев}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrule}{\color{faint}\hrule width\headwidth height0.45pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.1ex plus -.5ex minus -.2ex}
+  {0.8ex plus .2ex}{\normalfont\Large\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.7ex plus -.5ex minus -.2ex}
+  {0.5ex plus .2ex}{\normalfont\large\sffamily\bfseries\color{ink}}}
+\makeatother
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.6pt plus .5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\tabletitle}[2]{\par\medskip\refstepcounter{table}\label{#1}%
+  \noindent{\small\sffamily\color{ink}\textbf{Таблица \thetable.}\enspace #2\par}\vspace{2pt}}
+\newcommand{\legendtext}[2]{\par\refstepcounter{figure}\label{#1}%
+  \noindent{\small\sffamily\color{ink}\textbf{Рис. \thefigure.}\enspace #2\par}\smallskip}
+\newcommand{\diagram}[3]{\par\medskip\noindent\includegraphics[width=\linewidth]{#1.pdf}%
+  \legendtext{#2}{#3}}
+\newcommand{\mone}{\mbox{M1 Pro}}
+\newcommand{\qwen}{\mbox{Qwen3-1.7B}}
+\newcommand{\vocab}{32\,768}
+\newcommand{\eagle}{\mbox{EAGLE-3}}
+\newcommand{\llama}{\href{https://github.com/ggml-org/llama.cpp/tree/7b923e60af99239b876f33c192b736623ab573cf}{llama.cpp}}
+\input{measurements}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}%
+  Адаптивное сокращение словаря\\для спекулятивного декодирования\par}
+  \vspace{5pt}
+  {\large Владислав Енбаев}\quad{\color{secondary}Декабрь 2026}
+\end{center}
+\pdfbookmark[1]{Abstract}{abstract}
+\begin{abstract}
+Можно ли ускорить генерацию, если перед каждым раундом выбирать размер словаря драфтера?
+Для \qwen{} мы обучили роутер, который прогнозирует число принятых токенов
+и учитывает время вычислений на Apple \mone{}.
+На 120 многоязычных запросах он достиг \tpsA{} токена/с, на 300 новых запросах
+без перенастройки~--- \tpsB{} токена/с. Это на \gainFlashA\% и \gainFlashB\% быстрее DFlash2.
+С постоянным словарём из \vocab{} токенов разница составила \gainFixedA\% и \gainFixedB\%.
+Оба доверительных интервала включают ноль. С обычной генерацией совпали \equalA{} и
+\equalB{} ответов роутера по токенам и причине остановки.
+Код, веса и замеры доступны в приложенном репозитории
+\href{../README.md}{\texttt{qwen3-drafter-router}}.
+\end{abstract}
+
+\section{Introduction}
+При спекулятивном декодировании драфтер предлагает несколько токенов, а целевая
+модель проверяет их за один проход~\cite{leviathan}. Допустим, ответ начинается
+с объяснения по-русски и заканчивается функцией на Python. В частотном словаре
+драфтера может не оказаться части имени переменной. Если пропущен первый токен,
+целевая модель отклонит весь черновик. Если четвёртый, она ещё может принять первые три.
+
+Короткий список снижает стоимость вычислений, но может увеличить число проверок.
+Окупается ли выбор размера словаря перед каждым раундом?
+Сравним два режима DSpark при одинаковой длине черновика.
+В первом сеть выбирает размер словаря по текущему контексту. Во втором используем
+самый быстрый словарь по итогам калибровки.
+
+\subsection{Team}
+Владислав Енбаев предложил метод и определил план сравнения. Код, эксперименты,
+проверка расчётов и подготовка текста выполнены с помощью Codex.
+
+\section{Related Work}
+Для \qwen{} мы выбрали три метода с готовыми весами.
+DSpark~\cite{dspark} сочетает параллельный прогноз с последовательной
+поправкой. DFlash2~\cite{dflash} параллельно строит кандидатов для нескольких
+позиций. \eagle{}~\cite{eagle} предсказывает продолжение по признакам
+нескольких слоёв целевой модели.
+
+\tabletitle{tab:published}{Замеры разработчиков для \qwen{}. AR означает авторегрессионную генерацию.}
+{\small\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Драфтер & Условия & AR, ток./с & С драфтером, ток./с & Ускорение\\
+\midrule
+\href{https://huggingface.co/rasyosef/Qwen3-1.7B-DSpark}{DSpark} & HumanEval, A100, $K{=}8$ & 219,7 & 586,5 & 2,67$\times$\\
+\href{https://huggingface.co/oneiron-dev/Qwen3-1.7B-DFlash2-GGUF#results}{DFlash2} & MT-Bench, RTX 4090, $K{=}7$ & 434,11 & 644,44 & 1,48$\times$\\
+\href{https://huggingface.co/Lichen-Creator/Qwen3-1.7B_eagle3}{\eagle{}} & vLLM, RTX 4080 SUPER, $K{=}4$ & 150,3 & 321,0 & 2,14$\times$\\
+\bottomrule
+\end{tabular*}\par}
+\smallskip
+\noindent Авторы использовали разные задачи, оборудование и настройки. Например, для
+DFlash2 с полным словарём в Q8\_0 целевая модель была в Q4\_K\_M. В открытых источниках нам не удалось установить лучший опубликованный результат
+(SoTA) для \qwen{} в Q8\_0 на \mone{} с \llama{} и Metal при одном запросе.
+Поэтому мы измерили все три метода на одном устройстве и одинаковых запросах
+из стандартных наборов данных.
+
+\newpage
+\input{model}
+\newpage
+\input{experiment}
+\newpage
+\input{results}
+\newpage
+\begingroup
+\selectlanguage{english}
+\small
+\setlength{\bibsep}{6pt plus 1pt}
+\pdfbookmark[1]{References}{references}
+\bibliographystyle{apalike}
+\bibliography{lit}
+\endgroup
+\end{document}

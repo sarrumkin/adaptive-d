@@ -1,0 +1,10 @@
+flowchart LR
+    rows["Список из h ID<br/>для draft model"]:::key
+    base["Основная проекция<br/>h × 2 048"]
+    correction["Марковская поправка<br/>h × 256"]
+    scores["Сумма логитов<br/>и выбор максимума"]
+    token["Исходный ID<br/>для target model"]:::key
+    rows --> base & correction
+    base & correction --> scores
+    scores --> token
+    classDef key fill:#E4F3F0,stroke:#16766F,color:#064C4A,stroke-width:1.6px

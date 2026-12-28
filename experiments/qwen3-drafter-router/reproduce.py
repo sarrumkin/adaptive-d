@@ -98,6 +98,11 @@ def check():
         if compose() != (ROOT / "paper/measurements.tex").read_text(encoding="utf-8"):
             raise RuntimeError("The LaTeX tables differ from the measurements")
         print("Verified the article tables for both panels and the target-only replay")
+        article = ROOT / "article"
+        render = runpy.run_path(str(article / "measure.py"))["compose"]
+        if render() != (article / "measurements.tex").read_text(encoding="utf-8"):
+            raise RuntimeError("The short report differs from the verified measurements")
+        print("Verified the short report tables, comparisons and plot for both panels")
 
 
 def numeric(value):
