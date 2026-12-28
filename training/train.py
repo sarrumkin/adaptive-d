@@ -63,7 +63,7 @@ def normalize(parts):
     return dict(mean=mean.astype("f"), std=std.astype("f"), scale=scale)
 
 
-def fit(x, y, model):
+def fit(x, y, model, *, after_epoch=None):
     import mlx.core as mx
     import mlx.optimizers as optim
     mx.set_default_device(mx.gpu)
@@ -108,6 +108,8 @@ def fit(x, y, model):
         if not np.isfinite(total):
             raise ValueError("Training diverged")
         print(f"epoch {epoch}, loss {total/len(x):.6f}")
+        if after_epoch is not None:
+            after_epoch(epoch, total / len(x), params)
     return {k: np.array(v, copy=True) for k, v in params.items()}
 
 

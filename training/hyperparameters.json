@@ -1,0 +1,17 @@
+{
+  "architecture": "mlp",
+  "objective": "retention",
+  "seed": 20261220,
+  "width": 64,
+  "lr": 0.002,
+  "regularization": 3e-06,
+  "dropout": 0.2,
+  "batch": 256,
+  "checkpoints": [
+    2,
+    4,
+    8,
+    12,
+    16
+  ]
+}
