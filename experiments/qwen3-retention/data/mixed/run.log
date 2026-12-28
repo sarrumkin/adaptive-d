@@ -1,0 +1,661 @@
+::orx:: {"phase":"setup","step":0,"of":1,"unit":"checks"}
+study {"config": {"stage": "mixed", "modes": ["ar", "fr32", "python", "once", "round", "general", "specialists"], "inputs": {"mixed.json": "b4c7d6b9fa3e90c805105c04b8de3238c443a37f1ec1dcbcc0c491c9b21ab068"}, "dependencies": {"selection.json": {"run": "728f9f54-a160-4ffb-86f5-960fd6c70b44", "sha256": "38270496a029ae7675a2629578eb576ec7298da24b2976e7e4b9d7445536a16e"}, "router.bin": {"run": "b4ec47e4-91e9-444e-91e5-63632da54220", "sha256": "843761cf33271573595f6f21b63ffdb7d9472bfa1f55442922b7fd9636855355"}}, "panel_sha256": "ddbe46f92a979f7a99ef1db448965a880884acc7f154778aeec61f1c61f2d2fe", "requests": 168, "binaries": {"libggml-base.1.3.0.dylib": "c330fbe391c6b268b5c0107e206aa68343417f96797ff8068a6287d3ba2c44ae", "libggml-blas.1.3.0.dylib": "0d48d858d49be876df5787785cbb472e2d4d2c4544ca50730aa5ac886ffa5009", "libggml-cpu.1.3.0.dylib": "aa2a576fcd498131949bbca610082e588522c681ca9239e0bafe1ac19ca9458e", "libggml-metal.1.3.0.dylib": "b82b2c99299f6287797c06e458735bc1b52d058d258ac5926eb05252546691f3", "libggml.1.3.0.dylib": "085b99c8bb808c16d0b1ee0738abccc14ab042fdf6f3de24f6269823c16e0f5b", "libllama-common.1.2.0.dylib": "40d309fe8629613bebe760ee8e45e613ee24a400818dc9e466a6b3368a59e973", "libllama-server-impl.dylib": "c4c240a38434b30f19bbc9dadb1e98fcd40bd5e79caafae53df8a8844e66d94e", "libllama.1.2.0.dylib": "b042b1dcbc5d3a049c03a275688ad544b4e533d95e663c68a24ddba9b9bea71e", "libmtmd.1.2.0.dylib": "27a8b4810079edef1a9f743cd9f79943a55256c01d4ab4b57c506b6d858792c7", "llama-server": "685766c9a78a61c378af2947b758192a5e04574e8a742c04c3c0c86d5771c6b9"}}, "run": "8dc6a9d7-920f-4ba7-8bd0-a8c599cb3430", "revision": "765fc6c528970ee0f9486284c5920f6a6af1aae2", "experiment": "qwen3-1-7b-mixed-python-and-prose-under-locked-r", "hardware": "Apple M1 Pro", "macos": "26.5.2", "python": "3.12.7", "binaries": {"libggml-base.1.3.0.dylib": "c330fbe391c6b268b5c0107e206aa68343417f96797ff8068a6287d3ba2c44ae", "libggml-blas.1.3.0.dylib": "0d48d858d49be876df5787785cbb472e2d4d2c4544ca50730aa5ac886ffa5009", "libggml-cpu.1.3.0.dylib": "aa2a576fcd498131949bbca610082e588522c681ca9239e0bafe1ac19ca9458e", "libggml-metal.1.3.0.dylib": "b82b2c99299f6287797c06e458735bc1b52d058d258ac5926eb05252546691f3", "libggml.1.3.0.dylib": "085b99c8bb808c16d0b1ee0738abccc14ab042fdf6f3de24f6269823c16e0f5b", "libllama-common.1.2.0.dylib": "40d309fe8629613bebe760ee8e45e613ee24a400818dc9e466a6b3368a59e973", "libllama-server-impl.dylib": "c4c240a38434b30f19bbc9dadb1e98fcd40bd5e79caafae53df8a8844e66d94e", "libllama.1.2.0.dylib": "b042b1dcbc5d3a049c03a275688ad544b4e533d95e663c68a24ddba9b9bea71e", "libmtmd.1.2.0.dylib": "27a8b4810079edef1a9f743cd9f79943a55256c01d4ab4b57c506b6d858792c7", "llama-server": "685766c9a78a61c378af2947b758192a5e04574e8a742c04c3c0c86d5771c6b9"}}
+::orx:: {"phase":"setup","step":1,"of":1,"unit":"checks"}
+begin mixed-p0-b00-ar-a0 1
+done mixed-p0-b00-ar-a0 decode TPS 78.0013 accepted 0/0
+::orx:: {"phase":"eval","step":1,"of":168,"unit":"requests","m":{"tps":78.0013}}
+begin mixed-p0-b00-fr32-a0 1
+done mixed-p0-b00-fr32-a0 decode TPS 100.4794 accepted 213/772
+rounds excluding warmup 193
+::orx:: {"phase":"eval","step":2,"of":168,"unit":"requests","m":{"tps":100.4794}}
+begin mixed-p0-b00-python-a0 1
+done mixed-p0-b00-python-a0 decode TPS 86.4539 accepted 172/936
+rounds excluding warmup 234
+::orx:: {"phase":"eval","step":3,"of":168,"unit":"requests","m":{"tps":86.4539}}
+begin mixed-p0-b00-once-a0 1
+done mixed-p0-b00-once-a0 decode TPS 81.7374 accepted 159/988
+rounds excluding warmup 247
+::orx:: {"phase":"eval","step":4,"of":168,"unit":"requests","m":{"tps":81.7374}}
+begin mixed-p0-b00-round-a0 1
+done mixed-p0-b00-round-a0 decode TPS 98.4007 accepted 210/784
+rounds excluding warmup 196
+::orx:: {"phase":"eval","step":5,"of":168,"unit":"requests","m":{"tps":98.4007}}
+begin mixed-p0-b00-general-a0 1
+done mixed-p0-b00-general-a0 decode TPS 98.9259 accepted 220/744
+rounds excluding warmup 186
+::orx:: {"phase":"eval","step":6,"of":168,"unit":"requests","m":{"tps":98.9259}}
+begin mixed-p0-b00-specialists-a0 1
+done mixed-p0-b00-specialists-a0 decode TPS 98.9608 accepted 201/820
+rounds excluding warmup 205
+::orx:: {"phase":"eval","step":7,"of":168,"unit":"requests","m":{"tps":98.9608}}
+begin mixed-p0-b01-ar-a0 1
+done mixed-p0-b01-ar-a0 decode TPS 77.5206 accepted 0/0
+::orx:: {"phase":"eval","step":8,"of":168,"unit":"requests","m":{"tps":77.5206}}
+begin mixed-p0-b01-fr32-a0 1
+done mixed-p0-b01-fr32-a0 decode TPS 127.4752 accepted 231/548
+rounds excluding warmup 137
+::orx:: {"phase":"eval","step":9,"of":168,"unit":"requests","m":{"tps":127.4752}}
+begin mixed-p0-b01-python-a0 1
+done mixed-p0-b01-python-a0 decode TPS 112.3412 accepted 205/652
+rounds excluding warmup 163
+::orx:: {"phase":"eval","step":10,"of":168,"unit":"requests","m":{"tps":112.3412}}
+begin mixed-p0-b01-once-a0 1
+done mixed-p0-b01-once-a0 decode TPS 117.2787 accepted 245/492
+rounds excluding warmup 123
+::orx:: {"phase":"eval","step":11,"of":168,"unit":"requests","m":{"tps":117.2787}}
+begin mixed-p0-b01-round-a0 1
+done mixed-p0-b01-round-a0 decode TPS 131.2538 accepted 236/528
+rounds excluding warmup 132
+::orx:: {"phase":"eval","step":12,"of":168,"unit":"requests","m":{"tps":131.2538}}
+begin mixed-p0-b01-general-a0 1
+done mixed-p0-b01-general-a0 decode TPS 133.4411 accepted 241/508
+rounds excluding warmup 127
+::orx:: {"phase":"eval","step":13,"of":168,"unit":"requests","m":{"tps":133.4411}}
+begin mixed-p0-b01-specialists-a0 1
+done mixed-p0-b01-specialists-a0 decode TPS 114.2861 accepted 210/632
+rounds excluding warmup 158
+::orx:: {"phase":"eval","step":14,"of":168,"unit":"requests","m":{"tps":114.2861}}
+begin mixed-p0-b02-fr32-a0 1
+done mixed-p0-b02-fr32-a0 decode TPS 102.2044 accepted 122/428
+rounds excluding warmup 107
+::orx:: {"phase":"eval","step":15,"of":168,"unit":"requests","m":{"tps":102.2044}}
+begin mixed-p0-b02-python-a0 1
+done mixed-p0-b02-python-a0 decode TPS 89.4647 accepted 102/508
+rounds excluding warmup 127
+::orx:: {"phase":"eval","step":16,"of":168,"unit":"requests","m":{"tps":89.4647}}
+begin mixed-p0-b02-once-a0 1
+done mixed-p0-b02-once-a0 decode TPS 93.7632 accepted 108/488
+rounds excluding warmup 122
+::orx:: {"phase":"eval","step":17,"of":168,"unit":"requests","m":{"tps":93.7632}}
+begin mixed-p0-b02-round-a0 1
+done mixed-p0-b02-round-a0 decode TPS 111.8407 accepted 130/400
+rounds excluding warmup 100
+::orx:: {"phase":"eval","step":18,"of":168,"unit":"requests","m":{"tps":111.8407}}
+begin mixed-p0-b02-general-a0 1
+done mixed-p0-b02-general-a0 decode TPS 103.3541 accepted 126/412
+rounds excluding warmup 103
+::orx:: {"phase":"eval","step":19,"of":168,"unit":"requests","m":{"tps":103.3541}}
+begin mixed-p0-b02-specialists-a0 1
+done mixed-p0-b02-specialists-a0 decode TPS 105.7724 accepted 123/428
+rounds excluding warmup 107
+::orx:: {"phase":"eval","step":20,"of":168,"unit":"requests","m":{"tps":105.7724}}
+begin mixed-p0-b02-ar-a0 1
+done mixed-p0-b02-ar-a0 decode TPS 78.2406 accepted 0/0
+::orx:: {"phase":"eval","step":21,"of":168,"unit":"requests","m":{"tps":78.2406}}
+begin mixed-p0-b03-fr32-a0 1
+done mixed-p0-b03-fr32-a0 decode TPS 115.2657 accepted 299/842
+rounds excluding warmup 211
+::orx:: {"phase":"eval","step":22,"of":168,"unit":"requests","m":{"tps":115.2657}}
+begin mixed-p0-b03-python-a0 1
+done mixed-p0-b03-python-a0 decode TPS 109.9629 accepted 282/911
+rounds excluding warmup 228
+::orx:: {"phase":"eval","step":23,"of":168,"unit":"requests","m":{"tps":109.9629}}
+begin mixed-p0-b03-once-a0 1
+done mixed-p0-b03-once-a0 decode TPS 104.6307 accepted 321/755
+rounds excluding warmup 189
+::orx:: {"phase":"eval","step":24,"of":168,"unit":"requests","m":{"tps":104.6307}}
+begin mixed-p0-b03-round-a0 1
+done mixed-p0-b03-round-a0 decode TPS 116.9695 accepted 305/818
+rounds excluding warmup 205
+::orx:: {"phase":"eval","step":25,"of":168,"unit":"requests","m":{"tps":116.9695}}
+begin mixed-p0-b03-general-a0 1
+done mixed-p0-b03-general-a0 decode TPS 117.1318 accepted 315/778
+rounds excluding warmup 195
+::orx:: {"phase":"eval","step":26,"of":168,"unit":"requests","m":{"tps":117.1318}}
+begin mixed-p0-b03-specialists-a0 1
+done mixed-p0-b03-specialists-a0 decode TPS 113.0720 accepted 286/895
+rounds excluding warmup 224
+::orx:: {"phase":"eval","step":27,"of":168,"unit":"requests","m":{"tps":113.072}}
+begin mixed-p0-b03-ar-a0 1
+done mixed-p0-b03-ar-a0 decode TPS 77.6015 accepted 0/0
+::orx:: {"phase":"eval","step":28,"of":168,"unit":"requests","m":{"tps":77.6015}}
+begin mixed-p0-b04-python-a0 1
+done mixed-p0-b04-python-a0 decode TPS 98.7281 accepted 153/612
+rounds excluding warmup 153
+::orx:: {"phase":"eval","step":29,"of":168,"unit":"requests","m":{"tps":98.7281}}
+begin mixed-p0-b04-once-a0 1
+done mixed-p0-b04-once-a0 decode TPS 79.0606 accepted 114/768
+rounds excluding warmup 192
+::orx:: {"phase":"eval","step":30,"of":168,"unit":"requests","m":{"tps":79.0606}}
+begin mixed-p0-b04-round-a0 1
+done mixed-p0-b04-round-a0 decode TPS 104.5387 accepted 164/568
+rounds excluding warmup 142
+::orx:: {"phase":"eval","step":31,"of":168,"unit":"requests","m":{"tps":104.5387}}
+begin mixed-p0-b04-general-a0 1
+done mixed-p0-b04-general-a0 decode TPS 101.4737 accepted 167/556
+rounds excluding warmup 139
+::orx:: {"phase":"eval","step":32,"of":168,"unit":"requests","m":{"tps":101.4737}}
+begin mixed-p0-b04-specialists-a0 1
+done mixed-p0-b04-specialists-a0 decode TPS 101.3639 accepted 157/596
+rounds excluding warmup 149
+::orx:: {"phase":"eval","step":33,"of":168,"unit":"requests","m":{"tps":101.3639}}
+begin mixed-p0-b04-ar-a0 1
+done mixed-p0-b04-ar-a0 decode TPS 78.1282 accepted 0/0
+::orx:: {"phase":"eval","step":34,"of":168,"unit":"requests","m":{"tps":78.1282}}
+begin mixed-p0-b04-fr32-a0 1
+done mixed-p0-b04-fr32-a0 decode TPS 100.9097 accepted 161/580
+rounds excluding warmup 145
+::orx:: {"phase":"eval","step":35,"of":168,"unit":"requests","m":{"tps":100.9097}}
+begin mixed-p0-b05-python-a0 1
+done mixed-p0-b05-python-a0 decode TPS 84.8600 accepted 148/864
+rounds excluding warmup 216
+::orx:: {"phase":"eval","step":36,"of":168,"unit":"requests","m":{"tps":84.86}}
+begin mixed-p0-b05-once-a0 1
+done mixed-p0-b05-once-a0 decode TPS 97.3486 accepted 217/588
+rounds excluding warmup 147
+::orx:: {"phase":"eval","step":37,"of":168,"unit":"requests","m":{"tps":97.3486}}
+begin mixed-p0-b05-round-a0 1
+done mixed-p0-b05-round-a0 decode TPS 108.3975 accepted 206/632
+rounds excluding warmup 158
+::orx:: {"phase":"eval","step":38,"of":168,"unit":"requests","m":{"tps":108.3975}}
+begin mixed-p0-b05-general-a0 1
+done mixed-p0-b05-general-a0 decode TPS 104.6892 accepted 207/628
+rounds excluding warmup 157
+::orx:: {"phase":"eval","step":39,"of":168,"unit":"requests","m":{"tps":104.6892}}
+begin mixed-p0-b05-specialists-a0 1
+done mixed-p0-b05-specialists-a0 decode TPS 103.0907 accepted 189/700
+rounds excluding warmup 175
+::orx:: {"phase":"eval","step":40,"of":168,"unit":"requests","m":{"tps":103.0907}}
+begin mixed-p0-b05-ar-a0 1
+done mixed-p0-b05-ar-a0 decode TPS 78.0581 accepted 0/0
+::orx:: {"phase":"eval","step":41,"of":168,"unit":"requests","m":{"tps":78.0581}}
+begin mixed-p0-b05-fr32-a0 1
+done mixed-p0-b05-fr32-a0 decode TPS 93.4028 accepted 178/744
+rounds excluding warmup 186
+::orx:: {"phase":"eval","step":42,"of":168,"unit":"requests","m":{"tps":93.4028}}
+begin mixed-p0-b06-once-a0 1
+done mixed-p0-b06-once-a0 decode TPS 94.5904 accepted 130/580
+rounds excluding warmup 145
+::orx:: {"phase":"eval","step":43,"of":168,"unit":"requests","m":{"tps":94.5904}}
+begin mixed-p0-b06-round-a0 1
+done mixed-p0-b06-round-a0 decode TPS 116.7394 accepted 161/456
+rounds excluding warmup 114
+::orx:: {"phase":"eval","step":44,"of":168,"unit":"requests","m":{"tps":116.7394}}
+begin mixed-p0-b06-general-a0 1
+done mixed-p0-b06-general-a0 decode TPS 112.6059 accepted 161/456
+rounds excluding warmup 114
+::orx:: {"phase":"eval","step":45,"of":168,"unit":"requests","m":{"tps":112.6059}}
+begin mixed-p0-b06-specialists-a0 1
+done mixed-p0-b06-specialists-a0 decode TPS 115.0449 accepted 157/472
+rounds excluding warmup 118
+::orx:: {"phase":"eval","step":46,"of":168,"unit":"requests","m":{"tps":115.0449}}
+begin mixed-p0-b06-ar-a0 1
+done mixed-p0-b06-ar-a0 decode TPS 78.2968 accepted 0/0
+::orx:: {"phase":"eval","step":47,"of":168,"unit":"requests","m":{"tps":78.2968}}
+begin mixed-p0-b06-fr32-a0 1
+done mixed-p0-b06-fr32-a0 decode TPS 111.1986 accepted 157/472
+rounds excluding warmup 118
+::orx:: {"phase":"eval","step":48,"of":168,"unit":"requests","m":{"tps":111.1986}}
+begin mixed-p0-b06-python-a0 1
+done mixed-p0-b06-python-a0 decode TPS 95.8990 accepted 132/572
+rounds excluding warmup 143
+::orx:: {"phase":"eval","step":49,"of":168,"unit":"requests","m":{"tps":95.899}}
+begin mixed-p0-b07-round-a0 1
+done mixed-p0-b07-round-a0 decode TPS 123.0937 accepted 197/480
+rounds excluding warmup 120
+::orx:: {"phase":"eval","step":50,"of":168,"unit":"requests","m":{"tps":123.0937}}
+begin mixed-p0-b07-general-a0 1
+done mixed-p0-b07-general-a0 decode TPS 121.0637 accepted 201/464
+rounds excluding warmup 116
+::orx:: {"phase":"eval","step":51,"of":168,"unit":"requests","m":{"tps":121.0637}}
+begin mixed-p0-b07-specialists-a0 1
+done mixed-p0-b07-specialists-a0 decode TPS 112.7938 accepted 177/560
+rounds excluding warmup 140
+::orx:: {"phase":"eval","step":52,"of":168,"unit":"requests","m":{"tps":112.7938}}
+begin mixed-p0-b07-ar-a0 1
+done mixed-p0-b07-ar-a0 decode TPS 78.1243 accepted 0/0
+::orx:: {"phase":"eval","step":53,"of":168,"unit":"requests","m":{"tps":78.1243}}
+begin mixed-p0-b07-fr32-a0 1
+done mixed-p0-b07-fr32-a0 decode TPS 114.2340 accepted 184/532
+rounds excluding warmup 133
+::orx:: {"phase":"eval","step":54,"of":168,"unit":"requests","m":{"tps":114.234}}
+begin mixed-p0-b07-python-a0 1
+done mixed-p0-b07-python-a0 decode TPS 101.2973 accepted 160/628
+rounds excluding warmup 157
+::orx:: {"phase":"eval","step":55,"of":168,"unit":"requests","m":{"tps":101.2973}}
+begin mixed-p0-b07-once-a0 1
+done mixed-p0-b07-once-a0 decode TPS 108.2153 accepted 202/460
+rounds excluding warmup 115
+::orx:: {"phase":"eval","step":56,"of":168,"unit":"requests","m":{"tps":108.2153}}
+begin mixed-p0-b08-round-a0 1
+done mixed-p0-b08-round-a0 decode TPS 109.3235 accepted 172/548
+rounds excluding warmup 137
+::orx:: {"phase":"eval","step":57,"of":168,"unit":"requests","m":{"tps":109.3235}}
+begin mixed-p0-b08-general-a0 1
+done mixed-p0-b08-general-a0 decode TPS 107.0377 accepted 176/532
+rounds excluding warmup 133
+::orx:: {"phase":"eval","step":58,"of":168,"unit":"requests","m":{"tps":107.0377}}
+begin mixed-p0-b08-specialists-a0 1
+done mixed-p0-b08-specialists-a0 decode TPS 109.0053 accepted 168/564
+rounds excluding warmup 141
+::orx:: {"phase":"eval","step":59,"of":168,"unit":"requests","m":{"tps":109.0053}}
+begin mixed-p0-b08-ar-a0 1
+done mixed-p0-b08-ar-a0 decode TPS 78.0527 accepted 0/0
+::orx:: {"phase":"eval","step":60,"of":168,"unit":"requests","m":{"tps":78.0527}}
+begin mixed-p0-b08-fr32-a0 1
+done mixed-p0-b08-fr32-a0 decode TPS 107.7760 accepted 172/548
+rounds excluding warmup 137
+::orx:: {"phase":"eval","step":61,"of":168,"unit":"requests","m":{"tps":107.776}}
+begin mixed-p0-b08-python-a0 1
+done mixed-p0-b08-python-a0 decode TPS 100.6079 accepted 156/612
+rounds excluding warmup 153
+::orx:: {"phase":"eval","step":62,"of":168,"unit":"requests","m":{"tps":100.6079}}
+begin mixed-p0-b08-once-a0 1
+done mixed-p0-b08-once-a0 decode TPS 77.1810 accepted 109/800
+rounds excluding warmup 200
+::orx:: {"phase":"eval","step":63,"of":168,"unit":"requests","m":{"tps":77.181}}
+begin mixed-p0-b09-general-a0 1
+done mixed-p0-b09-general-a0 decode TPS 122.0326 accepted 327/732
+rounds excluding warmup 183
+::orx:: {"phase":"eval","step":64,"of":168,"unit":"requests","m":{"tps":122.0326}}
+begin mixed-p0-b09-specialists-a0 1
+done mixed-p0-b09-specialists-a0 decode TPS 111.8209 accepted 285/901
+rounds excluding warmup 226
+::orx:: {"phase":"eval","step":65,"of":168,"unit":"requests","m":{"tps":111.8209}}
+begin mixed-p0-b09-ar-a0 1
+done mixed-p0-b09-ar-a0 decode TPS 78.1656 accepted 0/0
+::orx:: {"phase":"eval","step":66,"of":168,"unit":"requests","m":{"tps":78.1656}}
+begin mixed-p0-b09-fr32-a0 1
+done mixed-p0-b09-fr32-a0 decode TPS 122.2650 accepted 312/793
+rounds excluding warmup 199
+::orx:: {"phase":"eval","step":67,"of":168,"unit":"requests","m":{"tps":122.265}}
+begin mixed-p0-b09-python-a0 1
+done mixed-p0-b09-python-a0 decode TPS 112.5832 accepted 283/909
+rounds excluding warmup 228
+::orx:: {"phase":"eval","step":68,"of":168,"unit":"requests","m":{"tps":112.5832}}
+begin mixed-p0-b09-once-a0 1
+done mixed-p0-b09-once-a0 decode TPS 114.1399 accepted 336/698
+rounds excluding warmup 175
+::orx:: {"phase":"eval","step":69,"of":168,"unit":"requests","m":{"tps":114.1399}}
+begin mixed-p0-b09-round-a0 1
+done mixed-p0-b09-round-a0 decode TPS 122.8714 accepted 320/764
+rounds excluding warmup 191
+::orx:: {"phase":"eval","step":70,"of":168,"unit":"requests","m":{"tps":122.8714}}
+begin mixed-p0-b10-general-a0 1
+done mixed-p0-b10-general-a0 decode TPS 93.3542 accepted 157/620
+rounds excluding warmup 155
+::orx:: {"phase":"eval","step":71,"of":168,"unit":"requests","m":{"tps":93.3542}}
+begin mixed-p0-b10-specialists-a0 1
+done mixed-p0-b10-specialists-a0 decode TPS 93.4997 accepted 147/660
+rounds excluding warmup 165
+::orx:: {"phase":"eval","step":72,"of":168,"unit":"requests","m":{"tps":93.4997}}
+begin mixed-p0-b10-ar-a0 1
+done mixed-p0-b10-ar-a0 decode TPS 78.1408 accepted 0/0
+::orx:: {"phase":"eval","step":73,"of":168,"unit":"requests","m":{"tps":78.1408}}
+begin mixed-p0-b10-fr32-a0 1
+done mixed-p0-b10-fr32-a0 decode TPS 94.2953 accepted 154/632
+rounds excluding warmup 158
+::orx:: {"phase":"eval","step":74,"of":168,"unit":"requests","m":{"tps":94.2953}}
+begin mixed-p0-b10-python-a0 1
+done mixed-p0-b10-python-a0 decode TPS 79.6559 accepted 117/780
+rounds excluding warmup 195
+::orx:: {"phase":"eval","step":75,"of":168,"unit":"requests","m":{"tps":79.6559}}
+begin mixed-p0-b10-once-a0 1
+done mixed-p0-b10-once-a0 decode TPS 82.2047 accepted 123/756
+rounds excluding warmup 189
+::orx:: {"phase":"eval","step":76,"of":168,"unit":"requests","m":{"tps":82.2047}}
+begin mixed-p0-b10-round-a0 1
+done mixed-p0-b10-round-a0 decode TPS 95.9872 accepted 154/632
+rounds excluding warmup 158
+::orx:: {"phase":"eval","step":77,"of":168,"unit":"requests","m":{"tps":95.9872}}
+begin mixed-p0-b11-specialists-a0 1
+done mixed-p0-b11-specialists-a0 decode TPS 97.9740 accepted 139/568
+rounds excluding warmup 142
+::orx:: {"phase":"eval","step":78,"of":168,"unit":"requests","m":{"tps":97.974}}
+begin mixed-p0-b11-ar-a0 1
+done mixed-p0-b11-ar-a0 decode TPS 78.1940 accepted 0/0
+::orx:: {"phase":"eval","step":79,"of":168,"unit":"requests","m":{"tps":78.194}}
+begin mixed-p0-b11-fr32-a0 1
+done mixed-p0-b11-fr32-a0 decode TPS 101.0311 accepted 148/532
+rounds excluding warmup 133
+::orx:: {"phase":"eval","step":80,"of":168,"unit":"requests","m":{"tps":101.0311}}
+begin mixed-p0-b11-python-a0 1
+done mixed-p0-b11-python-a0 decode TPS 94.4672 accepted 132/596
+rounds excluding warmup 149
+::orx:: {"phase":"eval","step":81,"of":168,"unit":"requests","m":{"tps":94.4672}}
+begin mixed-p0-b11-once-a0 1
+done mixed-p0-b11-once-a0 decode TPS 94.7886 accepted 165/464
+rounds excluding warmup 116
+::orx:: {"phase":"eval","step":82,"of":168,"unit":"requests","m":{"tps":94.7886}}
+begin mixed-p0-b11-round-a0 1
+done mixed-p0-b11-round-a0 decode TPS 106.9246 accepted 155/504
+rounds excluding warmup 126
+::orx:: {"phase":"eval","step":83,"of":168,"unit":"requests","m":{"tps":106.9246}}
+begin mixed-p0-b11-general-a0 1
+done mixed-p0-b11-general-a0 decode TPS 104.9713 accepted 158/492
+rounds excluding warmup 123
+::orx:: {"phase":"eval","step":84,"of":168,"unit":"requests","m":{"tps":104.9713}}
+begin mixed-p1-b00-specialists-a0 1
+done mixed-p1-b00-specialists-a0 decode TPS 97.7369 accepted 201/820
+rounds excluding warmup 205
+::orx:: {"phase":"eval","step":85,"of":168,"unit":"requests","m":{"tps":97.7369}}
+begin mixed-p1-b00-general-a0 1
+done mixed-p1-b00-general-a0 decode TPS 98.9158 accepted 220/744
+rounds excluding warmup 186
+::orx:: {"phase":"eval","step":86,"of":168,"unit":"requests","m":{"tps":98.9158}}
+begin mixed-p1-b00-round-a0 1
+done mixed-p1-b00-round-a0 decode TPS 98.2205 accepted 210/784
+rounds excluding warmup 196
+::orx:: {"phase":"eval","step":87,"of":168,"unit":"requests","m":{"tps":98.2205}}
+begin mixed-p1-b00-once-a0 1
+done mixed-p1-b00-once-a0 decode TPS 81.7152 accepted 159/988
+rounds excluding warmup 247
+::orx:: {"phase":"eval","step":88,"of":168,"unit":"requests","m":{"tps":81.7152}}
+begin mixed-p1-b00-python-a0 1
+done mixed-p1-b00-python-a0 decode TPS 86.1017 accepted 172/936
+rounds excluding warmup 234
+::orx:: {"phase":"eval","step":89,"of":168,"unit":"requests","m":{"tps":86.1017}}
+begin mixed-p1-b00-fr32-a0 1
+done mixed-p1-b00-fr32-a0 decode TPS 100.1134 accepted 213/772
+rounds excluding warmup 193
+::orx:: {"phase":"eval","step":90,"of":168,"unit":"requests","m":{"tps":100.1134}}
+begin mixed-p1-b00-ar-a0 1
+done mixed-p1-b00-ar-a0 decode TPS 77.9566 accepted 0/0
+::orx:: {"phase":"eval","step":91,"of":168,"unit":"requests","m":{"tps":77.9566}}
+begin mixed-p1-b01-specialists-a0 1
+done mixed-p1-b01-specialists-a0 decode TPS 114.8992 accepted 210/632
+rounds excluding warmup 158
+::orx:: {"phase":"eval","step":92,"of":168,"unit":"requests","m":{"tps":114.8992}}
+begin mixed-p1-b01-general-a0 1
+done mixed-p1-b01-general-a0 decode TPS 132.1311 accepted 241/508
+rounds excluding warmup 127
+::orx:: {"phase":"eval","step":93,"of":168,"unit":"requests","m":{"tps":132.1311}}
+begin mixed-p1-b01-round-a0 1
+done mixed-p1-b01-round-a0 decode TPS 131.4279 accepted 236/528
+rounds excluding warmup 132
+::orx:: {"phase":"eval","step":94,"of":168,"unit":"requests","m":{"tps":131.4279}}
+begin mixed-p1-b01-once-a0 1
+done mixed-p1-b01-once-a0 decode TPS 117.3579 accepted 245/492
+rounds excluding warmup 123
+::orx:: {"phase":"eval","step":95,"of":168,"unit":"requests","m":{"tps":117.3579}}
+begin mixed-p1-b01-python-a0 1
+done mixed-p1-b01-python-a0 decode TPS 112.1709 accepted 205/652
+rounds excluding warmup 163
+::orx:: {"phase":"eval","step":96,"of":168,"unit":"requests","m":{"tps":112.1709}}
+begin mixed-p1-b01-fr32-a0 1
+done mixed-p1-b01-fr32-a0 decode TPS 127.9717 accepted 231/548
+rounds excluding warmup 137
+::orx:: {"phase":"eval","step":97,"of":168,"unit":"requests","m":{"tps":127.9717}}
+begin mixed-p1-b01-ar-a0 1
+done mixed-p1-b01-ar-a0 decode TPS 78.0358 accepted 0/0
+::orx:: {"phase":"eval","step":98,"of":168,"unit":"requests","m":{"tps":78.0358}}
+begin mixed-p1-b02-ar-a0 1
+done mixed-p1-b02-ar-a0 decode TPS 78.2596 accepted 0/0
+::orx:: {"phase":"eval","step":99,"of":168,"unit":"requests","m":{"tps":78.2596}}
+begin mixed-p1-b02-specialists-a0 1
+done mixed-p1-b02-specialists-a0 decode TPS 105.6572 accepted 123/428
+rounds excluding warmup 107
+::orx:: {"phase":"eval","step":100,"of":168,"unit":"requests","m":{"tps":105.6572}}
+begin mixed-p1-b02-general-a0 1
+done mixed-p1-b02-general-a0 decode TPS 103.1337 accepted 126/412
+rounds excluding warmup 103
+::orx:: {"phase":"eval","step":101,"of":168,"unit":"requests","m":{"tps":103.1337}}
+begin mixed-p1-b02-round-a0 1
+done mixed-p1-b02-round-a0 decode TPS 111.7112 accepted 130/400
+rounds excluding warmup 100
+::orx:: {"phase":"eval","step":102,"of":168,"unit":"requests","m":{"tps":111.7112}}
+begin mixed-p1-b02-once-a0 1
+done mixed-p1-b02-once-a0 decode TPS 93.4131 accepted 108/488
+rounds excluding warmup 122
+::orx:: {"phase":"eval","step":103,"of":168,"unit":"requests","m":{"tps":93.4131}}
+begin mixed-p1-b02-python-a0 1
+done mixed-p1-b02-python-a0 decode TPS 89.9073 accepted 102/508
+rounds excluding warmup 127
+::orx:: {"phase":"eval","step":104,"of":168,"unit":"requests","m":{"tps":89.9073}}
+begin mixed-p1-b02-fr32-a0 1
+done mixed-p1-b02-fr32-a0 decode TPS 102.0738 accepted 122/428
+rounds excluding warmup 107
+::orx:: {"phase":"eval","step":105,"of":168,"unit":"requests","m":{"tps":102.0738}}
+begin mixed-p1-b03-ar-a0 1
+done mixed-p1-b03-ar-a0 decode TPS 77.7067 accepted 0/0
+::orx:: {"phase":"eval","step":106,"of":168,"unit":"requests","m":{"tps":77.7067}}
+begin mixed-p1-b03-specialists-a0 1
+done mixed-p1-b03-specialists-a0 decode TPS 111.4372 accepted 286/895
+rounds excluding warmup 224
+::orx:: {"phase":"eval","step":107,"of":168,"unit":"requests","m":{"tps":111.4372}}
+begin mixed-p1-b03-general-a0 1
+done mixed-p1-b03-general-a0 decode TPS 116.9199 accepted 315/778
+rounds excluding warmup 195
+::orx:: {"phase":"eval","step":108,"of":168,"unit":"requests","m":{"tps":116.9199}}
+begin mixed-p1-b03-round-a0 1
+done mixed-p1-b03-round-a0 decode TPS 116.4059 accepted 305/818
+rounds excluding warmup 205
+::orx:: {"phase":"eval","step":109,"of":168,"unit":"requests","m":{"tps":116.4059}}
+begin mixed-p1-b03-once-a0 1
+done mixed-p1-b03-once-a0 decode TPS 105.1415 accepted 321/755
+rounds excluding warmup 189
+::orx:: {"phase":"eval","step":110,"of":168,"unit":"requests","m":{"tps":105.1415}}
+begin mixed-p1-b03-python-a0 1
+done mixed-p1-b03-python-a0 decode TPS 110.6540 accepted 282/911
+rounds excluding warmup 228
+::orx:: {"phase":"eval","step":111,"of":168,"unit":"requests","m":{"tps":110.654}}
+begin mixed-p1-b03-fr32-a0 1
+done mixed-p1-b03-fr32-a0 decode TPS 114.2088 accepted 299/842
+rounds excluding warmup 211
+::orx:: {"phase":"eval","step":112,"of":168,"unit":"requests","m":{"tps":114.2088}}
+begin mixed-p1-b04-fr32-a0 1
+done mixed-p1-b04-fr32-a0 decode TPS 100.5839 accepted 161/580
+rounds excluding warmup 145
+::orx:: {"phase":"eval","step":113,"of":168,"unit":"requests","m":{"tps":100.5839}}
+begin mixed-p1-b04-ar-a0 1
+done mixed-p1-b04-ar-a0 decode TPS 78.1985 accepted 0/0
+::orx:: {"phase":"eval","step":114,"of":168,"unit":"requests","m":{"tps":78.1985}}
+begin mixed-p1-b04-specialists-a0 1
+done mixed-p1-b04-specialists-a0 decode TPS 101.5235 accepted 157/596
+rounds excluding warmup 149
+::orx:: {"phase":"eval","step":115,"of":168,"unit":"requests","m":{"tps":101.5235}}
+begin mixed-p1-b04-general-a0 1
+done mixed-p1-b04-general-a0 decode TPS 101.7806 accepted 167/556
+rounds excluding warmup 139
+::orx:: {"phase":"eval","step":116,"of":168,"unit":"requests","m":{"tps":101.7806}}
+begin mixed-p1-b04-round-a0 1
+done mixed-p1-b04-round-a0 decode TPS 104.2819 accepted 164/568
+rounds excluding warmup 142
+::orx:: {"phase":"eval","step":117,"of":168,"unit":"requests","m":{"tps":104.2819}}
+begin mixed-p1-b04-once-a0 1
+done mixed-p1-b04-once-a0 decode TPS 79.3550 accepted 114/768
+rounds excluding warmup 192
+::orx:: {"phase":"eval","step":118,"of":168,"unit":"requests","m":{"tps":79.355}}
+begin mixed-p1-b04-python-a0 1
+done mixed-p1-b04-python-a0 decode TPS 99.5495 accepted 153/612
+rounds excluding warmup 153
+::orx:: {"phase":"eval","step":119,"of":168,"unit":"requests","m":{"tps":99.5495}}
+begin mixed-p1-b05-fr32-a0 1
+done mixed-p1-b05-fr32-a0 decode TPS 93.3789 accepted 178/744
+rounds excluding warmup 186
+::orx:: {"phase":"eval","step":120,"of":168,"unit":"requests","m":{"tps":93.3789}}
+begin mixed-p1-b05-ar-a0 1
+done mixed-p1-b05-ar-a0 decode TPS 78.1452 accepted 0/0
+::orx:: {"phase":"eval","step":121,"of":168,"unit":"requests","m":{"tps":78.1452}}
+begin mixed-p1-b05-specialists-a0 1
+done mixed-p1-b05-specialists-a0 decode TPS 102.8982 accepted 189/700
+rounds excluding warmup 175
+::orx:: {"phase":"eval","step":122,"of":168,"unit":"requests","m":{"tps":102.8982}}
+begin mixed-p1-b05-general-a0 1
+done mixed-p1-b05-general-a0 decode TPS 104.4858 accepted 207/628
+rounds excluding warmup 157
+::orx:: {"phase":"eval","step":123,"of":168,"unit":"requests","m":{"tps":104.4858}}
+begin mixed-p1-b05-round-a0 1
+done mixed-p1-b05-round-a0 decode TPS 109.0041 accepted 206/632
+rounds excluding warmup 158
+::orx:: {"phase":"eval","step":124,"of":168,"unit":"requests","m":{"tps":109.0041}}
+begin mixed-p1-b05-once-a0 1
+done mixed-p1-b05-once-a0 decode TPS 97.0739 accepted 217/588
+rounds excluding warmup 147
+::orx:: {"phase":"eval","step":125,"of":168,"unit":"requests","m":{"tps":97.0739}}
+begin mixed-p1-b05-python-a0 1
+done mixed-p1-b05-python-a0 decode TPS 84.0034 accepted 148/864
+rounds excluding warmup 216
+::orx:: {"phase":"eval","step":126,"of":168,"unit":"requests","m":{"tps":84.0034}}
+begin mixed-p1-b06-python-a0 1
+done mixed-p1-b06-python-a0 decode TPS 95.7235 accepted 132/572
+rounds excluding warmup 143
+::orx:: {"phase":"eval","step":127,"of":168,"unit":"requests","m":{"tps":95.7235}}
+begin mixed-p1-b06-fr32-a0 1
+done mixed-p1-b06-fr32-a0 decode TPS 111.5891 accepted 157/472
+rounds excluding warmup 118
+::orx:: {"phase":"eval","step":128,"of":168,"unit":"requests","m":{"tps":111.5891}}
+begin mixed-p1-b06-ar-a0 1
+done mixed-p1-b06-ar-a0 decode TPS 78.2612 accepted 0/0
+::orx:: {"phase":"eval","step":129,"of":168,"unit":"requests","m":{"tps":78.2612}}
+begin mixed-p1-b06-specialists-a0 1
+done mixed-p1-b06-specialists-a0 decode TPS 114.9068 accepted 157/472
+rounds excluding warmup 118
+::orx:: {"phase":"eval","step":130,"of":168,"unit":"requests","m":{"tps":114.9068}}
+begin mixed-p1-b06-general-a0 1
+done mixed-p1-b06-general-a0 decode TPS 112.7032 accepted 161/456
+rounds excluding warmup 114
+::orx:: {"phase":"eval","step":131,"of":168,"unit":"requests","m":{"tps":112.7032}}
+begin mixed-p1-b06-round-a0 1
+done mixed-p1-b06-round-a0 decode TPS 116.9870 accepted 161/456
+rounds excluding warmup 114
+::orx:: {"phase":"eval","step":132,"of":168,"unit":"requests","m":{"tps":116.987}}
+begin mixed-p1-b06-once-a0 1
+done mixed-p1-b06-once-a0 decode TPS 94.5054 accepted 130/580
+rounds excluding warmup 145
+::orx:: {"phase":"eval","step":133,"of":168,"unit":"requests","m":{"tps":94.5054}}
+begin mixed-p1-b07-once-a0 1
+done mixed-p1-b07-once-a0 decode TPS 108.6333 accepted 202/460
+rounds excluding warmup 115
+::orx:: {"phase":"eval","step":134,"of":168,"unit":"requests","m":{"tps":108.6333}}
+begin mixed-p1-b07-python-a0 1
+done mixed-p1-b07-python-a0 decode TPS 100.7739 accepted 160/628
+rounds excluding warmup 157
+::orx:: {"phase":"eval","step":135,"of":168,"unit":"requests","m":{"tps":100.7739}}
+begin mixed-p1-b07-fr32-a0 1
+done mixed-p1-b07-fr32-a0 decode TPS 113.6385 accepted 184/532
+rounds excluding warmup 133
+::orx:: {"phase":"eval","step":136,"of":168,"unit":"requests","m":{"tps":113.6385}}
+begin mixed-p1-b07-ar-a0 1
+done mixed-p1-b07-ar-a0 decode TPS 78.1073 accepted 0/0
+::orx:: {"phase":"eval","step":137,"of":168,"unit":"requests","m":{"tps":78.1073}}
+begin mixed-p1-b07-specialists-a0 1
+done mixed-p1-b07-specialists-a0 decode TPS 111.8547 accepted 177/560
+rounds excluding warmup 140
+::orx:: {"phase":"eval","step":138,"of":168,"unit":"requests","m":{"tps":111.8547}}
+begin mixed-p1-b07-general-a0 1
+done mixed-p1-b07-general-a0 decode TPS 120.6710 accepted 201/464
+rounds excluding warmup 116
+::orx:: {"phase":"eval","step":139,"of":168,"unit":"requests","m":{"tps":120.671}}
+begin mixed-p1-b07-round-a0 1
+done mixed-p1-b07-round-a0 decode TPS 122.7628 accepted 197/480
+rounds excluding warmup 120
+::orx:: {"phase":"eval","step":140,"of":168,"unit":"requests","m":{"tps":122.7628}}
+begin mixed-p1-b08-once-a0 1
+done mixed-p1-b08-once-a0 decode TPS 76.8373 accepted 109/800
+rounds excluding warmup 200
+::orx:: {"phase":"eval","step":141,"of":168,"unit":"requests","m":{"tps":76.8373}}
+begin mixed-p1-b08-python-a0 1
+done mixed-p1-b08-python-a0 decode TPS 100.1930 accepted 156/612
+rounds excluding warmup 153
+::orx:: {"phase":"eval","step":142,"of":168,"unit":"requests","m":{"tps":100.193}}
+begin mixed-p1-b08-fr32-a0 1
+done mixed-p1-b08-fr32-a0 decode TPS 107.1582 accepted 172/548
+rounds excluding warmup 137
+::orx:: {"phase":"eval","step":143,"of":168,"unit":"requests","m":{"tps":107.1582}}
+begin mixed-p1-b08-ar-a0 1
+done mixed-p1-b08-ar-a0 decode TPS 78.0146 accepted 0/0
+::orx:: {"phase":"eval","step":144,"of":168,"unit":"requests","m":{"tps":78.0146}}
+begin mixed-p1-b08-specialists-a0 1
+done mixed-p1-b08-specialists-a0 decode TPS 108.0119 accepted 168/564
+rounds excluding warmup 141
+::orx:: {"phase":"eval","step":145,"of":168,"unit":"requests","m":{"tps":108.0119}}
+begin mixed-p1-b08-general-a0 1
+done mixed-p1-b08-general-a0 decode TPS 108.2595 accepted 176/532
+rounds excluding warmup 133
+::orx:: {"phase":"eval","step":146,"of":168,"unit":"requests","m":{"tps":108.2595}}
+begin mixed-p1-b08-round-a0 1
+done mixed-p1-b08-round-a0 decode TPS 108.6533 accepted 172/548
+rounds excluding warmup 137
+::orx:: {"phase":"eval","step":147,"of":168,"unit":"requests","m":{"tps":108.6533}}
+begin mixed-p1-b09-round-a0 1
+done mixed-p1-b09-round-a0 decode TPS 122.8774 accepted 320/764
+rounds excluding warmup 191
+::orx:: {"phase":"eval","step":148,"of":168,"unit":"requests","m":{"tps":122.8774}}
+begin mixed-p1-b09-once-a0 1
+done mixed-p1-b09-once-a0 decode TPS 114.2279 accepted 336/698
+rounds excluding warmup 175
+::orx:: {"phase":"eval","step":149,"of":168,"unit":"requests","m":{"tps":114.2279}}
+begin mixed-p1-b09-python-a0 1
+done mixed-p1-b09-python-a0 decode TPS 111.0161 accepted 283/909
+rounds excluding warmup 228
+::orx:: {"phase":"eval","step":150,"of":168,"unit":"requests","m":{"tps":111.0161}}
+begin mixed-p1-b09-fr32-a0 1
+done mixed-p1-b09-fr32-a0 decode TPS 121.7462 accepted 312/793
+rounds excluding warmup 199
+::orx:: {"phase":"eval","step":151,"of":168,"unit":"requests","m":{"tps":121.7462}}
+begin mixed-p1-b09-ar-a0 1
+done mixed-p1-b09-ar-a0 decode TPS 77.8883 accepted 0/0
+::orx:: {"phase":"eval","step":152,"of":168,"unit":"requests","m":{"tps":77.8883}}
+begin mixed-p1-b09-specialists-a0 1
+done mixed-p1-b09-specialists-a0 decode TPS 111.2571 accepted 285/901
+rounds excluding warmup 226
+::orx:: {"phase":"eval","step":153,"of":168,"unit":"requests","m":{"tps":111.2571}}
+begin mixed-p1-b09-general-a0 1
+done mixed-p1-b09-general-a0 decode TPS 121.7674 accepted 327/732
+rounds excluding warmup 183
+::orx:: {"phase":"eval","step":154,"of":168,"unit":"requests","m":{"tps":121.7674}}
+begin mixed-p1-b10-round-a0 1
+done mixed-p1-b10-round-a0 decode TPS 95.3741 accepted 154/632
+rounds excluding warmup 158
+::orx:: {"phase":"eval","step":155,"of":168,"unit":"requests","m":{"tps":95.3741}}
+begin mixed-p1-b10-once-a0 1
+done mixed-p1-b10-once-a0 decode TPS 82.1069 accepted 123/756
+rounds excluding warmup 189
+::orx:: {"phase":"eval","step":156,"of":168,"unit":"requests","m":{"tps":82.1069}}
+begin mixed-p1-b10-python-a0 1
+done mixed-p1-b10-python-a0 decode TPS 79.5989 accepted 117/780
+rounds excluding warmup 195
+::orx:: {"phase":"eval","step":157,"of":168,"unit":"requests","m":{"tps":79.5989}}
+begin mixed-p1-b10-fr32-a0 1
+done mixed-p1-b10-fr32-a0 decode TPS 93.9138 accepted 154/632
+rounds excluding warmup 158
+::orx:: {"phase":"eval","step":158,"of":168,"unit":"requests","m":{"tps":93.9138}}
+begin mixed-p1-b10-ar-a0 1
+done mixed-p1-b10-ar-a0 decode TPS 77.6424 accepted 0/0
+::orx:: {"phase":"eval","step":159,"of":168,"unit":"requests","m":{"tps":77.6424}}
+begin mixed-p1-b10-specialists-a0 1
+done mixed-p1-b10-specialists-a0 decode TPS 93.8841 accepted 147/660
+rounds excluding warmup 165
+::orx:: {"phase":"eval","step":160,"of":168,"unit":"requests","m":{"tps":93.8841}}
+begin mixed-p1-b10-general-a0 1
+done mixed-p1-b10-general-a0 decode TPS 93.5261 accepted 157/620
+rounds excluding warmup 155
+::orx:: {"phase":"eval","step":161,"of":168,"unit":"requests","m":{"tps":93.5261}}
+begin mixed-p1-b11-general-a0 1
+done mixed-p1-b11-general-a0 decode TPS 105.4529 accepted 158/492
+rounds excluding warmup 123
+::orx:: {"phase":"eval","step":162,"of":168,"unit":"requests","m":{"tps":105.4529}}
+begin mixed-p1-b11-round-a0 1
+done mixed-p1-b11-round-a0 decode TPS 107.3311 accepted 155/504
+rounds excluding warmup 126
+::orx:: {"phase":"eval","step":163,"of":168,"unit":"requests","m":{"tps":107.3311}}
+begin mixed-p1-b11-once-a0 1
+done mixed-p1-b11-once-a0 decode TPS 95.3317 accepted 165/464
+rounds excluding warmup 116
+::orx:: {"phase":"eval","step":164,"of":168,"unit":"requests","m":{"tps":95.3317}}
+begin mixed-p1-b11-python-a0 1
+done mixed-p1-b11-python-a0 decode TPS 94.9210 accepted 132/596
+rounds excluding warmup 149
+::orx:: {"phase":"eval","step":165,"of":168,"unit":"requests","m":{"tps":94.921}}
+begin mixed-p1-b11-fr32-a0 1
+done mixed-p1-b11-fr32-a0 decode TPS 101.3957 accepted 148/532
+rounds excluding warmup 133
+::orx:: {"phase":"eval","step":166,"of":168,"unit":"requests","m":{"tps":101.3957}}
+begin mixed-p1-b11-ar-a0 1
+done mixed-p1-b11-ar-a0 decode TPS 77.9622 accepted 0/0
+::orx:: {"phase":"eval","step":167,"of":168,"unit":"requests","m":{"tps":77.9622}}
+begin mixed-p1-b11-specialists-a0 1
+done mixed-p1-b11-specialists-a0 decode TPS 98.4234 accepted 139/568
+rounds excluding warmup 142
+::orx:: {"phase":"eval","step":168,"of":168,"unit":"requests","m":{"tps":98.4234}}
+::orx:: {"phase":"audit","step":0,"of":1,"unit":"checks"}
+pooled ar decode TPS 78.000111 n 24
+pooled fr32 decode TPS 107.502771 n 24
+pooled python decode TPS 97.170392 n 24
+pooled once decode TPS 94.978071 n 24
+pooled round decode TPS 111.859395 n 24
+pooled general decode TPS 109.982534 n 24
+pooled specialists decode TPS 106.201792 n 24
+completed 168 of 168
+::orx:: {"phase":"audit","step":1,"of":1,"unit":"checks"}

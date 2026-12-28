@@ -2558,5 +2558,651 @@
       "compared": 240,
       "max_abs": 0.0
     }
+  },
+  "mixed": {
+    "methods": {
+      "ar": {
+        "responses": 24,
+        "counted_tokens": 8378,
+        "decode_s": 107.410103,
+        "tps": 78.00011140479029,
+        "versus_ar": 1.0,
+        "mean_response_s": 4.647788232499999,
+        "p95_response_s": 6.7420618643,
+        "completion_s": 111.54691757999998,
+        "tps_by_pass": [
+          78.01267723697163,
+          77.9875496200206
+        ],
+        "rounds": 0,
+        "proposed": 0,
+        "accepted": 0,
+        "acceptance": null,
+        "tokens_per_round": null,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": []
+      },
+      "fr32": {
+        "responses": 24,
+        "counted_tokens": 8378,
+        "decode_s": 77.932875,
+        "tps": 107.50277081398576,
+        "versus_ar": 1.3782386829691577,
+        "mean_response_s": 3.4198048438333335,
+        "p95_response_s": 4.56724900265,
+        "completion_s": 82.07531625200001,
+        "tps_by_pass": [
+          107.64357800572142,
+          107.36233151719532
+        ],
+        "rounds": 3714,
+        "proposed": 14846,
+        "accepted": 4662,
+        "acceptance": 0.31402397952310385,
+        "tokens_per_round": 2.255788906838988,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": []
+      },
+      "python": {
+        "responses": 24,
+        "counted_tokens": 8378,
+        "decode_s": 86.219679,
+        "tps": 97.17039192409891,
+        "versus_ar": 1.2457724761420186,
+        "mean_response_s": 3.764848038166667,
+        "p95_response_s": 4.8609324437,
+        "completion_s": 90.356352916,
+        "tps_by_pass": [
+          97.26923755755435,
+          97.07174698185423
+        ],
+        "rounds": 4292,
+        "proposed": 17160,
+        "accepted": 4084,
+        "acceptance": 0.237995337995338,
+        "tokens_per_round": 1.952003727865797,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": []
+      },
+      "once": {
+        "responses": 24,
+        "counted_tokens": 8378,
+        "decode_s": 88.209835,
+        "tps": 94.97807132277256,
+        "versus_ar": 1.2176658419098054,
+        "mean_response_s": 3.8478881632083333,
+        "p95_response_s": 5.12639500175,
+        "completion_s": 92.349315917,
+        "tps_by_pass": [
+          94.95041498476668,
+          95.00574377647175
+        ],
+        "rounds": 3920,
+        "proposed": 15674,
+        "accepted": 4458,
+        "acceptance": 0.28442005869592957,
+        "tokens_per_round": 2.137244897959184,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": []
+      },
+      "round": {
+        "responses": 24,
+        "counted_tokens": 8378,
+        "decode_s": 74.897598,
+        "tps": 111.85939501023785,
+        "versus_ar": 1.4340927595568553,
+        "mean_response_s": 3.2930695607083336,
+        "p95_response_s": 4.50659030895,
+        "completion_s": 79.033669457,
+        "tps_by_pass": [
+          111.928191959441,
+          111.79068258152519
+        ],
+        "rounds": 3558,
+        "proposed": 14228,
+        "accepted": 4820,
+        "acceptance": 0.3387686252459938,
+        "tokens_per_round": 2.35469364811692,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": []
+      },
+      "general": {
+        "responses": 24,
+        "counted_tokens": 8378,
+        "decode_s": 76.17573200000001,
+        "tps": 109.98253354493527,
+        "versus_ar": 1.410030467445984,
+        "mean_response_s": 3.3464401335833327,
+        "p95_response_s": 4.5075104892999995,
+        "completion_s": 80.31456320599999,
+        "tps_by_pass": [
+          109.9863770752577,
+          109.97869028323176
+        ],
+        "rounds": 3462,
+        "proposed": 13844,
+        "accepted": 4912,
+        "acceptance": 0.35481074833863047,
+        "tokens_per_round": 2.4199884459849796,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": []
+      },
+      "specialists": {
+        "responses": 24,
+        "counted_tokens": 8378,
+        "decode_s": 78.887558,
+        "tps": 106.20179166909945,
+        "versus_ar": 1.3615594869852607,
+        "mean_response_s": 3.459699314333333,
+        "p95_response_s": 4.7404071812,
+        "completion_s": 83.032783544,
+        "tps_by_pass": [
+          106.4090455156881,
+          105.99534359343293
+        ],
+        "rounds": 3900,
+        "proposed": 15592,
+        "accepted": 4478,
+        "acceptance": 0.2871985633658286,
+        "tokens_per_round": 2.148205128205128,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": []
+      }
+    },
+    "contrasts": [
+      {
+        "candidate": "round",
+        "reference": "fr32",
+        "delta_pct": 4.0525692159046445,
+        "ci95_pct": [
+          1.635786055594341,
+          7.282868862070682
+        ],
+        "by_pass_pct": [
+          3.980371177825237,
+          4.124678555085803
+        ],
+        "blocks": 12,
+        "wins": 11,
+        "by_block_pct": [
+          -1.979685561333644,
+          2.83255317026494,
+          9.435058196688484,
+          1.7015068381790899,
+          3.6364241235178563,
+          16.392550171075506,
+          4.9101397406022596,
+          7.892637697794869,
+          1.41546019298171,
+          0.7125271883634321,
+          1.6742101291031375,
+          5.843537448680802
+        ]
+      },
+      {
+        "candidate": "round",
+        "reference": "once",
+        "delta_pct": 17.773917128824344,
+        "ci95_pct": [
+          13.13879098978306,
+          23.60959742199661
+        ],
+        "by_pass_pct": [
+          17.880676959019226,
+          17.667288458416607
+        ],
+        "blocks": 12,
+        "wins": 12,
+        "by_block_pct": [
+          20.292391444370274,
+          11.952528872219869,
+          19.434218657107593,
+          11.25184849594769,
+          31.818476499189607,
+          11.818477050946385,
+          23.60200435028066,
+          13.377243581664722,
+          41.525914832545666,
+          7.6109864132424265,
+          16.461333608923457,
+          12.695369462109474
+        ]
+      },
+      {
+        "candidate": "round",
+        "reference": "general",
+        "delta_pct": 1.706508665337969,
+        "ci95_pct": [
+          0.6419618520779707,
+          3.0364221897219767
+        ],
+        "by_pass_pct": [
+          1.765504906898241,
+          1.6475849036090118
+        ],
+        "blocks": 12,
+        "wins": 9,
+        "by_block_pct": [
+          -0.616958999189321,
+          -1.086077644888439,
+          8.264022507470425,
+          -0.28945688243336987,
+          2.7386675765588953,
+          3.932161076010088,
+          3.735793435398005,
+          1.7051899276586013,
+          1.2469177561582168,
+          0.7994289587044623,
+          2.396836928425139,
+          1.821033814542905
+        ]
+      },
+      {
+        "candidate": "specialists",
+        "reference": "python",
+        "delta_pct": 9.294394687689532,
+        "ci95_pct": [
+          4.996997055295215,
+          14.085860203559525
+        ],
+        "by_pass_pct": [
+          9.3964013573415,
+          9.19278460420292
+        ],
+        "blocks": 12,
+        "wins": 11,
+        "by_block_pct": [
+          13.986988661859613,
+          2.0808379900532747,
+          17.872737923937997,
+          1.7598650556317041,
+          2.326656121170112,
+          21.988554613169953,
+          20.002483476934586,
+          11.171722998458344,
+          8.07401113963062,
+          -0.2288608731069619,
+          17.66241441263969,
+          3.7010063917944036
+        ]
+      },
+      {
+        "candidate": "round",
+        "reference": "ar",
+        "delta_pct": 43.40927595568553,
+        "ci95_pct": [
+          35.7469509209791,
+          51.14195853008788
+        ],
+        "by_pass_pct": [
+          43.474363300528005,
+          43.34426857389915
+        ],
+        "blocks": 12,
+        "wins": 12,
+        "by_block_pct": [
+          26.073170625400156,
+          68.86766577268082,
+          42.844413791487625,
+          50.26518324200844,
+          33.57944212232362,
+          39.17759825363374,
+          49.29041809992132,
+          57.36641273177454,
+          39.66722171451589,
+          57.47741762276046,
+          22.838229913940424,
+          37.20592838165449
+        ]
+      },
+      {
+        "candidate": "fr32",
+        "reference": "ar",
+        "delta_pct": 37.82386829691578,
+        "ci95_pct": [
+          30.021068627984924,
+          45.91121848779643
+        ],
+        "by_pass_pct": [
+          37.982161128431535,
+          37.66598904606917
+        ],
+        "blocks": 12,
+        "wins": 12,
+        "by_block_pct": [
+          28.619430928562405,
+          64.21615584422793,
+          30.528932999471014,
+          47.75118669687042,
+          28.89236892534861,
+          19.576036480916017,
+          42.303135301365955,
+          45.85463483852785,
+          37.7178799452722,
+          56.36328669245805,
+          20.81552417074477,
+          29.63089829474004
+        ]
+      }
+    ],
+    "families": {
+      "mixed": {
+        "ar": {
+          "tps": 78.00011140479029,
+          "versus_ar": 1.0,
+          "rounds": 0,
+          "proposed": 0,
+          "accepted": 0,
+          "accepted_per_round": null
+        },
+        "fr32": {
+          "tps": 107.50277081398575,
+          "versus_ar": 1.3782386829691577,
+          "rounds": 3714,
+          "proposed": 14846,
+          "accepted": 4662,
+          "accepted_per_round": 1.2552504038772214
+        },
+        "python": {
+          "tps": 97.17039192409891,
+          "versus_ar": 1.2457724761420186,
+          "rounds": 4292,
+          "proposed": 17160,
+          "accepted": 4084,
+          "accepted_per_round": 0.9515377446411929
+        },
+        "once": {
+          "tps": 94.97807132277258,
+          "versus_ar": 1.2176658419098054,
+          "rounds": 3920,
+          "proposed": 15674,
+          "accepted": 4458,
+          "accepted_per_round": 1.1372448979591836
+        },
+        "round": {
+          "tps": 111.85939501023785,
+          "versus_ar": 1.4340927595568553,
+          "rounds": 3558,
+          "proposed": 14228,
+          "accepted": 4820,
+          "accepted_per_round": 1.3546936481169196
+        },
+        "general": {
+          "tps": 109.98253354493528,
+          "versus_ar": 1.410030467445984,
+          "rounds": 3462,
+          "proposed": 13844,
+          "accepted": 4912,
+          "accepted_per_round": 1.4188330444829578
+        },
+        "specialists": {
+          "tps": 106.20179166909945,
+          "versus_ar": 1.3615594869852607,
+          "rounds": 3900,
+          "proposed": 15592,
+          "accepted": 4478,
+          "accepted_per_round": 1.1482051282051282
+        }
+      }
+    },
+    "mean_startup_s": 1.137888574125966,
+    "mean_warmup_s": 0.3657555568095238,
+    "quality": {
+      "ar": {
+        "mixed": {
+          "n": 12,
+          "limit": 2,
+          "metric": "structure",
+          "value": 11
+        }
+      },
+      "fr32": {
+        "mixed": {
+          "n": 12,
+          "limit": 2,
+          "metric": "structure",
+          "value": 11
+        }
+      },
+      "python": {
+        "mixed": {
+          "n": 12,
+          "limit": 2,
+          "metric": "structure",
+          "value": 11
+        }
+      },
+      "once": {
+        "mixed": {
+          "n": 12,
+          "limit": 2,
+          "metric": "structure",
+          "value": 11
+        }
+      },
+      "round": {
+        "mixed": {
+          "n": 12,
+          "limit": 2,
+          "metric": "structure",
+          "value": 11
+        }
+      },
+      "general": {
+        "mixed": {
+          "n": 12,
+          "limit": 2,
+          "metric": "structure",
+          "value": 11
+        }
+      },
+      "specialists": {
+        "mixed": {
+          "n": 12,
+          "limit": 2,
+          "metric": "structure",
+          "value": 11
+        }
+      }
+    },
+    "routing": {
+      "once": {
+        "rounds": 3920,
+        "switches": 0,
+        "switched_responses": 0,
+        "choices": {
+          "russian": 2190,
+          "full": 1730
+        },
+        "by_family": {
+          "mixed": {
+            "russian": 2190,
+            "full": 1730
+          }
+        },
+        "by_workload": {
+          "mixed-ru": {
+            "russian": 2190
+          },
+          "mixed-es": {
+            "full": 1730
+          }
+        },
+        "accepted": {
+          "russian": 1486,
+          "full": 2972
+        },
+        "decision_us": 3650.0,
+        "responses": 24,
+        "no_draft": 0,
+        "mean_decision_us_per_round": 0.9311224489795918
+      },
+      "round": {
+        "rounds": 3558,
+        "switches": 1720,
+        "switched_responses": 24,
+        "choices": {
+          "russian": 926,
+          "spanish": 892,
+          "fr32": 674,
+          "python": 648,
+          "full": 418
+        },
+        "by_family": {
+          "mixed": {
+            "russian": 926,
+            "spanish": 892,
+            "fr32": 674,
+            "python": 648,
+            "full": 418
+          }
+        },
+        "by_workload": {
+          "mixed-ru": {
+            "russian": 904,
+            "spanish": 50,
+            "fr32": 262,
+            "python": 360,
+            "full": 118
+          },
+          "mixed-es": {
+            "full": 300,
+            "fr32": 412,
+            "spanish": 842,
+            "python": 288,
+            "russian": 22
+          }
+        },
+        "accepted": {
+          "russian": 564,
+          "spanish": 858,
+          "fr32": 1188,
+          "python": 1250,
+          "full": 960
+        },
+        "decision_us": 381974.0,
+        "responses": 24,
+        "no_draft": 0,
+        "mean_decision_us_per_round": 107.35637998875772
+      },
+      "general": {
+        "rounds": 3462,
+        "switches": 788,
+        "switched_responses": 24,
+        "choices": {
+          "fr32": 2804,
+          "full": 658
+        },
+        "by_family": {
+          "mixed": {
+            "fr32": 2804,
+            "full": 658
+          }
+        },
+        "by_workload": {
+          "mixed-ru": {
+            "fr32": 1460,
+            "full": 200
+          },
+          "mixed-es": {
+            "full": 458,
+            "fr32": 1344
+          }
+        },
+        "accepted": {
+          "fr32": 3588,
+          "full": 1324
+        },
+        "decision_us": 383922.0,
+        "responses": 24,
+        "no_draft": 0,
+        "mean_decision_us_per_round": 110.89601386481803
+      },
+      "specialists": {
+        "rounds": 3900,
+        "switches": 1224,
+        "switched_responses": 24,
+        "choices": {
+          "russian": 1122,
+          "spanish": 1306,
+          "python": 1472
+        },
+        "by_family": {
+          "mixed": {
+            "russian": 1122,
+            "spanish": 1306,
+            "python": 1472
+          }
+        },
+        "by_workload": {
+          "mixed-ru": {
+            "russian": 1078,
+            "spanish": 72,
+            "python": 620
+          },
+          "mixed-es": {
+            "spanish": 1234,
+            "python": 852,
+            "russian": 44
+          }
+        },
+        "accepted": {
+          "russian": 728,
+          "spanish": 1170,
+          "python": 2580
+        },
+        "decision_us": 434428.0,
+        "responses": 24,
+        "no_draft": 0,
+        "mean_decision_us_per_round": 111.39179487179487
+      }
+    },
+    "first_decisions": {
+      "compared": 24,
+      "max_abs": 0.0
+    },
+    "section_choices": {
+      "explanation": {
+        "russian": 224,
+        "spanish": 215,
+        "fr32": 47,
+        "python": 22,
+        "full": 53
+      },
+      "code": {
+        "python": 84,
+        "fr32": 75,
+        "full": 30,
+        "spanish": 12
+      },
+      "walkthrough": {
+        "python": 184,
+        "russian": 179,
+        "full": 117,
+        "fr32": 184,
+        "spanish": 214
+      },
+      "unclassified": {
+        "python": 34,
+        "russian": 60,
+        "full": 9,
+        "fr32": 31,
+        "spanish": 5
+      }
+    }
   }
 }

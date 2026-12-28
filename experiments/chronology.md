@@ -164,3 +164,4 @@
 | 21:26:56 | Калибровка 31 режима | 1 860/1 860. Fixed FR32 88,29 TPS, Python 76,32 среди 8K, n-gram 91,78 | `4cccd4e1fc` | [728f9f54-a160-4ffb-86f5-960fd6c70b44](qwen3-retention/data/calibrate/run.log) |
 | 22:14:04 | Обучение и проверка пяти режимов | 305/305. Round 92,68 TPS, FR32 88,44, Once 85,43. Эпоха 8 | `277e9f3c81` | [b4ec47e4-91e9-444e-91e5-63632da54220](qwen3-retention/data/train/run.log) |
 | 22:24:18 | Независимый тест 14 режимов | 3 360/3 360. Round 90,53 TPS, FR32 86,33. Прирост 4,86%, 12/12 блоков. n-gram 94,17 | `e020b9845f` | [9c83715b-40d9-49d7-bcac-b944c5fc5d59](qwen3-retention/data/test/run.log) |
+| 23:45:46 | Переходы между текстом и Python | 168/168. Round 111,86 TPS, Once 94,98, FR32 107,50. К Once +17,77%, 12/12 блоков | `765fc6c528` | [8dc6a9d7-920f-4ba7-8bd0-a8c599cb3430](qwen3-retention/data/mixed/run.log) |
