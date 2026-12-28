@@ -151,3 +151,13 @@
 | 05:21:01 | Qwen3-1.7B, ещё 300 запросов, шесть групп статей | 3 600/3 600, роутер 88,67 TPS, словарь 32 768 дал 88,35. С AR совпали 2 980/3 000 пар, все остановки одинаковы | `d8ed2febc8` | `63091b4a-57f4-41e5-9170-436e0b2a7413` · [лог](qwen3-drafter-router/data/replication/run.log) |
 | 06:59:12 | Qwen3 без драфтера, влияние группировки токенов | 18/18 повторных ответов, 30 векторов логитов. На одной цели воспроизведены три расхождения из трёх | `b64ffd5ea2` | `e54705b9-96c1-4bae-8c8f-e037e242cebc` · [лог](qwen3-drafter-router/data/probe-extended/run.log) |
 | 10:23:54 | Qwen3, размещение штатных DSpark и EAGLE-3 на Metal | 12/12 совпадений с калибровкой. На GPU загружены 29/29, 5/5 и 2/2 слоя соответственно. [Разбор замедления](qwen3-drafter-router/diagnosis/results.md) | `4ca59fe440` | `4818d075-3ea8-4311-a898-d116c518a2a9` · [лог](qwen3-drafter-router/data/placement/run.log) |
+
+<a id="retention20261228"></a>
+## 2026-12-28 · Влияние состава словаря на Qwen3-1.7B
+
+[Протокол](qwen3-retention/protocol.md) · [Результаты](qwen3-retention/results.md) · [Манифест](qwen3-retention/runs.json)
+
+| МСК | Эксперимент ORX | Статус | Ревизия | Run ID и вывод |
+|---|---|---|---|---|
+| 21:12:05 | Проверка пяти голов и признаков | 50/50. Совпало 153/153 раундов Full и 192/192 компактных ID | `e84326a289` | [8fbae9f7-57f7-4151-ab5f-990f6b763b77](qwen3-retention/data/verify/run.log) |
+| 21:16:41 | Пять черновиков на одном префиксе | 300/300. Train 9 839 и calibration 2 303 пригодных раунда | `c204f6fba6` | [517fde43-f7e3-447d-a677-69f768e7d3e2](qwen3-retention/data/teacher/run.log) |

@@ -1,0 +1,117 @@
+{
+  "verify": {
+    "responses": 50,
+    "cells": 10,
+    "scores": {
+      "ar": {
+        "counted": 314,
+        "seconds": 5.995559999999999,
+        "tps": 52.37208867895577
+      },
+      "dspark-4": {
+        "counted": 314,
+        "seconds": 10.337225,
+        "tps": 30.375656909857337
+      },
+      "full": {
+        "counted": 314,
+        "seconds": 9.167167,
+        "tps": 34.252675881218266
+      },
+      "fr32": {
+        "counted": 314,
+        "seconds": 7.584441,
+        "tps": 41.40054619714228
+      },
+      "russian": {
+        "counted": 314,
+        "seconds": 11.761959999999998,
+        "tps": 26.696230900292132
+      },
+      "python": {
+        "counted": 314,
+        "seconds": 4.314814999999999,
+        "tps": 72.7725290655567
+      },
+      "spanish": {
+        "counted": 314,
+        "seconds": 5.104245,
+        "tps": 61.517423242810644
+      },
+      "teacher": {
+        "counted": 314,
+        "seconds": 4.425687,
+        "tps": 70.94943677670834
+      },
+      "teacher-host": {
+        "counted": 314,
+        "seconds": 4.240927,
+        "tps": 74.04041616373024
+      },
+      "ngram-2-4": {
+        "counted": 314,
+        "seconds": 3.765953,
+        "tps": 83.37862952617836
+      }
+    }
+  },
+  "teacher": {
+    "responses": 300,
+    "cells": 30,
+    "scores": {
+      "teacher": {
+        "counted": 24130,
+        "seconds": 379.01169,
+        "tps": 63.66558245208743
+      }
+    },
+    "labels": {
+      "train": {
+        "rounds": 10015,
+        "used": 9839,
+        "short_terminal": 257,
+        "rescue_at_4": {
+          "fr32": {
+            "positive": 13,
+            "observable": 8667
+          },
+          "russian": {
+            "positive": 36,
+            "observable": 8659
+          },
+          "python": {
+            "positive": 24,
+            "observable": 8659
+          },
+          "spanish": {
+            "positive": 37,
+            "observable": 8656
+          }
+        }
+      },
+      "cal": {
+        "rounds": 2345,
+        "used": 2303,
+        "short_terminal": 49,
+        "rescue_at_4": {
+          "fr32": {
+            "positive": 3,
+            "observable": 1987
+          },
+          "russian": {
+            "positive": 10,
+            "observable": 1987
+          },
+          "python": {
+            "positive": 7,
+            "observable": 1986
+          },
+          "spanish": {
+            "positive": 4,
+            "observable": 1987
+          }
+        }
+      }
+    }
+  }
+}
