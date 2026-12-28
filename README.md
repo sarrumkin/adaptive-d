@@ -4,6 +4,20 @@
 
 Paper · [Results and measurements](results/README.md) · [Reproduce the study](evaluation/README.md) · [LFM setup](docs/usage.md#lfm25-26b)
 
+## Qwen3-1.7B on Apple M1 Pro
+
+**Round reached 90.53 decode tokens/s, up 4.86% over fixed FR32** (86.33 tokens/s, paired 95% CI for the gain +3.80% to +5.83%). FR32 was the fastest fixed choice on calibration. Round won all 12 held-out blocks across 120 prompts and two passes. Choosing just once per answer reached 84.51 tokens/s.
+
+The fastest method overall was **n-gram** at 94.17 tokens/s. DFlash2 led the three off-the-shelf neural drafters at 81.23. Round was fastest on code and math. On translation it reached only 0.744× the speed of greedy autoregressive decoding (AR).
+
+![Decode speed relative to AR for translation, question answering, math and code](results/task-speed.svg)
+
+With one request at a time, we pool output IDs after the first token, including subsequent EOS, over server decode seconds. Mean response time was 1.024 s for Round and 1.068 s for FR32, excluding startup and warm-up. Round matched AR token IDs and stop reasons on all 240 responses in this test. [All 14 methods, task checks and intervals](results/measurements.md)
+
+On 12 separate prompts combining prose, Python and a walkthrough, Round gained 17.77% over making a single decision at the start. [Follow the choices inside one response](results/README.md#смена-словаря-внутри-ответа).
+
+To check the measurements without downloading models, install NumPy as below and run `python3 -m evaluation.analyze --timing-only`.
+
 ## Quick start
 
 The main example uses Qwen3-1.7B and its DSpark drafter, both Q8_0. Use an Apple Silicon Mac with Metal, Xcode Command Line Tools, CMake and Python 3.12. The two GGUFs and the pinned llama.cpp sources are downloaded on demand. The small router and candidate lists ship with this project.

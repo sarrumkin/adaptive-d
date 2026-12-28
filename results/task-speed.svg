@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 440" role="img" aria-labelledby="title description">
+<title id="title">Decoding speedup by task</title>
+<desc id="description">Fixed uses FR32 throughout. Round selects a vocabulary on every draft. Speedup is relative to greedy AR on the same tasks.</desc>
+<rect width="910" height="440" rx="8" fill="#ffffff"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#152f40" font-size="16">
+<text x="27" y="33" font-weight="bold" font-size="21">Decoding speedup by task</text>
+<rect x="428" y="20" width="23" height="13" fill="#89a9c3"/>
+<text x="460" y="33">Fixed (FR32)</text>
+<rect x="626" y="20" width="23" height="13" fill="#08725d"/>
+<text x="658" y="33">Round</text>
+<path d="M759 27h28" stroke="#152f40" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="795" y="33">AR (1×)</text>
+<path d="M155.00 59v322" stroke="#dde5ea"/>
+<text x="155.00" y="412" text-anchor="middle" fill="#4d6677">0×</text>
+<path d="M218.00 59v322" stroke="#dde5ea"/>
+<text x="218.00" y="412" text-anchor="middle" fill="#4d6677">0.25×</text>
+<path d="M281.00 59v322" stroke="#dde5ea"/>
+<text x="281.00" y="412" text-anchor="middle" fill="#4d6677">0.5×</text>
+<path d="M344.00 59v322" stroke="#dde5ea"/>
+<text x="344.00" y="412" text-anchor="middle" fill="#4d6677">0.75×</text>
+<path d="M407.00 59v322" stroke="#dde5ea"/>
+<text x="407.00" y="412" text-anchor="middle" fill="#4d6677">1×</text>
+<path d="M470.00 59v322" stroke="#dde5ea"/>
+<text x="470.00" y="412" text-anchor="middle" fill="#4d6677">1.25×</text>
+<path d="M533.00 59v322" stroke="#dde5ea"/>
+<text x="533.00" y="412" text-anchor="middle" fill="#4d6677">1.5×</text>
+<path d="M596.00 59v322" stroke="#dde5ea"/>
+<text x="596.00" y="412" text-anchor="middle" fill="#4d6677">1.75×</text>
+<path d="M659.00 59v322" stroke="#dde5ea"/>
+<text x="659.00" y="412" text-anchor="middle" fill="#4d6677">2×</text>
+<path d="M722.00 59v322" stroke="#dde5ea"/>
+<text x="722.00" y="412" text-anchor="middle" fill="#4d6677">2.25×</text>
+<path d="M785.00 59v322" stroke="#dde5ea"/>
+<text x="785.00" y="412" text-anchor="middle" fill="#4d6677">2.5×</text>
+<text x="135" y="105" text-anchor="end" font-weight="bold">Translation</text>
+<rect x="155" y="76" width="179.88" height="21" fill="#89a9c3"/>
+<text x="877" y="92" text-anchor="end">0.714×</text>
+<rect x="155" y="103" width="187.50" height="21" fill="#08725d"/>
+<text x="877" y="119" text-anchor="end">0.744×</text>
+<text x="135" y="185" text-anchor="end" font-weight="bold">QA</text>
+<rect x="155" y="156" width="287.90" height="21" fill="#89a9c3"/>
+<text x="877" y="172" text-anchor="end">1.142×</text>
+<rect x="155" y="183" width="295.84" height="21" fill="#08725d"/>
+<text x="877" y="199" text-anchor="end">1.174×</text>
+<text x="135" y="265" text-anchor="end" font-weight="bold">Math</text>
+<rect x="155" y="236" width="348.25" height="21" fill="#89a9c3"/>
+<text x="877" y="252" text-anchor="end">1.382×</text>
+<rect x="155" y="263" width="367.39" height="21" fill="#08725d"/>
+<text x="877" y="279" text-anchor="end">1.458×</text>
+<text x="135" y="345" text-anchor="end" font-weight="bold">Code</text>
+<rect x="155" y="316" width="525.41" height="21" fill="#89a9c3"/>
+<text x="877" y="332" text-anchor="end">2.085×</text>
+<rect x="155" y="343" width="561.39" height="21" fill="#08725d"/>
+<text x="877" y="359" text-anchor="end">2.228×</text>
+<path d="M407.00 59v322" stroke="#152f40" stroke-width="2" stroke-dasharray="5 4"/>
+</g>
+</svg>

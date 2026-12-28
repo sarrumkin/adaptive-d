@@ -12,10 +12,12 @@ Each version records a change in how the drafter makes decisions. The numbers we
 
 The [Qwen implementation](src/qwen/) uses the same retention objective as LFM, with a new tokenizer, vocabulary lists, training examples, prices and weights. [Dataset preparation](evaluation/data/README.md) records the source differences. The [paired evaluation](evaluation/protocol.md) tests fixed, once-per-answer and per-round choices with the same K4/L4 engine. L2 remains available as a fixed verification limit.
 
+[On the held-out Qwen prompts](results/README.md), Round reached 90.53 decode tokens/s against 86.33 for FR32. Within the three 8K heads, selecting by context improved throughput by 9.75% over the best fixed 8K head chosen on calibration. The n-gram baseline led the complete panel.
+
 ## Historical evidence
 
 The [original run index](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/CHANGELOG.md) links the protocols, code revisions and measurements. The version notes report those measurements. The standalone build has been checked for behavioral parity on a fixed prompt.
 
 For v2, decode TPS divides the total output tokens after the first token of each response, including subsequent EOS, by total server decode seconds. It excludes loading and warm-up. The runs used one active request on an Apple M1 Pro. End-to-end response time includes prompt processing.
 
-To inspect the local research snapshot in a separate directory, run `git worktree add --detach ../dspark-research research-archive`. The earlier Qwen3 study is on `archive/qwen3`. The current measured transfer is recorded on `research/qwen-retention`.
+The development repository keeps the earlier studies on the `research-archive` tag and the `archive/qwen3` branch. The current transfer has its own `research/qwen-retention` branch. The standalone release includes the [measurements and manifests](results/runs.json) needed to audit the new results without these references.

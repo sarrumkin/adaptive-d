@@ -194,5 +194,38 @@
       "stage.json": "defd671c00b1ebf88b675b0fa9dff697fa362d6da5084d939ff27669e93bf90a",
       "summary.json": "fb8e4f56e2dde759e64716dc26dda1a6edbcc146856b3760746bcb801d9344bb"
     }
+  },
+  "mixed": {
+    "project": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment": "78f46901-362b-4d06-a16d-301a94debb5e",
+    "run": "8dc6a9d7-920f-4ba7-8bd0-a8c599cb3430",
+    "commit": "765fc6c528970ee0f9486284c5920f6a6af1aae2",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "done",
+    "conditions": [
+      "ar",
+      "fr32",
+      "python",
+      "once",
+      "round",
+      "general",
+      "specialists"
+    ],
+    "completed": 168,
+    "planned": 168,
+    "excluded_attempts": [],
+    "source_log_sha256": "9ce26176576f073dd80f822866be324856bbafb3c970b3298e287d7676b88fbc",
+    "config": "data/mixed/stage.json",
+    "research_branch": "research/qwen-retention",
+    "research_log": "experiments/qwen3-retention/data/mixed/run.log",
+    "sha256": {
+      "provenance.json": "5d45e81320755f9f23951c6468ecd037383c692f2583aba9c9345b22efe8f396",
+      "responses.jsonl.gz": "89713b203fd32cbeacb6a7c925e4e9c9d3a6e4b9ed864f1354075280ffd12924",
+      "rounds.zip": "823a3a37a8ce3e64396cc4fd5e80d3011923aa095ee80f6967bb7843d270bc03",
+      "servers.json.gz": "1ec8383c6c7519fe8572d7e7eac0eaf40e04f7af201c8a55c95b28c5aba4de9a",
+      "stage.json": "d28a3cce8b1945dd85fcc469da700913814e7579bc6f1c5c66675de6224161b9",
+      "summary.json": "d0a8fe9317516371ca46f24ae964bbe09e301c60d6ded7ed2b22e5f00add1af3"
+    }
   }
 }
