@@ -1,0 +1,42 @@
+{
+  "verify": {
+    "project": "14601eab-4a0d-4627-a8fc-6fa299f9da6d",
+    "experiment": "b9de2be6-3a56-4bd6-9a53-76af3fd9ebfc",
+    "run": "8fbae9f7-57f7-4151-ab5f-990f6b763b77",
+    "commit": "e84326a289bdd0e1ec66c98aa048809accc43ff6",
+    "command": "python3 run.py",
+    "backend": "local",
+    "status": "done",
+    "conditions": [
+      "ar",
+      "dspark-4",
+      "full",
+      "fr32",
+      "russian",
+      "python",
+      "spanish",
+      "teacher",
+      "teacher-host",
+      "ngram-2-4"
+    ],
+    "completed": 50,
+    "planned": 50,
+    "excluded_attempts": [
+      "dev-p0-b00-ar-a0"
+    ],
+    "source_log_sha256": "d3abc615aecb1d8f3ea4b55beae4008db070daaadb0985c54001d57cb8463628",
+    "log": "data/verify/run.log",
+    "config": "data/verify/stage.json",
+    "sha256": {
+      "provenance.json": "3a024c1dcb750e350eb72c6d9520e820d7787b6fbc941f1c6b9cede983d03511",
+      "responses.jsonl.gz": "6bef0f6b5850b68fd01e39a3022e384501bcb01f74b65f66713ef7a9132306be",
+      "rounds.zip": "b17c04082989c9cc607bc058b27f5b185b6b8bf28b90859d100458de5a0a206a",
+      "run.log": "d3abc615aecb1d8f3ea4b55beae4008db070daaadb0985c54001d57cb8463628",
+      "servers.json.gz": "2eb6266374474e15cd0b61879bea83b18554f9eb1834b027f68266f613a4377e",
+      "source.tar.gz": "a92f55b9c085dce1b49f25d6d99b45ec446e54b7f2427fcc3f6562fb0568d981",
+      "stage.json": "60c023db75f0a6de1c78ae51b2e0b5184de8f70bb096e9fb602a99a55ece5721",
+      "summary.json": "ffa9d2463f50dd1e8421d6df22907ba67981ca1e35d7cab53f1055868a4d6080",
+      "verification.json": "a53e54bf849a1ef08d90c92797f2cd4aaa05e65a778e3539dc3a8e38f9384476"
+    }
+  }
+}

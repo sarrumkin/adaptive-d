@@ -1,0 +1,60 @@
+::orx:: {"phase":"setup","step":0,"of":1,"unit":"checks"}
+study {"config": {"stage": "verify", "modes": ["ar", "dspark-4", "full", "fr32", "russian", "python", "spanish", "teacher", "teacher-host", "ngram-2-4"], "inputs": {}, "dependencies": {}, "panel_sha256": "ddbe46f92a979f7a99ef1db448965a880884acc7f154778aeec61f1c61f2d2fe", "requests": 50}, "run": "8fbae9f7-57f7-4151-ab5f-990f6b763b77", "revision": "e84326a289bdd0e1ec66c98aa048809accc43ff6", "experiment": "qwen3-1-7b-adaptive-dspark-v2-0-five-head-verifi", "hardware": "Apple M1 Pro", "macos": "26.5.2", "python": "3.12.7", "binaries": {"libggml-base.1.3.0.dylib": "c330fbe391c6b268b5c0107e206aa68343417f96797ff8068a6287d3ba2c44ae", "libggml-blas.1.3.0.dylib": "0d48d858d49be876df5787785cbb472e2d4d2c4544ca50730aa5ac886ffa5009", "libggml-cpu.1.3.0.dylib": "aa2a576fcd498131949bbca610082e588522c681ca9239e0bafe1ac19ca9458e", "libggml-metal.1.3.0.dylib": "b82b2c99299f6287797c06e458735bc1b52d058d258ac5926eb05252546691f3", "libggml.1.3.0.dylib": "085b99c8bb808c16d0b1ee0738abccc14ab042fdf6f3de24f6269823c16e0f5b", "libllama-common.1.2.0.dylib": "40d309fe8629613bebe760ee8e45e613ee24a400818dc9e466a6b3368a59e973", "libllama-server-impl.dylib": "c4c240a38434b30f19bbc9dadb1e98fcd40bd5e79caafae53df8a8844e66d94e", "libllama.1.2.0.dylib": "b042b1dcbc5d3a049c03a275688ad544b4e533d95e663c68a24ddba9b9bea71e", "libmtmd.1.2.0.dylib": "27a8b4810079edef1a9f743cd9f79943a55256c01d4ab4b57c506b6d858792c7", "llama-server": "685766c9a78a61c378af2947b758192a5e04574e8a742c04c3c0c86d5771c6b9"}}
+::orx:: {"phase":"setup","step":1,"of":1,"unit":"checks"}
+begin dev-p0-b00-ar-a0 5
+done dev-p0-b00-ar-a0 decode TPS 9.9972 accepted 0/0
+cell interrupted ('dev', 0, 0, 'ar') 0 RuntimeError Resource pause {'pressure': 1, 'cpu_limit': 100, 'ac': False}
+begin dev-p0-b00-ar-a1 5
+Waiting for mains power, memory and cooling {'pressure': 1, 'cpu_limit': 100, 'ac': False}
+done dev-p0-b00-ar-a1 decode TPS 52.3721 accepted 0/0
+::orx:: {"phase":"eval","step":5,"of":50,"unit":"requests","m":{"tps":52.3721}}
+begin dev-p0-b00-dspark-4-a0 5
+done dev-p0-b00-dspark-4-a0 decode TPS 30.3757 accepted 169/578
+rounds excluding warmup 145
+::orx:: {"phase":"eval","step":10,"of":50,"unit":"requests","m":{"tps":30.3757}}
+begin dev-p0-b00-full-a0 5
+done dev-p0-b00-full-a0 decode TPS 34.2527 accepted 169/578
+rounds excluding warmup 145
+::orx:: {"phase":"eval","step":15,"of":50,"unit":"requests","m":{"tps":34.2527}}
+begin dev-p0-b00-fr32-a0 5
+done dev-p0-b00-fr32-a0 decode TPS 41.4005 accepted 157/624
+rounds excluding warmup 157
+::orx:: {"phase":"eval","step":20,"of":50,"unit":"requests","m":{"tps":41.4005}}
+begin dev-p0-b00-russian-a0 5
+done dev-p0-b00-russian-a0 decode TPS 26.6962 accepted 68/974
+rounds excluding warmup 245
+::orx:: {"phase":"eval","step":25,"of":50,"unit":"requests","m":{"tps":26.6962}}
+begin dev-p0-b00-python-a0 5
+done dev-p0-b00-python-a0 decode TPS 72.7725 accepted 104/836
+rounds excluding warmup 210
+::orx:: {"phase":"eval","step":30,"of":50,"unit":"requests","m":{"tps":72.7725}}
+begin dev-p0-b00-spanish-a0 5
+done dev-p0-b00-spanish-a0 decode TPS 61.5174 accepted 61/1002
+rounds excluding warmup 252
+::orx:: {"phase":"eval","step":35,"of":50,"unit":"requests","m":{"tps":61.5174}}
+begin dev-p0-b00-teacher-a0 5
+done dev-p0-b00-teacher-a0 decode TPS 70.9494 accepted 169/578
+rounds excluding warmup 145
+::orx:: {"phase":"eval","step":40,"of":50,"unit":"requests","m":{"tps":70.9494}}
+begin dev-p0-b00-teacher-host-a0 5
+done dev-p0-b00-teacher-host-a0 decode TPS 74.0404 accepted 169/578
+rounds excluding warmup 145
+::orx:: {"phase":"eval","step":45,"of":50,"unit":"requests","m":{"tps":74.0404}}
+begin dev-p0-b00-ngram-2-4-a0 5
+done dev-p0-b00-ngram-2-4-a0 decode TPS 83.3786 accepted 53/153
+::orx:: {"phase":"eval","step":50,"of":50,"unit":"requests","m":{"tps":83.3786}}
+::orx:: {"phase":"audit","step":0,"of":1,"unit":"checks"}
+host vs device target states maximum absolute error 0.0
+full vs stock exact proposal rounds 153 CPU compact differences 0 / 192 max lexical delta 0.0
+pooled ar decode TPS 52.372089 n 5
+pooled dspark-4 decode TPS 30.375657 n 5
+pooled full decode TPS 34.252676 n 5
+pooled fr32 decode TPS 41.400546 n 5
+pooled russian decode TPS 26.696231 n 5
+pooled python decode TPS 72.772529 n 5
+pooled spanish decode TPS 61.517423 n 5
+pooled teacher decode TPS 70.949437 n 5
+pooled teacher-host decode TPS 74.040416 n 5
+pooled ngram-2-4 decode TPS 83.37863 n 5
+completed 50 of 50
+::orx:: {"phase":"audit","step":1,"of":1,"unit":"checks"}
