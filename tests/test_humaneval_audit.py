@@ -3,12 +3,20 @@ from pathlib import Path
 import struct
 import unittest
 
-from evaluation.humaneval.audit import check_lfm_events, sensitivity
+from evaluation.design import ROOT, read
+from evaluation.humaneval.audit import check_assets, check_lfm_events, sensitivity
 from evaluation.humaneval.panel import index, in_panel
 from evaluation.humaneval.results import records
 
 
 class AuditTest(unittest.TestCase):
+    def test_locked_qwen_policy(self):
+        state = read(ROOT / "results/humaneval/qwen/provenance.json")
+        check_assets(state)
+        state["assets"]["policy"]["lambda"] = 0
+        with self.assertRaises(AssertionError):
+            check_assets(state)
+
     def test_select_whole_retried_blocks_in_both_passes(self):
         path = Path(__file__).resolve().parents[1] / "results/humaneval/qwen-pass1/responses.jsonl.gz"
         rows = records(path)

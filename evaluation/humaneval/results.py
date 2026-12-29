@@ -29,12 +29,21 @@ def records(file):
 
 
 def verify(folder):
-    if (folder / "sha256.json").exists():
-        for name, digest in read(folder / "sha256.json").items():
+    exported = (folder / "sha256.json").exists()
+    if exported:
+        manifest = read(folder / "sha256.json")
+        for name, digest in manifest.items():
             if name != Path(name).name or sha(folder / name) != digest:
                 raise ValueError(f"Hash mismatch for {name}")
     state = read(folder / "provenance.json")
     is_lfm = state["model"] == "LFM2.5-2.6B Q8_0"
+    if exported:
+        expected = {"provenance.json", "summary.json", "additional.json", "README.md", "rounds.zip",
+                    "responses.jsonl.gz", "servers.jsonl.gz", "check.jsonl.gz"}
+        if is_lfm:
+            expected.add("lfm-panel.json")
+        if set(manifest) != expected:
+            raise ValueError(f"Unexpected manifest entries: {sorted(set(manifest) ^ expected)}")
     methods = LFM_METHODS if is_lfm else METHODS
     assert state["primary"] == ("full" if is_lfm else "fr32")
     assert state["seed"] == SEED and state["resamples"] == RESAMPLES
@@ -55,6 +64,13 @@ def verify(folder):
     for row in checks:
         check_response(row)
     rows = records(folder / "responses.jsonl.gz")
+    # Check EOS independently of AR. A shared error across methods would otherwise pass.
+    eos = {124895, 124900} if is_lfm else {151643, 151645}
+    for r in checks + rows:
+        ids = r["tokens"]
+        if (not ids or (ids[-1] in eos) != (r["stop"] == "eos") or not eos.isdisjoint(ids[:-1])
+                or max(ids) >= (128000 if is_lfm else 151936)):
+            raise ValueError(f"Token sequence inconsistent with stop at {r['tag']} {r['id']}")
     tags = Counter(row["tag"] for row in rows)
     servers = records(folder / "servers.jsonl.gz")
     for server, (split, rep, block, mode) in zip(servers, schedule(methods), strict=True):
@@ -73,6 +89,8 @@ def verify(folder):
     recorded = read(folder / "summary.json")
     assert set(recorded) == {"all", "heldout", "unseen"}
     assert all(result[k] == v for k, v in recorded.items())
+    if exported:
+        assert read(folder / "additional.json") == {k: v for k, v in result.items() if k not in recorded}
     assert result["all"]["methods"]["ngram-2-4"]["proposed"] > 0
     return state, result
 

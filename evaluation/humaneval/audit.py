@@ -10,11 +10,36 @@ import numpy as np
 
 from src import LFM_ARTIFACTS, QWEN_ARTIFACTS
 from ..comparisons import paired, resample
-from ..design import read, sha
+from ..design import ROOT, read, sha
 from ..engine import tps
 from ..traces import EVENT, HEADS, ROUTED, check_trace, vocabulary_ids
-from .panel import index, in_panel
+from .panel import HERE, index, in_panel
 from .results import records, verify
+
+
+def check_assets(state):
+    """Compare the run manifest with the original calibration and pinned build inputs."""
+    assets = state["assets"]
+    if state["primary"] == "fr32":
+        lock = read(ROOT / "results/locked.json")
+        for key in ("engine", "policy", "selected"):
+            assert assets[key] == lock[key], key
+        assert assets["weights"] == lock["weights_sha256"] == sha(QWEN_ARTIFACTS / "router/router.bin")
+        calibration = ROOT / "results/data/calibrate/selection.json"
+        assert assets["calibration"] == lock["selection_sha256"] == sha(calibration)
+        previous = read(ROOT / "results/data/test/provenance.json")
+        assert assets["inputs"] == {k: v for k, v in previous["input_hashes"].items()
+                                    if not k.startswith("inputs/")}
+        assert assets["binaries"] == previous["binaries"]
+    else:
+        pins = read(ROOT / "artifacts/assets.json")
+        expected = {Path(pins[k]["url"]).name: pins[k]["sha256"] for k in ("target", "drafter")}
+        assert assets["inputs"] == {**expected, "adaptive.bin": pins["bundle_sha256"]}
+        assert assets["router"] == read(LFM_ARTIFACTS / "router/model.json")
+        assert assets["revision"] == pins["source"]["url"].split("/")[-1]
+        assert assets["patch_sha256"] == sha(HERE / "lfm.patch")
+        assert assets["engine"] == dict(k=4, verification="l4", context=2048, batch=64, slots=1, greedy=True)
+        assert "llama-server" in assets["binaries"]
 
 
 def check_lfm_events(data, rows, vocabulary):
@@ -95,6 +120,7 @@ def sensitivity(rows, ids, fixed):
 
 def audit(folder):
     state, summary = verify(folder)
+    check_assets(state)
     lfm = state["primary"] == "full"
     panel = read(folder / "lfm-panel.json") if lfm else index()
     ids = {p["id"] for p in panel if in_panel(p["history"], "heldout")}

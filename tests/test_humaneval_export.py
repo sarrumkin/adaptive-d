@@ -110,3 +110,32 @@ class ExportTest(unittest.TestCase):
             checkpoint(path, checks)
             with self.assertRaises((AssertionError, ValueError)):
                 verify(source)
+
+    def test_incomplete_manifest_inconsistent_extra_panel_and_shared_stop_error(self):
+        from evaluation.humaneval.run import checkpoint
+
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp) / "raw"
+            source.mkdir()
+            write_run(source, False)
+            dest = export(source, Path(tmp) / "exports")
+            manifest = read(dest / "sha256.json")
+            save(dest / "sha256.json", {k: v for k, v in manifest.items() if k != "rounds.zip"})
+            with self.assertRaisesRegex(ValueError, "manifest"):
+                verify(dest)
+
+            extra = dest / "additional.json"
+            save(extra, {"common": {"tasks": 123}})
+            save(dest / "sha256.json", {**manifest, "additional.json": sha(extra)})
+            with self.assertRaises(AssertionError):
+                verify(dest)
+
+            path = source / "responses.jsonl.gz"
+            rows = records(path)
+            for row in rows:
+                # Identical errors in every mode, even AR. Paired comparisons cannot detect this.
+                if row["stop"] == "eos":
+                    row["tokens"][-1] = 10
+            checkpoint(path, rows)
+            with self.assertRaisesRegex(ValueError, "stop"):
+                verify(source)
