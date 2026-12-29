@@ -1,0 +1,93 @@
+{
+  "scores": {
+    "ar": {
+      "tps": 74.29088600315548,
+      "responses": 60,
+      "rounds": 0,
+      "ms": 64085.923,
+      "proposed": 0,
+      "accepted": 0,
+      "ms_per_round": null,
+      "token_mismatch": 0,
+      "stop_mismatch": 0
+    },
+    "dflash2-4": {
+      "tps": 83.66298485766666,
+      "responses": 60,
+      "rounds": 2356,
+      "ms": 56978.603,
+      "proposed": 9406,
+      "accepted": 2409,
+      "ms_per_round": 24.184466468590834,
+      "token_mismatch": 1,
+      "stop_mismatch": 0
+    },
+    "full": {
+      "tps": 81.90149746244523,
+      "responses": 60,
+      "rounds": 2356,
+      "ms": 58204.064,
+      "proposed": 9406,
+      "accepted": 2409,
+      "ms_per_round": 24.704611205432936,
+      "token_mismatch": 1,
+      "stop_mismatch": 0
+    },
+    "fr32": {
+      "tps": 84.59863484742884,
+      "responses": 60,
+      "rounds": 2486,
+      "ms": 56348.426999999996,
+      "proposed": 9909,
+      "accepted": 2277,
+      "ms_per_round": 22.666302091713593,
+      "token_mismatch": 1,
+      "stop_mismatch": 0
+    },
+    "russian": {
+      "tps": 69.04794143274522,
+      "responses": 60,
+      "rounds": 3108,
+      "ms": 69038.988,
+      "proposed": 12384,
+      "accepted": 1654,
+      "ms_per_round": 22.213316602316603,
+      "token_mismatch": 1,
+      "stop_mismatch": 0
+    },
+    "python": {
+      "tps": 73.19185937017168,
+      "responses": 60,
+      "rounds": 2924,
+      "ms": 65130.194,
+      "proposed": 11652,
+      "accepted": 1837,
+      "ms_per_round": 22.274348153214774,
+      "token_mismatch": 1,
+      "stop_mismatch": 0
+    },
+    "spanish": {
+      "tps": 67.78925116739504,
+      "responses": 60,
+      "rounds": 3141,
+      "ms": 70320.883,
+      "proposed": 12509,
+      "accepted": 1621,
+      "ms_per_round": 22.388055714740528,
+      "token_mismatch": 1,
+      "stop_mismatch": 0
+    }
+  },
+  "selected": {
+    "fixed": "fr32",
+    "compact": "fr32",
+    "fixed8": "python"
+  },
+  "prices_ms": [
+    24.704611205432936,
+    22.666302091713593,
+    22.292604927504634,
+    22.292604927504634,
+    22.292604927504634
+  ]
+}

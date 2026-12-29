@@ -1,0 +1,40 @@
+{
+  "binaries": {
+    "libggml-base.1.3.0.dylib": "45d6a8be4b600efc447391640e2563ad0d248e97c14538cb485d879cb6779285",
+    "libggml-blas.1.3.0.dylib": "79a993f72fe2691a9c84b679df4ca2a3744d3367a48ecb28c7ad095163eaedbb",
+    "libggml-cpu.1.3.0.dylib": "5e2d30f76d8782c0e87aeffedb26a3f359dae77a6bb99bfb03162266fe54e0c9",
+    "libggml-metal.1.3.0.dylib": "72513512fe411a67af93c1ae946dd5caf387732c0f9e0a8e9ef91a897ff6bde3",
+    "libggml.1.3.0.dylib": "1897d09c8b386090eb2220f606ba43988f387e45b3964fc30b6531d4dda436e7",
+    "libllama-common.1.2.0.dylib": "481bc90c1512737451b828aa7697b881c26f0641f816c9cab4f5c3b9d9f4f615",
+    "libllama-server-impl.dylib": "b18c836f341ae096719b4f80c3ec7e8361783f8f9c790529e9308334943ff097",
+    "libllama.1.2.0.dylib": "5f55de630e5046d7b5fd2002f634aae42ab5ddd7699ebd92f0d5e46302cf2f8d",
+    "libmtmd.1.2.0.dylib": "61ef45946283029faae53f94b065cc7ef758c18ac6a444dde38556fbf8629dd7",
+    "llama-server": "e3453b7ad74c848561d4ca7482e646799a9a8554626972d456850bde9b3bd442"
+  },
+  "patched": {
+    "src/models/dflash2.cpp": "7f2988f7eb87c56972fa20ea2a18dd45524058e5c9f511d3e0d149d00067c8fb",
+    "common/speculative.cpp": "6d50b29f32cd5cedf2952594936e3fc6a3ac53ee808c70fd2389a85d8ec612bd",
+    "src/qrouter.cpp": "0703e5552fe37ad03885f2261ddab09b99719b525df42e766ec5dbd438373201",
+    "src/qrouter.h": "7d986dc7466b620619ab776d200868ffa7860a3b6b78b14e9811fe0baf1829d0",
+    "src/qrouter-policy.h": "ddcf2354a635a52c0eec8c4a90fab70cdb4a4980b34799bbe58dee0ff7ccd0fa",
+    "src/qrouter-dflash2.h": "b8c38a3f5ec5b5e97506689e6b4ad2057c3759e4b2e60b09b1cb6bd4c4d499fe",
+    "src/models/dspark.cpp": "11eb8fc1a74bf579580b09be06636a374e6d147db2e04d5951352b932f736265",
+    "src/CMakeLists.txt": "b69250ffef339adec600933f0ce4719b214255ae335650473e84484d1e70155c",
+    "tools/server/server-common.h": "5bb638c2c72ab1e6f899019d0a49fb98738894cb3f4d2017f2929f7be48d086e",
+    "tools/server/server-common.cpp": "05d436c7d15389aa9125d99e64f830fbaed7ed97c1ab02b50dacc0d38c504aae",
+    "tools/server/server-context.cpp": "c1c573d2a4006cfdbc49abb33e0d03feb3750162168a7c5fc094e50ede6182d6"
+  },
+  "sources": {
+    "src/Qwen3-1.7B/build.sh": "650989e8d42c3d4d870c39e63a6d7ed9d699aefacf7411bde50dee274c762c3c",
+    "src/Qwen3-1.7B/patches/dflash2.patch": "f7a09622f4304a40011b4349c804b97034fab7200fa9e99ab0bb168ce02ccd20",
+    "src/Qwen3-1.7B/patches/llama.cpp.patch": "7a80aff872e51bf9192652821de31fea3a6d1d30a64e04968785e194da0b2afd",
+    "src/Qwen3-1.7B/router/qrouter-policy.h": "bebee532f93154e4b37aaa07bd16367cf0caaacd8f08b5f3bccb908423685399",
+    "src/Qwen3-1.7B/router/qrouter.cpp": "43704ea3f026cf6e0e49d9106b950c1e7a347e0e455bd5a18a30b224e194e10c",
+    "src/Qwen3-1.7B/router/qrouter.h": "7d986dc7466b620619ab776d200868ffa7860a3b6b78b14e9811fe0baf1829d0",
+    "src/Qwen3-1.7B/dflash2/qrouter-dflash2.h": "b8c38a3f5ec5b5e97506689e6b4ad2057c3759e4b2e60b09b1cb6bd4c4d499fe"
+  },
+  "upstream": {
+    "url": "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/7b923e60af99239b876f33c192b736623ab573cf",
+    "sha256": "f9de435f3b356d0be32198a3db551c100dcf2f6a4c85afb9c0f69a986a422fc0"
+  }
+}

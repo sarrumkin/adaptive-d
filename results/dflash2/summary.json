@@ -1,7 +1,11 @@
 {
   "seed": 20261228,
   "resamples": 50000,
-  "selected": null,
+  "selected": {
+    "fixed": "fr32",
+    "compact": "fr32",
+    "fixed8": "python"
+  },
   "panels": {},
   "pilot": {
     "dflash2-4": {
@@ -20,5 +24,755 @@
       "tps": 68.95155146890403,
       "n": 10
     }
+  },
+  "calibration": {
+    "scores": {
+      "ar": {
+        "tps": 74.29088600315548,
+        "responses": 60,
+        "rounds": 0,
+        "ms": 64085.923,
+        "proposed": 0,
+        "accepted": 0,
+        "ms_per_round": null,
+        "token_mismatch": 0,
+        "stop_mismatch": 0
+      },
+      "dflash2-4": {
+        "tps": 83.66298485766666,
+        "responses": 60,
+        "rounds": 2356,
+        "ms": 56978.603,
+        "proposed": 9406,
+        "accepted": 2409,
+        "ms_per_round": 24.184466468590834,
+        "token_mismatch": 1,
+        "stop_mismatch": 0
+      },
+      "full": {
+        "tps": 81.90149746244523,
+        "responses": 60,
+        "rounds": 2356,
+        "ms": 58204.064,
+        "proposed": 9406,
+        "accepted": 2409,
+        "ms_per_round": 24.704611205432936,
+        "token_mismatch": 1,
+        "stop_mismatch": 0
+      },
+      "fr32": {
+        "tps": 84.59863484742884,
+        "responses": 60,
+        "rounds": 2486,
+        "ms": 56348.426999999996,
+        "proposed": 9909,
+        "accepted": 2277,
+        "ms_per_round": 22.666302091713593,
+        "token_mismatch": 1,
+        "stop_mismatch": 0
+      },
+      "russian": {
+        "tps": 69.04794143274522,
+        "responses": 60,
+        "rounds": 3108,
+        "ms": 69038.988,
+        "proposed": 12384,
+        "accepted": 1654,
+        "ms_per_round": 22.213316602316603,
+        "token_mismatch": 1,
+        "stop_mismatch": 0
+      },
+      "python": {
+        "tps": 73.19185937017168,
+        "responses": 60,
+        "rounds": 2924,
+        "ms": 65130.194,
+        "proposed": 11652,
+        "accepted": 1837,
+        "ms_per_round": 22.274348153214774,
+        "token_mismatch": 1,
+        "stop_mismatch": 0
+      },
+      "spanish": {
+        "tps": 67.78925116739504,
+        "responses": 60,
+        "rounds": 3141,
+        "ms": 70320.883,
+        "proposed": 12509,
+        "accepted": 1621,
+        "ms_per_round": 22.388055714740528,
+        "token_mismatch": 1,
+        "stop_mismatch": 0
+      }
+    },
+    "selected": {
+      "fixed": "fr32",
+      "compact": "fr32",
+      "fixed8": "python"
+    },
+    "prices_ms": [
+      24.704611205432936,
+      22.666302091713593,
+      22.292604927504634,
+      22.292604927504634,
+      22.292604927504634
+    ]
+  },
+  "calibration_differences": {
+    "dflash2-4": [
+      {
+        "id": "mgsm-ja/131",
+        "rep": 0,
+        "first_token": 81,
+        "ar_token": 16,
+        "token": 5373,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos"
+      }
+    ],
+    "full": [
+      {
+        "id": "mgsm-ja/131",
+        "rep": 0,
+        "first_token": 81,
+        "ar_token": 16,
+        "token": 5373,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos"
+      }
+    ],
+    "fr32": [
+      {
+        "id": "mgsm-ja/131",
+        "rep": 0,
+        "first_token": 81,
+        "ar_token": 16,
+        "token": 5373,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos"
+      }
+    ],
+    "russian": [
+      {
+        "id": "mgsm-ja/131",
+        "rep": 0,
+        "first_token": 81,
+        "ar_token": 16,
+        "token": 5373,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos"
+      }
+    ],
+    "python": [
+      {
+        "id": "mgsm-ja/131",
+        "rep": 0,
+        "first_token": 81,
+        "ar_token": 16,
+        "token": 5373,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos"
+      }
+    ],
+    "spanish": [
+      {
+        "id": "mgsm-ja/131",
+        "rep": 0,
+        "first_token": 81,
+        "ar_token": 16,
+        "token": 5373,
+        "ar_length": 117,
+        "length": 123,
+        "ar_stop": "eos",
+        "stop": "eos"
+      }
+    ]
+  },
+  "validation": {
+    "methods": {
+      "dflash2-4": {
+        "tps": 84.76844273773442,
+        "responses": 60,
+        "rounds": 2356,
+        "proposed": 9406,
+        "accepted": 2409,
+        "ms_per_round": 23.86907894736842,
+        "tokens_per_round": 2.0233446519524616,
+        "differences": [
+          {
+            "id": "mgsm-ja/131",
+            "rep": 0,
+            "first_token": 81,
+            "ar_token": 16,
+            "token": 5373,
+            "ar_length": 117,
+            "length": 123,
+            "ar_stop": "eos",
+            "stop": "eos"
+          }
+        ]
+      },
+      "fr32": {
+        "tps": 85.84563888037046,
+        "responses": 60,
+        "rounds": 2486,
+        "proposed": 9909,
+        "accepted": 2277,
+        "ms_per_round": 22.33704867256637,
+        "tokens_per_round": 1.917538213998391,
+        "differences": [
+          {
+            "id": "mgsm-ja/131",
+            "rep": 0,
+            "first_token": 81,
+            "ar_token": 16,
+            "token": 5373,
+            "ar_length": 117,
+            "length": 123,
+            "ar_stop": "eos",
+            "stop": "eos"
+          }
+        ]
+      },
+      "shadow": {
+        "tps": 85.61093223768101,
+        "responses": 60,
+        "rounds": 2486,
+        "proposed": 9909,
+        "accepted": 2277,
+        "ms_per_round": 22.398286806114243,
+        "tokens_per_round": 1.917538213998391,
+        "differences": [
+          {
+            "id": "mgsm-ja/131",
+            "rep": 0,
+            "first_token": 81,
+            "ar_token": 16,
+            "token": 5373,
+            "ar_length": 117,
+            "length": 123,
+            "ar_stop": "eos",
+            "stop": "eos"
+          }
+        ],
+        "choices": {
+          "fr32": 2486
+        },
+        "accepted_by_head": {
+          "fr32": 2277
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "with_draft": 60,
+        "mean_decision_us": 135.71118262268703,
+        "first_pass_regions": {},
+        "by_task": {
+          "mgsm-es": {
+            "fr32": 290
+          },
+          "xquad-de": {
+            "fr32": 54
+          },
+          "flores-es-de": {
+            "fr32": 387
+          },
+          "xquad-ru": {
+            "fr32": 39
+          },
+          "flores-ru-es": {
+            "fr32": 346
+          },
+          "flores-en-ru": {
+            "fr32": 408
+          },
+          "mgsm-ja": {
+            "fr32": 316
+          },
+          "mgsm-ru": {
+            "fr32": 322
+          },
+          "multiple-js": {
+            "fr32": 158
+          },
+          "humaneval-py": {
+            "fr32": 166
+          }
+        }
+      },
+      "transfer": {
+        "tps": 88.28153464753001,
+        "responses": 60,
+        "rounds": 2401,
+        "proposed": 9579,
+        "accepted": 2364,
+        "ms_per_round": 22.48967180341524,
+        "tokens_per_round": 1.9854227405247813,
+        "differences": [
+          {
+            "id": "mgsm-ja/131",
+            "rep": 0,
+            "first_token": 81,
+            "ar_token": 16,
+            "token": 5373,
+            "ar_length": 117,
+            "length": 123,
+            "ar_stop": "eos",
+            "stop": "eos"
+          }
+        ],
+        "choices": {
+          "spanish": 430,
+          "fr32": 890,
+          "full": 501,
+          "python": 140,
+          "russian": 440
+        },
+        "accepted_by_head": {
+          "spanish": 181,
+          "fr32": 898,
+          "full": 897,
+          "python": 186,
+          "russian": 202
+        },
+        "switches": 1008,
+        "switched_responses": 56,
+        "with_draft": 60,
+        "mean_decision_us": 137.3877551020408,
+        "first_pass_regions": {},
+        "by_task": {
+          "mgsm-es": {
+            "spanish": 67,
+            "fr32": 60,
+            "full": 135,
+            "python": 5
+          },
+          "xquad-de": {
+            "full": 19,
+            "fr32": 30,
+            "spanish": 1,
+            "russian": 2
+          },
+          "flores-es-de": {
+            "full": 41,
+            "fr32": 239,
+            "spanish": 90,
+            "python": 15,
+            "russian": 4
+          },
+          "xquad-ru": {
+            "russian": 36,
+            "full": 2
+          },
+          "flores-ru-es": {
+            "full": 15,
+            "fr32": 54,
+            "spanish": 264,
+            "russian": 3,
+            "python": 1
+          },
+          "flores-en-ru": {
+            "fr32": 139,
+            "russian": 251,
+            "full": 11
+          },
+          "mgsm-ja": {
+            "fr32": 152,
+            "full": 121,
+            "python": 9,
+            "russian": 2,
+            "spanish": 1
+          },
+          "mgsm-ru": {
+            "russian": 142,
+            "fr32": 53,
+            "full": 108,
+            "python": 8
+          },
+          "multiple-js": {
+            "full": 28,
+            "python": 49,
+            "fr32": 84
+          },
+          "humaneval-py": {
+            "fr32": 79,
+            "full": 21,
+            "python": 53,
+            "spanish": 7
+          }
+        }
+      },
+      "once": {
+        "tps": 83.78268911147553,
+        "responses": 60,
+        "rounds": 2573,
+        "proposed": 10248,
+        "accepted": 2191,
+        "ms_per_round": 22.113173338515352,
+        "tokens_per_round": 1.8527011270890013,
+        "differences": [
+          {
+            "id": "mgsm-ja/131",
+            "rep": 0,
+            "first_token": 81,
+            "ar_token": 16,
+            "token": 5373,
+            "ar_length": 117,
+            "length": 123,
+            "ar_stop": "eos",
+            "stop": "eos"
+          }
+        ],
+        "choices": {
+          "spanish": 948,
+          "full": 85,
+          "russian": 545,
+          "fr32": 554,
+          "python": 441
+        },
+        "accepted_by_head": {
+          "spanish": 543,
+          "full": 127,
+          "russian": 397,
+          "fr32": 818,
+          "python": 306
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "with_draft": 60,
+        "mean_decision_us": 4.102603964244073,
+        "first_pass_regions": {},
+        "by_task": {
+          "mgsm-es": {
+            "spanish": 263,
+            "python": 56
+          },
+          "xquad-de": {
+            "full": 25,
+            "fr32": 25
+          },
+          "flores-es-de": {
+            "spanish": 394
+          },
+          "xquad-ru": {
+            "russian": 35,
+            "python": 3
+          },
+          "flores-ru-es": {
+            "spanish": 291,
+            "python": 49
+          },
+          "flores-en-ru": {
+            "fr32": 104,
+            "russian": 295
+          },
+          "mgsm-ja": {
+            "full": 38,
+            "python": 264,
+            "fr32": 66
+          },
+          "mgsm-ru": {
+            "fr32": 60,
+            "russian": 215,
+            "python": 69
+          },
+          "multiple-js": {
+            "fr32": 133,
+            "full": 22
+          },
+          "humaneval-py": {
+            "fr32": 166
+          }
+        }
+      },
+      "round": {
+        "tps": 89.81379153602893,
+        "responses": 60,
+        "rounds": 2377,
+        "proposed": 9485,
+        "accepted": 2389,
+        "ms_per_round": 22.329188472864956,
+        "tokens_per_round": 2.0054690786705933,
+        "differences": [
+          {
+            "id": "mgsm-ja/131",
+            "rep": 0,
+            "first_token": 81,
+            "ar_token": 16,
+            "token": 5373,
+            "ar_length": 117,
+            "length": 123,
+            "ar_stop": "eos",
+            "stop": "eos"
+          }
+        ],
+        "choices": {
+          "spanish": 636,
+          "fr32": 520,
+          "full": 271,
+          "russian": 686,
+          "python": 264
+        },
+        "accepted_by_head": {
+          "spanish": 255,
+          "fr32": 724,
+          "full": 533,
+          "russian": 304,
+          "python": 573
+        },
+        "switches": 924,
+        "switched_responses": 58,
+        "with_draft": 60,
+        "mean_decision_us": 137.57467395877157,
+        "first_pass_regions": {},
+        "by_task": {
+          "mgsm-es": {
+            "spanish": 83,
+            "fr32": 76,
+            "full": 67,
+            "python": 29,
+            "russian": 7
+          },
+          "xquad-de": {
+            "full": 5,
+            "russian": 6,
+            "fr32": 32,
+            "python": 4,
+            "spanish": 5
+          },
+          "flores-es-de": {
+            "spanish": 255,
+            "russian": 55,
+            "fr32": 70,
+            "full": 1,
+            "python": 14
+          },
+          "xquad-ru": {
+            "russian": 29,
+            "full": 2,
+            "fr32": 1,
+            "spanish": 5,
+            "python": 1
+          },
+          "flores-ru-es": {
+            "spanish": 263,
+            "fr32": 8,
+            "python": 28,
+            "russian": 40
+          },
+          "flores-en-ru": {
+            "fr32": 4,
+            "full": 1,
+            "russian": 372,
+            "python": 10,
+            "spanish": 8
+          },
+          "mgsm-ja": {
+            "full": 121,
+            "fr32": 115,
+            "python": 30,
+            "spanish": 9,
+            "russian": 3
+          },
+          "mgsm-ru": {
+            "fr32": 59,
+            "russian": 174,
+            "full": 31,
+            "python": 37,
+            "spanish": 8
+          },
+          "multiple-js": {
+            "fr32": 98,
+            "full": 20,
+            "python": 38
+          },
+          "humaneval-py": {
+            "fr32": 57,
+            "full": 23,
+            "python": 73
+          }
+        }
+      },
+      "general": {
+        "tps": 88.33320031777716,
+        "responses": 60,
+        "rounds": 2388,
+        "proposed": 9532,
+        "accepted": 2377,
+        "ms_per_round": 22.59887730318258,
+        "tokens_per_round": 1.9962311557788945,
+        "differences": [
+          {
+            "id": "mgsm-ja/131",
+            "rep": 0,
+            "first_token": 81,
+            "ar_token": 16,
+            "token": 5373,
+            "ar_length": 117,
+            "length": 123,
+            "ar_stop": "eos",
+            "stop": "eos"
+          }
+        ],
+        "choices": {
+          "fr32": 2043,
+          "full": 345
+        },
+        "accepted_by_head": {
+          "fr32": 1711,
+          "full": 666
+        },
+        "switches": 384,
+        "switched_responses": 44,
+        "with_draft": 60,
+        "mean_decision_us": 137.17629815745394,
+        "first_pass_regions": {},
+        "by_task": {
+          "mgsm-es": {
+            "fr32": 181,
+            "full": 80
+          },
+          "xquad-de": {
+            "full": 5,
+            "fr32": 47
+          },
+          "flores-es-de": {
+            "fr32": 384,
+            "full": 3
+          },
+          "xquad-ru": {
+            "fr32": 35,
+            "full": 4
+          },
+          "flores-ru-es": {
+            "fr32": 331,
+            "full": 13
+          },
+          "flores-en-ru": {
+            "fr32": 406,
+            "full": 2
+          },
+          "mgsm-ja": {
+            "full": 124,
+            "fr32": 153
+          },
+          "mgsm-ru": {
+            "fr32": 255,
+            "full": 57
+          },
+          "multiple-js": {
+            "fr32": 135,
+            "full": 20
+          },
+          "humaneval-py": {
+            "fr32": 116,
+            "full": 37
+          }
+        }
+      },
+      "specialists": {
+        "tps": 83.53836771602212,
+        "responses": 60,
+        "rounds": 2611,
+        "proposed": 10402,
+        "accepted": 2151,
+        "ms_per_round": 21.855074684029105,
+        "tokens_per_round": 1.8257372654155497,
+        "differences": [
+          {
+            "id": "mgsm-ja/131",
+            "rep": 0,
+            "first_token": 81,
+            "ar_token": 16,
+            "token": 5373,
+            "ar_length": 117,
+            "length": 123,
+            "ar_stop": "eos",
+            "stop": "eos"
+          }
+        ],
+        "choices": {
+          "spanish": 885,
+          "python": 896,
+          "russian": 830
+        },
+        "accepted_by_head": {
+          "spanish": 472,
+          "python": 1303,
+          "russian": 376
+        },
+        "switches": 643,
+        "switched_responses": 48,
+        "with_draft": 60,
+        "mean_decision_us": 134.4105706625814,
+        "first_pass_regions": {},
+        "by_task": {
+          "mgsm-es": {
+            "spanish": 185,
+            "python": 103,
+            "russian": 9
+          },
+          "xquad-de": {
+            "spanish": 49,
+            "russian": 16,
+            "python": 8
+          },
+          "flores-es-de": {
+            "spanish": 305,
+            "russian": 70,
+            "python": 21
+          },
+          "xquad-ru": {
+            "russian": 32,
+            "spanish": 5,
+            "python": 1
+          },
+          "flores-ru-es": {
+            "spanish": 269,
+            "python": 28,
+            "russian": 41
+          },
+          "flores-en-ru": {
+            "russian": 375,
+            "python": 12,
+            "spanish": 8
+          },
+          "mgsm-ja": {
+            "python": 303,
+            "russian": 54,
+            "spanish": 49
+          },
+          "mgsm-ru": {
+            "russian": 231,
+            "python": 81,
+            "spanish": 13
+          },
+          "multiple-js": {
+            "python": 177,
+            "spanish": 2,
+            "russian": 2
+          },
+          "humaneval-py": {
+            "python": 162
+          }
+        }
+      }
+    },
+    "gains_pct": {
+      "fr32": 4.622427775496263,
+      "dflash2-4": 5.951918703879389,
+      "transfer": 1.7356482243048532,
+      "once": 7.198506622924006
+    },
+    "shadow_overhead_ms": 0.06123813354787089
   }
 }

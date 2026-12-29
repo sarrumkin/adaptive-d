@@ -1,0 +1,15 @@
+{
+  "stage": "calibrate",
+  "modes": [
+    "ar",
+    "dflash2-4",
+    "full",
+    "fr32",
+    "russian",
+    "python",
+    "spanish"
+  ],
+  "requests": 420,
+  "selected": null,
+  "policy_sha256": null
+}

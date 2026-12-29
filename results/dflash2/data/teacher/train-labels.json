@@ -1,0 +1,63 @@
+{
+  "requests": 240,
+  "rounds": 9923,
+  "used": 9765,
+  "censored_stock": 158,
+  "input_dimension": 8315,
+  "mean_bounds": [
+    [
+      0.9548387096774194,
+      0.9548387096774194
+    ],
+    [
+      0.834715821812596,
+      0.8353302611367127
+    ],
+    [
+      0.4431131592421915,
+      0.44516129032258067
+    ],
+    [
+      0.6014336917562724,
+      0.6046082949308755
+    ],
+    [
+      0.46789554531490013,
+      0.4711725550435228
+    ]
+  ],
+  "censored_heads": [
+    0,
+    3,
+    11,
+    16,
+    16
+  ],
+  "raw_state_sha256": {
+    "train-p0-b00-teacher-a0.f32": "c957914770dbe889d021b3f6038aba81bfd8f19f96fa8d7eafba194e57550c19",
+    "train-p0-b01-teacher-a0.f32": "f3abf87720bd292f434d087b28725b9f8f62548a5cdecdb6c086a58dbf58a788",
+    "train-p0-b02-teacher-a0.f32": "a5251ac79ba36ebfe3788acff3946ab9e3880f67106acd2574e4f55e90d976ff",
+    "train-p0-b03-teacher-a0.f32": "629e57010f2fa1594b60ea09d99d0b74733b5706ec94ad2f7fb36afec24e0363",
+    "train-p0-b04-teacher-a0.f32": "0f6f1a7f5c04629fae7236750b8b2ef372a3dd155f10daf91d7d0b3f8efa1b95",
+    "train-p0-b05-teacher-a0.f32": "017a152c8861c38a980042421b46baefc66c50fdd7199904b8b6ce561041c666",
+    "train-p0-b06-teacher-a0.f32": "78dd5db4254fb737ad422bf957bf89ce7ff161608c1c8a1bccf9315fdb71c70d",
+    "train-p0-b07-teacher-a0.f32": "0b8513a0a2930d0db9639a63bf46b35333cf1989508c2ebda95b310ea8ffb394",
+    "train-p0-b08-teacher-a0.f32": "ad4b3168963c98e7f54b5c4fecc02bf863982e1bd492c0a8169b2e26ce6df680",
+    "train-p0-b09-teacher-a0.f32": "71c5ed9e2fe04fdb5fa1176b3af31398b1a37837bfe67399d223f7056759ab25",
+    "train-p0-b10-teacher-a0.f32": "c8779768d9f22ee66dbe8830eb4bd4e57188a76e78f6992d31fc446ce0e1999e",
+    "train-p0-b11-teacher-a0.f32": "84fce1fed1d3b3047bf0de4b625846cc64eaf6f2222c8aae83707d4cda8a9731",
+    "train-p0-b12-teacher-a0.f32": "d6194f2684df423241a66b01a2be6b7fdc7b2a1caf069eaa54699aad2d0f1f8f",
+    "train-p0-b13-teacher-a0.f32": "10dce98f1c1763c7723ba29e00f433e146b35a3173621bc4383c2f0acef65b37",
+    "train-p0-b14-teacher-a0.f32": "fca9fcbbda6ec19f562974b76fc17a334fba4f5835a6aacde9b9e5f100f6887e",
+    "train-p0-b15-teacher-a0.f32": "ff4fc1dd443c93c888ae98a06bae5dbd44bc0fc0224417c546de981847a098a4",
+    "train-p0-b16-teacher-a0.f32": "db6e97c35644b6e7d600ba5f1a13e2e1f03bd4ca85549f7821f19e359aa19890",
+    "train-p0-b17-teacher-a0.f32": "c99a69b35854e31275987bdc3527ea8948289325f7dfa8925f6637cea04ce4ed",
+    "train-p0-b18-teacher-a0.f32": "12029d24de9348a7348325c611fe3f6ae74629afcdcf4865b7e27fd4fe0013bd",
+    "train-p0-b19-teacher-a0.f32": "280041c6292a00a330fd5fa12652391945b5211a9aaaed4fd1167eb57f66ff94",
+    "train-p0-b20-teacher-a0.f32": "a9a727e0b853df09b05eb34f26543cae47a2d87702414585e06968188d9f0995",
+    "train-p0-b21-teacher-a0.f32": "1fb090acf4ec31df62486ccf5a17d8e29e9134c375a27afa7fd84cd717aaa748",
+    "train-p0-b22-teacher-a0.f32": "fc7ab4468259cfa09a90427ecf2af4d05c40f52186e4c0061dc5c807d62d1b79",
+    "train-p0-b23-teacher-a0.f32": "0bdaae37de42531ff96ca7ebe03acce88e343967d46da0b9134c5f69dd76b496"
+  },
+  "matrix_sha256": "68707580970e29cd307b6a2d453288b5d5b0a346220fb1d1f74f32b57e450d0d"
+}

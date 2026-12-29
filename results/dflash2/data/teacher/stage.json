@@ -1,0 +1,9 @@
+{
+  "stage": "teacher",
+  "modes": [
+    "teacher"
+  ],
+  "requests": 300,
+  "selected": null,
+  "policy_sha256": null
+}

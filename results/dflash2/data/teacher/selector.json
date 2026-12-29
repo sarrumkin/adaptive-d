@@ -1,0 +1,152 @@
+{
+  "full": [
+    {
+      "positions": 2356,
+      "in_top16": 1625,
+      "chosen": 1008,
+      "missing": 731,
+      "selector_miss": 617
+    },
+    {
+      "positions": 993,
+      "in_top16": 838,
+      "chosen": 640,
+      "missing": 155,
+      "selector_miss": 198
+    },
+    {
+      "positions": 622,
+      "in_top16": 571,
+      "chosen": 461,
+      "missing": 51,
+      "selector_miss": 110
+    },
+    {
+      "positions": 454,
+      "in_top16": 420,
+      "chosen": 341,
+      "missing": 34,
+      "selector_miss": 79
+    }
+  ],
+  "fr32": [
+    {
+      "positions": 2356,
+      "in_top16": 1474,
+      "chosen": 924,
+      "missing": 882,
+      "selector_miss": 550
+    },
+    {
+      "positions": 909,
+      "in_top16": 705,
+      "chosen": 552,
+      "missing": 204,
+      "selector_miss": 153
+    },
+    {
+      "positions": 534,
+      "in_top16": 452,
+      "chosen": 374,
+      "missing": 82,
+      "selector_miss": 78
+    },
+    {
+      "positions": 369,
+      "in_top16": 325,
+      "chosen": 264,
+      "missing": 44,
+      "selector_miss": 61
+    }
+  ],
+  "russian": [
+    {
+      "positions": 2356,
+      "in_top16": 1000,
+      "chosen": 652,
+      "missing": 1356,
+      "selector_miss": 348
+    },
+    {
+      "positions": 637,
+      "in_top16": 398,
+      "chosen": 322,
+      "missing": 239,
+      "selector_miss": 76
+    },
+    {
+      "positions": 307,
+      "in_top16": 227,
+      "chosen": 194,
+      "missing": 80,
+      "selector_miss": 33
+    },
+    {
+      "positions": 192,
+      "in_top16": 143,
+      "chosen": 121,
+      "missing": 49,
+      "selector_miss": 22
+    }
+  ],
+  "python": [
+    {
+      "positions": 2356,
+      "in_top16": 878,
+      "chosen": 687,
+      "missing": 1478,
+      "selector_miss": 191
+    },
+    {
+      "positions": 672,
+      "in_top16": 451,
+      "chosen": 391,
+      "missing": 221,
+      "selector_miss": 60
+    },
+    {
+      "positions": 374,
+      "in_top16": 295,
+      "chosen": 257,
+      "missing": 79,
+      "selector_miss": 38
+    },
+    {
+      "positions": 255,
+      "in_top16": 211,
+      "chosen": 184,
+      "missing": 44,
+      "selector_miss": 27
+    }
+  ],
+  "spanish": [
+    {
+      "positions": 2356,
+      "in_top16": 943,
+      "chosen": 656,
+      "missing": 1413,
+      "selector_miss": 287
+    },
+    {
+      "positions": 641,
+      "in_top16": 396,
+      "chosen": 333,
+      "missing": 245,
+      "selector_miss": 63
+    },
+    {
+      "positions": 318,
+      "in_top16": 234,
+      "chosen": 195,
+      "missing": 84,
+      "selector_miss": 39
+    },
+    {
+      "positions": 193,
+      "in_top16": 148,
+      "chosen": 129,
+      "missing": 45,
+      "selector_miss": 19
+    }
+  ]
+}
