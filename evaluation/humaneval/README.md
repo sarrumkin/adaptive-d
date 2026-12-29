@@ -46,3 +46,15 @@ python3 -m evaluation.humaneval.analyze results/humaneval/lfm --extra
 python3 -m evaluation.humaneval.by_pass results/humaneval/qwen 1 build/qwen-first
 python3 -m evaluation.humaneval.by_pass results/humaneval/qwen 2 build/qwen-second
 ```
+
+## Дополнительные проверки
+
+[Аудит пересечений LFM](overlap.py) читает локальные архивы ORX, считает ID задач Python и родственных заданий JavaScript. Для Python отдельно ищет в запросах полный текст задачи после нормализации пробельных символов. [Результаты сверки](../../results/humaneval/lfm-overlap.json) включают контрольные суммы первоисточников. В архиве обучающей панели 528 строк, включая варианты с пояснениями. Сравнение не исключает семантических дублей с другим текстом.
+
+[Аудит измерений](audit.py) проверяет, что сохранённые события действительно соответствуют выходным токенам, словарям и счётчикам серверов. Сопоставляет повторы по каждой задаче и методу. Если какую-либо серию пришлось повторить, отдельно оценивает эффект без затронутых блоков целиком, на всех оставшихся задачах основной выборки и в обоих проходах сразу. Это дополнительная проверка устойчивости после отключения питания. В основной результат входят все предусмотренные протоколом блоки.
+
+```sh
+python3 -m evaluation.humaneval.overlap
+python3 -m evaluation.humaneval.audit results/humaneval/qwen
+python3 -m evaluation.humaneval.audit results/humaneval/lfm
+```

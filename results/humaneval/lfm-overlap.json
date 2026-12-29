@@ -1,0 +1,213 @@
+{
+  "train": {
+    "archive_run": "a941c4ee-3ceb-47bd-ac6e-ccda6952effc",
+    "file": "train.json",
+    "sha256": "7c434ae970b174db9b8939bcf2c8762cab6269577c5eef3ecbe3a814cad97777",
+    "archive_rows": 528,
+    "python_by_id": [],
+    "python_by_text": [],
+    "javascript_by_id": []
+  },
+  "router_cal": {
+    "archive_run": "a941c4ee-3ceb-47bd-ac6e-ccda6952effc",
+    "file": "cal.json",
+    "sha256": "cc837059dafad74916641ad8fa96123f9d9fd811ac5136bd6308625834b42fa3",
+    "archive_rows": 110,
+    "python_by_id": [
+      16,
+      22,
+      45,
+      53,
+      118,
+      139
+    ],
+    "python_by_text": [
+      16,
+      22,
+      45,
+      53,
+      118,
+      139
+    ],
+    "javascript_by_id": [
+      16,
+      22,
+      45,
+      53,
+      118,
+      139
+    ]
+  },
+  "fixed_cal": {
+    "archive_run": "1a2fd161-c685-4be7-b01f-2414b14da971",
+    "file": "cal.json",
+    "sha256": "b38a6faad394d0c76b6470ec18d1d73f16e4349bf27c8bfea05851a529610983",
+    "archive_rows": 186,
+    "python_by_id": [
+      46,
+      71,
+      78,
+      133,
+      153,
+      163
+    ],
+    "python_by_text": [
+      46,
+      71,
+      78,
+      133,
+      153,
+      163
+    ],
+    "javascript_by_id": [
+      46,
+      71,
+      78,
+      133,
+      153,
+      163
+    ]
+  },
+  "depth_cal": {
+    "archive_run": "90b19c32-2805-4edc-a9e6-67a80c9b3de5",
+    "file": "depth-cal.json",
+    "sha256": "f76f9163825851c6868f39a5677f5a0dc41e18a045ba83f4cc774eaeb61f2d9c",
+    "archive_rows": 18,
+    "python_by_id": [
+      1,
+      117,
+      150
+    ],
+    "python_by_text": [
+      1,
+      117,
+      150
+    ],
+    "javascript_by_id": [
+      60,
+      110
+    ]
+  },
+  "router_test": {
+    "archive_run": "a941c4ee-3ceb-47bd-ac6e-ccda6952effc",
+    "file": "test.json",
+    "sha256": "5fa00ba67a3d509f941dec4b2705ac3a3f902769bfa2bea8a370529ed70402ad",
+    "archive_rows": 252,
+    "python_by_id": [
+      2,
+      3,
+      4,
+      5,
+      12,
+      36,
+      68,
+      69,
+      82,
+      120,
+      147,
+      148
+    ],
+    "python_by_text": [
+      2,
+      3,
+      4,
+      5,
+      12,
+      36,
+      68,
+      69,
+      82,
+      120,
+      147,
+      148
+    ],
+    "javascript_by_id": [
+      2,
+      3,
+      4,
+      5,
+      12,
+      36,
+      68,
+      69,
+      82,
+      120,
+      147,
+      148
+    ]
+  },
+  "live_test": {
+    "archive_run": "8de687d0-dbbc-442f-a4f5-17f3321dc9ec",
+    "file": "test.json",
+    "sha256": "99190a9bf82209e8c9ca0c0631a1bd5d30b4299b2c02c2d3b30c1f42202cac9d",
+    "archive_rows": 372,
+    "python_by_id": [
+      10,
+      11,
+      14,
+      15,
+      47,
+      80,
+      83,
+      95,
+      116,
+      143,
+      144,
+      149
+    ],
+    "python_by_text": [
+      10,
+      11,
+      14,
+      15,
+      47,
+      80,
+      83,
+      95,
+      116,
+      143,
+      144,
+      149
+    ],
+    "javascript_by_id": [
+      10,
+      11,
+      14,
+      15,
+      47,
+      80,
+      83,
+      95,
+      116,
+      143,
+      144,
+      149
+    ]
+  },
+  "depth_test": {
+    "archive_run": "90b19c32-2805-4edc-a9e6-67a80c9b3de5",
+    "file": "depth-test.json",
+    "sha256": "07f70bf34ea502f8c64afcdedb9b2f5cad34e1b0f9ac81d54d69f83eda28fd34",
+    "archive_rows": 36,
+    "python_by_id": [
+      51,
+      67,
+      86,
+      109,
+      115
+    ],
+    "python_by_text": [
+      51,
+      67,
+      86,
+      109,
+      115
+    ],
+    "javascript_by_id": [
+      33,
+      72,
+      74,
+      130
+    ]
+  }
+}
