@@ -1,0 +1,267 @@
+--- a/src/models/dflash2.cpp
++++ b/src/models/dflash2.cpp
+@@ -1,4 +1,5 @@
+ #include "models.h"
++#include <cstdlib>
+ 
+ #include "llama-impl.h"
+ 
+@@ -222,6 +223,13 @@
+     ggml_tensor * inp_tokens = build_inp_tokens();
+     ggml_tensor * cur        = build_layers(inp_tokens);
+ 
++    if (std::getenv("QROUTER_MODE")) {
++        // Keep the anchor state for the original positional layout. The
++        // standalone head receives only the four mask states at positions 1..4.
++        res->t_h_nextn = cur;
++        ggml_build_forward_expand(gf, cur);
++        return;
++    }
+     build_logits(cur);
+ 
+     build_dflash2_selector(*this, model, inp_tokens);
+--- a/common/speculative.cpp
++++ b/common/speculative.cpp
+@@ -1717,6 +1717,26 @@
+ // DFlash2: walks the lattice of the selector over the top-k candidates of the block
+ struct common_speculative_impl_draft_dflash2 final : public common_speculative_impl_draft_dflash {
+     int32_t selector_top_k = 0;
++    qrouter * qr = nullptr;
++    bool use_router = false;
++    llama_pos qr_first_pos = -1;
++    int32_t qr_rows = 0;
++
++    ~common_speculative_impl_draft_dflash2() override { qr_close(qr); }
++
++    bool process(const common_batch & input) override {
++        if (!common_speculative_impl_draft_dflash::process(input)) {
++            return false;
++        }
++        // After a rejection the last committed row can precede the end
++        // of the target batch. Preserve its mapping across begin().
++        if (use_router && input.size() > 0) {
++            qr_rows = input.size();
++            qr_first_pos = input.tokens[0].pos[0];
++            GGML_ASSERT(input.tokens[qr_rows - 1].pos[0] == qr_first_pos + qr_rows - 1);
++        }
++        return true;
++    }
+ 
+     // probabilistic drafting: one generator per sequence and the seed it was last seeded with (-1: reseed)
+     std::vector<std::mt19937> dflash2_rng;
+@@ -1726,6 +1746,12 @@
+         : common_speculative_impl_draft_dflash(params, n_seq, COMMON_SPECULATIVE_TYPE_DRAFT_DFLASH2)
+     {
+         selector_top_k = llama_model_dflash_selector_top_k(llama_get_model(this->params.ctx_dft));
++        use_router = std::getenv("QROUTER_MODE") != nullptr;
++        if (use_router || std::getenv("QROUTER_AUDIT")) {
++            GGML_ASSERT(n_seq == 1 && n_embd_dec == 2048 && n_embd_tgt == 2048 && selector_top_k == 16);
++            GGML_ASSERT(this->params.n_max == 4 && this->params.p_min == 0 && !this->params.probabilistic);
++            qr = qr_open(llama_get_model(this->params.ctx_tgt), llama_get_model(this->params.ctx_dft));
++        }
+         dflash2_rng.resize(n_seq);
+         dflash2_seed.assign(n_seq, -1);
+ 
+@@ -1739,6 +1765,7 @@
+     }
+ 
+     void begin(llama_seq_id seq_id, const llama_tokens & prompt) override {
++        if (qr) { qr_begin(qr, prompt.data(), int(prompt.size())); }
+         if (seq_id >= 0 && seq_id < (llama_seq_id) n_seq) {
+             // reseed per request rather than per round, or two identical requests differ
+             dflash2_seed[seq_id] = -1;
+@@ -1797,6 +1824,18 @@
+             const int32_t n_block_tokens = n_block[seq_id];
+ 
+             auto & result = *dp.result;
++
++            if (use_router) {
++                GGML_ASSERT(beg == 0 && n_block_tokens == 5 && dp.prompt->size() == (size_t) dp.pos0);
++                const int row = dp.pos0 - 1 - qr_first_pos;
++                const float * hidden = llama_get_embeddings_nextn(ctx_dft);
++                GGML_ASSERT(hidden && row >= 0 && row < qr_rows);
++                result.resize(4);
++                const int length = qr_predict(qr, params.ctx_tgt, row, dp.pos0, dp.id_last,
++                                              dp.prompt->data(), hidden + n_embd_dec, result.data());
++                GGML_ASSERT(length == 4);
++                continue;
++            }
+ 
+             const float * lattice = llama_get_embeddings_nextn(ctx_dft);
+             GGML_ASSERT(lattice && "DFlash2 selector produced no lattice");
+@@ -1866,6 +1905,10 @@
+                 result.push_back((llama_token) row[predecessor]);
+             }
+ 
++            if (qr) {
++                GGML_ASSERT(result.size() == 4);
++                qr_record(qr, dp.pos0, dp.id_last, result.data());
++            }
+             if (result.size() < (size_t) params.n_min) {
+                 result.clear();
+                 if (sample) {
+--- a/src/qrouter.cpp
++++ b/src/qrouter.cpp
+@@ -1,4 +1,4 @@
+-// Qwen3-1.7B Q8 and DSpark K4, single-stream Metal backend.
++// Qwen3-1.7B Q8 with DSpark or DFlash2 K4, single-stream Metal backend.
+ #include "qrouter.h"
+ #include "qrouter-policy.h"
+ #include "llama-model.h"
+@@ -23,6 +23,8 @@
+     }
+     ggml_backend_tensor_set(dest, packed.data(), 0, packed.size());
+ }
++
++#include "qrouter-dflash2.h"
+ 
+ struct Head {
+     ggml_context_ptr context;
+@@ -114,7 +116,7 @@
+     return file;
+ }
+ 
+-// DSpark has consumed this target batch by the time its four states are
++// The draft model has consumed this target batch by the time its four states are
+ // available. Read only the deepest tapped layer at the last committed row.
+ void read_target(llama_context * target, int row, uint32_t layer, float * out) {
+     GGML_ASSERT(row >= 0);
+@@ -134,6 +136,7 @@
+ struct qrouter {
+     ggml_backend_ptr gpu;
+     Head heads[H];
++    std::unique_ptr<FlashHead[]> flash;
+     Lexicon lexicon;
+     Policy policy;
+     uint32_t layer = 0;
+@@ -146,9 +149,14 @@
+     float cached_scores[H];
+     FILE * events = nullptr;
+     FILE * states = nullptr;
++    FILE * lattice = nullptr;
++    FILE * logits = nullptr;
++    FILE * profile = nullptr;
++    int audit_rounds = 0;
++    bool shadow = false;
+ 
+     bool need_features() const {
+-        return states || (fixed < 0 && cached < 0);
++        return states || shadow || (fixed < 0 && cached < 0);
+     }
+ 
+     void record(const Event & e) const {
+@@ -163,6 +171,9 @@
+     ~qrouter() {
+         if (events) { GGML_ASSERT(std::fclose(events) == 0); }
+         if (states) { GGML_ASSERT(std::fclose(states) == 0); }
++        for (auto file : {lattice, logits, profile}) {
++            if (file) { GGML_ASSERT(std::fclose(file) == 0); }
++        }
+     }
+ };
+ 
+@@ -171,8 +182,16 @@
+     q->events = open_output("QROUTER_EVENTS");
+     const char * mode = std::getenv("QROUTER_MODE");
+     if (!mode) {
+-        // Audit stock DSpark without replacing its projection or sampler.
++        // Audit the stock drafter without replacing its projection or sampler.
+         return q.release();
++    }
++    const bool flash = draft->dflash_selector_hidden != nullptr;
++    if (flash) {
++        q->flash = std::make_unique<FlashHead[]>(H);
++        q->lattice = open_output("QROUTER_LATTICE");
++        q->logits = open_output("QROUTER_LOGITS");
++        q->profile = open_output("QROUTER_PROFILE");
++        q->shadow = std::getenv("QROUTER_SHADOW") != nullptr;
+     }
+     const char * trace = std::getenv("QROUTER_TRACE");
+     q->trace = trace && std::strcmp(trace, "0") != 0;
+@@ -187,16 +206,21 @@
+     std::string action(mode);
+     q->teacher = action == "teacher";
+     q->once = action == "once";
++    require(!flash || q->length == K, "DFlash2 router requires K4/L4");
++    require(q->teacher || (!q->lattice && !q->logits && !q->profile), "Debug streams require teacher mode");
+     if (q->once || action == "round" || action == "general" || action == "specialists") {
+         q->fixed = -1;
+         q->first = action == "specialists" ? 2 : 0;
+         q->end = action == "general" ? 2 : H;
+-        q->policy.load(std::getenv("QROUTER_WEIGHTS"));
+     } else if (!q->teacher) {
+         q->fixed = int(std::find(names, names + H, action) - names);
+         require(q->fixed < H, "Unknown QROUTER_MODE");
+     }
+ 
++    require(!q->shadow || (q->fixed >= 0 && !q->teacher), "Shadow needs a fixed head");
++    if (q->fixed < 0 || q->shadow) {
++        q->policy.load(std::getenv("QROUTER_WEIGHTS"), flash);
++    }
+     const char * directory = std::getenv("QROUTER_LIST");
+     require(directory && *directory, "QROUTER_LIST must point to a vocabulary directory");
+     GGML_ASSERT(!draft->target_layer_ids.empty());
+@@ -206,7 +230,11 @@
+     GGML_ASSERT(q->gpu);
+     for (int h = 0; h < H; ++h) {
+         const auto order = h ? q->lexicon.load_ids(directory, h) : TokenIds{};
+-        q->heads[h].init(q->gpu.get(), target, draft, sizes[h], order.data());
++        if (flash) {
++            q->flash[h].init(q->gpu.get(), target, draft, sizes[h], order.data(), q->profile != nullptr);
++        } else {
++            q->heads[h].init(q->gpu.get(), target, draft, sizes[h], order.data());
++        }
+     }
+     std::fprintf(stderr, "QROUTER mode=%s backend=%s K=4 L=%d resident=151936,32768,8192,8192,8192 layer=%u\n",
+                  mode, ggml_backend_name(q->gpu.get()), q->length, q->layer);
+@@ -242,8 +270,9 @@
+         q->lexicon.features(prefix, pos, anchor, input);
+         read_target(target, target_row, q->layer, input + F);
+         std::copy_n(states, (K - 1) * D, input + F + D);
+-        if (e.chosen < 0) {
+-            e.chosen = q->policy.choose(input, q->first, q->end, e.score);
++        if (e.chosen < 0 || q->shadow) {
++            const int decision = q->policy.choose(input, q->first, q->end, e.score);
++            if (!q->shadow) { e.chosen = decision; }
+             if (q->once) {
+                 q->cached = e.chosen;
+                 std::copy_n(e.score, H, q->cached_scores);
+@@ -259,9 +288,17 @@
+     // Only the teacher pays for the four counterfactual projections.
+     for (int h = 0; h < H; ++h) {
+         if (q->teacher || e.chosen == h) {
+-            q->heads[h].evaluate(q->gpu.get(), states, anchor, e.ids[h]);
+-        }
+-    }
++            if (q->flash) {
++                // Capture all native logits only for the first 12 non-warmup
++                // teacher rounds. Timed runs never allocate this audit output.
++                auto raw = q->request > 0 && q->audit_rounds < 12 ? q->logits : nullptr;
++                q->flash[h].evaluate(q->gpu.get(), states, anchor, e.ids[h], q->lattice, raw, q->profile);
++            } else {
++                q->heads[h].evaluate(q->gpu.get(), states, anchor, e.ids[h]);
++            }
++        }
++    }
++    if (q->logits && q->request > 0) { ++q->audit_rounds; }
+     std::copy_n(e.ids[e.chosen], K, proposal);
+     q->record(e);
+     return q->length;
+--- a/src/qrouter-policy.h
++++ b/src/qrouter-policy.h
+@@ -193,13 +193,13 @@
+     double price[H], lambda;
+     floats mean, sd, scale, a, b, c, d;
+ 
+-    void load(const char * path) {
++    void load(const char * path, bool flash = false) {
+         require(path && *path, "Adaptive modes require QROUTER_WEIGHTS");
+         std::ifstream stream(path, std::ios::binary);
+         require(stream.is_open(), "Cannot open QROUTER_WEIGHTS");
+         char magic[8];
+         read_n(stream, magic, 8);
+-        require(std::memcmp(magic, "QWNK4v01", 8) == 0, "Incompatible Qwen router format");
++        require(std::memcmp(magic, flash ? "QDFK4v01" : "QWNK4v01", 8) == 0, "Incompatible Qwen router format");
+         read_n(stream, price, H);
+         read_n(stream, &lambda, 1);
+         for (double cost : price) {
