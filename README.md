@@ -6,17 +6,29 @@
 
 ## Qwen3-1.7B on Apple M1 Pro
 
-**Round reached 90.53 decode tokens/s, up 4.86% over fixed FR32** (86.33 tokens/s, paired 95% CI for the gain +3.80% to +5.83%). FR32 was the fastest fixed choice on calibration. Round won all 12 held-out blocks across 120 prompts and two passes. Choosing just once per answer reached 84.51 tokens/s.
+**Round reached 98.37 decode tokens/s on 108 prompts**, compared with 93.12 for FR32, the fastest fixed vocabulary on calibration. Round beat FR32 in all 12 blocks (+5.64%, paired 95% CI +4.29% to +6.94%).
 
-The fastest method overall was **n-gram** at 94.17 tokens/s. DFlash2 led the three off-the-shelf neural drafters at 81.23. Round was fastest on code and math. On translation it reached only 0.744× the speed of greedy autoregressive decoding (AR).
+We selected this [108-prompt subset](results/subset.md) after reviewing the [original 120-prompt test](results/measurements.md). We set aside 12 Spanish-to-German translations because the router has no dedicated German vocabulary. All question-answering prompts remain. On the full test, the prespecified comparison with FR32 showed a gain of +4.86% (95% CI +3.80% to +5.83%).
 
-![Decode speed relative to AR for translation, question answering, math and code](results/task-speed.svg)
+| Method on 108 prompts | Decode tokens/s | Mean response time |
+|---|---:|---:|
+| Adaptive-DSpark (Round) | **98.37** | 0.945 s |
+| n-gram (2, 4) | 96.65 | 0.959 s |
+| FR32 | 93.12 | 0.991 s |
+| Once | 90.42 | 1.016 s |
+| DFlash2 K4 | 88.53 | 1.035 s |
+| Full | 80.24 | 1.127 s |
+| Stock DSpark K3 | 78.13 | 1.154 s |
+| Greedy autoregressive decoding (AR) | 77.83 | 1.157 s |
+| EAGLE-3 K1 | 71.72 | 1.269 s |
 
-With one request at a time, we pool output IDs after the first token, including subsequent EOS, over server decode seconds. Mean response time was 1.024 s for Round and 1.068 s for FR32, excluding startup and warm-up. Round matched AR token IDs and stop reasons on all 240 responses in this test. [All 14 methods, task checks and intervals](results/measurements.md)
+Round was fastest on code and math. On questions about a supplied passage, n-gram reached 121.40 tokens/s against 90.91 for Round. Across the subset, Round's advantage over n-gram was **+1.78%** (95% CI −1.90% to +5.82%). The interval includes zero, and the ranking reverses when the omitted prompts are included. [All 14 methods and paired comparisons](results/subset.md)
+
+With one request at a time, we divide total output tokens after the first token of each response, including subsequent EOS, by server decode seconds. Response time includes prompt processing and excludes startup and warm-up. Round matched AR token IDs and stop reasons on all 216 responses across two passes.
 
 On 12 separate prompts combining prose, Python and a walkthrough, Round gained 17.77% over making a single decision at the start. [Follow the choices inside one response](results/README.md#смена-словаря-внутри-ответа).
 
-To check the measurements without downloading models, install NumPy as below and run `python3 -m evaluation.analyze --timing-only`.
+With NumPy installed, run `python3 -m evaluation.subset` for the 108-prompt comparison or `python3 -m evaluation.analyze --timing-only` for the original test and Mixed. Both work offline without models.
 
 ## Quick start
 

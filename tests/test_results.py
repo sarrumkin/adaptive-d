@@ -6,9 +6,11 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from evaluation.analyze import analyze, responses, rounds_for
+from evaluation.comparisons import totals
 from evaluation.design import ROOT, read, sha
 from evaluation.publish import chart, measurements
 from evaluation.reproduce import STAGES
+from evaluation.subset import report, split_test
 from evaluation.traces import vocabulary_ids
 from src import QWEN_ARTIFACTS, QWEN_SRC
 
@@ -89,6 +91,43 @@ class ResultsTest(unittest.TestCase):
         data = read(RESULTS / "summary.json")
         self.assertEqual(chart(data), (RESULTS / "task-speed.svg").read_text())
         self.assertEqual(measurements(data), (RESULTS / "measurements.md").read_text())
+
+    def test_subset_preserves_both_passes_and_all_questions(self):
+        rows, _ = responses(DATA, "test")
+        selected = read(RESULTS / "locked.json")["selected"]
+        kept, omitted = split_test(rows, selected)
+        full = read(RESULTS / "summary.json")["test"]["methods"]
+        self.assertEqual(kept.keys(), full.keys())
+        for mode, sample in kept.items():
+            with self.subTest(mode=mode):
+                self.assertEqual(len(sample), 216)
+                self.assertEqual(len(omitted[mode]), 24)
+                self.assertEqual(sum(r["id"].startswith("xquad-de/") for r in sample), 24)
+                self.assertEqual(sum(r["family"] == "qa" for r in sample), 48)
+                self.assertTrue(all(r["id"].startswith("flores-es-de/") for r in omitted[mode]))
+                ids, seconds = totals(sample + omitted[mode])
+                self.assertEqual(ids, full[mode]["counted_tokens"])
+                self.assertAlmostEqual(seconds, full[mode]["decode_s"])
+        with self.assertRaisesRegex(ValueError, "Incomplete panel"):
+            split_test(rows[:-1], selected)
+        # A complete design can still be missing the intended translation direction.
+        wrong = [dict(r, id=r["id"].replace("flores-es-de/", "flores-es-fr/")) for r in rows]
+        with self.assertRaisesRegex(ValueError, "one Spanish-to-German"):
+            split_test(wrong, selected)
+
+    def test_subset_tables_and_summary_rates(self):
+        rendered = report()
+        self.assertEqual(rendered, (RESULTS / "subset.md").read_text())
+        self.assertIn("| Round vs n-gram (2, 4) | +1.78% | -1.90 to +5.82 | 7/12 |", rendered)
+        self.assertIn("| Round vs FR32 | +5.64% | +4.29 to +6.94 | 12/12 |", rendered)
+        self.assertIn("| Russian | 12 | 77.23 | 88.97 | 115.63 |", rendered)
+        self.assertIn("| Both | 24 | 77.44 | 90.91 | 121.40 |", rendered)
+        for filename, decimal in (("README.md", "."), ("CHANGELOG.md", "."),
+                                  ("results/README.md", ","), ("versions/v2.0/README.md", ",")):
+            text = (ROOT / filename).read_text()
+            with self.subTest(document=filename):
+                for value in ("98.37", "96.65", "93.12", "1.78%", "5.64%"):
+                    self.assertIn(value.replace(".", decimal), text)
 
     def test_paper_example_replays_from_the_first_mixed_prompt(self):
         rows, servers = responses(DATA, "mixed")
