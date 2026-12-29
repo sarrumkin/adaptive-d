@@ -1,0 +1,9 @@
+{
+  "train": {"run": "643ff82d-7569-4fd3-94be-2a375fc95007", "ids": []},
+  "router_cal": {"run": "a941c4ee-3ceb-47bd-ac6e-ccda6952effc", "file": "cal.json", "ids": [16, 22, 45, 53, 118, 139]},
+  "fixed_cal": {"run": "1a2fd161-c685-4be7-b01f-2414b14da971", "file": "cal.json", "sha256": "b38a6faad394d0c76b6470ec18d1d73f16e4349bf27c8bfea05851a529610983", "ids": [46, 71, 78, 133, 153, 163]},
+  "depth_cal": {"run": "90b19c32-2805-4edc-a9e6-67a80c9b3de5", "file": "depth-cal.json", "sha256": "f76f9163825851c6868f39a5677f5a0dc41e18a045ba83f4cc774eaeb61f2d9c", "ids": [1, 60, 110, 117, 150]},
+  "router_test": {"run": "a941c4ee-3ceb-47bd-ac6e-ccda6952effc", "file": "test.json", "ids": [2, 3, 4, 5, 12, 36, 68, 69, 82, 120, 147, 148]},
+  "live_test": {"run": "8de687d0-dbbc-442f-a4f5-17f3321dc9ec", "file": "test.json", "sha256": "99190a9bf82209e8c9ca0c0631a1bd5d30b4299b2c02c2d3b30c1f42202cac9d", "ids": [10, 11, 14, 15, 47, 80, 83, 95, 116, 143, 144, 149]},
+  "depth_test": {"run": "90b19c32-2805-4edc-a9e6-67a80c9b3de5", "file": "depth-test.json", "sha256": "07f70bf34ea502f8c64afcdedb9b2f5cad34e1b0f9ac81d54d69f83eda28fd34", "ids": [33, 51, 67, 72, 74, 86, 109, 115, 130]}
+}

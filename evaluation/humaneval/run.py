@@ -64,7 +64,7 @@ def checkpoint(path, rows):
             print(json.dumps(r, separators=(",", ":"), allow_nan=False), file=stream)
 
 
-def benchmark(out, model, methods, reference, inputs, panel, assets, cell):
+def benchmark(out, model, methods, reference, inputs, panel, assets, cell, protocol="protocol.md"):
     count = 2 * len(inputs) * len(methods)
     hardware = subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip()
     assert hardware == "Apple M1 Pro"
@@ -72,7 +72,7 @@ def benchmark(out, model, methods, reference, inputs, panel, assets, cell):
                  revision=os.getenv("ORX_COMMIT"), experiment=os.getenv("ORX_EXPERIMENT"), hardware=hardware,
                  macos=platform.mac_ver()[0], python=platform.python_version(), numpy=np.__version__,
                  tokenizers=tokenizers.__version__, source=SOURCE, index_sha256=sha(INDEX), assets=assets,
-                 protocol_sha256=sha(HERE / "protocol.md"), seed=SEED, resamples=RESAMPLES)
+                 protocol_sha256=sha(HERE / protocol), seed=SEED, resamples=RESAMPLES)
     save(out / "provenance.json", state)
     print("HumanEval", json.dumps(state))
     report(phase="setup", step=1, of=1, unit="checks")
@@ -107,6 +107,7 @@ def benchmark(out, model, methods, reference, inputs, panel, assets, cell):
     checkpoint(out / "responses.jsonl.gz", collected)
     checkpoint(out / "servers.jsonl.gz", servers)
     result = analyze(collected, methods, panel)
+    assert result["all"]["methods"]["ngram-2-4"]["proposed"] > 0
     save(out / "summary.json", result)
     for name, summary in result.items():
         print(name, "tasks", summary["tasks"])

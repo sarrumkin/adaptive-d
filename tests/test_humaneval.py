@@ -6,6 +6,7 @@ from evaluation.humaneval.analyze import analyze, check_design, check_response
 from evaluation.humaneval.design import METHODS, schedule
 from evaluation.humaneval.panel import index
 from evaluation.traces import HEADS
+from evaluation.humaneval.replication import LFM_METHODS, lfm_index
 
 
 def measurements(methods=METHODS, panel=None):
@@ -72,6 +73,18 @@ class HumanEvalTest(unittest.TestCase):
         self.assertEqual(stat["limit_rate"], 31 / 328)
         self.assertEqual(stat["tps"], (32 * 127 + 296 * 8) / (164 * 3))
         self.assertEqual(results["heldout"]["methods"]["round"]["mismatched_pairs"], 1)
+
+    def test_lfm_and_common_masks(self):
+        panel = [dict(p, input_tokens=65) for p in lfm_index()]
+        rows = measurements(LFM_METHODS, panel)
+        self.assertEqual(len(rows), 2624)
+        scores = analyze(rows, LFM_METHODS, panel, extra=True)
+        self.assertEqual({name: value["tasks"] for name, value in scores.items()},
+                         dict(heldout=147, all=164, unseen=114, common=122, v2=152))
+        self.assertEqual(scores["heldout"]["contrasts"]["full"]["blocks"], 16)
+        qwen = analyze(measurements(), extra=True)
+        self.assertEqual(qwen["common"]["tasks"], 122)
+        self.assertNotIn("v2", qwen)
 
     def test_incomplete_duplicated_or_reordered_requests_are_rejected(self):
         rows, panel = measurements(), index()

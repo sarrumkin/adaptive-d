@@ -1,0 +1,15 @@
+{
+  "plan": [
+    {"phase": "build", "of": 1, "unit": "builds"},
+    {"phase": "setup", "of": 1, "unit": "checks"},
+    {"phase": "check", "of": 8, "unit": "methods"},
+    {"phase": "eval", "of": 2624, "unit": "requests"},
+    {"phase": "audit", "of": 1, "unit": "checks"}
+  ],
+  "brief": {
+    "question": "Does Round outperform Full at identical greedy LFM output on 147 held-out Python tasks?",
+    "healthy": "Eight unscored checks, then 164 tasks, eight methods and two passes.",
+    "noise": "A mains power pause is intentional. Block TPS varies between tasks.",
+    "worth_a_flag": "Unexpected build, duplicate requests or missing token IDs."
+  }
+}

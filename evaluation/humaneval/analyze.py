@@ -11,6 +11,7 @@ from ..comparisons import paired, resample, summarize_method
 from ..traces import HEADS, ROUTED
 from .design import METHODS, schedule
 from .panel import BLOCKS, PANELS, in_panel, index
+from .replication import LFM_METHODS, extra_masks, lfm_index
 
 
 def check_response(row):
@@ -73,13 +74,17 @@ def summarize(rows, ar):
     return result
 
 
-def analyze(rows, methods=METHODS, panel=None):
+def analyze(rows, methods=METHODS, panel=None, *, extra=False):
     panel = index() if panel is None else panel
     check_design(rows, methods, panel)
     draws = resample(BLOCKS)
     result = {}
-    for name in PANELS:
-        ids = {p["id"] for p in panel if in_panel(p["history"], name)}
+    masks = {name: {p["id"] for p in panel if in_panel(p["history"], name)} for name in PANELS}
+    if extra:
+        for name, ids in extra_masks().items():
+            if name == "common" or "full" in methods:
+                masks[name] = ids
+    for name, ids in masks.items():
         groups = {m: [] for m in methods}
         for r in rows:
             if r["id"] in ids:
@@ -92,9 +97,21 @@ def analyze(rows, methods=METHODS, panel=None):
     return result
 
 
+def replay(folder, extra=False):
+    path = folder / "lfm-panel.json"
+    methods, panel = METHODS, index()
+    if path.exists():
+        methods, panel = LFM_METHODS, json.loads(path.read_bytes())
+        for p, r in zip(panel, lfm_index(), strict=True):
+            if any(p[k] != v for k, v in r.items()):
+                raise ValueError(f"Unexpected LFM panel row {p['id']}")
+    with gzip.open(folder / "responses.jsonl.gz", "rt") as stream:
+        return analyze([json.loads(line) for line in stream], methods, panel, extra=extra)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--extra", action="store_true", help="Also include cross-model and v2.0 masks")
     args = parser.parse_args()
-    with gzip.open(args.folder / "responses.jsonl.gz", "rt") as stream:
-        print(json.dumps(analyze([json.loads(line) for line in stream]), indent=2, allow_nan=False))
+    print(json.dumps(replay(args.folder, args.extra), indent=2, allow_nan=False))

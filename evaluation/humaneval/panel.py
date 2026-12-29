@@ -68,13 +68,21 @@ def layout():
             yield block, pos, i, label[i]
 
 
-def make_panel(source, tokenizer):
+def load_source(source):
+    if not source.exists():
+        source.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["curl", "-fsSL", "--retry", "2", "-o", str(source), SOURCE["url"]], check=True)
     if sha(source) != SOURCE["sha256"]:
         raise ValueError(f"Wrong HumanEval archive: {source}")
     with gzip.open(source, "rt", encoding="utf-8") as stream:
         tasks = [json.loads(line) for line in stream]
     raw = {r["task_id"]: r["prompt"] for r in tasks}
     assert len(tasks) == len(raw) == len(set(raw.values())) == 164
+    return raw
+
+
+def make_panel(source, tokenizer):
+    raw = load_source(source)
     _, overlap = history()
     inputs, buf = [], io.StringIO()
     out = csv.writer(buf, delimiter="\t", lineterminator="\n")
@@ -110,9 +118,6 @@ def load_inputs(source, work, freeze=False):
     tok = work / "models/tokenizer/tokenizer.json"
     assert sha(tok) == read(ROOT / "artifacts/assets.json")["qwen"]["files"]["tokenizer/tokenizer.json"]["sha256"]
     tokenizer = Tokenizer.from_file(str(tok))
-    if not source.exists():
-        source.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["curl", "-fsSL", "--retry", "2", "-o", str(source), SOURCE["url"]], check=True)
     inputs, data = make_panel(source, tokenizer)
     if freeze:
         with INDEX.open("xb") as target:
