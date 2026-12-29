@@ -1,0 +1,14 @@
+flowchart LR
+    A["Verified prefix"] --> B["Shared states"]
+    B --> C["Five draft blocks"]
+    D["Target continuation"] --> E["Match prefixes"]
+    C --> E
+    E --> F["Training labels"]
+    B --> G["Router MLP"]
+    A --> G
+    G --> H["Masked loss"]
+    F --> H
+    classDef router fill:#e8eeff,stroke:#5274d9,color:#19356f
+    classDef data fill:#e4f5eb,stroke:#309564,color:#164d32
+    class G,H router
+    class E,F data

@@ -1,103 +1,196 @@
-\newpage
+\newcommand{\speedtable}[3]{%
+\begin{table}[!htbp]\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Method & Pass 1 & Pass 2 & Pooled TPS & vs.\ AR & Mean time, s\\
+\midrule
+#3
+\bottomrule
+\end{tabular*}
+\caption{#2}\label{#1}
+\end{table}}
+
 \section{Results}
 \subsection{Overall Performance}
-\method{Round} дал \roundTPS{} токена/с против \fixedTPS{} у постоянного
-словаря \method{\fixedName} (табл.~\ref{tab:speed}). Прирост составил
-\textbf{\vsFixed\%} при парном 95\%-м доверительном интервале от
-\vsFixedLow\% до \vsFixedHigh\%. Во всех 12 блоках выиграл \method{Round}.
+\textbf{\adaptive{} показал наибольшую скорость на обеих моделях}
+среди методов, протестированных для каждой из них. В обоих случаях
+роутер превзошёл лучший постоянный словарь, хотя на калибровке для LFM
+победил Full, а для Qwen~--- FR32.
 
-\tabletitle{tab:speed}{Decoding throughput on the main test. Speedup is relative to AR.}
-{\small\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\speedtable{tab:lfm}{LFM2.5-2.6B. Decode TPS per pass and pooled over both passes
+on 108 prompts. Mean response time includes prompt processing.}{\lfmRows}
+
+\noindent На LFM (табл.~\ref{tab:lfm}) постоянное сокращение до FR32 замедлило
+штатный DSpark. Роутер мог вернуться к полному словарю в любом раунде.
+Он опередил Full в 11 из 12 блоков. Прирост составил
+\textbf{\lfmVsFixed\%} (95\%-й ДИ от \lfmLow\% до \lfmHigh\%).
+В последнем блоке второго прохода ноутбук перешёл на питание от батареи
+для Full, FR32 и штатного DSpark. Этот блок сохранён в расчёте.
+
+\speedtable{tab:qwen}{Qwen3-1.7B. Same metrics on a separate set of 108 prompts.
+The last three methods share the same implementation.}{\externalRows\midrule\internalRows}
+
+\noindent На Qwen (табл.~\ref{tab:qwen}) переход от FR32 к выбору словаря перед каждым
+блоком повысил скорость с \fixedTPS{} до \roundTPS{} токена/с
+(\textbf{+\vsFixed\%}, 95\%-й ДИ от \vsFixedLow\% до \vsFixedHigh\%).
+В каждом из 12 блоков \adaptive{} опередил все три готовых нейросетевых
+драфтера. Ближайшим из них оказался DFlash2. Даже нижняя граница
+парного интервала для сравнения с ним превышает 9\% (табл.~\ref{tab:paired}).
+
+\begin{table}[!htbp]\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-Method & Pass 1, TPS & Pass 2, TPS & Pooled TPS & Speedup\\
+Reference & TPS gain & Paired 95\% CI & Blocks won\\
 \midrule
-\externalRows
-\midrule
-\internalRows
+DFlash2 & +\vsDrafter\% & +\vsDrafterLow\% to +\vsDrafterHigh\% & 12/12\\
+DSpark & +\vsStock\% & +\vsStockLow\% to +\vsStockHigh\% & 12/12\\
+EAGLE-3 & +\vsEagle\% & +\vsEagleLow\% to +\vsEagleHigh\% & 12/12\\
 \bottomrule
-\end{tabular*}\par}
-\smallskip
+\end{tabular*}
+\caption{\adaptive{} versus neural drafters on Qwen3-1.7B. Each block
+contains nine prompts, with both passes kept together.}
+\label{tab:paired}
+\end{table}
 
-\noindent Наибольшая скорость у n-gram (\ngramTPS{} токена/с). Этот метод ищет
-продолжение в уже известном тексте и обходится без отдельной модели.
-Среди трёх готовых нейросетевых драфтеров лидирует \bestDrafter{}
-(\bestDrafterTPS{} токена/с). От начала запроса до получения ответа в среднем
-прошло \roundSeconds{}~с у \method{Round} и \fixedSeconds{}~с у \method{Fixed}.
+\lead{Проверка генерации.}
+На Qwen каждый режим совпал с AR по токенам и причинам остановки во всех
+216 ответах. На LFM у \adaptive{} и штатного DSpark в обоих проходах
+одного задания \texttt{MultiPL-E-js/83} последовательность отличалась
+от AR. Причины остановки совпали во всех ответах. Оба расхождения
+учтены в измерениях. Совпадение с AR характеризует работу декодера.
+Например, в первом проходе Qwen завершила ответ с верным числом по EOS
+лишь в 12 из 36 задач MGSM, а в 17 исчерпала лимит токенов.
 
-На основном тесте все методы воспроизвели токены и причины остановки AR.
-Это не гарантирует правильность ответа. Например, в MGSM правильное число
-при завершении по EOS получили в 12 из 36 задач. В 17 случаях модель
-исчерпала лимит токенов. Остальные \href{../results/measurements.md}{проверки}
-приведены в репозитории.
+\clearpage\subsection{Performance on Established Benchmarks}
+На каких задачах сохраняется преимущество над диффузионными драфтерами?
+Разделим результаты Qwen по источникам (табл.~\ref{tab:benchmarks}).
+HumanEval входит в оценку обоих методов
+\citep{dspark,dflash2}. Здесь мы сравниваем реализации на общих входах,
+одной модели и одном устройстве. Строки относятся к подвыборкам
+раздела~4 и измеряют скорость генерации.
+
+\begin{table}[!htbp]\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Dataset & $N$ & DSpark & DFlash2 & n-gram & \adaptive{} & $\Delta$\\
+\midrule
+\benchmarkRows
+\bottomrule
+\end{tabular*}
+\caption{Selected Qwen3-1.7B tasks. $N$ counts prompts. Rates are pooled decode
+TPS. $\Delta$ is the gain of \adaptive{} over DFlash2.}
+\label{tab:benchmarks}
+\end{table}
+
+На HumanEval роутер выбирал словарь Python в \pythonShare\% раундов без подсказки
+о типе задания. Прирост к DFlash2 составил \vsDFlashHumanEval\%
+(95\%-й ДИ от \vsDFlashHumanEvalLow\% до \vsDFlashHumanEvalHigh\%).
+На MGSM он достиг \vsDFlashMGSM\% (от \vsDFlashMGSMLow\% до \vsDFlashMGSMHigh\%).
+Для JavaScript разброс больше. На MultiPL-E интервал от
+\vsDFlashMultiPLELow\% до \vsDFlashMultiPLEHigh\% допускает и небольшую потерю скорости.
+
+\lead{Поиск повторов.}
+На XQuAD быстрее всех оказался n-gram (\qaNgram{} против \qaRound{} токена/с у Round). Ответ часто можно скопировать
+из приведённого отрывка. На небольшой целевой модели дешёвый поиск
+повторов особенно выгоден, поскольку запуск нейросетевого драфтера
+занимает заметную долю времени раунда.
 
 \subsection{Ablation Study}
-\lead{Сокращение словаря.}
-На калибровке \method{Full} опередил штатный DSpark при одинаковой длине
-черновика K4 на \fullVsStock\%. Это различие реализаций. На основном тесте
-при одинаковом поиске максимума сокращение проекций с полного словаря
-до \method{\fixedName} дало \fixedVsFull\% относительно \method{Full}.
+В сравнении со штатным DSpark меняются и способ выбора токенов,
+и реализация вычислений. На калибровке при длине блока четыре переход
+со штатного DSpark на наш Full уже давал \fullVsStock\%. Чтобы выделить
+вклад словарей, дальше используем один движок и одну длину блока
+(табл.~\ref{tab:qwen} и~\ref{tab:ablation}).
+
+\speedtable{tab:ablation}{Qwen3-1.7B. Additional controls on the same prompts
+as in Table~\ref{tab:qwen}. Round (8K) chooses among the first three rows.}{\ablationRows}
+
+\lead{Размер и состав.}
+Переход с Full на FR32 повысил скорость на \fixedVsFull\%.
+При одинаковой ширине в 8\,192 строки выбор между Russian, Python и Spanish
+опередил постоянный словарь Python на \textbf{\vsSmall\%} (95\%-й ДИ от \vsSmallLow\%
+до \vsSmallHigh\%). Добавление трёх специализированных словарей к Full и
+FR32 ускорило генерацию на \vsGeneral\%.
 
 \lead{Частота выбора.}
-Первое решение \method{Once} и \method{Round} всегда совпадало. Затем
-роутер сменил словарь хотя бы раз в \switchedAnswers{} из 240 ответов. Несмотря на
-затраты на повторные решения, \method{Round} опередил \method{Once}
-на \vsOnce\%.
+Первое решение Once и Round всегда совпадало. В \switchedAnswers{} из 216
+ответов сеть затем хотя бы раз сменила словарь. Повторный выбор дал
+\textbf{+\vsOnce\%} к скорости Once (95\%-й ДИ от \vsOnceLow\% до \vsOnceHigh\%). Если закрепить первое решение до конца
+ответа, сеть уступает даже постоянному FR32.
 
-\lead{Состав списка.}
-Добавление трёх специализированных словарей к \method{Full} и
-\method{FR32} дало \vsGeneral\%. Если разрешить только три списка по
-8\,192 токена, выбор между ними опережает постоянный \method{\fixedSmallName}
-на \vsSmall\%. Число строк в этом сравнении одинаково.
-
-\lead{Переход между текстом и кодом.}
-На 12 заданиях Mixed повторный выбор дал \mixedRoundTPS{} токена/с против
-\mixedOnceTPS{} у \method{Once}. Относительно \method{Once} прирост составил
-\mixedVsOnce\% (95\%-й интервал от \mixedVsOnceLow\% до \mixedVsOnceHigh\%),
-относительно \method{\fixedName}~--- \mixedVsFixed\%.
-На первом проходе заданную структуру сохранили \mixedComplete{} из 12 ответов.
-
-\newpage
-\subsection{Task-Dependent Performance}
-На рис.~\ref{fig:tasks} скорость каждой группы нормирована на скорость AR
-на тех же заданиях. Один и тот же словарь \method{\fixedName} служит
-контролем во всех четырёх группах.
-
+\clearpage\subsection{Task-Dependent Performance on LFM2.5-2.6B}\label{sec:lfmtasks}
+\begin{figure}[!htbp]
+\centering
 \input{plot}
-\legendtext{fig:tasks}{Decoding speedup by task. The dashed line marks autoregressive decoding at $1\times$.}
+\small\caption{LFM2.5-2.6B. Speedup over autoregressive decoding on each task.
+The dashed line marks AR. Fixed uses the full draft vocabulary.}
+\label{fig:tasks}
+\end{figure}
 
-В тесте представлены оба типа задач из введения. При переводе с русского на
-испанский роутер выбрал \method{Spanish} в \spanishShare\% раундов,
-при написании функций на Python выбрал \method{Python} в \pythonShare\%.
-Отдельной метки задачи сеть не получала. Инструкции даны на испанском
-и английском, поэтому отделить влияние языка запроса от типа задачи нельзя.
+На переводах с английского на русский и с русского на испанский LFM
+с роутером достигла \lfmTranslationTPS{} токена/с (рис.~\ref{fig:tasks}).
+Это на \textbf{\lfmTranslationAR\%} быстрее AR и на \lfmTranslationFixed\%
+быстрее Full. Наибольшее ускорение к AR наблюдалось на коде.
+На математических задачах выгоднее было сохранять полный словарь
+во всех раундах. С ним LFM выдала \lfmMathFull{} токена/с против
+\lfmMathRound{} у Round.
 
-На коде целевая модель в среднем принимала \acceptedCode{} токена за проверку,
-на переводе лишь \acceptedTranslation{}. В первом случае \method{Round} более чем вдвое
-ускорил декодирование относительно AR. Во втором случае даже экономии
-на проекциях не хватило, чтобы окупить построение черновика. На математике
-лидировал \method{Round}, а на вопросах по тексту~--- n-gram.
+\lead{Когда подходящего словаря нет.}
+Отдельно на 12 переводах с испанского на немецкий LFM с роутером
+показала \lfmGermanRound{} токена/с против \lfmGermanFull{} у Full.
+Оба режима уступили AR. Без повторного замера с немецким словарём
+нельзя установить, какую часть разницы объясняет его отсутствие.
 
-\lead{Пример из Mixed.}
-В первом задании нужно подсчитать перезапуски счётчика по уменьшению его
-показаний. В первом проходе роутер выбрал \method{Russian} в 52 из 58 раундов объяснения,
-в коде \method{Python} в 15 из 30, в разборе примера снова \method{Russian}
-в 57 из 108. После \texttt{if not readings} сеть ожидала 3,52 принятого
-токена со словарём \method{Python}. Цель приняла все четыре.
-По двум проходам этого запроса \method{Round} обошёл \method{Once}, но уступил
-\method{FR32} на 1,98\%. \href{../results/README.md}{Запись решений}
-позволяет проверить этот пример.
+\subsection{Vocabulary Switching Within a Response}
+Вернёмся к запросу из введения. В первом задании Mixed нужно посчитать
+перезапуски счётчика по уменьшению его показаний. На рис.~\ref{fig:switching}
+видно, как переключается роутер при переходе от объяснения к реализации
+и обратно. В начале он выбрал Russian в 52 из 58 раундов. При генерации кода
+он выбрал Python в 15 из 30 раундов, включая раунд~65
+из табл.~\ref{tab:example}. В разборе примера Russian снова стал самым
+частым словарём (57 из 108 раундов).
 
-\section{Conclusion}
-На этом стенде основную часть выигрыша внутри DSpark дало постоянное
-сокращение словаря. Дополнительное ускорение обеспечил повторный выбор
-по контексту. Преимущество сохранилось при одинаковом числе строк,
-поэтому при подготовке словарей важен их состав. Скорость зависит
-от задачи. Для кода и математики в нашем тесте лучше всего подошёл
-\method{Round}, для всей смеси запросов~--- n-gram.
+\begin{figure}[!htbp]
+\centering
+\input{switching}
+\small\caption{All 196 routing decisions in one Qwen response. Each column
+marks one selected vocabulary. Vertical lines follow the generated code fences.
+Rounds are numbered from zero.}
+\label{fig:switching}
+\end{figure}
 
-Чтобы перенести подход на другую модель, нужны совместимый драфтер и списки
-в словаре её токенизатора. Состояния модели и частоты токенов изменятся,
-поэтому роутер потребуется обучить заново. При смене устройства важно повторить
-замер стоимости раундов. Если основное время занимает проверка, сокращение
-проекций драфтера может дать лишь небольшой выигрыш. В этом случае даже
-точный прогноз принятия сам по себе не гарантирует ускорения.
+Всего в этом ответе произошло 82 переключения. Даже внутри кода роутер
+обращался к общим спискам FR32 и Full. На этом примере Round опередил
+Once, но уступил FR32 на 1,98\%.
+
+На всей выборке Mixed в первом проходе \mixedComplete{} из 12 ответов сохранили требуемую
+структуру. По двум проходам Round достиг \mixedRoundTPS{} токена/с
+против \mixedOnceTPS{} у Once. Прирост составил \textbf{\mixedVsOnce\%}
+(95\%-й ДИ от \mixedVsOnceLow\% до \mixedVsOnceHigh\%). По сравнению с
+постоянным FR32 выигрыш составил \mixedVsFixed\%. Одинаковое первое решение позволяет связать выигрыш относительно Once с переключениями внутри ответа.
+
+\clearpage\subsection{Analysis of Decoding Costs}
+Почему на Qwen штатный DSpark почти не ускоряет генерацию? Один токен
+AR занимает около 12,85~мс. За \msStock{}~мс штатный DSpark выдаёт
+\yieldStock{} токена. Почти всё время, сэкономленное на проходах целевой
+модели, уходит на построение и проверку блока. Для сравнения,
+DFlash2 выдаёт \yieldDFlash{} токена за \msDFlash{}~мс.
+
+В DSpark обе проекции охватывают 151\,936 строк, причём марковская
+поправка вычисляется последовательно. В нашей реализации переход
+с Full на FR32 сокращает время раунда с \msFull{} до \msFixed{}~мс,
+хотя число выданных токенов падает с \yieldFull{} до \yieldFixed{}.
+С роутером оно восстанавливается до \yieldRound{} при \msRound{}~мс
+на весь раунд, включая выбор словаря. Так \adaptive{} почти
+сохраняет длину продолжения Full при меньших затратах времени.
+
+Если за раунд принимается в среднем $\mathbb{E}[A]$ предложений, то с учётом
+одного дополнительного токена целевой модели скорость приближённо равна
+\begin{equation}
+ \mathrm{TPS}\approx\frac{1+\mathbb{E}[A]}
+ {T_{\mathrm{draft}}+T_{\mathrm{router}}+T_{\mathrm{verify}}}.
+ \label{eq:cost}
+\end{equation}
+Здесь времена построения черновика, выбора словаря и проверки выражены
+в секундах. Сокращение словаря выгодно, когда относительное уменьшение
+времени раунда превышает относительную потерю в числе выданных токенов.

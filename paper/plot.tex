@@ -10,7 +10,7 @@
 {\centering\sffamily\small
 \begin{tikzpicture}
 \begin{axis}[
-  width=.92\linewidth, height=76mm, xbar, bar width=8pt,
+  width=.92\linewidth, height=66mm, xbar, bar width=8pt,
   ymin=.5, ymax=4.5, xmin=0, xmax=\chartLimit,
   ytick={1,2,3,4}, yticklabels={Code,Math,QA,Translation},
   xtick distance=.5, xticklabel={\pgfmathprintnumber{\tick}$\times$},
@@ -22,9 +22,9 @@
   legend image code/.code={\fill[#1] (0pt,-2pt) rectangle (12pt,5pt);}
 ]
 \addlegendimage{fill=fixedblue}
-\addlegendentry{Fixed}
+\addlegendentry{Fixed (Full)}
 \addlegendimage{fill=roundteal}
-\addlegendentry{Round}
+\addlegendentry{Adaptive-DSpark (Round)}
 \expandafter\taskSeries\expandafter{\fixedValues}{fixedblue}{5pt}
 \expandafter\taskSeries\expandafter{\roundValues}{roundteal}{-5pt}
 \draw[ink,semithick,dashed] (axis cs:1,.5) -- (axis cs:1,4.5);

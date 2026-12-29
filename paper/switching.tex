@@ -1,0 +1,25 @@
+% Categorical time series, using each observed round in the Mixed response.
+\par\medskip
+\begingroup
+\definecolor{russian}{HTML}{2A608F}
+\definecolor{python}{HTML}{078069}
+\definecolor{fr32}{HTML}{C57B1F}
+\definecolor{full}{HTML}{5A447C}
+\definecolor{spanish}{HTML}{AC4264}
+\def\rowrussian{4}\def\rowpython{3}\def\rowspanish{2}\expandafter\def\csname rowfr32\endcsname{1}\def\rowfull{0}
+\newcommand{\spanRun}[3]{%
+  \edef\ypos{\csname row#3\endcsname}%
+  \fill[#3] (#1,\ypos) rectangle (#2,{\ypos+.78});}
+\centering\small\sffamily
+\begin{tikzpicture}[x=.00455\linewidth,y=5mm]
+  \foreach \name/\idx in {Russian/4,Python/3,Spanish/2,FR32/1,Full/0}{
+    \fill[ink!5] (0,\idx) rectangle (196,{\idx+.78});
+    \node[anchor=east,text=ink] at (0,{\idx+.39}) {\name};
+  }
+  \traceMarks
+  \foreach \i in {58,88}{\draw[ink,thin] (\i,-.1) -- (\i,5.1);}
+  \foreach \x/\part in {29/Explanation,73/Python,142/Walkthrough}{
+    \node[text=ink] at (\x,5.5) {\part};}
+  \foreach \x in {0,58,88,195}{\node[text=secondary,below] at (\x,-.15) {\x};}
+\end{tikzpicture}\par
+\endgroup\smallskip

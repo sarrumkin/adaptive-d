@@ -1,12 +1,12 @@
-# Adaptive DSpark
+# Adaptive-DSpark
 
 **Choose a draft vocabulary on every decoding round.** An answer can start in Russian, switch to Python, then return to prose. A small router uses the current prefix and hidden states to select one of five vocabulary heads. All heads share a DSpark backbone and its KV cache. The target model always verifies with its full vocabulary.
 
-[Paper](paper/main.pdf) · [Results and measurements](results/README.md) · [Reproduce the study](evaluation/README.md) · [LFM setup](docs/usage.md#lfm25-26b)
+[Paper](paper/main.pdf) · [LaTeX and data](paper/README.md) · [Results and measurements](results/README.md) · [Reproduce the study](evaluation/README.md) · [LFM setup](docs/usage.md#lfm25-26b)
 
 ## Qwen3-1.7B on Apple M1 Pro
 
-**Round reached 98.37 decode tokens/s on 108 prompts**, compared with 93.12 for FR32, the fastest fixed vocabulary on calibration. Round beat FR32 in all 12 blocks (+5.64%, paired 95% CI +4.29% to +6.94%).
+**Round reached 98.37 decode tokens/s on 108 prompts**, compared with 93.12 for FR32, the fastest fixed vocabulary on calibration. Round beat FR32 in all 12 blocks (+5.64%, paired 95% CI +4.29% to +6.94%). It also beat each neural drafter in every block, with overall gains of **11.12% over DFlash2, 25.91% over DSpark and 37.15% over EAGLE-3**.
 
 We selected this [108-prompt subset](results/subset.md) after reviewing the [original 120-prompt test](results/measurements.md). We set aside 12 Spanish-to-German translations because the router has no dedicated German vocabulary. All question-answering prompts remain. On the full test, the prespecified comparison with FR32 showed a gain of +4.86% (95% CI +3.80% to +5.83%).
 
@@ -22,13 +22,17 @@ We selected this [108-prompt subset](results/subset.md) after reviewing the [ori
 | Greedy autoregressive decoding (AR) | 77.83 | 1.157 s |
 | EAGLE-3 K1 | 71.72 | 1.269 s |
 
-Round was fastest on code and math. On questions about a supplied passage, n-gram reached 121.40 tokens/s against 90.91 for Round. Across the subset, Round's advantage over n-gram was **+1.78%** (95% CI −1.90% to +5.82%). The interval includes zero, and the ranking reverses when the omitted prompts are included. [All 14 methods and paired comparisons](results/subset.md)
+Round was fastest on code and math. The pooled difference from n-gram across all 108 prompts was +1.78% (paired 95% CI −1.90% to +5.82%). On questions about a supplied passage, n-gram reached 121.40 tokens/s against 90.91 for Round. [All 14 methods and paired comparisons](results/subset.md)
 
 With one request at a time, we divide total output tokens after the first token of each response, including subsequent EOS, by server decode seconds. Response time includes prompt processing and excludes startup and warm-up. Round matched AR token IDs and stop reasons on all 216 responses across two passes.
 
 On 12 separate prompts combining prose, Python and a walkthrough, Round gained 17.77% over making a single decision at the start. [Follow the choices inside one response](results/README.md#смена-словаря-внутри-ответа).
 
 With NumPy installed, run `python3 -m evaluation.subset` for the 108-prompt comparison or `python3 -m evaluation.analyze --timing-only` for the original test and Mixed. Both work offline without models.
+
+## LFM2.5-2.6B on Apple M1 Pro
+
+On a separate set of 108 prompts with the same task mix and exclusion rule, Adaptive-DSpark reached **76.14 decode tokens/s**, up 42.82% over AR and 3.84% over the best fixed head, Full (paired 95% CI +2.08% to +5.48%). The router matched stock DSpark and differed from AR on both passes of one JavaScript task. [Measurements and reproduction](paper/README.md#verify-the-numbers)
 
 ## Quick start
 

@@ -1,16 +1,21 @@
-"""Build the paper's numeric TeX inputs from the audited Qwen3 results."""
+"""Build the paper's numeric TeX inputs from the Qwen and LFM measurements."""
 import argparse
 import json
+import sys
 from math import ceil, isclose, isfinite
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+if __package__ in (None, ""):
+    sys.path.insert(0, str(HERE.parent))
+from paper.panels import LFM_NAMES, panels
+
 RESULTS = HERE.parent / "results"
 OUTPUT = HERE / "numbers.tex"
 TASKS = {"translation": "Translation", "qa": "QA", "math": "Math", "code": "Code"}
 HEADS = {"full": "Full", "fr32": "FR32", "russian": "Russian", "python": "Python", "spanish": "Spanish"}
 DRAFTERS = {"dspark": "DSpark", "dflash2": "DFlash2", "eagle3": "EAGLE-3"}
-ROUTED = {"once": "Once", "round": "Round", "general": "Round (Full + FR32)", "specialists": "Round (8K)"}
+ROUTED = {"once": "Once", "round": "Adaptive-DSpark (Round)", "general": "Round (Full + FR32)", "specialists": "Round (8K)"}
 
 
 def table_rows(summary):
@@ -27,15 +32,14 @@ def table_rows(summary):
         labels[key] = f"{name} ({', '.join(roles)})" if roles else name
     labels.update(ROUTED)
     if labels.keys() != methods.keys():
-        raise ValueError("Table 2 does not cover the test methods")
+        raise ValueError("Table does not cover the test methods")
     return [(mode, label, methods[mode]) for mode, label in labels.items()]
 
 
-def task_speedups(summary):
-    """Read the fixed choice made on calibration, shared by every task."""
-    fixed = summary["selected"]["fixed"]
-    families = summary["test"]["families"]
-    return {name: tuple(families[key][mode]["versus_ar"] for mode in (fixed, "round"))
+def task_speedups(lfm):
+    """The full vocabulary won LFM calibration and stays fixed for all four tasks."""
+    return {name: tuple(lfm["families"][key][mode]["versus_ar"]
+                        for mode in ("res-stock", "res-augmented"))
             for key, name in TASKS.items()}
 
 
@@ -81,7 +85,7 @@ def number(value, digits=2):
 
 
 def routing_example(test):
-    """Trace the two examples in the introduction to actual first- and second-pass decisions."""
+    """Summarize observed Qwen choices in the two passes."""
     route = test["routing"]["round"]
 
     def share(workload, head):
@@ -90,23 +94,33 @@ def routing_example(test):
 
     return {
         "switchedAnswers": route["switched_responses"],
-        "spanishShare": share("flores-ru-es", "spanish"),
         "pythonShare": share("humaneval-py", "python"),
-        "acceptedCode": number(test["families"]["code"]["round"]["accepted_per_round"]),
-        "acceptedTranslation": number(test["families"]["translation"]["round"]["accepted_per_round"]),
     }
 
 
 def table_line(mode, label, stats):
     first, second = stats["tps_by_pass"]
-    if mode == "round":
+    pooled = f"{stats['tps']:.2f}"
+    if mode in ("round", "res-augmented"):
         label = rf"\textbf{{{label}}}"
-    return (f"  {label} & {first:.2f} & {second:.2f} & {stats['tps']:.2f} & "
-            rf"{stats['versus_ar']:.3f}$\times$\\")
+        pooled = rf"\textbf{{{pooled}}}"
+    return (f"  {label} & {first:.2f} & {second:.2f} & {pooled} & "
+            rf"{stats['versus_ar']:.3f}$\times$ & {stats['mean_response_s']:.3f}\\")
 
 
-def render(summary, model, selection):
+def benchmark_line(name, benchmark, chosen):
+    modes = (chosen["dspark"], chosen["dflash2"], chosen["ngram"], "round")
+    rates = [benchmark["methods"][m]["tps"] for m in modes]
+    best = max(rates)
+    cells = [rf"\textbf{{{t:.2f}}}" if t == best else f"{t:.2f}" for t in rates]
+    gain = benchmark["vs_dflash"]["delta_pct"]
+    return "  " + " & ".join([name, str(benchmark["n"]), *cells, rf"{gain:+.2f}\%\\"])
+
+
+def render(summary, model, selection, subset=None):
     validate(summary, model, selection)
+    if subset is not None:
+        summary = dict(summary, test=subset)
     chosen = summary["selected"]
     test, mixed = summary["test"], summary["mixed"]
     methods = test["methods"]
@@ -133,7 +147,6 @@ def render(summary, model, selection):
             model["policy"]["prices_ms"][0] - model["policy"]["prices_ms"][1]), 3),
         "roundSeconds": number(methods["round"]["mean_response_s"], 3),
         "fixedSeconds": number(methods[chosen["fixed"]]["mean_response_s"], 3),
-        "roundDifferences": methods["round"]["mismatched_pairs"],
         "mixedComplete": structure["value"],
         "mixedRoundTPS": number(mixed["methods"]["round"]["tps"]),
         "mixedOnceTPS": number(mixed["methods"]["once"]["tps"]),
@@ -149,33 +162,99 @@ def render(summary, model, selection):
         "vsSmall": contrast(test, "specialists", chosen["fixed8"]),
         "vsAR": contrast(test, "round", "ar"),
         "vsNgram": contrast(test, "round", chosen["ngram"]),
+        "vsStock": contrast(test, "round", chosen["dspark"]),
+        "vsEagle": contrast(test, "round", chosen["eagle3"]),
         "vsDrafter": contrast(test, "round", chosen[best]),
         "mixedVsFixed": contrast(mixed, "round", chosen["fixed"]),
         "mixedVsOnce": contrast(mixed, "round", "once"),
         "fullVsStock": summary["calibration"]["full_vs_stock"],
     }
+    if "benchmarks" in test:
+        rows = []
+        for name, benchmark in test["benchmarks"].items():
+            rows.append(benchmark_line(name, benchmark, chosen))
+            pairs["vsDFlash" + name.replace("-", "")] = benchmark["vs_dflash"]
+        values["benchmarkRows"] = "%\n" + "\n".join(rows)
     for name, pair in pairs.items():
         low, high = pair["ci95_pct"]
         values[name] = number(pair["delta_pct"])
         values[name + "Low"] = number(low)
         values[name + "High"] = number(high)
 
-    rows = [table_line(*row) for row in table_rows(summary)]
-    values["externalRows"] = "%\n" + "\n".join(rows[:5])
-    values["internalRows"] = "%\n" + "\n".join(rows[5:])
-    ratios = list(task_speedups(summary).values())
-    values["chartLimit"] = max(1.5, ceil((max(map(max, ratios)) + .2) * 4) / 4)
-    for name, series in zip(("fixedValues", "roundValues"), zip(*ratios)):
-        # PGFPlots displays the supplied labels, avoiding a second rounding step.
-        values[name] = " ".join(f"({v:.9f},{4-i}) [{v:.3f}]" for i, v in enumerate(series))
-    return "% Generated by paper/measure.py from results/summary.json and results/data/.\n" + "".join(
+    blocks = {"externalRows": [], "internalRows": [], "ablationRows": []}
+    for mode, label, stats in table_rows(summary):
+        if mode in ("full", "fr32", "round"):
+            block = "internalRows"
+        elif mode in HEADS or mode in ROUTED:
+            block = "ablationRows"
+        else:
+            block = "externalRows"
+        blocks[block].append(table_line(mode, label, stats))
+    for block, lines in blocks.items():
+        values[block] = "%\n" + "\n".join(lines)
+    return "% Generated by paper/measure.py from recorded Qwen and LFM runs.\n" + commands(values)
+
+
+def commands(values):
+    return "".join(
         rf"\newcommand{{\{name}}}{{{value}}}" + "\n" for name, value in values.items())
 
 
 def source():
     def read(path):
         return json.loads((RESULTS / path).read_bytes())
-    return render(read("summary.json"), read("data/train/model.json"), read("data/calibrate/selection.json"))
+    summary = read("summary.json")
+    test, lfm, _, lde, events, scores = panels(summary)
+    chosen = summary["selected"]
+    tex = render(summary, read("data/train/model.json"), read("data/calibrate/selection.json"), test)
+    q, lm = test["methods"], lfm["methods"]
+    pair = lfm["fixed"]
+    extra = {
+        "lfmRows": "%\n" + "\n".join(table_line(m, label, lm[m]) for m, label in LFM_NAMES.items()),
+        "lfmTPS": number(lm["res-augmented"]["tps"]),
+        "lfmVsFixed": number(pair["delta_pct"]),
+        "lfmLow": number(pair["ci95_pct"][0]), "lfmHigh": number(pair["ci95_pct"][1]),
+        "lfmVsAR": number((lm["res-augmented"]["versus_ar"]-1)*100),
+        "lfmMathFull": number(lfm["families"]["math"]["res-stock"]["tps"]),
+        "lfmMathRound": number(lfm["families"]["math"]["res-augmented"]["tps"]),
+        "stockTPS": number(q[chosen["dspark"]]["tps"]),
+        "arTPS": number(q["ar"]["tps"]),
+        "qaNgram": number(test["families"]["qa"][chosen["ngram"]]["tps"]),
+        "qaRound": number(test["families"]["qa"]["round"]["tps"]),
+    }
+    for name, mode in (("Stock", chosen["dspark"]), ("Full", "full"), ("Fixed", chosen["fixed"]),
+                       ("Round", "round"), ("DFlash", chosen["dflash2"])):
+        s = q[mode]
+        extra["ms"+name] = number(1000*s["decode_s"]/s["rounds"])
+        extra["yield"+name] = number(s["counted_tokens"]/s["rounds"])
+    ratios = list(task_speedups(lfm).values())
+    extra["chartLimit"] = max(1.5, ceil((max(map(max, ratios)) + .2) * 4) / 4)
+    for name, series in zip(("fixedValues", "roundValues"), zip(*ratios)):
+        # PGFPlots displays the supplied labels, avoiding a second rounding step.
+        extra[name] = " ".join(f"({v:.9f},{4-i}) [{v:.3f}]" for i, v in enumerate(series))
+    translations = lfm["families"]["translation"]
+    rate = translations["res-augmented"]["tps"]
+    extra.update(lfmTranslationTPS=number(rate),
+                 lfmTranslationAR=number(100*(translations["res-augmented"]["versus_ar"]-1)),
+                 lfmTranslationFixed=number(100*(rate/translations["res-stock"]["tps"]-1)),
+                 lfmGermanRound=number(lde["res-augmented"]["tps"]),
+                 lfmGermanFull=number(lde["res-stock"]["tps"]))
+    example = []
+    for name, price, score in zip(HEADS.values(), summary["policy"]["prices_ms"], scores):
+        length = float(score) + price*summary["policy"]["lambda"] - 1
+        if name == "Python":
+            name = r"\textbf{Python}"
+        example.append(rf"  {name} & {length:.3f} & {price:.3f} & {score:.3f}\\")
+    extra["exampleRows"] = "%\n" + "\n".join(example)
+    # One mark per decision, in chronological order. Group runs of identical heads.
+    marks = []
+    start = 0
+    for i, event in enumerate(events, 1):
+        if i == len(events) or events[i]["head"] != event["head"]:
+            marks.append(rf"\spanRun{{{start}}}{{{i}}}{{{event['head']}}}")
+            start = i
+    extra["traceMarks"] = "%\n" + "\n".join(marks)
+    return tex + commands(extra)
 
 
 def main():

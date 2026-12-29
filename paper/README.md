@@ -1,4 +1,4 @@
-# Adaptive DSpark
+# Adaptive-DSpark
 
 [Open the paper](main.pdf) · [LaTeX source](main.tex) · [Study results](../results/README.md) · [Reproduction](../evaluation/README.md)
 
@@ -13,28 +13,41 @@ latexmk -xelatex -halt-on-error -interaction=nonstopmode -outdir=../tmp/paper/bu
 cp ../tmp/paper/build/main.pdf main.pdf
 ```
 
-Keep the PDF in this directory so its relative links resolve to the code, model manifest and data sources. For a standalone build, import the LaTeX source archive into Overleaf, select XeLaTeX and compile `main.tex`. The paper includes the measured values in [numbers.tex](numbers.tex). No model, Python environment or live benchmark is needed to compile it.
+The PDF links directly to the GitHub project and can be read outside the checkout. The paper includes the measured values in [numbers.tex](numbers.tex). No model, Python environment or live benchmark is needed to compile it.
+
+For a standalone Overleaf project, run this command inside `paper/`, import the archive, choose XeLaTeX and compile `main.tex`.
+
+```sh
+zip ../Adaptive-DSpark-LaTeX.zip *.tex lit.bib projection.pdf choice.pdf training.pdf *.mmd mermaid.json
+```
 
 ## Edit the figures
 
-[projection.mmd](projection.mmd) and [choice.mmd](choice.mmd) are the Mermaid sources.
-After editing, update the matching blocks in the [README](../README.md) and [architecture](../docs/architecture.md).
-Rebuild the two diagrams with Mermaid CLI 12.2.0 and the shared [theme](mermaid.json).
+The first two diagrams show a single draft round and its router. If [projection.mmd](projection.mmd) or [choice.mmd](choice.mmd) changes, update the matching blocks in the [README](../README.md) and [architecture](../docs/architecture.md). [training.mmd](training.mmd) shows the Qwen training procedure. Rebuild them with Mermaid CLI 12.2.0 and the shared [theme](mermaid.json).
 
 ```sh
 mmdc -c mermaid.json -i projection.mmd -o projection.pdf
 mmdc -c mermaid.json -i choice.mmd -o choice.pdf
+mmdc -c mermaid.json -i training.mmd -o training.pdf
 ```
+
+[plot.tex](plot.tex) compares LFM Full and Round to AR within each task. Code pools HumanEval and MultiPL-E before computing TPS. [switching.tex](switching.tex) plots the 196 decisions for the first pass of `mixed-ru/count_restarts`. The two code fences split the output into three segments. The first proposed token assigns a round to a segment. The routing example in Section 3.4 recovers the predicted lengths from the recorded utilities in round 65 and the saved Qwen prices and lambda.
 
 ## Verify the numbers
 
-[measure.py](measure.py) reads the audited holdout summary and the saved calibration and training choices. It uses only Python's standard library. The fixed vocabulary is the same for every task. Ratios in [plot.tex](plot.tex) compare each method to AR on that task. Table 2 uses pooled TPS for both passes together.
+The two original experiments each have 120 prompts, grouped into 12 blocks of 10 and run twice. The article separates Spanish to German after observing the results. Each pass retains the same nine prompts per block across all methods. Neither training nor calibration changes. Section 6 reports the LFM task breakdown and discusses the omitted direction separately. The Qwen benchmark rows use the same test responses, including 12 Python tasks from HumanEval. These are exploratory slices of the 108 prompts, with no additional benchmarks run for the paper. The separately collected Mixed set is unchanged.
 
-From the repository root, run
+[panels.py](panels.py) reads [Qwen responses](../results/data/test/responses.jsonl.gz) and [LFM responses](lfm.jsonl.gz). The latter is a compact extract of the [archived LFM experiment](https://github.com/sarrumkin/adaptive-dspark/tree/094dd4cdb9a619ee099334b82bcf549acd6580ad/experiments/adaptive-dspark/benchmarks/block-head-routing/live-policy). It includes all 1,200 records with task and pass identifiers, output IDs, stop reasons and timings. To reproduce the extract in a clone with the research archive, run `python3 -m paper.panels` from the repository root. The exporter pins commit `094dd4cdb9a619ee099334b82bcf549acd6580ad` and checks the SHA-256 digest of the evidence archive.
+
+For each method, sum all output IDs after the first ID in each response, including subsequent EOS, and divide by total server decode seconds. Keep divergences from AR. Both 108-prompt comparisons use [paired block bootstrap](../evaluation/comparisons.py) with 50,000 resamples and seed 20261228. The [original LFM comparison](../versions/v2.0/README.md) used 10,000 resamples and seed 20261223. In the last block of the second LFM pass, the machine switched to battery power for Full, FR32 and stock DSpark. The comparison retains that block and both divergent generations of MultiPL-E-js/83. The [Qwen protocol](../evaluation/protocol.md) and its [full results](../results/README.md) still describe the original 120 prompts.
+
+For the literature comparison in Table 1, use Tables 1 and 2 of [DynaSpec](https://arxiv.org/pdf/2510.13847v3). Divide each published mean throughput by the full-vocabulary EAGLE-2 mean, subtract one and multiply by 100. The seven-task means are 81.47, 89.83 and 94.98 tokens/s, and the HumanEval rates are 81.59, 81.60 and 95.01. These measurements belong to the cited study.
+
+From the repository root in the project Python environment with NumPy, run
 
 ```sh
 python3 paper/measure.py
 python3 paper/measure.py --check
 ```
 
-The first command writes `paper/numbers.tex`. The second compares that file with a fresh calculation without writing anything. Rebuild the PDF, then run `python3 -m unittest discover -s tests -p test_paper.py -v`. With Poppler installed, the tests also compare printed rows and plot labels to `results/summary.json`.
+The first command writes [numbers.tex](numbers.tex). The second compares that file with a fresh calculation without writing anything. Rebuild the PDF, then run `python3 -m unittest discover -s tests -p test_paper.py -v`. With Poppler installed, tests compare the printed rows for both models and the task plot labels to the recomputed subsets.
