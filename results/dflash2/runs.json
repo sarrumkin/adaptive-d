@@ -1,0 +1,24 @@
+{
+  "pilot": {
+    "run": "ad571d5b-3f72-40dd-afa4-8c7799c1e50d",
+    "experiment": "dflash2-k4",
+    "commit": "10a31384c8dc45906dedafbf323343348e1cc53e",
+    "launch": "pilot",
+    "files": {
+      "evidence/pilot/provenance.json": "aded0b4e2410a8b264dfbfa6782e12ab40efe0e8d8ab0578978560fd5303ce7b",
+      "evidence/pilot/responses.jsonl.gz": "d83e05a7318602e664f527f02b6ccf696fda3fbfcd124473751aae8aed368e20",
+      "evidence/pilot/rounds.zip": "2292230fd419d19028ff8ae39fdb2d085560ecfa5abe94a3cde9e15f946280fe",
+      "evidence/pilot/servers.json.gz": "ecaa9252bb48d3fba5da51cef563b1f838cd8c52714667d7f347f72005c22396",
+      "evidence/pilot/stage.json": "0adfa019551122b641459eca1f0b2d5e171c5ebb2439957cb860c9b8753bd4e3",
+      "evidence/pilot/summary.json": "b832c35360d85d5559b9a39401e737ae4012ada5ff093ecf6034c46488acbdb8",
+      "evidence/verify/provenance.json": "c7528b83f6b7212bd031f1f99bae9113cecca2f9250d0df961583c295d6b48a6",
+      "evidence/verify/responses.jsonl.gz": "b35363b52ab38313ee04827b81bdec43936db5c9e118c7e7389e8030847845c2",
+      "evidence/verify/rounds.zip": "c1293953257f7e67ffbdd9b7533cdd456b5cf15f36ab01df6e8de67d9314b429",
+      "evidence/verify/servers.json.gz": "d8865eb097ad3b106e306062b6236dd9a3807576e3a293c4ad36692e8b8afabf",
+      "evidence/verify/stage.json": "c0f23854cb6f8a726af50dfb0b61be3601ed422c918945b78049874d9f333afc",
+      "evidence/verify/summary.json": "12d1bb4d30c207f9d803cda4a21952d7ead61270d3e00257300844de043206c5",
+      "evidence/verify/verification.json": "122143ec036b407fc2a89f761661ee0342ae074053bf4c9cbf4025d0de9cb28c"
+    },
+    "experiment_id": "efff5192-e773-4e23-bc76-60b4e38cfb4d"
+  }
+}
