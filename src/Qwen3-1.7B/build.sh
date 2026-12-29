@@ -20,7 +20,7 @@ if [ -e "$tree" ] && { [ -L "$tree" ] || [ ! -f "$tree/$marker" ]; }; then
     exit 1
 fi
 
-source_info=$(python3 - "$root/models/assets.json" <<'PY'
+source_info=$(python3 - "$root/artifacts/assets.json" <<'PY'
 import json
 import sys
 from pathlib import Path

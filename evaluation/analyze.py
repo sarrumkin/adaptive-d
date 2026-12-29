@@ -8,7 +8,7 @@ import zipfile
 
 import numpy as np
 
-from src import QWEN_MODEL
+from src import QWEN_ARTIFACTS
 
 from .comparisons import analyze_panel, paired, resample, RESAMPLES, SEED
 from .design import ROOT, read, save, select, sha
@@ -234,9 +234,9 @@ def analyze(root, work, out, splits, *, timing_only=False):
             raise ValueError("Tokenizer differs from the one used during generation")
     for name in HEADS[1:]:
         filename = f"vocabularies/{name}.i32"
-        if sha(QWEN_MODEL / filename) != hashes[filename]:
+        if sha(QWEN_ARTIFACTS / filename) != hashes[filename]:
             raise ValueError(f"The recorded policy used different IDs for {name}")
-    vocab = vocabulary_ids(QWEN_MODEL)
+    vocab = vocabulary_ids(QWEN_ARTIFACTS)
     cal = calibration(root, selection, index, vocab, model["policy"])
     data = dict(seed=SEED, resamples=RESAMPLES, selected=chosen, policy=model["policy"], calibration=cal)
     print("calibration", "Round vs", chosen["fixed"], cal["round_vs_fixed"])

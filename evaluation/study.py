@@ -9,9 +9,10 @@ import time
 
 from tokenizers import Tokenizer
 
-from src import QWEN_MODEL, QWEN_SRC
+from scripts.assets import ASSETS
+from src import QWEN_ARTIFACTS, QWEN_SRC
 
-from .design import CAP, DEV, ROOT, modes, read, save, schedule, select, sha, size
+from .design import CAP, DEV, modes, read, save, schedule, select, sha, size
 from .engine import (DRAFT, TARGET, WARM, complete, input_row, ready, server, status, tps,
                      verify_template)
 from .traces import HEADS, ROUTED, check_trace, env_for, read_trace, vocabulary_ids
@@ -23,9 +24,9 @@ def report(**data):
 
 def validate(work, config, out):
     """Reject stale assets even if widths and model dimensions happen to match."""
-    assets = read(ROOT / "models/assets.json")["qwen"]
+    assets = ASSETS["qwen"]
     models = {**assets["files"], **assets["converted"]}
-    vocab = read(QWEN_MODEL / "vocabularies/manifest.json")["sha256"]
+    vocab = read(QWEN_ARTIFACTS / "vocabularies/manifest.json")["sha256"]
     expected = {"models/" + key: models[key]["sha256"]
                 for key in [TARGET, *DRAFT.values(), "tokenizer/tokenizer.json"]}
     expected.update({"vocabularies/" + key: value for key, value in vocab.items()

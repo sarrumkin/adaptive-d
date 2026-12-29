@@ -12,11 +12,11 @@ if __package__ in (None, ""):
 from evaluation.engine import DRAFT, TARGET, post, server
 from evaluation.traces import HEADS, ROUTED, env_for
 from scripts.assets import ASSETS, BUILD, obtain_file, verify
-from src import QWEN_MODEL
+from src import QWEN_ARTIFACTS
 from src.qwen_vocabulary import pack
 
 QWEN = ASSETS["qwen"]
-POLICY = QWEN_MODEL / "router"
+POLICY = QWEN_ARTIFACTS / "router"
 MAIN = (TARGET, DRAFT["dspark"])
 
 
@@ -51,7 +51,7 @@ def validate_runtime(work, mode):
     for name in MAIN:
         if not (work / "models" / name).is_file():
             raise FileNotFoundError("Run python3 scripts/qwen.py prepare --download first")
-    manifest = json.loads((QWEN_MODEL / "vocabularies/manifest.json").read_bytes())
+    manifest = json.loads((QWEN_ARTIFACTS / "vocabularies/manifest.json").read_bytes())
     for name, digest in manifest["sha256"].items():
         if name != "lexicon.npz":
             verify(work / "vocabularies" / name, digest)

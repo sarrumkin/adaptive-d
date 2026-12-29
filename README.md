@@ -139,22 +139,24 @@ flowchart TD
 
 ## Repository structure
 
-Each target has matching directories under `src/` and `models/`. The source directory contains its native router, vocabulary packer and pinned llama.cpp patch. The model directory contains the trained router and token lists for that tokenizer.
-
-| Target | Source | Trained router | Token lists |
-|---|---|---|---|
-| Qwen3-1.7B | [src/Qwen3-1.7B/](src/Qwen3-1.7B/) | [router/](models/Qwen3-1.7B/router/) | [vocabularies/](models/Qwen3-1.7B/vocabularies/) |
-| LFM2.5-2.6B | [src/LFM2.5-2.6B/](src/LFM2.5-2.6B/) | [router/](models/LFM2.5-2.6B/router/) | [vocabularies/](models/LFM2.5-2.6B/vocabularies/) |
-
-| Path | Contents |
+| Directory | Contents |
 |---|---|
-| [models/assets.json](models/assets.json) | Pinned model and llama.cpp downloads with SHA-256 checksums |
-| [scripts/](scripts/) | Build, prepare and run each model |
-| [training/](training/) | Shared retention loss, Qwen labels, fitting and export |
-| [evaluation/](evaluation/) | Data, experiment protocol, runners, scoring and paired statistics |
-| [results/](results/), [paper/](paper/) | Measured results, portable records, figures, report and source |
+| [src/](src/) | Router implementation, vocabulary packers and llama.cpp patches |
+| [artifacts/](artifacts/) | Trained router weights, token lists and lexical features |
+| [training/](training/) | Retention loss, training labels, fitting and export |
+| [evaluation/](evaluation/) | Datasets, experiment protocol, runners, scoring and paired statistics |
+| [results/](results/) | Measurements, per-round decisions and figures |
+| [scripts/](scripts/) | Commands to build, prepare and run each model |
 | [tests/](tests/) | Offline checks and Metal regressions |
+| [paper/](paper/) | Report, LaTeX source and Mermaid diagrams |
+
+Each target has matching directories under `src/` and `artifacts/`. The setup scripts use the [download URLs and SHA-256 checksums](artifacts/assets.json) to fetch the base models into `build/`.
+
+| Target | Source code | Router weights | Token lists |
+|---|---|---|---|
+| Qwen3-1.7B | [src/Qwen3-1.7B/](src/Qwen3-1.7B/) | [router/](artifacts/Qwen3-1.7B/router/) | [vocabularies/](artifacts/Qwen3-1.7B/vocabularies/) |
+| LFM2.5-2.6B | [src/LFM2.5-2.6B/](src/LFM2.5-2.6B/) | [router/](artifacts/LFM2.5-2.6B/router/) | [vocabularies/](artifacts/LFM2.5-2.6B/vocabularies/) |
 
 ## Licensing
 
-No license has been selected for the project's original code. See [model notices](models/NOTICE.txt), the [Liquid AI license](models/LFM2.5-2.6B/LICENSE-LiquidAI.txt) and the [llama.cpp license](src/LICENSE-llama.cpp.txt).
+No license has been selected for the project's original code. See [model notices](artifacts/NOTICE.txt), the [Liquid AI license](artifacts/LFM2.5-2.6B/LICENSE-LiquidAI.txt) and the [llama.cpp license](src/LICENSE-llama.cpp.txt).

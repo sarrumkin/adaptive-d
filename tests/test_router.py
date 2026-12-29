@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from src import LFM_MODEL
+from src import LFM_ARTIFACTS
 from training.train import targets
 
 
@@ -20,8 +20,8 @@ class RouterTest(unittest.TestCase):
         np.testing.assert_array_equal(labels[0, 28:32] * mask[0, 28:32], [0, 0, 1, 1])
 
     def test_head_order_matches_lexical_features(self):
-        vocab = LFM_MODEL / "vocabularies"
-        policy = json.loads((LFM_MODEL / "router/model.json").read_text())["policy"]
+        vocab = LFM_ARTIFACTS / "vocabularies"
+        policy = json.loads((LFM_ARTIFACTS / "router/model.json").read_text())["policy"]
         self.assertEqual(policy["heads"], list(range(5)))
         with np.load(vocab / "lexicon.npz") as data:
             masks = data["masks"]

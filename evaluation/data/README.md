@@ -12,9 +12,9 @@ python3 evaluation/data/prepare.py --out build/qwen --cache tmp/inputs-cache --d
 python3 -m unittest discover -s tests -p 'test_qwen_data.py' -v
 ```
 
-This downloads the tokenizer and panel sources, verifies their SHA-256 digests and creates `build/qwen/inputs/` and `build/qwen/vocabularies/`. Model weights are unnecessary. Omit `--download` for offline use. The cache is a flat directory with the filenames in [sources.json](sources.json) plus `tokenizer.json` from [models/assets.json](../../models/assets.json). Point `QWEN_DATA_CACHE` at a custom cache for the two panel tests.
+This downloads the tokenizer and panel sources, verifies their SHA-256 digests and creates `build/qwen/inputs/` and `build/qwen/vocabularies/`. Model weights are unnecessary. Omit `--download` for offline use. The cache is a flat directory with the filenames in [sources.json](sources.json) plus `tokenizer.json` from [artifacts/assets.json](../../artifacts/assets.json). Point `QWEN_DATA_CACHE` at a custom cache for the two panel tests.
 
-For the runner alone, NumPy and the [bundled files](../../models/Qwen3-1.7B/vocabularies/) suffice.
+For the runner alone, NumPy and the [bundled files](../../artifacts/Qwen3-1.7B/vocabularies/) suffice.
 
 ```sh
 python3 src/Qwen3-1.7B/qwen_vocabulary.py --out build/qwen/vocabularies
@@ -59,7 +59,7 @@ Each split has a JSON array with `block`, `position`, `id`, `family`, `prompt` a
 | Python | 8,192 | 167 files from CPython 3.13.0 | Same subset, retokenized |
 | Spanish | 8,192 | 14,186 sentences from UD Spanish-GSD | Same training sentences, retokenized |
 
-Each file starts with the 14 Qwen tokenizer special IDs (151643–151656), then the remaining IDs in descending corpus frequency with smaller IDs first on ties. LFM used five reserved IDs in its specialists and sorted FR32 directly by frequency. No LFM IDs enter the Qwen lists. Qwen FR32 matches the previous Qwen `shortlist.i32` byte for byte. The [vocabulary manifest](../../models/Qwen3-1.7B/vocabularies/manifest.json) includes the four list digests and corpus counts.
+Each file starts with the 14 Qwen tokenizer special IDs (151643–151656), then the remaining IDs in descending corpus frequency with smaller IDs first on ties. LFM used five reserved IDs in its specialists and sorted FR32 directly by frequency. No LFM IDs enter the Qwen lists. Qwen FR32 matches the previous Qwen `shortlist.i32` byte for byte. The [vocabulary manifest](../../artifacts/Qwen3-1.7B/vocabularies/manifest.json) includes the four list digests and corpus counts.
 
 [The builder](vocabulary.py) encodes each message, sentence, summary or Python file separately, without added tokens. It excludes complete UltraChat conversations containing an exact prompt or payload match. FLORES excludes all 96 reserved article URLs and matching sentences. The same full-document check runs on each specialist corpus. Matching uses NFKC, case folding and collapsed whitespace. This checks exact matches and known source relationships. It cannot rule out paraphrases or contamination in model pretraining.
 

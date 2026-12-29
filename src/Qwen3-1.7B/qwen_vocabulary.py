@@ -13,7 +13,7 @@ SPECIAL = tuple(range(151643, 151657))
 # The order here is also the order of the four membership features.
 HEADS = {"fr32": 32768, "russian": 8192, "python": 8192, "spanish": 8192}
 SOURCE = Path(__file__).resolve().parent
-DEFAULT = SOURCE.parents[1] / "models" / SOURCE.name / "vocabularies"
+DEFAULT = SOURCE.parents[1] / "artifacts" / SOURCE.name / "vocabularies"
 
 
 def digest(path):

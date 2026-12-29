@@ -51,9 +51,9 @@ def tensor(gguf, name, width):
                      shape=(128000, width // 32 * 34))
 
 
-def pack(target, drafter, models, output):
-    vocab = models / "vocabularies"
-    router = models / "router"
+def pack(target, drafter, artifacts, output):
+    vocab = artifacts / "vocabularies"
+    router = artifacts / "router"
     full = tensor(GGUF(target), "token_embd.weight", 2048)
     bias = tensor(GGUF(drafter), "markov_w2.weight", 256)
     policy = json.loads((router / "model.json").read_text())["policy"]

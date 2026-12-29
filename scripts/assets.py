@@ -5,9 +5,11 @@ from pathlib import Path
 import subprocess
 from tempfile import NamedTemporaryFile
 
+from src import ARTIFACTS
+
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
-ASSETS = json.loads((ROOT / "models/assets.json").read_text())
+ASSETS = json.loads((ARTIFACTS / "assets.json").read_text())
 BUNDLE = BUILD / "adaptive.bin"
 SERVER = BUILD / "runtime/bin/llama-server"
 
