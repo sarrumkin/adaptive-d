@@ -26,7 +26,7 @@ The main example uses Qwen3-1.7B and its DSpark drafter, both Q8_0. Use an Apple
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install numpy==2.2.6
-sh src/qwen/build.sh
+sh src/Qwen3-1.7B/build.sh
 python3 scripts/qwen.py prepare --download
 python3 scripts/qwen.py run "Show the Python code for is_even(n) in a fenced block. In Russian, explain the result for 7 in one short sentence." --trace
 ```
@@ -139,12 +139,16 @@ flowchart TD
 
 ## Repository structure
 
+Each target has matching directories under `src/` and `models/`. The source directory contains its native router, vocabulary packer and pinned llama.cpp patch. The model directory contains the trained router and token lists for that tokenizer.
+
+| Target | Source | Trained router | Token lists |
+|---|---|---|---|
+| Qwen3-1.7B | [src/Qwen3-1.7B/](src/Qwen3-1.7B/) | [router/](models/Qwen3-1.7B/router/) | [vocabularies/](models/Qwen3-1.7B/vocabularies/) |
+| LFM2.5-2.6B | [src/LFM2.5-2.6B/](src/LFM2.5-2.6B/) | [router/](models/LFM2.5-2.6B/router/) | [vocabularies/](models/LFM2.5-2.6B/vocabularies/) |
+
 | Path | Contents |
 |---|---|
-| [src/qwen/](src/qwen/) | Qwen policy, resident projections, pinned patch and Metal build |
-| [src/router/](src/router/), [src/verification/](src/verification/), [src/patches/](src/patches/) | LFM policy, fixed verification limits and pinned llama.cpp patch |
-| [src/vocabulary/](src/vocabulary/) | Model-specific vocabulary packers |
-| [models/](models/) | Router weights, token lists and pinned asset hashes |
+| [models/assets.json](models/assets.json) | Pinned model and llama.cpp downloads with SHA-256 checksums |
 | [scripts/](scripts/) | Build, prepare and run each model |
 | [training/](training/) | Shared retention loss, Qwen labels, fitting and export |
 | [evaluation/](evaluation/) | Data, experiment protocol, runners, scoring and paired statistics |
@@ -153,4 +157,4 @@ flowchart TD
 
 ## Licensing
 
-No license has been selected for the project's original code. See [model notices](models/NOTICE.txt), the [Liquid AI license](models/LICENSE-LiquidAI.txt) and the [llama.cpp license](src/patches/LICENSE-llama.cpp.txt).
+No license has been selected for the project's original code. See [model notices](models/NOTICE.txt), the [Liquid AI license](models/LFM2.5-2.6B/LICENSE-LiquidAI.txt) and the [llama.cpp license](src/LICENSE-llama.cpp.txt).

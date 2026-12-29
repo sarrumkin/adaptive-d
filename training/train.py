@@ -120,7 +120,7 @@ def main():
     args = parser.parse_args()
     if args.out.exists():
         parser.error("Choose a new output file to preserve existing weights")
-    model = json.loads((ROOT / "models/router/model.json").read_text())
+    model = json.loads((ROOT / "models/LFM2.5-2.6B/router/model.json").read_text())
     features, labels = zip(*(read_part(file) for file in args.inputs))
     scaler = normalize(features)
     for x in features:

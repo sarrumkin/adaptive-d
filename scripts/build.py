@@ -10,7 +10,8 @@ from tempfile import TemporaryDirectory
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.assets import ASSETS, BUILD, ROOT, SERVER, obtain
+from scripts.assets import ASSETS, BUILD, SERVER, obtain
+from src import LFM_SRC
 
 
 def main():
@@ -31,9 +32,9 @@ def main():
     # Always apply the patch to clean upstream sources. Keep CMake's object cache.
     with TemporaryDirectory(dir=BUILD) as temp:
         subprocess.run(["tar", "-xzf", archive, "--strip-components=1", "-C", temp], check=True)
-        subprocess.run(["patch", "-p1", "-i", ROOT / "src/patches/llama.cpp.patch"], cwd=temp, check=True)
+        subprocess.run(["patch", "-p1", "-i", LFM_SRC / "patches/llama.cpp.patch"], cwd=temp, check=True)
         for directory in ("router", "verification"):
-            for file in (ROOT / "src" / directory).glob("*"):
+            for file in (LFM_SRC / directory).glob("*"):
                 if file.suffix in (".h", ".cpp"):
                     shutil.copy2(file, Path(temp) / "src")
         (Path(temp) / marker).write_text(commit)

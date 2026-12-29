@@ -9,6 +9,8 @@ import time
 
 from tokenizers import Tokenizer
 
+from src import QWEN_MODEL, QWEN_SRC
+
 from .design import CAP, DEV, ROOT, modes, read, save, schedule, select, sha, size
 from .engine import (DRAFT, TARGET, WARM, complete, input_row, ready, server, status, tps,
                      verify_template)
@@ -23,7 +25,7 @@ def validate(work, config, out):
     """Reject stale assets even if widths and model dimensions happen to match."""
     assets = read(ROOT / "models/assets.json")["qwen"]
     models = {**assets["files"], **assets["converted"]}
-    vocab = read(ROOT / "models/qwen/vocabularies/manifest.json")["sha256"]
+    vocab = read(QWEN_MODEL / "vocabularies/manifest.json")["sha256"]
     expected = {"models/" + key: models[key]["sha256"]
                 for key in [TARGET, *DRAFT.values(), "tokenizer/tokenizer.json"]}
     expected.update({"vocabularies/" + key: value for key, value in vocab.items()
@@ -34,8 +36,8 @@ def validate(work, config, out):
     for name, ref in config["dependencies"].items():
         deps[name] = work / "runs" / ref["run"] / name
         expected[str(deps[name].relative_to(work))] = ref["sha256"]
-    for path in (ROOT / "src/qwen").glob("qrouter*"):
-        expected["patched/src/" + path.name] = sha(path)
+    for name in ("qrouter-policy.h", "qrouter.cpp", "qrouter.h"):
+        expected["patched/src/" + name] = sha(QWEN_SRC / "router" / name)
     for name, digest in expected.items():
         if sha(work / name) != digest:
             raise ValueError(f"{name} does not match the recorded SHA-256")

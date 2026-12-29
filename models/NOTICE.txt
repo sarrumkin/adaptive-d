@@ -5,7 +5,7 @@ The local packing step copies selected rows from the target embedding and
 draft Markov W2 tensors. It adds four local-to-global token maps, lexical
 features and a learned router. The original GGUF files remain unchanged.
 See assets.json for source revisions and SHA-256 digests and
-LICENSE-LiquidAI.txt for the LFM Open License v1.0.
+LFM2.5-2.6B/LICENSE-LiquidAI.txt for the LFM Open License v1.0.
 
 Qwen3-1.7B experiment
 
@@ -17,4 +17,4 @@ are not part of this repository. Their upstream terms apply.
 
 The Qwen demo reconstructs candidate rows from the model tensors at startup.
 Only the small routing policy, token lists and lexical features are included.
-See evaluation/data/README.md for the vocabulary and evaluation sources.
+See ../evaluation/data/README.md for the vocabulary and evaluation sources.

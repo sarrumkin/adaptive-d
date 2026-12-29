@@ -11,11 +11,12 @@ if __package__ in (None, ""):
 
 from evaluation.engine import DRAFT, TARGET, post, server
 from evaluation.traces import HEADS, ROUTED, env_for
-from scripts.assets import ASSETS, BUILD, MODELS, obtain_file, verify
-from src.vocabulary.qwen import pack
+from scripts.assets import ASSETS, BUILD, obtain_file, verify
+from src import QWEN_MODEL
+from src.qwen_vocabulary import pack
 
 QWEN = ASSETS["qwen"]
-POLICY = MODELS / "qwen/router"
+POLICY = QWEN_MODEL / "router"
 MAIN = (TARGET, DRAFT["dspark"])
 
 
@@ -30,7 +31,7 @@ def prepare(work, *, download, baselines, python):
         if not destination.exists():
             converter = work / "patched/convert_hf_to_gguf.py"
             if not converter.is_file():
-                raise FileNotFoundError("Run sh src/qwen/build.sh first to install the pinned converter")
+                raise FileNotFoundError("Run sh src/Qwen3-1.7B/build.sh first to install the pinned converter")
             with TemporaryDirectory(dir=folder) as temp:
                 result = Path(temp) / destination.name
                 subprocess.run([python, converter, folder / "eagle3", "--target-model-dir",
@@ -46,11 +47,11 @@ def prepare(work, *, download, baselines, python):
 
 def validate_runtime(work, mode):
     if not (work / "metal/bin/llama-server").is_file():
-        raise FileNotFoundError("Run sh src/qwen/build.sh before starting Qwen")
+        raise FileNotFoundError("Run sh src/Qwen3-1.7B/build.sh before starting Qwen")
     for name in MAIN:
         if not (work / "models" / name).is_file():
             raise FileNotFoundError("Run python3 scripts/qwen.py prepare --download first")
-    manifest = json.loads((MODELS / "qwen/vocabularies/manifest.json").read_bytes())
+    manifest = json.loads((QWEN_MODEL / "vocabularies/manifest.json").read_bytes())
     for name, digest in manifest["sha256"].items():
         if name != "lexicon.npz":
             verify(work / "vocabularies" / name, digest)

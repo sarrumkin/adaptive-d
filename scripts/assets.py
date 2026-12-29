@@ -7,8 +7,7 @@ from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
-MODELS = ROOT / "models"
-ASSETS = json.loads((MODELS / "assets.json").read_text())
+ASSETS = json.loads((ROOT / "models/assets.json").read_text())
 BUNDLE = BUILD / "adaptive.bin"
 SERVER = BUILD / "runtime/bin/llama-server"
 

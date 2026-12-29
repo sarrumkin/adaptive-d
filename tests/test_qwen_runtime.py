@@ -7,7 +7,8 @@ import unittest
 
 import numpy as np
 
-from src.vocabulary.qwen import pack
+from src import QWEN_SRC
+from src.qwen_vocabulary import pack
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,7 +24,7 @@ class NativeQwenTest(unittest.TestCase):
         cls.addClassCleanup(temp.cleanup)
         cls.work = Path(temp.name)
         cls.exe = cls.work / "qwen_policy"
-        subprocess.run(["c++", "-std=c++17", "-I", ROOT / "src/qwen", "-framework", "Accelerate",
+        subprocess.run(["c++", "-std=c++17", "-I", QWEN_SRC / "router", "-framework", "Accelerate",
                         ROOT / "tests/qwen_policy.cpp", "-o", cls.exe], check=True)
         pack(cls.work)
 

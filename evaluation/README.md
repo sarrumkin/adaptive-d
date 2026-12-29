@@ -35,7 +35,7 @@ python3 -m evaluation.publish
 
 ```sh
 python3 -m pip install -r evaluation/requirements.txt
-sh src/qwen/build.sh
+sh src/Qwen3-1.7B/build.sh
 python3 -m venv build/qwen-convert
 build/qwen-convert/bin/python -m pip install -r evaluation/conversion-requirements.txt
 python3 scripts/qwen.py prepare --download --baselines --converter-python build/qwen-convert/bin/python

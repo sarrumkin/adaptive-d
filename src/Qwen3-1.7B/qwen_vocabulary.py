@@ -12,7 +12,8 @@ TOKEN_COUNT = 151669
 SPECIAL = tuple(range(151643, 151657))
 # The order here is also the order of the four membership features.
 HEADS = {"fr32": 32768, "russian": 8192, "python": 8192, "spanish": 8192}
-DEFAULT = Path(__file__).resolve().parents[2] / "models/qwen/vocabularies"
+SOURCE = Path(__file__).resolve().parent
+DEFAULT = SOURCE.parents[1] / "models" / SOURCE.name / "vocabularies"
 
 
 def digest(path):

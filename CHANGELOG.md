@@ -10,7 +10,7 @@ Each version records a change in how the drafter makes decisions. The numbers we
 
 ## v2.0 on Qwen3-1.7B
 
-The [Qwen implementation](src/qwen/) uses the same retention objective as LFM, with a new tokenizer, vocabulary lists, training examples, prices and weights. [Dataset preparation](evaluation/data/README.md) records the source differences. The [paired evaluation](evaluation/protocol.md) tests fixed, once-per-answer and per-round choices with the same K4/L4 engine. L2 remains available as a fixed verification limit.
+The [Qwen implementation](src/Qwen3-1.7B/) uses the same retention objective as LFM, with a new tokenizer, vocabulary lists, training examples, prices and weights. [Dataset preparation](evaluation/data/README.md) records the source differences. The [paired evaluation](evaluation/protocol.md) tests fixed, once-per-answer and per-round choices with the same K4/L4 engine. L2 remains available as a fixed verification limit.
 
 [On the held-out Qwen prompts](results/README.md), Round reached 90.53 decode tokens/s against 86.33 for FR32. Within the three 8K heads, selecting by context improved throughput by 9.75% over the best fixed 8K head chosen on calibration. The n-gram baseline led the complete panel.
 

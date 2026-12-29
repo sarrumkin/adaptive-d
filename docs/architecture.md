@@ -83,4 +83,4 @@ flowchart TD
 - Режимы Qwen `general` и `specialists` ограничивают выбор первыми двумя или последними тремя словарями. Веса, стоимости и λ остаются прежними.
 - При K4 всегда строятся четыре предложения. В v2.0 цель проверяет до четырёх по умолчанию или до двух при `--verification l2`. Остаток лимита может сократить последний блок. Исследование Qwen использует L4.
 
-[Код Qwen](../src/qwen/qrouter.cpp) · [Признаки и выбор](../src/qwen/qrouter-policy.h) · [Код LFM](../src/router/live-k4.cpp) · [Подготовка словарей](pruning.md)
+[Код Qwen](../src/Qwen3-1.7B/router/qrouter.cpp) · [Признаки и выбор](../src/Qwen3-1.7B/router/qrouter-policy.h) · [Код LFM](../src/LFM2.5-2.6B/router/live-k4.cpp) · [Подготовка словарей](pruning.md)

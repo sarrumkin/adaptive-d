@@ -10,20 +10,31 @@ from evaluation.design import ROOT, read, sha
 from evaluation.publish import chart, measurements
 from evaluation.reproduce import STAGES
 from evaluation.traces import vocabulary_ids
+from src import QWEN_MODEL, QWEN_SRC
 
 RESULTS = ROOT / "results"
 DATA = RESULTS / "data"
 
 
 class ResultsTest(unittest.TestCase):
+    def test_native_router_matches_the_sources_used_for_each_stage(self):
+        sources = {f"patched/src/{path.name}": sha(path)
+                   for path in (QWEN_SRC / "router").glob("qrouter*") if path.is_file()}
+        self.assertTrue(sources)
+        for stage in STAGES:
+            with self.subTest(stage=stage):
+                hashes = read(DATA / stage / "provenance.json")["input_hashes"]
+                recorded = {k: v for k, v in hashes.items() if k.startswith("patched/src/qrouter")}
+                self.assertEqual(sources, recorded)
+
     def test_held_out_runs_used_settings_locked_before_testing(self):
         fixed = read(RESULTS / "locked.json")
         self.assertEqual(fixed["protocol_sha256"], sha(ROOT / "evaluation/protocol.md"))
         self.assertEqual(fixed["vocabularies_manifest_sha256"],
-                         sha(ROOT / "models/qwen/vocabularies/manifest.json"))
+                         sha(QWEN_MODEL / "vocabularies/manifest.json"))
         self.assertEqual(fixed["model_sha256"], sha(DATA / "train/model.json"))
         self.assertEqual(fixed["selection_sha256"], sha(DATA / "calibrate/selection.json"))
-        self.assertEqual(fixed["weights_sha256"], sha(ROOT / "models/qwen/router/router.bin"))
+        self.assertEqual(fixed["weights_sha256"], sha(QWEN_MODEL / "router/router.bin"))
         self.assertEqual(fixed["policy"], read(DATA / "train/model.json")["policy"])
         self.assertEqual(fixed["selected"], read(DATA / "calibrate/selection.json")["selected"])
         for split in ("test", "mixed"):
@@ -45,7 +56,7 @@ class ResultsTest(unittest.TestCase):
                 self.assertEqual(record["run"], info["run"])
                 self.assertEqual(record["sha256"], {f.name: sha(f) for f in path.iterdir() if f.is_file()})
         model = read(DATA / "train/model.json")
-        policy = ROOT / "models/qwen/router"
+        policy = QWEN_MODEL / "router"
         self.assertEqual(model, read(policy / "model.json"))
         self.assertEqual(model["weights_sha256"], sha(policy / "router.bin"))
         self.assertEqual(read(DATA / "train/validation.json")["disagreements"], 0)
@@ -84,7 +95,7 @@ class ResultsTest(unittest.TestCase):
         first = next(r for r in rows if r["rep"] == r["block"] == 0 and r["mode"] == "round")
         self.assertEqual(first["id"], "mixed-ru/count_restarts")
         policy = read(RESULTS / "locked.json")["policy"]
-        vocab = vocabulary_ids(ROOT / "models/qwen")
+        vocab = vocabulary_ids(QWEN_MODEL)
         events = [event for _, event in rounds_for(DATA, "mixed", [first], servers, vocab, policy)]
         self.assertEqual(len(events), 196)
         switches = sum(a["head"] != b["head"] for a, b in zip(events, events[1:]))

@@ -1,13 +1,11 @@
 """Offline checks for the released feature tables and training labels."""
 import json
-from pathlib import Path
 import unittest
 
 import numpy as np
 
+from src import LFM_MODEL
 from training.train import targets
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 class RouterTest(unittest.TestCase):
@@ -22,9 +20,8 @@ class RouterTest(unittest.TestCase):
         np.testing.assert_array_equal(labels[0, 28:32] * mask[0, 28:32], [0, 0, 1, 1])
 
     def test_head_order_matches_lexical_features(self):
-        models = ROOT / "models"
-        vocab = models / "vocabularies"
-        policy = json.loads((models / "router/model.json").read_text())["policy"]
+        vocab = LFM_MODEL / "vocabularies"
+        policy = json.loads((LFM_MODEL / "router/model.json").read_text())["policy"]
         self.assertEqual(policy["heads"], list(range(5)))
         with np.load(vocab / "lexicon.npz") as data:
             masks = data["masks"]

@@ -16,7 +16,7 @@ if __package__ in (None, ""):
 from evaluation.data.panel import HERE, MANIFEST, build_inputs
 from evaluation.data.vocabulary import rebuild
 from scripts.assets import ASSETS, obtain_file, verify
-from src.vocabulary.qwen import DEFAULT, HEADS, pack
+from src.qwen_vocabulary import DEFAULT, HEADS, pack
 
 VOCAB_ONLY = {"Python-3.13.0.tar.xz", "es_gsd-ud-train.conllu",
               "gazeta_train.jsonl", "ultrachat.parquet"}

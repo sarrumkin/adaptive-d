@@ -4,10 +4,12 @@ import subprocess
 import tempfile
 import unittest
 
+from src import LFM_SRC
+
 
 class VerificationTest(unittest.TestCase):
     def test_fixed_widths_and_remaining_budget(self):
-        include = Path(__file__).resolve().parents[1] / "src/verification"
+        include = LFM_SRC / "verification"
         source = """
 #include "verification.h"
 #include <iostream>

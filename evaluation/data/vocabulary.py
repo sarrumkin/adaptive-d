@@ -13,7 +13,7 @@ import numpy as np
 import pyarrow.parquet as pq
 
 from evaluation.data.panel import canonical, flores
-from src.vocabulary.qwen import HEADS, MODEL_SIZE, SPECIAL, TOKEN_COUNT, digest, lexicon
+from src.qwen_vocabulary import HEADS, MODEL_SIZE, SPECIAL, TOKEN_COUNT, digest, lexicon
 
 # The previous Qwen experiment used the same tokenizer and generic frequency order.
 ARCHIVED_FR32 = "34605ced3ad8465014f39a4de84ded4f12ba9fc1d7e81866c6b3a491cfc81e11"

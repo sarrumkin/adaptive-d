@@ -45,8 +45,8 @@ fi
 
 # Always patch a pristine tree. Retain the CMake object cache across builds.
 tar -xzf "$archive" --strip-components=1 -C "$stage"
-(cd "$stage" && patch -p1 < "$here/llama.patch")
-cp "$here"/qrouter*.h "$here/qrouter.cpp" "$stage/src/"
+(cd "$stage" && patch -p1 < "$here/patches/llama.cpp.patch")
+cp "$here"/router/qrouter*.h "$here/router/qrouter.cpp" "$stage/src/"
 echo "$rev" > "$stage/$marker"
 if [ -e "$tree" ]; then
     rm -rf "$tree"

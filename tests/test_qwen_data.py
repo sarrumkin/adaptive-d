@@ -13,7 +13,7 @@ import numpy as np
 
 from evaluation.data import render
 from evaluation.data.mixed import mixed_cases
-from src.vocabulary.qwen import DEFAULT, HEADS, MODEL_SIZE, SPECIAL, TOKEN_COUNT, pack, read_head
+from src.qwen_vocabulary import DEFAULT, HEADS, MODEL_SIZE, SPECIAL, TOKEN_COUNT, pack, read_head
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path(os.environ.get("QWEN_DATA_CACHE", ROOT / "tmp/inputs-cache"))
@@ -118,7 +118,7 @@ class PanelTest(unittest.TestCase):
 
     def test_hashes_order_and_counts(self):
         from evaluation.data.panel import MANIFEST, SIZES, build_inputs
-        from src.vocabulary.qwen import digest
+        from src.qwen_vocabulary import digest
 
         with TemporaryDirectory() as work:
             folder = Path(work)

@@ -8,8 +8,9 @@ from tempfile import TemporaryDirectory
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.assets import ASSETS, BUILD, BUNDLE, MODELS, model_path, obtain, verify
-from src.vocabulary.pack import pack
+from scripts.assets import ASSETS, BUILD, BUNDLE, model_path, obtain, verify
+from src import LFM_MODEL
+from src.lfm_vocabulary import pack
 
 
 def main():
@@ -30,12 +31,12 @@ def main():
             else:
                 dest.symlink_to(source.resolve())
         inputs.append(dest)
-    config = json.loads((MODELS / "router/model.json").read_text())
-    verify(MODELS / "router/weights.npz", config["weights_sha256"])
-    verify(MODELS / "vocabularies/lexicon.npz", ASSETS["lexicon_sha256"])
+    config = json.loads((LFM_MODEL / "router/model.json").read_text())
+    verify(LFM_MODEL / "router/weights.npz", config["weights_sha256"])
+    verify(LFM_MODEL / "vocabularies/lexicon.npz", ASSETS["lexicon_sha256"])
     with TemporaryDirectory(dir=BUILD) as temp:
         output = Path(temp) / BUNDLE.name
-        pack(*inputs, MODELS, output)
+        pack(*inputs, LFM_MODEL, output)
         verify(output, ASSETS["bundle_sha256"])
         output.replace(BUNDLE)
     print(f"Verified {BUNDLE} ({BUNDLE.stat().st_size:,} bytes)")
