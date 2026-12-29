@@ -24,7 +24,7 @@ from .fit import fit
 from .verify import selection_errors, verify
 
 OUTPUT = ROOT / "build/adaptive-dflash2"
-EXTRAS = {"teacher": ("train-labels.tsv.gz", "cal-labels.tsv.gz", "selector.json"),
+EXTRAS = {"teacher": ("train-labels.tsv.gz", "cal-labels.tsv.gz", "selector.json", "top16.npz"),
           "train": ("oracle.json", "transfer.json", "locked.json")}
 
 

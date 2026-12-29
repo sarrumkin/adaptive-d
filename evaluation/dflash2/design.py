@@ -30,7 +30,9 @@ def methods(stage, selected=None):
     if stage == "teacher":
         return ["teacher"]
     if stage == "train":
-        return [STOCK, selected["fixed"], "shadow", "transfer", *ROUTED]
+        # A pre-run workload estimate knows the count but not the calibration winner.
+        fixed = selected["fixed"] if selected is not None else "fixed"
+        return [STOCK, fixed, "shadow", "transfer", *ROUTED]
     if stage == "test":
         return [*CONTROLS, OLD, *HEADS, *ROUTED]
     if stage == "mixed":

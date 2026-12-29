@@ -36,18 +36,7 @@ def engine_identity(work):
                 sources=sources(), upstream=ASSETS["qwen"]["source"])
 
 
-def prepare(work, cache, launch):
-    """Use a separate content-addressed build. Never modify the DSpark cache."""
-    identity = hashlib.sha256(json.dumps(sources(), sort_keys=True).encode()).hexdigest()
-    work = work / identity
-    work.mkdir(parents=True, exist_ok=True)
-    for folder in ("inputs", "models", "vocabularies"):
-        link = work / folder
-        origin = (cache / folder).resolve(strict=True)
-        if not link.exists():
-            link.symlink_to(origin, target_is_directory=True)
-        if link.resolve() != origin:
-            raise ValueError(f"Unexpected {folder} cache")
+def expected_inputs():
     assets = ASSETS["qwen"]
     files = {**assets["files"], **assets["converted"]}
     expected = {"models/" + key: files[key]["sha256"]
@@ -56,6 +45,25 @@ def prepare(work, cache, launch):
     expected.update({"vocabularies/" + key: value for key, value in vocab.items() if key != "lexicon.npz"})
     panel = read(ROOT / "evaluation/data/manifest.json")["inputs"]
     expected.update({"inputs/" + k: v for k, v in panel.items()})
+    return expected
+
+
+def build_directory(work):
+    return work / hashlib.sha256(json.dumps(sources(), sort_keys=True).encode()).hexdigest()
+
+
+def prepare(work, cache, launch):
+    """Use a separate content-addressed build. Never modify the DSpark cache."""
+    work = build_directory(work)
+    work.mkdir(parents=True, exist_ok=True)
+    for folder in ("inputs", "models", "vocabularies"):
+        link = work / folder
+        origin = (cache / folder).resolve(strict=True)
+        if not link.exists():
+            link.symlink_to(origin, target_is_directory=True)
+        if link.resolve() != origin:
+            raise ValueError(f"Unexpected {folder} cache")
+    expected = expected_inputs()
     verify_files(work, expected)
     if sha(DSPARK) != read(ROOT / "results/locked.json")["weights_sha256"]:
         raise ValueError("The previous Adaptive-DSpark weights have changed")
@@ -64,7 +72,7 @@ def prepare(work, cache, launch):
         archive = work / "llama.tar.gz"
         if not archive.exists():
             shutil.copyfile(cache / archive.name, archive)
-        verify_files(work, {archive.name: assets["source"]["sha256"]})
+        verify_files(work, {archive.name: ASSETS["qwen"]["source"]["sha256"]})
         subprocess.run(["sh", QWEN_SRC / "build.sh", work, "dflash2"], check=True, cwd=ROOT)
         save(built, engine_identity(work))
     engine = engine_identity(work)
@@ -74,6 +82,8 @@ def prepare(work, cache, launch):
                 revision=os.environ["ORX_COMMIT"], hardware=subprocess.check_output(
                     ["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip(),
                 macos=platform.mac_ver()[0], python=platform.python_version(), engine=engine,
+                node=subprocess.check_output(["node", "--version"], text=True).strip(),
+                compiler=subprocess.check_output(["c++", "--version"], text=True).splitlines()[0],
                 packages={name: version(name) for name in ("numpy", "mlx", "mlx-metal", "gguf",
                                                            "tokenizers", "sacrebleu")},
                 inputs=expected, humaneval=sha(human.INDEX), dspark=sha(DSPARK),

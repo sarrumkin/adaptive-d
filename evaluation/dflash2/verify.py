@@ -39,14 +39,17 @@ def audit_selector(work, base, teacher, features):
     prev = tensor(draft, "selector_predecessor.weight")
     nxt = tensor(draft, "selector_successor.weight")
     hidden = unpack(tensor(draft, "selector_hidden.weight"))
-    samples = np.flatnonzero(teacher["request"] > 0)[:12]
+    samples = np.concatenate([np.flatnonzero(teacher["request"] == j)[:n]
+                              for j, n in enumerate((2, 3, 2, 3, 2), 1)])
     assert len(samples) == 12
     heads = vocabulary_ids(work)
     trace = np.fromfile(base.with_suffix(".lattice"), dtype=LATTICE).reshape(len(teacher), len(HEADS))
     logits = np.fromfile(base.with_suffix(".logits"), dtype="<f4").reshape(len(samples), K*sum(WIDTHS))
-    prof = np.fromfile(base.with_suffix(".profile"), dtype="<i8").reshape(len(teacher), len(HEADS), 3)
+    prof = np.fromfile(base.with_suffix(".profile"), dtype="<i8").reshape(len(teacher), len(HEADS)+1, 3)
     assert np.isfinite(logits).all() and np.isfinite(trace["scores"]).all()
-    medians = np.median(prof[teacher["request"] > 0], axis=0)
+    prof = prof[teacher["request"] > 0]
+    medians = np.median(prof[:, :-1], axis=0)
+    target_read, same, switch = prof[:, -1].T
     checks = []
     for ii, i in enumerate(samples):
         states = features[i, LEXICAL+D:].reshape(K, D)
@@ -67,16 +70,24 @@ def audit_selector(work, base, teacher, features):
             np.testing.assert_allclose(np.sort(unary, axis=1), best, rtol=2e-5, atol=2e-5)
             cpu_unary = (unpack(output[ids.ravel()]).reshape(K, T, D) * states[:, None, :]).sum(axis=2)
             reconstructed = cpu_scores(anchor, ids, cpu_unary, states, prev, nxt, hidden)
+            # Metal's mixed precision matrix products can differ from the
+            # explicit float32 dot products. The final IDs must be identical.
+            np.testing.assert_allclose(cpu_unary, unary, rtol=5e-3, atol=5e-2)
+            np.testing.assert_allclose(reconstructed, scores, rtol=5e-3, atol=5e-2)
             metal = teacher["ids"][i, h].tolist()
             cpu = walk(ids, reconstructed)
             assert walk(ids, scores) == metal
-            checks.append(dict(index=int(i), head=HEADS[h], anchor=anchor, out_of_list=anchor not in vocab,
+            checks.append(dict(index=int(i), request=int(teacher["request"][i]), head=HEADS[h],
+                               anchor=anchor, out_of_list=anchor not in vocab,
                                metal=metal, cpu=cpu, projection_delta=float(np.max(np.abs(native-reference))),
                                unary_delta=float(np.max(np.abs(cpu_unary-unary))),
                                pair_delta=float(np.max(np.abs(reconstructed-scores)))))
     return dict(cpu_checks=checks, cpu_ids=K*len(checks),
                 cpu_mismatches=sum(a != b for r in checks for a, b in zip(r["cpu"], r["metal"])),
                 top16_sets_verified=K*len(checks), pair_scores_verified=K*T*T*len(checks),
+                debug_probe_us=dict(n=len(prof), read_target=float(np.median(target_read)),
+                                    same=float(np.median(same)), switch=float(np.median(switch)),
+                                    median_paired_delta=float(np.median(switch-same))),
                 profile_median_us={h: dict(zip(("projection", "through_top16", "through_selector"), t.tolist()))
                                    for h, t in zip(HEADS, medians)})
 
@@ -122,22 +133,35 @@ def verify(work, out, rows, prompts):
     return result
 
 
-def selection_errors(out, rows):
+def selection_errors(out, rows, *, archived_events=None):
     """Partition rejected known positions into missing top-16 and selector failures."""
     by = defaultdict(list)
     for row in rows:
         if row["split"] == "cal":
             by[row["tag"]].append(row)
     counts = np.zeros((len(HEADS), K, 3), dtype=np.int64)
+    if archived_events is None:
+        # The complete scores are diagnostic only. Retain the compact candidate
+        # sets so every membership and selector decision can be checked offline.
+        candidates_by_tag = {tag: np.memmap(out / (tag + ".lattice"), mode="r", dtype=LATTICE)
+                             ["ids"].reshape(-1, len(HEADS), K, T).copy() for tag in by}
+        np.savez_compressed(out / "top16.npz", **candidates_by_tag)
+    else:
+        with np.load(out / "top16.npz", allow_pickle=False) as data:
+            assert set(data.files) == set(by)
+            candidates_by_tag = {tag: data[tag] for tag in by}
     for tag, batch in by.items():
-        events = read_trace(out / (tag + ".events"))
-        trace = np.memmap(out / (tag + ".lattice"), mode="r", dtype=LATTICE).reshape(len(events), len(HEADS))
+        events = read_trace(out / (tag + ".events")) if archived_events is None else archived_events[tag]
+        trace = candidates_by_tag[tag]
+        assert trace.shape == (len(events), len(HEADS), K, T) and trace.dtype == np.dtype("<i4")
+        assert (np.diff(np.sort(trace, axis=-1), axis=-1) > 0).all()
+        assert ((events["ids"][..., None] == trace).any(axis=-1)).all()
         for i in np.flatnonzero(events["request"] > 0):
             e = events[i]
             response = batch[e["request"] - 1]
             j = e["pos"] + 1 - response["timings"]["prompt_n"]
             for h in range(len(HEADS)):
-                candidates = trace[i, h]["ids"]
+                candidates = trace[i, h]
                 for slot, token in enumerate(response["tokens"][j:j+K]):
                     match = token == e["ids"][h, slot]
                     inside = token in candidates[slot]
