@@ -1,0 +1,1730 @@
+{
+  "heldout": {
+    "tasks": 134,
+    "methods": {
+      "ar": {
+        "responses": 268,
+        "counted_tokens": 25776,
+        "decode_s": 354.370249,
+        "tps": 72.73748310626381,
+        "versus_ar": 1.0,
+        "mean_response_s": 1.4663939737350746,
+        "p95_response_s": 2.0450098625999997,
+        "completion_s": 392.993584961,
+        "tps_by_pass": [
+          71.17755213318013,
+          74.36732122642422
+        ],
+        "rounds": 0,
+        "proposed": 0,
+        "accepted": 0,
+        "acceptance": null,
+        "tokens_per_round": null,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 106,
+        "limit_rate": 0.39552238805970147,
+        "limits_by_pass": [
+          53,
+          53
+        ]
+      },
+      "ngram-2-4": {
+        "responses": 268,
+        "counted_tokens": 25776,
+        "decode_s": 220.870221,
+        "tps": 116.70201570541282,
+        "versus_ar": 1.6044274660276634,
+        "mean_response_s": 0.9664348973694029,
+        "p95_response_s": 1.6567997254499998,
+        "completion_s": 259.004552495,
+        "tps_by_pass": [
+          115.56508339812349,
+          117.86154061878791
+        ],
+        "rounds": 5340,
+        "proposed": 21016,
+        "accepted": 11096,
+        "acceptance": 0.5279786829082603,
+        "tokens_per_round": null,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 106,
+        "limit_rate": 0.39552238805970147,
+        "limits_by_pass": [
+          53,
+          53
+        ]
+      },
+      "dspark-3": {
+        "responses": 268,
+        "counted_tokens": 25776,
+        "decode_s": 206.170014,
+        "tps": 125.02303074975781,
+        "versus_ar": 1.7188253622566083,
+        "mean_response_s": 0.9122225225410449,
+        "p95_response_s": 1.2880833458499996,
+        "completion_s": 244.47563604100003,
+        "tps_by_pass": [
+          124.48238345360997,
+          125.56839477019717
+        ],
+        "rounds": 7882,
+        "proposed": 23514,
+        "accepted": 17884,
+        "acceptance": 0.7605681721527601,
+        "tokens_per_round": 3.2702359807155545,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 106,
+        "limit_rate": 0.39552238805970147,
+        "limits_by_pass": [
+          53,
+          53
+        ]
+      },
+      "dflash2-4": {
+        "responses": 268,
+        "counted_tokens": 25776,
+        "decode_s": 167.241782,
+        "tps": 154.1241649769075,
+        "versus_ar": 2.1189097889425743,
+        "mean_response_s": 0.7667478531119404,
+        "p95_response_s": 1.11849365845,
+        "completion_s": 205.488424634,
+        "tps_by_pass": [
+          154.48279882940204,
+          153.76719241413275
+        ],
+        "rounds": 6784,
+        "proposed": 26940,
+        "accepted": 18974,
+        "acceptance": 0.7043058648849295,
+        "tokens_per_round": 3.7995283018867925,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 106,
+        "limit_rate": 0.39552238805970147,
+        "limits_by_pass": [
+          53,
+          53
+        ]
+      },
+      "eagle3-1": {
+        "responses": 268,
+        "counted_tokens": 25776,
+        "decode_s": 290.40754200000003,
+        "tps": 88.75802543723192,
+        "versus_ar": 1.2202515353406351,
+        "mean_response_s": 1.2508842345485074,
+        "p95_response_s": 1.7179345123999998,
+        "completion_s": 335.236974859,
+        "tps_by_pass": [
+          88.59391618126017,
+          88.9227438056474
+        ],
+        "rounds": 14506,
+        "proposed": 14506,
+        "accepted": 11326,
+        "acceptance": 0.7807803667447952,
+        "tokens_per_round": 1.7769198952157728,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 106,
+        "limit_rate": 0.39552238805970147,
+        "limits_by_pass": [
+          53,
+          53
+        ]
+      },
+      "fr32": {
+        "responses": 268,
+        "counted_tokens": 25776,
+        "decode_s": 171.645969,
+        "tps": 150.16956209440607,
+        "versus_ar": 2.0645416322011036,
+        "mean_response_s": 0.7848830264440299,
+        "p95_response_s": 1.1693660181999994,
+        "completion_s": 210.348651087,
+        "tps_by_pass": [
+          149.36024895878072,
+          150.9876935891736
+        ],
+        "rounds": 7554,
+        "proposed": 30022,
+        "accepted": 18198,
+        "acceptance": 0.6061554859769502,
+        "tokens_per_round": 3.4122319301032564,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 106,
+        "limit_rate": 0.39552238805970147,
+        "limits_by_pass": [
+          53,
+          53
+        ],
+        "choices": {
+          "full": 0,
+          "fr32": 7554,
+          "russian": 0,
+          "python": 0,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "python": {
+        "responses": 268,
+        "counted_tokens": 25776,
+        "decode_s": 168.77271900000002,
+        "tps": 152.72610498145733,
+        "versus_ar": 2.0996891624409986,
+        "mean_response_s": 0.7742941200186567,
+        "p95_response_s": 1.128008658,
+        "completion_s": 207.510824165,
+        "tps_by_pass": [
+          152.5036946173627,
+          152.94916501659068
+        ],
+        "rounds": 7782,
+        "proposed": 30916,
+        "accepted": 17962,
+        "acceptance": 0.5809936602406521,
+        "tokens_per_round": 3.3122590593677717,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 106,
+        "limit_rate": 0.39552238805970147,
+        "limits_by_pass": [
+          53,
+          53
+        ],
+        "choices": {
+          "full": 0,
+          "fr32": 0,
+          "russian": 0,
+          "python": 7782,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "once": {
+        "responses": 268,
+        "counted_tokens": 25776,
+        "decode_s": 169.983152,
+        "tps": 151.63855768482279,
+        "versus_ar": 2.0847374862186343,
+        "mean_response_s": 0.7792288062910449,
+        "p95_response_s": 1.17568309145,
+        "completion_s": 208.83332008600001,
+        "tps_by_pass": [
+          150.13108687463244,
+          153.17660867202335
+        ],
+        "rounds": 7682,
+        "proposed": 30516,
+        "accepted": 18064,
+        "acceptance": 0.5919517630095688,
+        "tokens_per_round": 3.355376204113512,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 106,
+        "limit_rate": 0.39552238805970147,
+        "limits_by_pass": [
+          53,
+          53
+        ],
+        "choices": {
+          "full": 238,
+          "fr32": 1132,
+          "russian": 0,
+          "python": 6312,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "round": {
+        "responses": 268,
+        "counted_tokens": 25776,
+        "decode_s": 164.579804,
+        "tps": 156.61702938958416,
+        "versus_ar": 2.1531818630674757,
+        "mean_response_s": 0.7580536369365671,
+        "p95_response_s": 1.0969927125,
+        "completion_s": 203.15837469899998,
+        "tps_by_pass": [
+          156.33827424792622,
+          156.8967803619283
+        ],
+        "rounds": 7318,
+        "proposed": 29072,
+        "accepted": 18428,
+        "acceptance": 0.6338745184369841,
+        "tokens_per_round": 3.522273845312927,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 106,
+        "limit_rate": 0.39552238805970147,
+        "limits_by_pass": [
+          53,
+          53
+        ],
+        "choices": {
+          "full": 540,
+          "fr32": 1830,
+          "russian": 88,
+          "python": 4638,
+          "spanish": 222
+        },
+        "switches": 3160,
+        "switched_responses": 266,
+        "switched_response_rate": 0.9925373134328358,
+        "switch_rate": 0.4482269503546099
+      }
+    },
+    "contrasts": {
+      "ar": {
+        "candidate": "round",
+        "reference": "ar",
+        "delta_pct": 115.31818630674758,
+        "ci95_pct": [
+          111.09313493752201,
+          120.67496032542273
+        ],
+        "by_pass_pct": [
+          119.64547748902925,
+          110.97543621912749
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          117.86638451258958,
+          144.06452538595715,
+          110.08123151324192,
+          104.86161329503001,
+          114.00922660462012,
+          106.63867897145774,
+          103.39975502580012,
+          111.18692052361325,
+          126.0258691223659,
+          121.37317105754283,
+          115.79224033217734,
+          111.81526575770016,
+          112.07281610044544,
+          121.270381101569,
+          114.8521078030647,
+          111.40423438091376
+        ]
+      },
+      "ngram-2-4": {
+        "candidate": "round",
+        "reference": "ngram-2-4",
+        "delta_pct": 34.202505794696414,
+        "ci95_pct": [
+          28.79170049389097,
+          39.591739099660906
+        ],
+        "by_pass_pct": [
+          35.28158302740842,
+          33.11957364395583
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          37.85928889686805,
+          26.942988452963725,
+          47.43691110582044,
+          25.955063118371456,
+          15.85932472363265,
+          11.464641615396465,
+          39.96115965292897,
+          48.65824695452541,
+          44.49631320207437,
+          26.928248177149495,
+          55.26647739467114,
+          31.86886987212425,
+          43.39916212655866,
+          28.22731310172586,
+          35.94213576691949,
+          33.236610667052815
+        ]
+      },
+      "dspark-3": {
+        "candidate": "round",
+        "reference": "dspark-3",
+        "delta_pct": 25.270542915460027,
+        "ci95_pct": [
+          22.837731665082487,
+          27.51122434995568
+        ],
+        "by_pass_pct": [
+          25.590681918608805,
+          24.949260241054482
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          25.272136053118487,
+          27.55998954950787,
+          22.400390726420017,
+          21.877259827635154,
+          26.269674943768685,
+          12.435849129728084,
+          20.670660724423694,
+          25.021533552114363,
+          33.84537355843693,
+          30.361921187265285,
+          25.422731152243582,
+          25.43397249810917,
+          30.51659174878352,
+          30.694993194179187,
+          27.624392696959355,
+          22.928799073725603
+        ]
+      },
+      "dflash2-4": {
+        "candidate": "round",
+        "reference": "dflash2-4",
+        "delta_pct": 1.6174390388750348,
+        "ci95_pct": [
+          -0.7350421349335193,
+          3.8286210122122912
+        ],
+        "by_pass_pct": [
+          1.2010886859793457,
+          2.035276770461425
+        ],
+        "blocks": 16,
+        "wins": 12,
+        "by_block_pct": [
+          -4.275417735740472,
+          3.1038448666466545,
+          2.438346447358253,
+          3.0480192361365344,
+          0.25203614399258445,
+          -9.693396836507906,
+          3.1211856477462607,
+          4.1213075422018575,
+          3.2631656937274878,
+          4.220366961009914,
+          4.614117446343546,
+          -3.3761992599077417,
+          11.626991469078241,
+          5.213063572728438,
+          3.275063756121943,
+          -0.9245328543777465
+        ]
+      },
+      "eagle3-1": {
+        "candidate": "round",
+        "reference": "eagle3-1",
+        "delta_pct": 76.45393598840356,
+        "ci95_pct": [
+          72.88790254415996,
+          79.89603503366327
+        ],
+        "by_pass_pct": [
+          76.4661513868101,
+          76.44167695145269
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          67.78388251665031,
+          87.60878075818017,
+          76.15296135943012,
+          72.70170944346546,
+          76.50266247396608,
+          59.44131333996574,
+          77.45262983611198,
+          77.79914533072984,
+          85.63338932369491,
+          86.84368924189947,
+          78.87131485655094,
+          69.84126953726135,
+          78.25703112209108,
+          79.59700682759043,
+          81.11404704871707,
+          74.26328651622698
+        ]
+      },
+      "fr32": {
+        "candidate": "round",
+        "reference": "fr32",
+        "delta_pct": 4.293458145083218,
+        "ci95_pct": [
+          1.6676851881744421,
+          6.792702436598557
+        ],
+        "by_pass_pct": [
+          4.6719427275936365,
+          3.9136214563505467
+        ],
+        "blocks": 16,
+        "wins": 12,
+        "by_block_pct": [
+          4.3237580055642155,
+          8.755091886863053,
+          2.870026639547074,
+          3.4269164991018064,
+          -2.6653619429152897,
+          -6.926383812600523,
+          13.020629000992123,
+          -0.17875118278801727,
+          -0.8366924268276899,
+          8.984289399343748,
+          1.3108908231517002,
+          2.987718820104268,
+          5.520296601163999,
+          12.764296774699657,
+          3.5657867819234967,
+          9.54206209541213
+        ]
+      },
+      "python": {
+        "candidate": "round",
+        "reference": "python",
+        "delta_pct": 2.547648555955284,
+        "ci95_pct": [
+          0.08723290272837644,
+          4.867578540822779
+        ],
+        "by_pass_pct": [
+          2.51441752947994,
+          2.5809982976431556
+        ],
+        "blocks": 16,
+        "wins": 12,
+        "by_block_pct": [
+          7.530345096872448,
+          4.570259583984204,
+          -4.587547505885858,
+          4.0048841702545745,
+          -4.249573662421502,
+          -7.244384517570801,
+          5.678323120370621,
+          4.157828531053842,
+          5.668297968495106,
+          2.265248330236247,
+          10.038860955867456,
+          0.423117799006012,
+          1.8665689650505968,
+          10.101140521573804,
+          2.468700613965935,
+          -1.729553024851549
+        ]
+      },
+      "once": {
+        "candidate": "round",
+        "reference": "once",
+        "delta_pct": 3.283117289409332,
+        "ci95_pct": [
+          0.6894675761123725,
+          5.660895981749031
+        ],
+        "by_pass_pct": [
+          4.134511714070999,
+          2.4286813255347983
+        ],
+        "blocks": 16,
+        "wins": 12,
+        "by_block_pct": [
+          11.021740116492463,
+          7.405798796642249,
+          -3.786587737578395,
+          5.942912350169149,
+          -3.7577873091709124,
+          -7.882954309768442,
+          4.660841648523206,
+          2.896687728968872,
+          1.6719695052729966,
+          3.5767145287364466,
+          8.907743741387385,
+          -0.6345330544979766,
+          6.4348294281527,
+          8.078536526135638,
+          2.86611988677532,
+          2.7846447173341504
+        ]
+      }
+    }
+  },
+  "all": {
+    "tasks": 164,
+    "methods": {
+      "ar": {
+        "responses": 328,
+        "counted_tokens": 31838,
+        "decode_s": 437.03412199999997,
+        "tps": 72.85014692742917,
+        "versus_ar": 1.0,
+        "mean_response_s": 1.4747394414542683,
+        "p95_response_s": 2.0500712897,
+        "completion_s": 483.714536797,
+        "tps_by_pass": [
+          71.22261367691085,
+          74.55380235397813
+        ],
+        "rounds": 0,
+        "proposed": 0,
+        "accepted": 0,
+        "acceptance": null,
+        "tokens_per_round": null,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 138,
+        "limit_rate": 0.42073170731707316,
+        "limits_by_pass": [
+          69,
+          69
+        ]
+      },
+      "ngram-2-4": {
+        "responses": 328,
+        "counted_tokens": 31838,
+        "decode_s": 266.235546,
+        "tps": 119.5858347179531,
+        "versus_ar": 1.641531826107097,
+        "mean_response_s": 0.9522409957926828,
+        "p95_response_s": 1.6472971711499997,
+        "completion_s": 312.33504661999996,
+        "tps_by_pass": [
+          118.43889515758349,
+          120.75520497867969
+        ],
+        "rounds": 6668,
+        "proposed": 26198,
+        "accepted": 14186,
+        "acceptance": 0.5414917169249561,
+        "tokens_per_round": null,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 138,
+        "limit_rate": 0.42073170731707316,
+        "limits_by_pass": [
+          69,
+          69
+        ]
+      },
+      "dspark-3": {
+        "responses": 328,
+        "counted_tokens": 31838,
+        "decode_s": 252.810619,
+        "tps": 125.93616567981267,
+        "versus_ar": 1.7287016017313732,
+        "mean_response_s": 0.911779643542683,
+        "p95_response_s": 1.27245497905,
+        "completion_s": 299.063723082,
+        "tps_by_pass": [
+          125.29907686953932,
+          126.57976621284121
+        ],
+        "rounds": 9672,
+        "proposed": 28856,
+        "accepted": 22150,
+        "acceptance": 0.7676046576102024,
+        "tokens_per_round": 3.29177005789909,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 138,
+        "limit_rate": 0.42073170731707316,
+        "limits_by_pass": [
+          69,
+          69
+        ]
+      },
+      "dflash2-4": {
+        "responses": 328,
+        "counted_tokens": 31838,
+        "decode_s": 203.79443,
+        "tps": 156.2260558347939,
+        "versus_ar": 2.1444851166933265,
+        "mean_response_s": 0.7622313318262196,
+        "p95_response_s": 1.11849365845,
+        "completion_s": 250.01187683900002,
+        "tps_by_pass": [
+          156.54330819937542,
+          155.91008676363518
+        ],
+        "rounds": 8278,
+        "proposed": 32880,
+        "accepted": 23540,
+        "acceptance": 0.7159367396593674,
+        "tokens_per_round": 3.8460980913264073,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 138,
+        "limit_rate": 0.42073170731707316,
+        "limits_by_pass": [
+          69,
+          69
+        ]
+      },
+      "eagle3-1": {
+        "responses": 328,
+        "counted_tokens": 31838,
+        "decode_s": 356.123043,
+        "tps": 89.40168468682887,
+        "versus_ar": 1.22719978555277,
+        "mean_response_s": 1.2503057439817071,
+        "p95_response_s": 1.71402390635,
+        "completion_s": 410.10028402599994,
+        "tps_by_pass": [
+          89.32467404153262,
+          89.47882823508893
+        ],
+        "rounds": 17836,
+        "proposed": 17836,
+        "accepted": 14066,
+        "acceptance": 0.7886297376093294,
+        "tokens_per_round": 1.7850414891231219,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 138,
+        "limit_rate": 0.42073170731707316,
+        "limits_by_pass": [
+          69,
+          69
+        ]
+      },
+      "fr32": {
+        "responses": 328,
+        "counted_tokens": 31838,
+        "decode_s": 210.532867,
+        "tps": 151.2257941179322,
+        "versus_ar": 2.0758474827590696,
+        "mean_response_s": 0.7843822201707318,
+        "p95_response_s": 1.1323972851999997,
+        "completion_s": 257.277368216,
+        "tps_by_pass": [
+          150.600456289393,
+          151.8563467768221
+        ],
+        "rounds": 9288,
+        "proposed": 36902,
+        "accepted": 22518,
+        "acceptance": 0.6102108286813723,
+        "tokens_per_round": 3.42786391042205,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 138,
+        "limit_rate": 0.42073170731707316,
+        "limits_by_pass": [
+          69,
+          69
+        ],
+        "choices": {
+          "full": 0,
+          "fr32": 9288,
+          "russian": 0,
+          "python": 0,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "python": {
+        "responses": 328,
+        "counted_tokens": 31838,
+        "decode_s": 206.405102,
+        "tps": 154.25006306287912,
+        "versus_ar": 2.1173610427517433,
+        "mean_response_s": 0.7719780454756097,
+        "p95_response_s": 1.128008658,
+        "completion_s": 253.20879891599998,
+        "tps_by_pass": [
+          154.03389109425564,
+          154.46684263796413
+        ],
+        "rounds": 9514,
+        "proposed": 37780,
+        "accepted": 22286,
+        "acceptance": 0.5898888300688195,
+        "tokens_per_round": 3.346436829934833,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 138,
+        "limit_rate": 0.42073170731707316,
+        "limits_by_pass": [
+          69,
+          69
+        ],
+        "choices": {
+          "full": 0,
+          "fr32": 0,
+          "russian": 0,
+          "python": 9514,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "once": {
+        "responses": 328,
+        "counted_tokens": 31838,
+        "decode_s": 207.893124,
+        "tps": 153.14599822935944,
+        "versus_ar": 2.1022057564539742,
+        "mean_response_s": 0.776819948445122,
+        "p95_response_s": 1.1658675415499995,
+        "completion_s": 254.79694309,
+        "tps_by_pass": [
+          151.30514397189623,
+          155.0321976914022
+        ],
+        "rounds": 9400,
+        "proposed": 37324,
+        "accepted": 22402,
+        "acceptance": 0.6002036223341549,
+        "tokens_per_round": 3.387021276595745,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 138,
+        "limit_rate": 0.42073170731707316,
+        "limits_by_pass": [
+          69,
+          69
+        ],
+        "choices": {
+          "full": 238,
+          "fr32": 1454,
+          "russian": 0,
+          "python": 7708,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "round": {
+        "responses": 328,
+        "counted_tokens": 31838,
+        "decode_s": 200.17903700000002,
+        "tps": 159.04762295364623,
+        "versus_ar": 2.1832162275813123,
+        "mean_response_s": 0.752506792527439,
+        "p95_response_s": 1.0898679164499998,
+        "completion_s": 246.822227949,
+        "tps_by_pass": [
+          158.98765164612044,
+          159.10763952147812
+        ],
+        "rounds": 8900,
+        "proposed": 35356,
+        "accepted": 22904,
+        "acceptance": 0.6478108383301279,
+        "tokens_per_round": 3.5773033707865167,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 138,
+        "limit_rate": 0.42073170731707316,
+        "limits_by_pass": [
+          69,
+          69
+        ],
+        "choices": {
+          "full": 660,
+          "fr32": 2118,
+          "russian": 160,
+          "python": 5634,
+          "spanish": 328
+        },
+        "switches": 3900,
+        "switched_responses": 326,
+        "switched_response_rate": 0.9939024390243902,
+        "switch_rate": 0.4549696686887541
+      }
+    },
+    "contrasts": {
+      "ar": {
+        "candidate": "round",
+        "reference": "ar",
+        "delta_pct": 118.32162275813123,
+        "ci95_pct": [
+          113.66772753053536,
+          124.66803522311369
+        ],
+        "by_pass_pct": [
+          123.22636510833567,
+          113.41317880212488
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          121.90483452301586,
+          154.12936093371496,
+          109.43660419812504,
+          111.56719935927244,
+          125.84693794118449,
+          110.56129409486459,
+          105.108361967776,
+          121.727824070619,
+          125.0977751262059,
+          116.8220829613654,
+          116.2460334955465,
+          115.19142617536997,
+          111.30042257731346,
+          120.3699939835527,
+          112.43926143954357,
+          113.0722562776338
+        ]
+      },
+      "ngram-2-4": {
+        "candidate": "round",
+        "reference": "ngram-2-4",
+        "delta_pct": 32.998714545719366,
+        "ci95_pct": [
+          27.693952927666878,
+          38.70148541783545
+        ],
+        "by_pass_pct": [
+          34.23601379815866,
+          31.76048150435409
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          32.71672522211644,
+          23.974724807868707,
+          43.46758565625828,
+          28.191931380558888,
+          14.6441962356336,
+          14.535923357781133,
+          45.23033427815286,
+          35.42938692457103,
+          44.05770081872837,
+          31.630760714885486,
+          60.699259674400594,
+          22.219344912291827,
+          40.42019289350927,
+          28.474428229111748,
+          41.24077021203365,
+          29.464528755566132
+        ]
+      },
+      "dspark-3": {
+        "candidate": "round",
+        "reference": "dspark-3",
+        "delta_pct": 26.292254568094453,
+        "ci95_pct": [
+          23.99943705878649,
+          28.402965314612832
+        ],
+        "by_pass_pct": [
+          26.886530705774845,
+          25.697529930606745
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          25.960006334546158,
+          30.542738475044608,
+          22.994239563902696,
+          23.31246068936268,
+          30.706699839457173,
+          14.305253009972674,
+          22.315478004242717,
+          26.777965965130335,
+          34.06183334870776,
+          28.567476083568287,
+          27.919816230694018,
+          25.5490524815523,
+          30.921956114171255,
+          30.080359263626754,
+          26.814556177114035,
+          23.26752270483736
+        ]
+      },
+      "dflash2-4": {
+        "candidate": "round",
+        "reference": "dflash2-4",
+        "delta_pct": 1.8060797245217808,
+        "ci95_pct": [
+          -0.40663993140360866,
+          3.8584098033908742
+        ],
+        "by_pass_pct": [
+          1.561448697399359,
+          2.0508953745183467
+        ],
+        "blocks": 16,
+        "wins": 12,
+        "by_block_pct": [
+          -4.0925795223413335,
+          4.549765338846767,
+          2.0927870736539234,
+          2.3343351683410507,
+          2.720207758227966,
+          -8.161058982777092,
+          4.099602807620606,
+          5.952032258298878,
+          3.285366093510178,
+          1.4845570709258071,
+          4.721270613446182,
+          -3.6412828583132995,
+          9.690369186160863,
+          4.143488257177075,
+          4.611769631872997,
+          -0.9208858088679883
+        ]
+      },
+      "eagle3-1": {
+        "candidate": "round",
+        "reference": "eagle3-1",
+        "delta_pct": 77.9022660599571,
+        "ci95_pct": [
+          74.5705892481336,
+          81.20397166364357
+        ],
+        "by_pass_pct": [
+          77.98850469042536,
+          77.81596234525163
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          70.53379630263228,
+          90.55795215180345,
+          76.12522397763415,
+          77.1531144911157,
+          83.00490564981273,
+          62.27317584614953,
+          81.87172124933207,
+          82.612647136716,
+          84.83384344993998,
+          82.84900165286331,
+          77.84069648404015,
+          70.47660298762256,
+          79.36379189326621,
+          79.5299006838246,
+          78.76241623598168,
+          74.43068367306138
+        ]
+      },
+      "fr32": {
+        "candidate": "round",
+        "reference": "fr32",
+        "delta_pct": 5.172284848188169,
+        "ci95_pct": [
+          2.7541155979920906,
+          7.389711712201124
+        ],
+        "by_pass_pct": [
+          5.5691699503291225,
+          4.775100217123618
+        ],
+        "blocks": 16,
+        "wins": 14,
+        "by_block_pct": [
+          5.892242331582187,
+          9.598718882309942,
+          4.462332390881096,
+          5.158558484496534,
+          -1.0317179118792597,
+          -6.211622937414029,
+          12.169094760829546,
+          2.9275690765728335,
+          1.4296783052457407,
+          6.799757521117478,
+          2.0401974544050905,
+          4.239992296419359,
+          7.296600887070426,
+          13.658901323330163,
+          4.630043804789286,
+          9.23819772622525
+        ]
+      },
+      "python": {
+        "candidate": "round",
+        "reference": "python",
+        "delta_pct": 3.1102482524181685,
+        "ci95_pct": [
+          0.5339172461251573,
+          5.556711315661988
+        ],
+        "by_pass_pct": [
+          3.2160198750244673,
+          3.0043968040383673
+        ],
+        "blocks": 16,
+        "wins": 12,
+        "by_block_pct": [
+          9.926064376454512,
+          6.170857482711933,
+          -5.005781630303019,
+          4.187722235201585,
+          -3.143414843247805,
+          -6.693439152780178,
+          7.616036708927609,
+          3.5323709030725237,
+          4.740014742308052,
+          0.9213755594249973,
+          9.7177222475765,
+          0.20111285222876862,
+          2.026738595137245,
+          10.814842605982534,
+          3.836632442511756,
+          -0.1500944158680073
+        ]
+      },
+      "once": {
+        "candidate": "round",
+        "reference": "once",
+        "delta_pct": 3.853593820615697,
+        "ci95_pct": [
+          1.131424400211007,
+          6.558897805223084
+        ],
+        "by_pass_pct": [
+          5.077492722687071,
+          2.6287712428538557
+        ],
+        "blocks": 16,
+        "wins": 12,
+        "by_block_pct": [
+          14.312985233078045,
+          7.880467033861427,
+          -4.672362002332542,
+          5.857835053308058,
+          -1.7033593846903505,
+          -5.82663214614586,
+          5.2438889101504405,
+          3.2165755376107885,
+          1.7478954893544785,
+          2.401135717463476,
+          8.61216250337764,
+          -1.6857492167811738,
+          6.294271251763517,
+          10.427228525828646,
+          4.107636652668334,
+          2.5772146618652014
+        ]
+      }
+    }
+  },
+  "unseen": {
+    "tasks": 68,
+    "methods": {
+      "ar": {
+        "responses": 136,
+        "counted_tokens": 13760,
+        "decode_s": 189.102941,
+        "tps": 72.76460073669611,
+        "versus_ar": 1.0,
+        "mean_response_s": 1.5410489633088233,
+        "p95_response_s": 2.04153254125,
+        "completion_s": 209.58265901,
+        "tps_by_pass": [
+          71.15805262584797,
+          74.4453671365796
+        ],
+        "rounds": 0,
+        "proposed": 0,
+        "accepted": 0,
+        "acceptance": null,
+        "tokens_per_round": null,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 66,
+        "limit_rate": 0.4852941176470588,
+        "limits_by_pass": [
+          33,
+          33
+        ]
+      },
+      "ngram-2-4": {
+        "responses": 136,
+        "counted_tokens": 13760,
+        "decode_s": 110.740613,
+        "tps": 124.25432393082383,
+        "versus_ar": 1.707620500529467,
+        "mean_response_s": 0.9619922414117648,
+        "p95_response_s": 1.66798485425,
+        "completion_s": 130.830944832,
+        "tps_by_pass": [
+          123.64877321546155,
+          124.86583501785753
+        ],
+        "rounds": 2842,
+        "proposed": 11196,
+        "accepted": 6436,
+        "acceptance": 0.5748481600571633,
+        "tokens_per_round": null,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 66,
+        "limit_rate": 0.4852941176470588,
+        "limits_by_pass": [
+          33,
+          33
+        ]
+      },
+      "dspark-3": {
+        "responses": 136,
+        "counted_tokens": 13760,
+        "decode_s": 109.470006,
+        "tps": 125.6965309748864,
+        "versus_ar": 1.727440674480277,
+        "mean_response_s": 0.9535198878382353,
+        "p95_response_s": 1.311275083,
+        "completion_s": 129.678704746,
+        "tps_by_pass": [
+          124.92995388123592,
+          126.47257366871163
+        ],
+        "rounds": 4188,
+        "proposed": 12480,
+        "accepted": 9564,
+        "acceptance": 0.7663461538461539,
+        "tokens_per_round": 3.285577841451767,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 66,
+        "limit_rate": 0.4852941176470588,
+        "limits_by_pass": [
+          33,
+          33
+        ]
+      },
+      "dflash2-4": {
+        "responses": 136,
+        "counted_tokens": 13760,
+        "decode_s": 88.837174,
+        "tps": 154.890113906595,
+        "versus_ar": 2.128646516828642,
+        "mean_response_s": 0.8013751363455882,
+        "p95_response_s": 1.12845233325,
+        "completion_s": 108.98701854299999,
+        "tps_by_pass": [
+          155.4975468340869,
+          154.28740824356277
+        ],
+        "rounds": 3592,
+        "proposed": 14244,
+        "accepted": 10152,
+        "acceptance": 0.7127211457455771,
+        "tokens_per_round": 3.8307349665924275,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 66,
+        "limit_rate": 0.4852941176470588,
+        "limits_by_pass": [
+          33,
+          33
+        ]
+      },
+      "eagle3-1": {
+        "responses": 136,
+        "counted_tokens": 13760,
+        "decode_s": 154.312407,
+        "tps": 89.16975807395707,
+        "versus_ar": 1.2254551962241116,
+        "mean_response_s": 1.3116652719705881,
+        "p95_response_s": 1.74367788475,
+        "completion_s": 178.386476988,
+        "tps_by_pass": [
+          89.32595362466543,
+          89.01410781748417
+        ],
+        "rounds": 7702,
+        "proposed": 7702,
+        "accepted": 6062,
+        "acceptance": 0.7870682939496235,
+        "tokens_per_round": 1.7865489483251105,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 66,
+        "limit_rate": 0.4852941176470588,
+        "limits_by_pass": [
+          33,
+          33
+        ]
+      },
+      "fr32": {
+        "responses": 136,
+        "counted_tokens": 13760,
+        "decode_s": 91.969227,
+        "tps": 149.615262070214,
+        "versus_ar": 2.056154511334536,
+        "mean_response_s": 0.8263795772499999,
+        "p95_response_s": 1.235523604,
+        "completion_s": 112.38762250599999,
+        "tps_by_pass": [
+          147.9915110520512,
+          151.27503970200223
+        ],
+        "rounds": 4040,
+        "proposed": 16042,
+        "accepted": 9704,
+        "acceptance": 0.6049121057224784,
+        "tokens_per_round": 3.405940594059406,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 66,
+        "limit_rate": 0.4852941176470588,
+        "limits_by_pass": [
+          33,
+          33
+        ],
+        "choices": {
+          "full": 0,
+          "fr32": 4040,
+          "russian": 0,
+          "python": 0,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "python": {
+        "responses": 136,
+        "counted_tokens": 13760,
+        "decode_s": 90.076439,
+        "tps": 152.7591471505662,
+        "versus_ar": 2.099360755147081,
+        "mean_response_s": 0.8118919610955883,
+        "p95_response_s": 1.14745353175,
+        "completion_s": 110.417306709,
+        "tps_by_pass": [
+          152.8076461570154,
+          152.7106789201597
+        ],
+        "rounds": 4132,
+        "proposed": 16386,
+        "accepted": 9608,
+        "acceptance": 0.5863542048089833,
+        "tokens_per_round": 3.330106485963214,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 66,
+        "limit_rate": 0.4852941176470588,
+        "limits_by_pass": [
+          33,
+          33
+        ],
+        "choices": {
+          "full": 0,
+          "fr32": 0,
+          "russian": 0,
+          "python": 4132,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "once": {
+        "responses": 136,
+        "counted_tokens": 13760,
+        "decode_s": 90.902837,
+        "tps": 151.37041322483697,
+        "versus_ar": 2.0802754593896773,
+        "mean_response_s": 0.8195530821544118,
+        "p95_response_s": 1.2032216252499999,
+        "completion_s": 111.45921917300001,
+        "tps_by_pass": [
+          148.8225218313771,
+          154.00706574568352
+        ],
+        "rounds": 4094,
+        "proposed": 16234,
+        "accepted": 9648,
+        "acceptance": 0.5943082419613157,
+        "tokens_per_round": 3.3610161211529066,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 66,
+        "limit_rate": 0.4852941176470588,
+        "limits_by_pass": [
+          33,
+          33
+        ],
+        "choices": {
+          "full": 182,
+          "fr32": 428,
+          "russian": 0,
+          "python": 3484,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "round": {
+        "responses": 136,
+        "counted_tokens": 13760,
+        "decode_s": 87.36251399999999,
+        "tps": 157.5046249241408,
+        "versus_ar": 2.1645776013268114,
+        "mean_response_s": 0.7922116087352942,
+        "p95_response_s": 1.0958998125000001,
+        "completion_s": 107.740778788,
+        "tps_by_pass": [
+          156.57282477448166,
+          158.44758217741062
+        ],
+        "rounds": 3878,
+        "proposed": 15380,
+        "accepted": 9862,
+        "acceptance": 0.641222366710013,
+        "tokens_per_round": 3.548220732336256,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 66,
+        "limit_rate": 0.4852941176470588,
+        "limits_by_pass": [
+          33,
+          33
+        ],
+        "choices": {
+          "full": 294,
+          "fr32": 1070,
+          "russian": 44,
+          "python": 2380,
+          "spanish": 90
+        },
+        "switches": 1688,
+        "switched_responses": 134,
+        "switched_response_rate": 0.9852941176470589,
+        "switch_rate": 0.4510956707642972
+      }
+    },
+    "contrasts": {
+      "ar": {
+        "candidate": "round",
+        "reference": "ar",
+        "delta_pct": 116.45776013268114,
+        "ci95_pct": [
+          110.02027123637524,
+          123.12626074767603
+        ],
+        "by_pass_pct": [
+          120.03528623492289,
+          112.8373977748248
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          117.96671742521232,
+          139.93368799127398,
+          111.5129617733464,
+          108.71256635558146,
+          99.18014377337899,
+          121.98339482222909,
+          98.98325355282371,
+          114.49367527125393,
+          129.18931833574848,
+          130.1192202754348,
+          133.9043076506124,
+          108.50671463536159,
+          118.77396193529867,
+          132.21389762351893,
+          93.38985654020284,
+          108.75510028548857
+        ]
+      },
+      "ngram-2-4": {
+        "candidate": "round",
+        "reference": "ngram-2-4",
+        "delta_pct": 26.75987437815721,
+        "ci95_pct": [
+          17.851709456870754,
+          35.112055504378425
+        ],
+        "by_pass_pct": [
+          26.62707498249821,
+          26.894263875102766
+        ],
+        "blocks": 16,
+        "wins": 15,
+        "by_block_pct": [
+          15.619526126416972,
+          12.975871191319065,
+          48.422555283886595,
+          31.342156920075848,
+          53.67484124034196,
+          -19.851497465885572,
+          51.85649574082882,
+          45.879530092960216,
+          29.74849456590889,
+          26.440366148031803,
+          28.81182852552211,
+          16.511759837240913,
+          41.98606537354941,
+          22.663606886615995,
+          28.0693309757309,
+          14.00732368944011
+        ]
+      },
+      "dspark-3": {
+        "candidate": "round",
+        "reference": "dspark-3",
+        "delta_pct": 25.305466827568644,
+        "ci95_pct": [
+          22.55161141272873,
+          27.983910033111503
+        ],
+        "by_pass_pct": [
+          25.328490013953655,
+          25.28216796825522
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          27.313577640504793,
+          25.43542451703591,
+          26.543865910971597,
+          22.339614958946697,
+          28.2721360653966,
+          10.956807627442089,
+          19.3342559664303,
+          24.358440024601812,
+          29.691493609804432,
+          33.3436344710349,
+          28.09782127113447,
+          23.99092003031935,
+          36.35366990774733,
+          29.42247656727661,
+          21.870504943246804,
+          22.282862915063983
+        ]
+      },
+      "dflash2-4": {
+        "candidate": "round",
+        "reference": "dflash2-4",
+        "delta_pct": 1.6879779810365925,
+        "ci95_pct": [
+          -1.5604590970770504,
+          5.091248775515853
+        ],
+        "by_pass_pct": [
+          0.691507976998551,
+          2.6963794266869012
+        ],
+        "blocks": 16,
+        "wins": 12,
+        "by_block_pct": [
+          -6.5603356270046875,
+          2.0348004934988673,
+          5.083159249631231,
+          1.8723879201617555,
+          -2.088272742370445,
+          -13.004170985165898,
+          2.326893402059338,
+          9.26483489190879,
+          2.49867837562181,
+          1.7787934688456852,
+          5.3191251894823655,
+          -4.1995255711090635,
+          18.503214524358192,
+          2.516949286708914,
+          2.007361270610497,
+          3.481526744861929
+        ]
+      },
+      "eagle3-1": {
+        "candidate": "round",
+        "reference": "eagle3-1",
+        "delta_pct": 76.63457693078752,
+        "ci95_pct": [
+          72.3910848401178,
+          81.16310435613178
+        ],
+        "by_pass_pct": [
+          75.282567295478,
+          78.0027751357053
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          65.73480752319651,
+          89.65458121813896,
+          75.84233389560144,
+          77.30742713249312,
+          68.77724089026668,
+          63.47249260418255,
+          69.36776557082602,
+          83.15636315572361,
+          88.08043874150289,
+          91.53650871311496,
+          84.98082008807448,
+          66.56498975787277,
+          83.62806612051392,
+          84.34025754321475,
+          69.28485279407856,
+          72.8672982165184
+        ]
+      },
+      "fr32": {
+        "candidate": "round",
+        "reference": "fr32",
+        "delta_pct": 5.273100313940149,
+        "ci95_pct": [
+          2.899436594791698,
+          7.780787462971264
+        ],
+        "by_pass_pct": [
+          5.798517537544612,
+          4.74139189752496
+        ],
+        "blocks": 16,
+        "wins": 14,
+        "by_block_pct": [
+          1.871703576925965,
+          10.576423106821808,
+          1.5955819074652489,
+          1.0817448783562167,
+          -1.5904699391322552,
+          -1.6185774441586531,
+          11.657920749437478,
+          7.505891958901789,
+          0.5373206149469123,
+          2.2669575614760795,
+          3.2214991784869085,
+          4.704204134290801,
+          6.914394165691817,
+          14.02712262817416,
+          5.241736112248074,
+          14.562157897279103
+        ]
+      },
+      "python": {
+        "candidate": "round",
+        "reference": "python",
+        "delta_pct": 3.106509732538143,
+        "ci95_pct": [
+          -0.14244547284831643,
+          6.0520487043342905
+        ],
+        "by_pass_pct": [
+          2.4639988326221607,
+          3.7567138708421988
+        ],
+        "blocks": 16,
+        "wins": 12,
+        "by_block_pct": [
+          8.705432189230589,
+          8.640626640115512,
+          -8.858949744797417,
+          9.942757143445014,
+          -9.305227140322703,
+          -5.682978631119074,
+          1.7976624638918581,
+          4.386495448988059,
+          4.420460886846711,
+          0.9959236451049902,
+          12.019817325797376,
+          3.47863312025527,
+          3.446417274407132,
+          11.364993362016262,
+          1.666787509384804,
+          -3.591868704380685
+        ]
+      },
+      "once": {
+        "candidate": "round",
+        "reference": "once",
+        "delta_pct": 4.052450917335104,
+        "ci95_pct": [
+          0.5844747858616257,
+          7.281063509519152
+        ],
+        "by_pass_pct": [
+          5.2077486980673715,
+          2.8833199374500573
+        ],
+        "blocks": 16,
+        "wins": 12,
+        "by_block_pct": [
+          14.177063912780707,
+          10.026317911240156,
+          -5.935198133587527,
+          9.29030842124794,
+          -7.6133197310114475,
+          -7.169201748971754,
+          0.9241648509414224,
+          7.674608242027059,
+          0.09640824693613048,
+          0.35945811688880003,
+          11.01943604993696,
+          0.09678311365102221,
+          11.356056346820953,
+          8.344559981966992,
+          5.2199688303750325,
+          -1.2831450098050645
+        ]
+      }
+    }
+  }
+}
