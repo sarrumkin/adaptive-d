@@ -77,6 +77,16 @@ def verify(folder):
     return state, result
 
 
+def task_count(n):
+    word = "задач"
+    if n % 100 not in range(11, 15):
+        if n % 10 == 1:
+            word = "задача"
+        elif n % 10 in (2, 3, 4):
+            word = "задачи"
+    return f"{n} {word}"
+
+
 def percent(value):
     return f"{value:+.2f}%".replace(".", ",")
 
@@ -109,7 +119,7 @@ def render(state, result):
              "Срезы пересекаются.", ""]
     for name, group in result.items():
         stats = group["methods"]
-        lines += [f"## {PANELS[name]} · {group['tasks']} задач", "",
+        lines += [f"## {PANELS[name]} · {task_count(group['tasks'])}", "",
                   f"По {stats['ar']['responses']} ответов на метод. В последнем столбце указаны ответы, "
                   "где отличались выходные ID, причина остановки или хотя бы одно из двух.", "",
                   "| Метод | Ток/с | Проход 1 | Проход 2 | × AR | Ответ, с | По лимиту | Расхождения с AR, ID / стоп / любое |",
