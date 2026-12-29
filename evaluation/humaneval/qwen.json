@@ -1,0 +1,14 @@
+{
+  "plan": [
+    {"phase": "setup", "of": 1, "unit": "checks"},
+    {"phase": "check", "of": 9, "unit": "methods"},
+    {"phase": "eval", "of": 2952, "unit": "requests"},
+    {"phase": "audit", "of": 1, "unit": "checks"}
+  ],
+  "brief": {
+    "question": "Does Round outperform FR32 at identical greedy Qwen output on 134 held-out Python tasks?",
+    "healthy": "Nine unscored checks, then 164 tasks, nine methods and two passes.",
+    "noise": "A mains power pause is intentional. Block TPS varies between tasks.",
+    "worth_a_flag": "Unexpected build, duplicate requests or missing token IDs."
+  }
+}
