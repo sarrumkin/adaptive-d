@@ -41,8 +41,14 @@ def export_lfm():
                 if r["panel"] != "public" or r["concurrent"] != 1 or r["submitted"] != 1:
                     raise ValueError("Unexpected LFM workload")
                 row = {k: r[k] for k in ("mode", "block", "id", "tokens", "stop")}
+                t = r["timings"]
+                timings = {k: t[k] for k in ("predicted_ms", "predicted_n")}
+                if r["mode"] != "ar":
+                    # The LFM server calls Qwen's draft_rounds counter draft_cycles.
+                    timings.update(draft_rounds=t["draft_cycles"], draft_n=t["draft_n"],
+                                   draft_n_accepted=t["draft_n_accepted"])
                 row.update(rep=r["repetition"], position=position, wall_s=r["seconds"],
-                           timings={k: r["timings"][k] for k in ("predicted_ms", "predicted_n")})
+                           timings=timings)
                 lines.append(json.dumps(row, separators=(",", ":")) + "\n")
     if len(lines) != 1200:
         raise ValueError("Incomplete LFM extract")

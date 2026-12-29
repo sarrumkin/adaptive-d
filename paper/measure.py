@@ -98,14 +98,34 @@ def routing_example(test):
     }
 
 
+def tau(stats):
+    """Pool verification rounds and include one target token per round."""
+    return 1 + stats["accepted"] / stats["rounds"]
+
+
+def round_ms(stats):
+    return 1000 * stats["decode_s"] / stats["rounds"]
+
+
 def table_line(mode, label, stats):
-    first, second = stats["tps_by_pass"]
+    # AR has no proposals. n-gram skips drafting on misses, but decode_s
+    # includes those steps, so its round statistics are not comparable.
+    if mode == "ar" or mode.startswith("ngram-"):
+        draft = "--- & --- & --- & ---"
+    else:
+        # All LFM modes and all Qwen vocabulary controls use K4. The
+        # external Qwen drafter names encode their calibrated limits.
+        k = int(mode.split("-")[1]) if mode.partition("-")[0] in DRAFTERS else 4
+        if not (0 < stats["rounds"] <= stats["proposed"] <= k * stats["rounds"]
+                and 0 <= stats["accepted"] <= stats["proposed"]):
+            raise ValueError(f"Inconsistent draft counts for {mode}")
+        rate = 100 * stats["accepted"] / stats["proposed"]
+        draft = rf"{k} & {rate:.2f}\% & {tau(stats):.2f} & {round_ms(stats):.2f}"
     pooled = f"{stats['tps']:.2f}"
     if mode in ("round", "res-augmented"):
         label = rf"\textbf{{{label}}}"
         pooled = rf"\textbf{{{pooled}}}"
-    return (f"  {label} & {first:.2f} & {second:.2f} & {pooled} & "
-            rf"{stats['versus_ar']:.3f}$\times$ & {stats['mean_response_s']:.3f}\\")
+    return rf"  {label} & {draft} & {pooled} & {stats['versus_ar']:.3f}$\times$\\"
 
 
 def benchmark_line(name, benchmark, chosen):
@@ -114,7 +134,8 @@ def benchmark_line(name, benchmark, chosen):
     best = max(rates)
     cells = [rf"\textbf{{{t:.2f}}}" if t == best else f"{t:.2f}" for t in rates]
     gain = benchmark["vs_dflash"]["delta_pct"]
-    return "  " + " & ".join([name, str(benchmark["n"]), *cells, rf"{gain:+.2f}\%\\"])
+    lengths = [f"{tau(benchmark['methods'][m]):.2f}" for m in (chosen["dflash2"], "round")]
+    return "  " + " & ".join([name, str(benchmark["n"]), *cells, rf"{gain:+.2f}\%", *lengths]) + r"\\"
 
 
 def render(summary, model, selection, subset=None):
@@ -223,10 +244,19 @@ def source():
         "qaRound": number(test["families"]["qa"]["round"]["tps"]),
     }
     for name, mode in (("Stock", chosen["dspark"]), ("Full", "full"), ("Fixed", chosen["fixed"]),
-                       ("Round", "round"), ("DFlash", chosen["dflash2"])):
-        s = q[mode]
-        extra["ms"+name] = number(1000*s["decode_s"]/s["rounds"])
-        extra["yield"+name] = number(s["counted_tokens"]/s["rounds"])
+                       ("Round", "round"), ("DFlash", chosen["dflash2"]), ("Eagle", chosen["eagle3"])):
+        extra["ms"+name] = number(round_ms(q[mode]))
+        extra["tau"+name] = number(tau(q[mode]))
+    for name, mode in (("Full", "full"), ("DFlash", chosen["dflash2"])):
+        extra["timeSaved"+name] = number(100 * (1 - round_ms(q["round"]) / round_ms(q[mode])))
+    extra["tauKeptFull"] = number(100 * tau(q["round"]) / tau(q["full"]))
+    extra["tauLossDFlash"] = number(100 * (1 - tau(q["round"]) / tau(q[chosen["dflash2"]])))
+    extra["lfmTauLoss"] = number(100 * (1 - tau(lm["res-augmented"]) / tau(lm["res-stock"])))
+    extra["lfmTimeSaved"] = number(100 * (1 - round_ms(lm["res-augmented"]) / round_ms(lm["res-stock"])))
+    extra["eagleRate"] = number(100 * q[chosen["eagle3"]]["acceptance"])
+    extra["humanEvalRate"] = number(100 * test["benchmarks"]["HumanEval"]["methods"]["round"]["acceptance"])
+    for name, mode in (("Once", "once"), ("Round", "round")):
+        extra["mixedTau"+name] = number(tau(summary["mixed"]["methods"][mode]))
     ratios = list(task_speedups(lfm).values())
     extra["chartLimit"] = max(1.5, ceil((max(map(max, ratios)) + .2) * 4) / 4)
     for name, series in zip(("fixedValues", "roundValues"), zip(*ratios)):

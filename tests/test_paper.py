@@ -64,6 +64,8 @@ def example_results(fixed):
     def panel(n, modes):
         methods = {
             key: dict(tps=2.0, tps_by_pass=[1.0, 4.0], versus_ar=1.0, responses=n,
+                      rounds=0 if key == "ar" else 3, proposed=0 if key == "ar" else 3,
+                      accepted=0 if key == "ar" else 3,
                       counted_tokens=6, decode_s=3.0, mean_response_s=1.0, mismatched_pairs=0)
             for key in modes
         }
@@ -95,7 +97,7 @@ class MeasurementTest(unittest.TestCase):
                 self.assertIn("Fixed", labels[fixed])
                 self.assertIn("Fixed 8K", labels["russian"])
                 tex = measure.render(summary, model, selection)
-                self.assertIn(r"1.00 & 4.00 & 2.00 & 1.000$\times$", tex)
+                self.assertIn(r"EAGLE-3 & 1 & 100.00\% & 2.00 & 1000.00 & 2.00 & 1.000$\times$", tex)
                 self.assertIn(r"\newcommand{\chosenEpoch}{2}", tex)
                 self.assertIn(r"\newcommand{\mixedComplete}{9}", tex)
                 self.assertIn(r"\newcommand{\vsNgram}{0,00}", tex)
@@ -118,6 +120,28 @@ class MeasurementTest(unittest.TestCase):
 
     def test_tex_matches_audited_inputs(self):
         self.assertEqual(measure.OUTPUT.read_text(encoding="utf-8"), measure.source())
+
+    def test_invalid_draft_counters_fail(self):
+        for rounds, proposed, accepted in [(0, 0, 0), (3, 2, 1), (3, 13, 1), (3, 6, 7), (3, 6, -1)]:
+            with self.subTest(counts=(rounds, proposed, accepted)):
+                with self.assertRaisesRegex(ValueError, "Inconsistent draft counts"):
+                    measure.table_line("round", "Round", dict(rounds=rounds, proposed=proposed, accepted=accepted))
+
+    def test_pooled_mean_acceptance_length(self):
+        data = json.loads((measure.RESULTS / "summary.json").read_bytes())
+        q, lfm, *_ = panels.panels(data)
+        for panel, mode, rounds, proposed, accepted, seconds in [
+                (q, "round", 8430, 33594, 8644, 173.688918),
+                (lfm, "res-augmented", 10636, 42514, 21754, 424.969994)]:
+            with self.subTest(mode=mode):
+                stats = panel["methods"][mode]
+                self.assertEqual((stats["rounds"], stats["proposed"], stats["accepted"]),
+                                 (rounds, proposed, accepted))
+                self.assertAlmostEqual(stats["acceptance"], accepted / proposed)
+                self.assertAlmostEqual(measure.tau(stats), 1 + accepted / rounds)
+                self.assertAlmostEqual(measure.round_ms(stats), 1000 * seconds / rounds)
+                # Final-token accounting differs from the one-target-token convention.
+                self.assertNotEqual(measure.tau(stats), stats["counted_tokens"] / rounds)
 
     def test_subset_preserves_both_passes_and_divergent_responses(self):
         with gzip.open(panels.LFM) as f:
@@ -219,7 +243,7 @@ class MeasurementTest(unittest.TestCase):
         offsets = [table.index(s) for s in sections]
         self.assertEqual(offsets, sorted(offsets))
         conclusion = table[offsets[-2]:offsets[-1]]
-        for gain in ("11,12%", "25,91%", "37,15%", "17,77%"):
+        for gain in ("11,12%", "25,91%", "37,15%", "17,77%", "98,94%", "19,30%"):
             self.assertIn(gain, conclusion)
         self.assertNotIn("n-gram", abstract)
         self.assertNotIn("120 запрос", table)
@@ -227,16 +251,22 @@ class MeasurementTest(unittest.TestCase):
         self.assertIn("DFlash2 — на 11,12%", abstract)
         rows = measure.table_rows(data) + [(m, label, lfm["methods"][m])
                                            for m, label in panels.LFM_NAMES.items()]
-        for _, name, stat in rows:
-            first, second = stat["tps_by_pass"]
-            row = (f"{name} {first:.2f} {second:.2f} {stat['tps']:.2f} "
-                   f"{stat['versus_ar']:.3f}× {stat['mean_response_s']:.3f}")
-            self.assertIn(row, table)
         selected = data["selected"]
+        limits = {selected[m]: int(selected[m].rsplit("-", 1)[1]) for m in measure.DRAFTERS}
+        for mode, name, stat in rows:
+            if mode in ("ar", selected["ngram"]):
+                draft = "— — — —"
+            else:
+                length = 1 + stat["accepted"] / stat["rounds"]
+                latency = 1000 * stat["decode_s"] / stat["rounds"]
+                draft = f"{limits.get(mode, 4)} {stat['acceptance']:.2%} {length:.2f} {latency:.2f}"
+            self.assertIn(f"{name} {draft} {stat['tps']:.2f} {stat['versus_ar']:.3f}×", table)
         for name, result in data["test"]["benchmarks"].items():
             modes = (selected["dspark"], selected["dflash2"], selected["ngram"], "round")
             rates = " ".join(f"{result['methods'][m]['tps']:.2f}" for m in modes)
-            self.assertIn(f"{name} {result['n']} {rates} {result['vs_dflash']['delta_pct']:+.2f}%", table)
+            lengths = " ".join(f"{1 + s['accepted'] / s['rounds']:.2f}" for s in
+                               (result["methods"][selected["dflash2"]], result["methods"]["round"]))
+            self.assertIn(f"{name} {result['n']} {rates} {result['vs_dflash']['delta_pct']:+.2f}% {lengths}", table)
         chart = re.split(r"Figure \d+[:.]", table.split("Task-Dependent Performance")[1])[0]
         labels = re.findall(r"\d+\.\d{3}(?=\s*×)", chart)
         self.assertIn("on LFM2.5-2.6B", chart)

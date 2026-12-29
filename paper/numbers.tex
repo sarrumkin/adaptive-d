@@ -24,10 +24,10 @@
 \newcommand{\dflashK}{4}
 \newcommand{\eagleK}{1}
 \newcommand{\benchmarkRows}{%
-  HumanEval & 12 & 136.05 & 173.27 & 143.30 & \textbf{186.78} & +7.80\%\\
-  MultiPL-E & 12 & 119.32 & 145.62 & 82.70 & \textbf{153.64} & +5.50\%\\
-  MGSM & 36 & 91.38 & 104.09 & 99.33 & \textbf{113.49} & +9.03\%\\
-  XQuAD & 24 & 77.16 & 82.88 & \textbf{121.40} & 90.91 & +9.69\%\\}
+  HumanEval & 12 & 136.05 & 173.27 & 143.30 & \textbf{186.78} & +7.80\% & 4.10 & 3.91\\
+  MultiPL-E & 12 & 119.32 & 145.62 & 82.70 & \textbf{153.64} & +5.50\% & 3.44 & 3.25\\
+  MGSM & 36 & 91.38 & 104.09 & 99.33 & \textbf{113.49} & +9.03\% & 2.42 & 2.38\\
+  XQuAD & 24 & 77.16 & 82.88 & \textbf{121.40} & 90.91 & +9.69\% & 2.00 & 1.96\\}
 \newcommand{\vsFixed}{5,64}
 \newcommand{\vsFixedLow}{4,29}
 \newcommand{\vsFixedHigh}{6,94}
@@ -77,28 +77,28 @@
 \newcommand{\vsDFlashXQuADLow}{2,84}
 \newcommand{\vsDFlashXQuADHigh}{14,68}
 \newcommand{\externalRows}{%
-  Autoregressive (AR) & 77.17 & 78.51 & 77.83 & 1.000$\times$ & 1.157\\
-  n-gram & 95.79 & 97.51 & 96.65 & 1.242$\times$ & 0.959\\
-  DSpark & 77.47 & 78.80 & 78.13 & 1.004$\times$ & 1.154\\
-  DFlash2 & 87.77 & 89.30 & 88.53 & 1.137$\times$ & 1.035\\
-  EAGLE-3 & 71.05 & 72.41 & 71.72 & 0.921$\times$ & 1.269\\}
+  Autoregressive (AR) & --- & --- & --- & --- & 77.83 & 1.000$\times$\\
+  n-gram & --- & --- & --- & --- & 96.65 & 1.242$\times$\\
+  DSpark & 3 & 32.15\% & 1.96 & 25.12 & 78.13 & 1.004$\times$\\
+  DFlash2 & 4 & 26.63\% & 2.06 & 23.28 & 88.53 & 1.137$\times$\\
+  EAGLE-3 & 1 & 38.33\% & 1.38 & 19.22 & 71.72 & 0.921$\times$\\}
 \newcommand{\internalRows}{%
-  Full & 79.68 & 80.81 & 80.24 & 1.031$\times$ & 1.127\\
-  FR32 (Fixed) & 92.53 & 93.72 & 93.12 & 1.196$\times$ & 0.991\\
-  \textbf{Adaptive-DSpark (Round)} & 97.70 & 99.05 & \textbf{98.37} & 1.264$\times$ & 0.945\\}
+  Full & 4 & 26.28\% & 2.05 & 25.53 & 80.24 & 1.031$\times$\\
+  FR32 (Fixed) & 4 & 23.76\% & 1.95 & 20.93 & 93.12 & 1.196$\times$\\
+  \textbf{Adaptive-DSpark (Round)} & 4 & 25.73\% & 2.03 & 20.60 & \textbf{98.37} & 1.264$\times$\\}
 \newcommand{\ablationRows}{%
-  Russian & 74.17 & 74.84 & 74.51 & 0.957$\times$ & 1.203\\
-  Python (Fixed 8K) & 81.76 & 82.79 & 82.28 & 1.057$\times$ & 1.103\\
-  Spanish & 73.70 & 74.87 & 74.28 & 0.954$\times$ & 1.206\\
-  Once & 89.59 & 91.27 & 90.42 & 1.162$\times$ & 1.016\\
-  Round (Full + FR32) & 93.26 & 94.21 & 93.73 & 1.204$\times$ & 0.985\\
-  Round (8K) & 91.30 & 92.39 & 91.84 & 1.180$\times$ & 1.003\\}
+  Russian & 4 & 12.28\% & 1.49 & 20.02 & 74.51 & 0.957$\times$\\
+  Python (Fixed 8K) & 4 & 16.16\% & 1.64 & 20.01 & 82.28 & 1.057$\times$\\
+  Spanish & 4 & 12.20\% & 1.49 & 20.04 & 74.28 & 0.954$\times$\\
+  Once & 4 & 20.99\% & 1.84 & 20.34 & 90.42 & 1.162$\times$\\
+  Round (Full + FR32) & 4 & 25.09\% & 2.00 & 21.35 & 93.73 & 1.204$\times$\\
+  Round (8K) & 4 & 21.39\% & 1.85 & 20.18 & 91.84 & 1.180$\times$\\}
 \newcommand{\lfmRows}{%
-  Autoregressive (AR) & 53.52 & 53.11 & 53.31 & 1.000$\times$ & 3.074\\
-  DSpark & 70.77 & 70.71 & 70.74 & 1.327$\times$ & 2.410\\
-  FR32 (native) & 58.18 & 58.42 & 58.30 & 1.093$\times$ & 2.872\\
-  Full (Fixed) & 73.90 & 72.76 & 73.33 & 1.375$\times$ & 2.340\\
-  \textbf{Adaptive-DSpark (Round)} & 77.34 & 74.98 & \textbf{76.14} & 1.428$\times$ & 2.265\\}
+  Autoregressive (AR) & --- & --- & --- & --- & 53.31 & 1.000$\times$\\
+  DSpark & 4 & 55.13\% & 3.20 & 45.19 & 70.74 & 1.327$\times$\\
+  FR32 (native) & 4 & 33.61\% & 2.34 & 40.21 & 58.30 & 1.093$\times$\\
+  Full (Fixed) & 4 & 55.13\% & 3.20 & 43.60 & 73.33 & 1.375$\times$\\
+  \textbf{Adaptive-DSpark (Round)} & 4 & 51.17\% & 3.05 & 39.96 & \textbf{76.14} & 1.428$\times$\\}
 \newcommand{\lfmTPS}{76,14}
 \newcommand{\lfmVsFixed}{3,84}
 \newcommand{\lfmLow}{2,08}
@@ -111,15 +111,27 @@
 \newcommand{\qaNgram}{121,40}
 \newcommand{\qaRound}{90,91}
 \newcommand{\msStock}{25,12}
-\newcommand{\yieldStock}{1,96}
+\newcommand{\tauStock}{1,96}
 \newcommand{\msFull}{25,53}
-\newcommand{\yieldFull}{2,05}
+\newcommand{\tauFull}{2,05}
 \newcommand{\msFixed}{20,93}
-\newcommand{\yieldFixed}{1,95}
+\newcommand{\tauFixed}{1,95}
 \newcommand{\msRound}{20,60}
-\newcommand{\yieldRound}{2,03}
+\newcommand{\tauRound}{2,03}
 \newcommand{\msDFlash}{23,28}
-\newcommand{\yieldDFlash}{2,06}
+\newcommand{\tauDFlash}{2,06}
+\newcommand{\msEagle}{19,22}
+\newcommand{\tauEagle}{1,38}
+\newcommand{\timeSavedFull}{19,30}
+\newcommand{\timeSavedDFlash}{11,48}
+\newcommand{\tauKeptFull}{98,94}
+\newcommand{\tauLossDFlash}{1,71}
+\newcommand{\lfmTauLoss}{4,94}
+\newcommand{\lfmTimeSaved}{8,35}
+\newcommand{\eagleRate}{38,33}
+\newcommand{\humanEvalRate}{73,30}
+\newcommand{\mixedTauOnce}{2,14}
+\newcommand{\mixedTauRound}{2,35}
 \newcommand{\chartLimit}{2.0}
 \newcommand{\fixedValues}{(1.005257729,4) [1.005] (1.302039316,3) [1.302] (1.427593629,2) [1.428] (1.484001555,1) [1.484]}
 \newcommand{\roundValues}{(1.112419254,4) [1.112] (1.333824818,3) [1.334] (1.403369681,2) [1.403] (1.560622424,1) [1.561]}

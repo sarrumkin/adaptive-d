@@ -41,6 +41,15 @@ The two original experiments each have 120 prompts, grouped into 12 blocks of 10
 
 For each method, sum all output IDs after the first ID in each response, including subsequent EOS, and divide by total server decode seconds. Keep divergences from AR. Both 108-prompt comparisons use [paired block bootstrap](../evaluation/comparisons.py) with 50,000 resamples and seed 20261228. The [original LFM comparison](../versions/v2.0/README.md) used 10,000 resamples and seed 20261223. In the last block of the second LFM pass, the machine switched to battery power for Full, FR32 and stock DSpark. The comparison retains that block and both divergent generations of MultiPL-E-js/83. The [Qwen protocol](../evaluation/protocol.md) and its [full results](../results/README.md) still describe the original 120 prompts.
 
+For each neural drafter, pool the counters over both passes before dividing. Let R, D and A be the sums of `draft_rounds`, `draft_n` and `draft_n_accepted`. The LFM export renames `draft_cycles` to `draft_rounds`. Acceptance rate is A/D. Mean acceptance length τ = 1 + A/R includes one target token per verification round, following [DSpark](https://arxiv.org/html/2607.05147v1#S4.SS1). Mean round time is the sum of `predicted_ms` divided by R. Percent changes use unrounded values.
+
+| Adaptive-DSpark | Rounds (R) | Proposed (D) | Accepted (A) | Acceptance rate | τ | Round, ms |
+|---|---:|---:|---:|---:|---:|---:|
+| LFM2.5-2.6B | 10,636 | 42,514 | 21,754 | 51.17% | 3.05 | 39.96 |
+| Qwen3-1.7B | 8,430 | 33,594 | 8,644 | 25.73% | 2.03 | 20.60 |
+
+EOS can end the last round before the extra target token. A length limit can leave a final single-token step without drafting. Compute TPS from the actual output counts above. AR has no draft and n-gram skips drafting on misses, so the tables omit their draft statistics.
+
 For the literature comparison in Table 1, use Tables 1 and 2 of [DynaSpec](https://arxiv.org/pdf/2510.13847v3). Divide each published mean throughput by the full-vocabulary EAGLE-2 mean, subtract one and multiply by 100. The seven-task means are 81.47, 89.83 and 94.98 tokens/s, and the HumanEval rates are 81.59, 81.60 and 95.01. These measurements belong to the cited study.
 
 From the repository root in the project Python environment with NumPy, run

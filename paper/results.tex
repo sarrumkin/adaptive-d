@@ -1,8 +1,8 @@
 \newcommand{\speedtable}[3]{%
 \begin{table}[!htbp]\centering\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-Method & Pass 1 & Pass 2 & Pooled TPS & vs.\ AR & Mean time, s\\
+Method & $K$ & Acceptance rate & $\tau$ & Round, ms & TPS & vs.\ AR\\
 \midrule
 #3
 \bottomrule
@@ -17,25 +17,26 @@ Method & Pass 1 & Pass 2 & Pooled TPS & vs.\ AR & Mean time, s\\
 роутер превзошёл лучший постоянный словарь, хотя на калибровке для LFM
 победил Full, а для Qwen~--- FR32.
 
-\speedtable{tab:lfm}{LFM2.5-2.6B. Decode TPS per pass and pooled over both passes
-on 108 prompts. Mean response time includes prompt processing.}{\lfmRows}
+\speedtable{tab:lfm}{LFM2.5-2.6B. Two passes over 108 prompts. $\tau$ includes one target token.}{\lfmRows}
 
-\noindent На LFM (табл.~\ref{tab:lfm}) постоянное сокращение до FR32 замедлило
-штатный DSpark. Роутер мог вернуться к полному словарю в любом раунде.
-Он опередил Full в 11 из 12 блоков. Прирост составил
-\textbf{\lfmVsFixed\%} (95\%-й ДИ от \lfmLow\% до \lfmHigh\%).
+\noindent На LFM (табл.~\ref{tab:lfm}) у FR32 раунд короче, чем у Full,
+но за одну проверку модель принимает существенно меньше токенов.
+У \adaptive{} по сравнению с Full длина $\tau$ уменьшилась на
+\lfmTauLoss\%, а время раунда~--- на \lfmTimeSaved\%. Роутер опередил
+Full в 11 из 12 блоков. Скорость выросла на \textbf{\lfmVsFixed\%}
+(95\%-й ДИ от \lfmLow\% до \lfmHigh\%).
 В последнем блоке второго прохода ноутбук перешёл на питание от батареи
 для Full, FR32 и штатного DSpark. Этот блок сохранён в расчёте.
 
-\speedtable{tab:qwen}{Qwen3-1.7B. Same metrics on a separate set of 108 prompts.
-The last three methods share the same implementation.}{\externalRows\midrule\internalRows}
+\speedtable{tab:qwen}{Qwen3-1.7B. Two passes over 108 prompts. AR has no draft,
+and n-gram skips drafting on misses. The last three methods share the same implementation.}{\externalRows\midrule\internalRows}
 
 \noindent На Qwen (табл.~\ref{tab:qwen}) переход от FR32 к выбору словаря перед каждым
 блоком повысил скорость с \fixedTPS{} до \roundTPS{} токена/с
 (\textbf{+\vsFixed\%}, 95\%-й ДИ от \vsFixedLow\% до \vsFixedHigh\%).
 В каждом из 12 блоков \adaptive{} опередил все три готовых нейросетевых
-драфтера. Ближайшим из них оказался DFlash2. Даже нижняя граница
-парного интервала для сравнения с ним превышает 9\% (табл.~\ref{tab:paired}).
+драфтера. Ближе всех оказался DFlash2. Нижняя граница 95\%-го ДИ
+для прироста скорости к нему превышает 9\% (табл.~\ref{tab:paired}).
 
 \begin{table}[!htbp]\centering\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
@@ -70,24 +71,30 @@ HumanEval входит в оценку обоих методов
 раздела~4 и измеряют скорость генерации.
 
 \begin{table}[!htbp]\centering\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
 \toprule
-Dataset & $N$ & DSpark & DFlash2 & n-gram & \adaptive{} & $\Delta$\\
+& & \multicolumn{4}{c}{Decode TPS} & & \multicolumn{2}{c}{$\tau$}\\
+\cmidrule(lr){3-6}\cmidrule(l){8-9}
+Dataset & $N$ & DSpark & DFlash2 & n-gram & Round & $\Delta$ & DFlash2 & Round\\
 \midrule
 \benchmarkRows
 \bottomrule
 \end{tabular*}
-\caption{Selected Qwen3-1.7B tasks. $N$ counts prompts. Rates are pooled decode
-TPS. $\Delta$ is the gain of \adaptive{} over DFlash2.}
+\caption{Qwen3-1.7B subsets. $N$ counts prompts. $\Delta$ is the TPS gain of
+\adaptive{} (Round) over DFlash2. Both use $K=4$.}
 \label{tab:benchmarks}
 \end{table}
 
-На HumanEval роутер выбирал словарь Python в \pythonShare\% раундов без подсказки
-о типе задания. Прирост к DFlash2 составил \vsDFlashHumanEval\%
+На HumanEval роутер выбирал Python в \pythonShare\% раундов без подсказки
+о типе задания. Целевая модель приняла \humanEvalRate\% предложенных
+токенов. Прирост скорости относительно DFlash2 составил \vsDFlashHumanEval\%
 (95\%-й ДИ от \vsDFlashHumanEvalLow\% до \vsDFlashHumanEvalHigh\%).
 На MGSM он достиг \vsDFlashMGSM\% (от \vsDFlashMGSMLow\% до \vsDFlashMGSMHigh\%).
 Для JavaScript разброс больше. На MultiPL-E интервал от
 \vsDFlashMultiPLELow\% до \vsDFlashMultiPLEHigh\% допускает и небольшую потерю скорости.
+
+Во всех четырёх строках таблицы DFlash2 опережал \adaptive{} по $\tau$,
+но уступал по скорости. Причину разберём в разделе~\ref{sec:cost}.
 
 \lead{Поиск повторов.}
 На XQuAD быстрее всех оказался n-gram (\qaNgram{} против \qaRound{} токена/с у Round). Ответ часто можно скопировать
@@ -99,8 +106,7 @@ TPS. $\Delta$ is the gain of \adaptive{} over DFlash2.}
 В сравнении со штатным DSpark меняются и способ выбора токенов,
 и реализация вычислений. На калибровке при длине блока четыре переход
 со штатного DSpark на наш Full уже давал \fullVsStock\%. Чтобы выделить
-вклад словарей, дальше используем один движок и одну длину блока
-(табл.~\ref{tab:qwen} и~\ref{tab:ablation}).
+вклад словарей, фиксируем движок и $K=4$ (табл.~\ref{tab:qwen} и~\ref{tab:ablation}).
 
 \speedtable{tab:ablation}{Qwen3-1.7B. Additional controls on the same prompts
 as in Table~\ref{tab:qwen}. Round (8K) chooses among the first three rows.}{\ablationRows}
@@ -164,33 +170,38 @@ Rounds are numbered from zero.}
 Once, но уступил FR32 на 1,98\%.
 
 На всей выборке Mixed в первом проходе \mixedComplete{} из 12 ответов сохранили требуемую
-структуру. По двум проходам Round достиг \mixedRoundTPS{} токена/с
-против \mixedOnceTPS{} у Once. Прирост составил \textbf{\mixedVsOnce\%}
+структуру. При переходе от Once к Round средняя длина $\tau$ выросла с
+\mixedTauOnce{} до \mixedTauRound{}, а скорость~--- с \mixedOnceTPS{} до
+\mixedRoundTPS{} токена/с. Прирост составил \textbf{\mixedVsOnce\%}
 (95\%-й ДИ от \mixedVsOnceLow\% до \mixedVsOnceHigh\%). По сравнению с
 постоянным FR32 выигрыш составил \mixedVsFixed\%. Одинаковое первое решение позволяет связать выигрыш относительно Once с переключениями внутри ответа.
 
-\clearpage\subsection{Analysis of Decoding Costs}
+\clearpage\subsection{Analysis of Decoding Costs}\label{sec:cost}
 Почему на Qwen штатный DSpark почти не ускоряет генерацию? Один токен
-AR занимает около 12,85~мс. За \msStock{}~мс штатный DSpark выдаёт
-\yieldStock{} токена. Почти всё время, сэкономленное на проходах целевой
-модели, уходит на построение и проверку блока. Для сравнения,
-DFlash2 выдаёт \yieldDFlash{} токена за \msDFlash{}~мс.
-
-В DSpark обе проекции охватывают 151\,936 строк, причём марковская
-поправка вычисляется последовательно. В нашей реализации переход
-с Full на FR32 сокращает время раунда с \msFull{} до \msFixed{}~мс,
-хотя число выданных токенов падает с \yieldFull{} до \yieldFixed{}.
-С роутером оно восстанавливается до \yieldRound{} при \msRound{}~мс
-на весь раунд, включая выбор словаря. Так \adaptive{} почти
-сохраняет длину продолжения Full при меньших затратах времени.
-
-Если за раунд принимается в среднем $\mathbb{E}[A]$ предложений, то с учётом
-одного дополнительного токена целевой модели скорость приближённо равна
+AR занимает около 12,85~мс. У DSpark средняя длина продолжения
+$\tau=\text{\tauStock}$, а раунд занимает \msStock{}~мс.
+За это время AR успевает выдать почти два токена. Для сопоставления
+методов удобно выразить скорость через обе характеристики раунда
+из формулы~\eqref{eq:tau}. Если время измерять в секундах, то
 \begin{equation}
- \mathrm{TPS}\approx\frac{1+\mathbb{E}[A]}
- {T_{\mathrm{draft}}+T_{\mathrm{router}}+T_{\mathrm{verify}}}.
+ \mathrm{TPS}\approx\frac{\tau}{T_{\mathrm{round}}}
+ =\frac{\tau}{T_{\mathrm{draft}}+T_{\mathrm{router}}+T_{\mathrm{verify}}}.
  \label{eq:cost}
 \end{equation}
-Здесь времена построения черновика, выбора словаря и проверки выражены
-в секундах. Сокращение словаря выгодно, когда относительное уменьшение
-времени раунда превышает относительную потерю в числе выданных токенов.
+
+У \eagle{} самая высокая доля принятых токенов на Qwen (\eagleRate\%).
+При $K=\eagleK$ это даёт в среднем \tauEagle{} токена за \msEagle{}~мс.
+За то же время AR выдаёт около полутора токенов.
+
+У Full обе проекции охватывают 151\,936 строк, причём марковская поправка
+вычисляется последовательно. Переход на FR32 сокращает время раунда
+с \msFull{} до \msFixed{}~мс, но снижает $\tau$ с \tauFull{} до \tauFixed{}.
+Роутер повышает $\tau$ до \tauRound{}, сохраняя короткий раунд (\msRound{}~мс).
+При выборе словаря по формуле~\eqref{eq:utility} роутер сопоставляет прогноз
+длины продолжения со временем раунда, измеренным на калибровке.
+
+Сравним два драфтера с одинаковым $K=4$. У DFlash2 средняя длина
+продолжения равна \tauDFlash{}, у \adaptive{}~--- \tauRound{}.
+У \adaptive{} продолжение короче на \tauLossDFlash\%, зато раунд занимает
+на \timeSavedDFlash\% меньше времени (\msRound{} против \msDFlash{}~мс).
+В итоге \adaptive{} генерирует на \vsDrafter\% больше токенов в секунду.
