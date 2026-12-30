@@ -1,11 +1,19 @@
 \section{Conclusion}
-\textbf{Across a diverse mix of tasks, drafters benefit from changing
-the vocabulary within a response.} On the main set of 108 prompts,
-Adaptive Vocabulary Routing (AVR) accelerated generation for all three
-combinations of target model and drafter. For each pair, we selected the fastest
-fixed vocabulary on the calibration set. On Qwen, AVR improved throughput
-over this baseline by \vsFixed\% for DSpark and \avDAdfVsFixed\% for
-DFlash2. On LFM, the gain for DSpark was \lfmVsFixed\%.
+We developed Adaptive Vocabulary Routing (AVR) to speed up speculative
+decoding by letting a diffusion drafter switch vocabularies within a response.
+Our training data cover 50\,689 decoding rounds. We labeled each round
+automatically by comparing drafts from five vocabularies with the target
+model's continuation. Using these labels, we trained three routers, one per
+target--drafter pair. Each learned to predict how many tokens the target
+would accept with each vocabulary.
+
+For the main test, we drew 108 prompts per target model from five public
+datasets covering translation, question answering, math, and programming.
+\textbf{\adaptive{} ranked first in throughput on both Qwen and LFM.}
+For all three pairs, AVR outperformed the fastest fixed vocabulary selected
+during calibration. On Qwen, throughput rose by \vsFixed\% for DSpark
+and \avDAdfVsFixed\% for DFlash2. On LFM, the gain for DSpark was
+\lfmVsFixed\%.
 
 \lead{The value of switching.}
 In the example from the introduction, the router favored the Russian
@@ -22,12 +30,8 @@ Choosing among them improved throughput by more than 11\% for both
 drafters relative to the fastest fixed vocabulary of the same size.
 
 \lead{How routing saves time.}
-For each context, we automatically labeled draft blocks generated
-with five different vocabularies. From these labels, the router learned
-to predict the length of the accepted prefix under each vocabulary.
-It selects a larger vocabulary when the expected gain in prefix length
-justifies the extra computation.
-
+The router chooses a larger vocabulary when the expected gain in accepted
+tokens justifies the extra computation.
 On Qwen, we compared the same DSpark implementation with the full draft
 vocabulary and with AVR. Routing retained \tauKeptFull\% of the mean
 number of tokens per check and reduced the time to draft and verify a

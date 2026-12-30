@@ -62,17 +62,14 @@ proposes several tokens at a time. The target model verifies them in one
 forward pass. The drafter can save time by scoring only part of its vocabulary.
 But which tokens should it keep when an answer starts with an explanation
 in Russian and switches to Python code?
-
 We introduce Adaptive Vocabulary Routing (AVR), a method that lets a diffusion
 drafter switch vocabularies within a response. Before each draft block,
 a learned router weighs the number of tokens the target is likely to accept
 against the time it takes to generate and verify the block.
-
 On HumanEval, both AVR variants generated code faster than all other methods
 we tested. On an Apple \mone{}, \qwen{} generated \avHAllAdsTPS{} tokens/s
 with \adaptive{} and \avHAllAdfTPS{} tokens/s with \adflash{}.
-
-\noindent Code and measurements are available at
+Code and measurements are available at
 \url{https://github.com/sarrumkin/adaptive-d}.
 \end{abstract}
 
