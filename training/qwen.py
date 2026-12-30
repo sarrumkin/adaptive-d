@@ -46,9 +46,9 @@ def predict(x, weights):
     return expected(hidden @ weights["c"] + weights["d"])
 
 
-def export(path, model, costs, rate):
+def export(path, model, costs, rate, *, magic=MAGIC):
     with path.open("xb") as stream:
-        stream.write(MAGIC)
+        stream.write(magic)
         np.asarray([*costs, rate], dtype="<f8").tofile(stream)
         for key, shape in zip(PARAMS, SHAPES):
             x = np.asarray(model[key], dtype="<f4")
@@ -57,9 +57,9 @@ def export(path, model, costs, rate):
             x.tofile(stream)
 
 
-def load(path):
+def load(path, *, magic=MAGIC):
     with path.open("rb") as stream:
-        if stream.read(8) != MAGIC:
+        if stream.read(8) != magic:
             raise ValueError("Not a Qwen K4 retention policy")
         prices = np.fromfile(stream, "<f8", 6)
         weights = {k: np.fromfile(stream, "<f4", int(np.prod(s))).reshape(s)
@@ -69,7 +69,7 @@ def load(path):
     return weights, prices[:5], prices[5]
 
 
-def train(deps, out, report):
+def train(deps, out, report, *, magic=MAGIC):
     hp = read(ROOT / "training/hyperparameters.json")
     hp["epoch"] = max(hp["checkpoints"])
     selection = read(deps["selection.json"])
@@ -103,7 +103,7 @@ def train(deps, out, report):
 
     fit(x, train_y, hp, after_epoch=after_epoch)
     dest = out / "router.bin"
-    export(dest, best["model"], costs, best["rate"])
+    export(dest, best["model"], costs, best["rate"], magic=magic)
     save(out / "model.json", dict(hyperparameters=hp, checkpoints=curve, epoch=best["epoch"],
                                    policy={"heads": list(HEADS), "prices_ms": costs.tolist(),
                                            "lambda": best["rate"]}, train_examples=len(x),
@@ -111,11 +111,11 @@ def train(deps, out, report):
     print("locked epoch", best["epoch"], "lambda", best["rate"], "prices", costs.tolist())
 
 
-def validate_policy(out, rows):
+def validate_policy(out, rows, *, magic=MAGIC):
     """Compare native scores to the exported NumPy policy on fresh debug prefixes."""
     tag = next(r["tag"] for r in rows if r["split"] == "dev" and r["mode"] == "round")
     events, states = read_trace(out / (tag + ".events"), True)
-    weights, costs, rate = load(out / "router.bin")
+    weights, costs, rate = load(out / "router.bin", magic=magic)
     utility = predict(transform(states[:, :INPUT], weights), weights) - rate * costs
     np.testing.assert_allclose(utility, events["score"], rtol=2e-5, atol=2e-5)
     np.testing.assert_array_equal(utility.argmax(axis=1), events["chosen"])

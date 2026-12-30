@@ -1,0 +1,12 @@
+{
+  "stage": "pilot",
+  "modes": [
+    "dflash2-4",
+    "full",
+    "fr32",
+    "python"
+  ],
+  "requests": 40,
+  "selected": null,
+  "policy_sha256": null
+}

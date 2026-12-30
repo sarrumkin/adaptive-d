@@ -47,6 +47,14 @@ fi
 tar -xzf "$archive" --strip-components=1 -C "$stage"
 (cd "$stage" && patch -p1 < "$here/patches/llama.cpp.patch")
 cp "$here"/router/qrouter*.h "$here/router/qrouter.cpp" "$stage/src/"
+case "${2:-dspark}" in
+    dspark) ;;
+    dflash2)
+        cp "$here/dflash2/qrouter-dflash2.h" "$stage/src/"
+        (cd "$stage" && patch -p1 < "$here/patches/dflash2.patch")
+        ;;
+    *) echo "Second argument must be dspark or dflash2" >&2; exit 1 ;;
+esac
 echo "$rev" > "$stage/$marker"
 if [ -e "$tree" ]; then
     rm -rf "$tree"

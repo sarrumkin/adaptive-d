@@ -1,0 +1,20 @@
+{
+  "stage": "mixed",
+  "modes": [
+    "ar",
+    "dflash2-4",
+    "fr32",
+    "python",
+    "once",
+    "round",
+    "general",
+    "specialists"
+  ],
+  "requests": 192,
+  "selected": {
+    "fixed": "fr32",
+    "compact": "fr32",
+    "fixed8": "python"
+  },
+  "policy_sha256": "74a06cb62c8e1c5896c0069d27dca2dc862f5f094f6e12dc2e642bc19c71c317"
+}

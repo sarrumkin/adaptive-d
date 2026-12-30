@@ -61,20 +61,24 @@ def validate(work, config, out):
     return deps
 
 
-def cell(work, out, tok, vocab, model, stage, job, prompts, attempt):
+def cell(work, out, tok, vocab, model, stage, job, prompts, attempt, *, runtime=None):
     split, rep, block, mode = job
     tag = f"{split}-p{rep}-b{block:02d}-{mode}-a{attempt}"
     print("begin", tag, len(prompts))
     state = ready()
-    actual_mode = "teacher" if mode == "teacher-host" else mode
-    audit = mode == "dspark-4" and stage == "verify"
-    events = out / (tag + ".events") if audit or actual_mode in HEADS + ROUTED + ("teacher",) else None
-    hidden = actual_mode == "teacher" or (split == "dev" and actual_mode == "round")
-    env = env_for(work, actual_mode, events, model, states=hidden)
-    if mode == "teacher-host":
-        env["LLAMA_DFLASH_DEV"] = "0"
+    if runtime is not None:
+        backend_mode, actual_mode, env, events = runtime(work, out, tag, model, stage, split, mode)
+    else:
+        actual_mode = "teacher" if mode == "teacher-host" else mode
+        audit = mode == "dspark-4" and stage == "verify"
+        events = out / (tag + ".events") if audit or actual_mode in HEADS + ROUTED + ("teacher",) else None
+        hidden = actual_mode == "teacher" or (split == "dev" and actual_mode == "round")
+        env = env_for(work, actual_mode, events, model, states=hidden)
+        if mode == "teacher-host":
+            env["LLAMA_DFLASH_DEV"] = "0"
+        backend_mode = actual_mode
     rows = []
-    with server(work, "metal", actual_mode, out / (tag + ".log"), env) as (url, startup):
+    with server(work, "metal", backend_mode, out / (tag + ".log"), env) as (url, startup):
         warm_row = input_row(tok, WARM, -1)
         if split == "dev" or mode in ("ar", "teacher"):
             for prompt in [warm_row, *prompts]:
@@ -105,10 +109,10 @@ def cell(work, out, tok, vocab, model, stage, job, prompts, attempt):
     return rows, meta
 
 
-def measure(*args):
+def measure(*args, runtime=None):
     for attempt in range(3):
         try:
-            rows, meta = cell(*args, attempt)
+            rows, meta = cell(*args, attempt, runtime=runtime)
             after = meta["after"]
             if not after["ac"] or after["pressure"] >= 4 or after["cpu_limit"] < 100:
                 raise RuntimeError(f"Resource pause {after}")

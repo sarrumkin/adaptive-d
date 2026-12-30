@@ -1,0 +1,115 @@
+{
+  "hyperparameters": {
+    "architecture": "mlp",
+    "objective": "retention",
+    "seed": 20261220,
+    "width": 64,
+    "lr": 0.002,
+    "regularization": 3e-06,
+    "dropout": 0.2,
+    "batch": 256,
+    "checkpoints": [
+      2,
+      4,
+      8,
+      12,
+      16
+    ],
+    "epoch": 16
+  },
+  "checkpoints": [
+    {
+      "epoch": 2,
+      "loss": 0.0787182377528302,
+      "rate": 0.09132734829978326,
+      "proxy_ratio": 1.06311613203779,
+      "selections": [
+        339,
+        478,
+        788,
+        219,
+        492
+      ]
+    },
+    {
+      "epoch": 4,
+      "loss": 0.05102727829578346,
+      "rate": 0.09038991835322913,
+      "proxy_ratio": 1.0667486649496891,
+      "selections": [
+        256,
+        504,
+        687,
+        247,
+        622
+      ]
+    },
+    {
+      "epoch": 8,
+      "loss": 0.030307897409978305,
+      "rate": 0.09330010808893306,
+      "proxy_ratio": 1.0577715674804333,
+      "selections": [
+        177,
+        531,
+        711,
+        271,
+        626
+      ]
+    },
+    {
+      "epoch": 12,
+      "loss": 0.022841933701727185,
+      "rate": 0.09266833529843731,
+      "proxy_ratio": 1.0620133470786173,
+      "selections": [
+        178,
+        451,
+        735,
+        272,
+        680
+      ]
+    },
+    {
+      "epoch": 16,
+      "loss": 0.019370453037737396,
+      "rate": 0.0909462400359687,
+      "proxy_ratio": 1.056063501154204,
+      "selections": [
+        132,
+        438,
+        732,
+        296,
+        718
+      ]
+    }
+  ],
+  "epoch": 4,
+  "policy": {
+    "heads": [
+      "full",
+      "fr32",
+      "russian",
+      "python",
+      "spanish"
+    ],
+    "prices_ms": [
+      24.704611205432936,
+      22.666302091713593,
+      22.292604927504634,
+      22.292604927504634,
+      22.292604927504634
+    ],
+    "lambda": 0.09038991835322913
+  },
+  "train_examples": 9765,
+  "calibration_examples": 2316,
+  "weights_sha256": "74a06cb62c8e1c5896c0069d27dca2dc862f5f094f6e12dc2e642bc19c71c317",
+  "drafter": "DFlash2",
+  "format": "QDFK4v01",
+  "dependencies": {
+    "selection.json": "594d1bbe5fdc16b7512e90cb230b56d1750760c2f30d479cfe41391cbd631544",
+    "train.npz": "68707580970e29cd307b6a2d453288b5d5b0a346220fb1d1f74f32b57e450d0d",
+    "cal.npz": "ed1e3b6bcc59daa0e69b5a3ce751c9536069bc0a6f36241d272144830b26c753"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "stage": "verify",
+  "modes": [
+    "ar",
+    "dflash2-4",
+    "full",
+    "fr32",
+    "russian",
+    "python",
+    "spanish",
+    "teacher",
+    "teacher-host"
+  ],
+  "requests": 45,
+  "selected": null,
+  "policy_sha256": null
+}

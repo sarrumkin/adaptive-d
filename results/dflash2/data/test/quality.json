@@ -1,0 +1,392 @@
+{
+  "ar": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  },
+  "ngram-2-4": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  },
+  "dspark-3": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  },
+  "dflash2-4": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  },
+  "eagle3-1": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  },
+  "dspark_round": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  },
+  "full": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  },
+  "fr32": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  },
+  "russian": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  },
+  "python": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  },
+  "spanish": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  },
+  "once": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  },
+  "round": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  },
+  "general": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  },
+  "specialists": {
+    "math": {
+      "n": 36,
+      "limit": 17,
+      "metric": "correct",
+      "value": 12
+    },
+    "qa": {
+      "n": 24,
+      "limit": 0,
+      "metric": "exact",
+      "value": 4
+    },
+    "translation": {
+      "n": 36,
+      "limit": 4,
+      "metric": "chrf2",
+      "value": 46.264296326145725
+    },
+    "code": {
+      "n": 24,
+      "limit": 7,
+      "metric": "syntax",
+      "value": 17
+    }
+  }
+}

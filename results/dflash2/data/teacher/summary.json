@@ -1,0 +1,10 @@
+{
+  "completed": 300,
+  "planned": 300,
+  "scores": {
+    "teacher": {
+      "tps": 72.9319193136858,
+      "n": 300
+    }
+  }
+}

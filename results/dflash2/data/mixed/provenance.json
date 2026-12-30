@@ -1,0 +1,104 @@
+{
+  "launch": "main",
+  "run": "6f0ada43-833b-4ff1-acf8-93fdcf08dee7",
+  "experiment": "adaptive-dflash2-h1-h5-mixed",
+  "revision": "8b023917af484ec1ffad5fe0fff5bdc4153a0f80",
+  "hardware": "Apple M1 Pro",
+  "macos": "26.5.2",
+  "python": "3.12.7",
+  "engine": {
+    "binaries": {
+      "libggml-base.1.3.0.dylib": "45d6a8be4b600efc447391640e2563ad0d248e97c14538cb485d879cb6779285",
+      "libggml-blas.1.3.0.dylib": "79a993f72fe2691a9c84b679df4ca2a3744d3367a48ecb28c7ad095163eaedbb",
+      "libggml-cpu.1.3.0.dylib": "5e2d30f76d8782c0e87aeffedb26a3f359dae77a6bb99bfb03162266fe54e0c9",
+      "libggml-metal.1.3.0.dylib": "72513512fe411a67af93c1ae946dd5caf387732c0f9e0a8e9ef91a897ff6bde3",
+      "libggml.1.3.0.dylib": "1897d09c8b386090eb2220f606ba43988f387e45b3964fc30b6531d4dda436e7",
+      "libllama-common.1.2.0.dylib": "481bc90c1512737451b828aa7697b881c26f0641f816c9cab4f5c3b9d9f4f615",
+      "libllama-server-impl.dylib": "b18c836f341ae096719b4f80c3ec7e8361783f8f9c790529e9308334943ff097",
+      "libllama.1.2.0.dylib": "5f55de630e5046d7b5fd2002f634aae42ab5ddd7699ebd92f0d5e46302cf2f8d",
+      "libmtmd.1.2.0.dylib": "61ef45946283029faae53f94b065cc7ef758c18ac6a444dde38556fbf8629dd7",
+      "llama-server": "e3453b7ad74c848561d4ca7482e646799a9a8554626972d456850bde9b3bd442"
+    },
+    "patched": {
+      "src/models/dflash2.cpp": "7f2988f7eb87c56972fa20ea2a18dd45524058e5c9f511d3e0d149d00067c8fb",
+      "common/speculative.cpp": "6d50b29f32cd5cedf2952594936e3fc6a3ac53ee808c70fd2389a85d8ec612bd",
+      "src/qrouter.cpp": "0703e5552fe37ad03885f2261ddab09b99719b525df42e766ec5dbd438373201",
+      "src/qrouter.h": "7d986dc7466b620619ab776d200868ffa7860a3b6b78b14e9811fe0baf1829d0",
+      "src/qrouter-policy.h": "ddcf2354a635a52c0eec8c4a90fab70cdb4a4980b34799bbe58dee0ff7ccd0fa",
+      "src/qrouter-dflash2.h": "b8c38a3f5ec5b5e97506689e6b4ad2057c3759e4b2e60b09b1cb6bd4c4d499fe",
+      "src/models/dspark.cpp": "11eb8fc1a74bf579580b09be06636a374e6d147db2e04d5951352b932f736265",
+      "src/CMakeLists.txt": "b69250ffef339adec600933f0ce4719b214255ae335650473e84484d1e70155c",
+      "tools/server/server-common.h": "5bb638c2c72ab1e6f899019d0a49fb98738894cb3f4d2017f2929f7be48d086e",
+      "tools/server/server-common.cpp": "05d436c7d15389aa9125d99e64f830fbaed7ed97c1ab02b50dacc0d38c504aae",
+      "tools/server/server-context.cpp": "c1c573d2a4006cfdbc49abb33e0d03feb3750162168a7c5fc094e50ede6182d6"
+    },
+    "sources": {
+      "src/Qwen3-1.7B/build.sh": "650989e8d42c3d4d870c39e63a6d7ed9d699aefacf7411bde50dee274c762c3c",
+      "src/Qwen3-1.7B/patches/dflash2.patch": "f7a09622f4304a40011b4349c804b97034fab7200fa9e99ab0bb168ce02ccd20",
+      "src/Qwen3-1.7B/patches/llama.cpp.patch": "7a80aff872e51bf9192652821de31fea3a6d1d30a64e04968785e194da0b2afd",
+      "src/Qwen3-1.7B/router/qrouter-policy.h": "bebee532f93154e4b37aaa07bd16367cf0caaacd8f08b5f3bccb908423685399",
+      "src/Qwen3-1.7B/router/qrouter.cpp": "43704ea3f026cf6e0e49d9106b950c1e7a347e0e455bd5a18a30b224e194e10c",
+      "src/Qwen3-1.7B/router/qrouter.h": "7d986dc7466b620619ab776d200868ffa7860a3b6b78b14e9811fe0baf1829d0",
+      "src/Qwen3-1.7B/dflash2/qrouter-dflash2.h": "b8c38a3f5ec5b5e97506689e6b4ad2057c3759e4b2e60b09b1cb6bd4c4d499fe"
+    },
+    "upstream": {
+      "url": "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/7b923e60af99239b876f33c192b736623ab573cf",
+      "sha256": "f9de435f3b356d0be32198a3db551c100dcf2f6a4c85afb9c0f69a986a422fc0"
+    }
+  },
+  "node": "v26.5.0",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "packages": {
+    "numpy": "2.2.6",
+    "mlx": "0.32.4",
+    "mlx-metal": "0.32.4",
+    "gguf": "0.19.0",
+    "tokenizers": "0.22.2",
+    "sacrebleu": "2.5.1"
+  },
+  "inputs": {
+    "models/Qwen3-1.7B-Q8_0.gguf": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "models/Qwen3-1.7B-DSpark-Q8_0.gguf": "edec591b6481ea2801eec1bd94f711a1abf6cbc1811de7f5521fdefc64a90441",
+    "models/qwen3-17b-dflash2-Q8_0.gguf": "4355225608bd73ddcc23d4c0d33451b7bc44043d36dfc5e57c0039e62b588c86",
+    "models/eagle3.gguf": "d06f66f3fa50dc104b950044b3c3705837936baa43b6077f44315df1fedcdb9d",
+    "models/tokenizer/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "vocabularies/fr32.i32": "34605ced3ad8465014f39a4de84ded4f12ba9fc1d7e81866c6b3a491cfc81e11",
+    "vocabularies/russian.i32": "dcfeb0fbcc833e939c34c6ef464a53fb40eabfd09bbde676280c29f01038f9ba",
+    "vocabularies/python.i32": "72cb801085b99640a71ace23c599e2fcdf19bbd44afff66490468c0e8e7bf85a",
+    "vocabularies/spanish.i32": "26b260ff6baf6c1e745592194bfbc0fb51baed498ba0347068b85b3b45f15a5a",
+    "vocabularies/lexicon.bin": "1d0498c146991c1c456707ab6d11a258da6fc613ce655ec54302898185291efc",
+    "inputs/cal-refs.json": "28f79f9ee1f1fca3f2d0ba7acc72d50ee9883f53b75fb57e119a2ba9b20b4f33",
+    "inputs/cal.json": "e498851d65cca50fc006593108b82f33019ea8a3fb18860142980a13d7df6984",
+    "inputs/mixed-refs.json": "cde48501ecae3c1fdbe44c09c8084229ef34eb041a9aa933db8a3adeea9de667",
+    "inputs/mixed.json": "b4c7d6b9fa3e90c805105c04b8de3238c443a37f1ec1dcbcc0c491c9b21ab068",
+    "inputs/panel.tsv": "ddbe46f92a979f7a99ef1db448965a880884acc7f154778aeec61f1c61f2d2fe",
+    "inputs/test-refs.json": "015fb1bae87c32f2a34bc58394e2c33befe877e274934346af7526cfc1a34ca9",
+    "inputs/test.json": "10b50c65310ba49a0bbd38c280a65ca47ea7c186260cc53c37bcd94bd180c35a",
+    "inputs/train-refs.json": "57827e996dd1dee2affa5a1665401b48d769f0f1b8990224515d8ac937124dde",
+    "inputs/train.json": "b6781a99348502acc37ea33efd759226613396add24b6b92a44effbff7b323f5"
+  },
+  "humaneval": "5c343e5b392abe5a1efec867d9b1a671d7dfb6b4b452566948c930a859d6b963",
+  "dspark": "843761cf33271573595f6f21b63ffdb7d9472bfa1f55442922b7fd9636855355",
+  "protocol_sha256": "6852b96d4fc1c9f34fbb86c00f6fa62c8f86a73a5890fba42de4e6eea22d2bd9",
+  "locked_sha256": "db3d1ac5752b94f4346665277b8078921a50aa47f9aea41eabfd7b7d84b61d89",
+  "config": {
+    "stage": "mixed",
+    "modes": [
+      "ar",
+      "dflash2-4",
+      "fr32",
+      "python",
+      "once",
+      "round",
+      "general",
+      "specialists"
+    ],
+    "requests": 192,
+    "selected": {
+      "fixed": "fr32",
+      "compact": "fr32",
+      "fixed8": "python"
+    },
+    "policy_sha256": "74a06cb62c8e1c5896c0069d27dca2dc862f5f094f6e12dc2e642bc19c71c317"
+  }
+}
