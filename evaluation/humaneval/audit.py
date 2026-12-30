@@ -1,6 +1,7 @@
 """Cross-check raw event files and test sensitivity to repeated server sessions."""
 import argparse
 from collections import Counter, defaultdict
+from itertools import zip_longest
 import json
 from pathlib import Path
 import struct
@@ -118,6 +119,46 @@ def sensitivity(rows, ids, fixed):
                 tasks=len({r["id"] for r in kept}), contrasts=effects)
 
 
+def agreement(rows, ids, fixed):
+    """Group each divergent continuation and retain whole tasks for a post-hoc check."""
+    groups = defaultdict(dict)
+    for r in rows:
+        group = groups[r["rep"], r["id"]]
+        assert r["mode"] not in group
+        group[r["mode"]] = tuple(r["tokens"]), r["stop"]
+
+    cases, control_differences, omitted = [], [], set()
+    for (rep, task), group in sorted(groups.items()):
+        ref, stop = group["ar"]
+        if group["round"] != group[fixed]:
+            control_differences.append(dict(id=task, rep=rep))
+        variants = defaultdict(list)
+        for mode, output in group.items():
+            if output != group["ar"]:
+                variants[output].append(mode)
+        if not variants:
+            continue
+        if task in ids:
+            omitted.add(task)
+        case = dict(id=task, rep=rep, heldout=task in ids, ar_length=len(ref), ar_stop=stop, variants=[])
+        for (tokens, reason), modes in variants.items():
+            first = next((dict(position=i, ar_token=a, other_token=b)
+                          for i, (a, b) in enumerate(zip_longest(ref, tokens), 1) if a != b), None)
+            case["variants"].append(dict(modes=sorted(modes), length=len(tokens), stop=reason, first=first))
+        cases.append(case)
+
+    # Never filter the primary estimate. This secondary sample is selected on observed output.
+    kept = ids - omitted
+    matched = [r for r in rows if r["id"] in kept and r["mode"] in ("round", fixed)]
+    blocks = len({r["block"] for r in matched})
+    effect = None
+    if omitted and blocks > 1:
+        effect = paired([r for r in matched if r["mode"] == "round"],
+                        [r for r in matched if r["mode"] == fixed], resample(blocks))
+    return dict(cases=cases, control=fixed, round_vs_control_differences=control_differences,
+                heldout_all_agree=dict(omitted=sorted(omitted), tasks=len(kept), blocks=blocks, contrast=effect))
+
+
 def audit(folder):
     state, summary = verify(folder)
     check_assets(state)
@@ -137,10 +178,13 @@ def audit(folder):
             tokens, stop = r["tokens"] != ref["tokens"], r["stop"] != ref["stop"]
             if tokens or stop:
                 differences.append(dict(id=r["id"], mode=r["mode"], tokens=tokens, stop=stop))
+    alignment = agreement(rows, ids, state["primary"])
+    mismatches = sum(m["mismatched_pairs"] for m in summary["all"]["methods"].values())
+    assert sum(len(v["modes"]) for c in alignment["cases"] for v in c["variants"]) == mismatches
     return dict(run=state["run"], manifest_sha256=sha(folder / "sha256.json"),
                 series=len(servers), checked_rounds=rounds, across_pass_differences=differences,
                 paired_ar_checks=sum(r["mode"] != "ar" for r in rows),
-                mismatched_pairs=sum(m["mismatched_pairs"] for m in summary["all"]["methods"].values()),
+                mismatched_pairs=mismatches, agreement=alignment,
                 excluding_retried_blocks=sensitivity(rows, ids, state["primary"]))
 
 

@@ -14,7 +14,7 @@ from evaluation.engine import tps
 from evaluation.humaneval.design import METHODS
 from evaluation.humaneval.panel import HERE, digest, index
 from evaluation.humaneval.replication import LFM_METHODS, lfm_index
-from evaluation.humaneval.results import export, records, verify
+from evaluation.humaneval.results import export, records, render, verify
 from tests.test_humaneval import measurements
 
 
@@ -73,6 +73,8 @@ class ExportTest(unittest.TestCase):
                     self.assertEqual(extra, {k: result[k] for k in result if k in ("v2", "common")})
                     self.assertEqual(extra["common"]["tasks"], 122)
                     self.assertIn(state["model"], (dest / "README.md").read_text())
+                    result["heldout"]["methods"]["round"]["mismatched_pairs"] = 1
+                    self.assertIn("Критерий полного совпадения с AR не выполнен", render(state, result))
                     with ZipFile(dest / "rounds.zip") as archive:
                         self.assertEqual(set(archive.namelist()), {p.name for p in source.glob("*.events")})
                         self.assertIsNone(archive.testzip())

@@ -95,14 +95,18 @@ def verify(folder):
     return state, result
 
 
-def task_count(n):
-    word = "задач"
+def counted(n, one, few, many):
+    word = many
     if n % 100 not in range(11, 15):
         if n % 10 == 1:
-            word = "задача"
+            word = one
         elif n % 10 in (2, 3, 4):
-            word = "задачи"
+            word = few
     return f"{n} {word}"
+
+
+def task_count(n):
+    return counted(n, "задача", "задачи", "задач")
 
 
 def percent(value):
@@ -122,6 +126,8 @@ def render(state, result):
     verdict = ("Round быстрее" if low > 0 else "Round медленнее" if high < 0
                else "Направление эффекта не установлено")
     diff = main["methods"]["round"]["mismatched_pairs"]
+    if diff:
+        verdict = "Критерий полного совпадения с AR не выполнен"
     agree = (f"Расхождений Round с AR по токенам или остановкам — {diff}."
              if diff else "Все ответы Round совпали с AR по токенам и остановкам.")
     lines = [f"# HumanEval Python · {state['model']}", "",
@@ -137,8 +143,9 @@ def render(state, result):
              "Срезы пересекаются.", ""]
     for name, group in result.items():
         stats = group["methods"]
+        responses = counted(stats["ar"]["responses"], "ответ", "ответа", "ответов")
         lines += [f"## {PANELS[name]} · {task_count(group['tasks'])}", "",
-                  f"По {stats['ar']['responses']} ответов на метод. В последнем столбце указаны ответы, "
+                  f"На каждый метод получено {responses}. В последнем столбце указаны ответы, "
                   "где отличались выходные ID, причина остановки или хотя бы одно из двух.", "",
                   "| Метод | Ток/с | Проход 1 | Проход 2 | × AR | Ответ, с | По лимиту | Расхождения с AR, ID / стоп / любое |",
                   "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]

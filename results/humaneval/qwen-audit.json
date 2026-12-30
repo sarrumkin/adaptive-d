@@ -1,6 +1,6 @@
 {
   "run": "d45a82e3-f447-401e-9a0c-5b549046745f",
-  "manifest_sha256": "7b48a965df6ff2ba3752a445d45ba5b857f65db285940e8622151cc8bcd349e9",
+  "manifest_sha256": "0afdcbaee54f31614cd3563555eb4f103ca38174489f14730d14663c1ef0c1f2",
   "series": 288,
   "checked_rounds": {
     "fr32": 9288,
@@ -11,6 +11,17 @@
   "across_pass_differences": [],
   "paired_ar_checks": 2624,
   "mismatched_pairs": 0,
+  "agreement": {
+    "cases": [],
+    "control": "fr32",
+    "round_vs_control_differences": [],
+    "heldout_all_agree": {
+      "omitted": [],
+      "tasks": 134,
+      "blocks": 16,
+      "contrast": null
+    }
+  },
   "excluding_retried_blocks": {
     "retried": [
       "humaneval-p0-b06-once-a1",

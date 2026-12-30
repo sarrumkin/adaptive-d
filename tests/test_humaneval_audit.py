@@ -4,12 +4,36 @@ import struct
 import unittest
 
 from evaluation.design import ROOT, read
-from evaluation.humaneval.audit import check_assets, check_lfm_events, sensitivity
+from evaluation.humaneval.audit import agreement, check_assets, check_lfm_events, sensitivity
 from evaluation.humaneval.panel import index, in_panel
 from evaluation.humaneval.results import records
+from tests.test_humaneval import measurements
 
 
 class AuditTest(unittest.TestCase):
+    def test_group_variants_and_filter_both_passes_of_affected_tasks(self):
+        ids = {p["id"] for p in index() if in_panel(p["history"], "heldout")}
+        rows = measurements()
+        a, b = sorted(ids)[:2]
+        for r in rows:
+            if r["rep"] == 0 and r["id"] == a and r["mode"] != "ar":
+                r["tokens"][1] = 9
+            if r["rep"] == 1 and r["id"] == b and r["mode"] == "round":
+                r["stop"] = "limit" if r["stop"] == "eos" else "eos"
+            if r["rep"] == 1 and r["id"] == a and r["mode"] == "round":
+                r["timings"]["predicted_ms"] = 1e6
+        out = agreement(rows, ids, "fr32")
+        first, second = out["cases"]
+        variant, = first["variants"]
+        self.assertEqual(len(variant["modes"]), 8)
+        self.assertEqual(variant["first"], dict(position=2, ar_token=10, other_token=9))
+        self.assertIsNone(second["variants"][0]["first"])
+        self.assertEqual(out["round_vs_control_differences"], [dict(id=b, rep=1)])
+        sample = out["heldout_all_agree"]
+        self.assertEqual(sample["omitted"], [a, b])
+        self.assertEqual(sample["tasks"], 132)
+        self.assertAlmostEqual(sample["contrast"]["delta_pct"], 100)
+
     def test_locked_qwen_policy(self):
         state = read(ROOT / "results/humaneval/qwen/provenance.json")
         check_assets(state)
