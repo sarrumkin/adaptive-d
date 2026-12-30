@@ -64,7 +64,7 @@ def commit_export(dest, branch, model):
                     "--", *files], cwd=ROOT, check=True)
 
 
-def collect(job, store, expected, branch):
+def collect(job, store, expected, branch, out):
     run = str(UUID(job["runId"]))
     root = store / run
     print("Inspecting", run, flush=True)
@@ -87,13 +87,13 @@ def collect(job, store, expected, branch):
     assert state["run"] == run and state["model"] == expected
     n = state["requests"]
     assert f"completed {n} of {n}" in (root / "log").read_text()
-    dest = export(source, ROOT / "results/humaneval")
+    dest = export(source, out)
     print(dest, (dest / "README.md").read_text().splitlines()[2], flush=True)
     commit_export(dest, branch, expected)
 
 
-def sequence(qwen, lfm, store, branch=None):
-    collect(qwen, store, "Qwen3-1.7B Q8_0", branch)
+def sequence(qwen, lfm, store, branch=None, out=ROOT / "results/humaneval"):
+    collect(qwen, store, "Qwen3-1.7B Q8_0", branch, out)
     previous = status(lfm)
     if previous["runId"] is None:
         print(orx("exp", "run", lfm, "--backend", "local", "--estimate"))
@@ -102,7 +102,7 @@ def sequence(qwen, lfm, store, branch=None):
         print(orx("exp", "view", "check", previous["runId"]), flush=True)
     if previous["runId"] is None:
         raise RuntimeError("ORX did not report a run ID")
-    collect(previous, store, "LFM2.5-2.6B Q8_0", branch)
+    collect(previous, store, "LFM2.5-2.6B Q8_0", branch, out)
 
 
 if __name__ == "__main__":
@@ -111,14 +111,19 @@ if __name__ == "__main__":
     parser.add_argument("qwen_run", type=UUID)
     parser.add_argument("lfm_experiment", type=UUID)
     parser.add_argument("--record-on", choices=["orx/humaneval"])
+    parser.add_argument("--out", type=Path, default=ROOT / "results/humaneval",
+                        help="Parent for the qwen and lfm exports. Use a fresh path for a new run.")
     parser.add_argument("--store", type=Path, default=Path.home() / ".local/share/openresearch/local-runs")
     args = parser.parse_args()
     if not __debug__:
         parser.error("Verification requires assertions")
+    out = args.out.resolve()
+    if args.record_on and not out.is_relative_to(ROOT / "results/humaneval"):
+        parser.error("--record-on requires a destination under results/humaneval")
     job = status(args.qwen_experiment)
     if job["runId"] != str(args.qwen_run):
         parser.error("Qwen run does not match the selected experiment")
     (ROOT / "build").mkdir(exist_ok=True)
     with (ROOT / "build/humaneval-sequence.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        sequence(job, args.lfm_experiment, args.store, args.record_on)
+        sequence(job, args.lfm_experiment, args.store, args.record_on, out)
