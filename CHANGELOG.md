@@ -24,7 +24,7 @@ We set aside 12 Spanish-to-German translations after reviewing the results. The 
 
 ## Historical evidence
 
-The [original run index](https://github.com/sarrumkin/adaptive-dspark/blob/research-archive/experiments/adaptive-dspark/CHANGELOG.md) links the protocols, code revisions and measurements. The version notes report those measurements. The standalone build has been checked for behavioral parity on a fixed prompt.
+The [original run index](https://github.com/sarrumkin/adaptive-d/blob/research-archive/experiments/adaptive-dspark/CHANGELOG.md) links the protocols, code revisions and measurements. The version notes report those measurements. The standalone build has been checked for behavioral parity on a fixed prompt.
 
 For v2, decode TPS divides the total output tokens after the first token of each response, including subsequent EOS, by total server decode seconds. It excludes loading and warm-up. The runs used one active request on an Apple M1 Pro. End-to-end response time includes prompt processing.
 

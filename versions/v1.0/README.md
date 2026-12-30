@@ -8,4 +8,4 @@ On 24 prompts, language routing reached **50.66 decode tokens/s**. The best fixe
 
 [All versions](../../README.md#versions) · [Next, routing by task](../v1.1/README.md)
 
-[Original release notes, code and measurements](https://github.com/sarrumkin/adaptive-dspark/blob/research-archive/experiments/adaptive-dspark/versions/v1.0/README.md)
+[Original release notes, code and measurements](https://github.com/sarrumkin/adaptive-d/blob/research-archive/experiments/adaptive-dspark/versions/v1.0/README.md)

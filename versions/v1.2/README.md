@@ -8,4 +8,4 @@ All v1 versions kept their first choice even when a response switched from prose
 
 [All versions](../../README.md#versions) · [Next, choosing at every round](../v2.0/README.md)
 
-[Original release notes, code and measurements](https://github.com/sarrumkin/adaptive-dspark/blob/research-archive/experiments/adaptive-dspark/versions/v1.2/README.md)
+[Original release notes, code and measurements](https://github.com/sarrumkin/adaptive-d/blob/research-archive/experiments/adaptive-dspark/versions/v1.2/README.md)

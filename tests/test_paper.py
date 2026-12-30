@@ -16,6 +16,22 @@ FIGURES = PAPER / "figures"
 
 
 class PaperTest(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("pdfinfo"), "Poppler is needed to inspect PDF links")
+    def test_pdf_author_and_repository_links(self):
+        info = subprocess.check_output(["pdfinfo", str(PAPER / "main.pdf")], encoding="utf-8")
+        self.assertRegex(info, r"(?m)^Author:\s+Vladislav Enbaev\s*$")
+        # A visible URL and the underlying clickable annotation can differ.
+        project = "https://github.com/sarrumkin/adaptive-d"
+        annotations = subprocess.check_output(
+            ["pdfinfo", "-url", str(PAPER / "main.pdf")], encoding="utf-8"
+        )
+        links = set(re.findall(r"https://github\.com/sarrumkin/\S+", annotations))
+        tex = "\n".join(path.read_text(encoding="utf-8") for path in PAPER.glob("*.tex"))
+        expected = {project}
+        expected.update(f"{project}/blob/main/{path}" for path in re.findall(r"\\repo\{([^}]+)\}", tex))
+        expected.update(re.findall(re.escape(project) + r"/tree/[^}]+", tex))
+        self.assertEqual(links, expected)
+
     def test_mermaid_sources_match_documentation(self):
         source = []
         for name in ("projection", "choice"):
@@ -239,7 +255,8 @@ class MeasurementTest(unittest.TestCase):
         table = " ".join(re.sub(r"(?<=[a-z])-\s*\n\s*(?=[a-z])", "", text).split())
         self.assertNotRegex(table, r"[\u0400-\u04ff]")
         abstract = table.split("1 Introduction")[0]
-        self.assertIn("https://github.com/sarrumkin/adaptive-dspark", abstract)
+        self.assertIn("Vladislav Enbaev", abstract)
+        self.assertIn("https://github.com/sarrumkin/adaptive-d.", abstract)
         self.assertIn("Adaptive Vocabulary Routing for Diffusion-Based Speculative Decoding", abstract)
         sections = ["1 Introduction", "1.4 Team", "2 Related Work", "3 Model Description",
                     "3.3 Router Training", "3.4 Integration with Diffusion Drafters",

@@ -22,7 +22,7 @@ from src import QWEN_ARTIFACTS
 HERE = Path(__file__).resolve().parent
 DATA = DSPARK_RESULTS / "data"
 LFM = HERE / "evidence/lfm-main.jsonl.gz"
-ARCHIVE = ("094dd4cdb9a619ee099334b82bcf549acd6580ad:experiments/adaptive-dspark/"
+ARCHIVE = ("1fa0d98eaf54c9e604b785e68e487557640c06c0:experiments/adaptive-dspark/"
            "benchmarks/block-head-routing/live-policy/data/orx/test/evidence.tar.gz")
 LFM_NAMES = {"ar": "Autoregressive (AR)", "stock": "DSpark (stock)",
              "fr32": "Pruned-Fixed (FR32, native)", "res-stock": "Full",
@@ -56,7 +56,12 @@ def export_lfm():
                 lines.append(json.dumps(row, separators=(",", ":")) + "\n")
     if len(lines) != 1200:
         raise ValueError("Incomplete LFM extract")
-    LFM.write_bytes(gzip.compress("".join(lines).encode(), mtime=0))
+    # Keep the header independent of the host OS, clock and export path.
+    # The paper publishes a digest of the compressed file.
+    buffer = io.BytesIO()
+    with gzip.GzipFile(fileobj=buffer, mode="wb", compresslevel=9, mtime=0) as stream:
+        stream.write("".join(lines).encode())
+    LFM.write_bytes(buffer.getvalue())
 
 
 def german(row):

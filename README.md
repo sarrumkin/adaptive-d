@@ -203,6 +203,8 @@ The release numbers describe the development of Adaptive-DSpark on LFM. Both Qwe
 
 [Version history and original evidence](CHANGELOG.md)
 
-## Licensing
+## License
 
-No license has been selected for the project's original code. See [model notices](artifacts/NOTICE.txt), the [Liquid AI license](artifacts/LFM2.5-2.6B/LICENSE-LiquidAI.txt) and the [llama.cpp license](src/LICENSE-llama.cpp.txt).
+The original Adaptive D code and its documentation are available under the [MIT License](LICENSE), © 2026 Vladislav Enbaev. This license covers the software only. It does not extend to the paper, model weights or datasets.
+
+Third-party materials retain their own terms. See the [llama.cpp license](src/LICENSE-llama.cpp.txt), [model notices](artifacts/NOTICE.txt), [Liquid AI license](artifacts/LFM2.5-2.6B/LICENSE-LiquidAI.txt) and [dataset sources and terms](evaluation/data/README.md#sources-and-terms).

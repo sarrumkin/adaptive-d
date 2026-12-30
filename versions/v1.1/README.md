@@ -8,4 +8,4 @@ For open-ended generation, we added a Python head. Russian answers used Russian 
 
 [All versions](../../README.md#versions) · [Next, multiple output formats](../v1.2/README.md)
 
-[Original release notes, code and measurements](https://github.com/sarrumkin/adaptive-dspark/blob/research-archive/experiments/adaptive-dspark/versions/v1.1/README.md)
+[Original release notes, code and measurements](https://github.com/sarrumkin/adaptive-d/blob/research-archive/experiments/adaptive-dspark/versions/v1.1/README.md)

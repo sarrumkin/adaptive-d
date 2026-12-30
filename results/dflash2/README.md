@@ -91,7 +91,7 @@ Training used 9,765 of 9,923 rounds on 240 prompts and calibration used 2,316 of
 | Full and FR32 only | 88.33 |
 | 8K only | 83.54 |
 
-In [this validation run](data/train/summary.json), new weights gained 1.74% over transferred weights and 4.62% over FR32. Computing the router while forcing FR32 increased mean round time by 0.061 ms. This difference between full runs is subject to noise. [Python and C++ agreed on all 155 decisions](data/train/validation.json). Once and Round agreed on the first choice for all 60 prompts. Commit `8b02391` locked the policy and comparisons before testing.
+In [this validation run](data/train/summary.json), new weights gained 1.74% over transferred weights and 4.62% over FR32. Computing the router while forcing FR32 increased mean round time by 0.061 ms. This difference between full runs is subject to noise. [Python and C++ agreed on all 155 decisions](data/train/validation.json). Once and Round agreed on the first choice for all 60 prompts. Commit [`e44562e5`](https://github.com/sarrumkin/adaptive-d/commit/e44562e5438e78a5b65c137b0b4f3d2056260cd5) locked the policy and comparisons before testing.
 
 On calibration task `mgsm-ja/131`, stock DFlash2, all five constant heads and Round differed from greedy AR. At token 81, AR returned ID 16 (digit one) and DFlash2 ID 5373 (ideographic comma). The outputs were 117 and 123 tokens long. Both stopped at EOS and gave the correct answer, 30. The summary retains the discrepancy. These records do not establish its cause.
 

@@ -115,5 +115,5 @@ These measurements cover greedy generation of one function with a 128-token cap 
 
 | Model | ORX run | Source | Environment and checksums |
 |---|---|---|---|
-| Qwen | `d45a82e3-f447-401e-9a0c-5b549046745f` | `5dcaf66` | [Build](qwen/provenance.json) · [Export](qwen/sha256.json) |
-| LFM | `f50f8343-e904-4c8b-a421-312aca2b138b` | `1a91ac2` | [Build](lfm/provenance.json) · [Export](lfm/sha256.json) |
+| Qwen | `d45a82e3-f447-401e-9a0c-5b549046745f` | [`9e9e8ee7`](https://github.com/sarrumkin/adaptive-d/commit/9e9e8ee7111c9edacc7d7b73754310f45dd16ec5) | [Build](qwen/provenance.json) · [Export](qwen/sha256.json) |
+| LFM | `f50f8343-e904-4c8b-a421-312aca2b138b` | [`7481506e`](https://github.com/sarrumkin/adaptive-d/commit/7481506e6889cd2a7501b1a3fae9dfb0426b5ddc) | [Build](lfm/provenance.json) · [Export](lfm/sha256.json) |

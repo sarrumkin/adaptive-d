@@ -26,4 +26,4 @@ At L2, the router reached 71.13 tokens/s. We tested fixed-vocabulary controls on
 
 [All versions](../../README.md#versions) · [LFM router](../../src/LFM2.5-2.6B/router/live-k4.cpp) · [Next, choosing a verification length](../v2.1/README.md)
 
-[Original release notes, code and measurements](https://github.com/sarrumkin/adaptive-dspark/blob/research-archive/experiments/adaptive-dspark/versions/v2.0/README.md)
+[Original release notes, code and measurements](https://github.com/sarrumkin/adaptive-d/blob/research-archive/experiments/adaptive-dspark/versions/v2.0/README.md)

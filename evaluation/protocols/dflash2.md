@@ -2,7 +2,7 @@
 
 [Protocol archive](README.md#provenance) · [Results](../../results/dflash2/README.md) · [Reproduction](../dflash2/README.md)
 
-This protocol predates measurement. It builds on the [Adaptive-DSpark study](dspark.md) at `4002a9a`. Train the router first on `research/dflash2-router`. Create a separate `orx/adaptive-dflash2` branch from the frozen policy commit for repeated measurements. Retain the original DSpark weights, results and modes.
+This protocol predates measurement. It builds on the [Adaptive-DSpark study](dspark.md) at [`16481f7a`](https://github.com/sarrumkin/adaptive-d/commit/16481f7a29737ff11d3fdd494e3b3a32dd3f3e0f). Train the router first on `research/dflash2-router`. Create a separate `orx/adaptive-dflash2` branch from the frozen policy commit for repeated measurements. Retain the original DSpark weights, results and modes.
 
 **Primary hypothesis.** At K4/L4, choosing a DFlash2 vocabulary each round (Round) yields more tokens per second than the fastest constant vocabulary (Fixed) selected on calibration in the same engine. Require final token IDs and stop reasons to match greedy Qwen (AR). The practical target is a gain of at least 3%.
 
@@ -58,9 +58,9 @@ Count occurrences of `tokens[1:]` in the corresponding `.i32` list, including re
 |---|---|---|
 | Main | 120 prompts, 12 blocks, two passes, cap 128. Retain all es→de translations and report the 108-prompt subset separately. | AR, n-gram (2, 4), DSpark K3, DFlash2 K4, EAGLE-3 K1, previous Adaptive-DSpark Round, five constant DFlash2 heads, Once, Round, Full + FR32 only and 8K only |
 | Mixed | 12 prompts, 12 blocks, two passes, cap 512. Test Round against Once across explanation, Python and walkthrough. | AR, stock DFlash2 K4, Fixed, best fixed 8K, Once, Round, Full + FR32 only and 8K only. Remove duplicates. |
-| HumanEval Python | 164 tasks, 16 blocks, two passes, cap 128. Primary Python subset of 134 IDs outside training and calibration. Also show all 164 and the historical subset of 68. | Repeat the nine modes of `orx/humaneval` at `5dcaf66` with DFlash2 variants of FR32, Python, Once and Round. Add Adaptive-DSpark Round and Fixed for DFlash2 if absent. |
+| HumanEval Python | 164 tasks, 16 blocks, two passes, cap 128. Primary Python subset of 134 IDs outside training and calibration. Also show all 164 and the historical subset of 68. | Repeat the nine modes of `orx/humaneval` at [`9e9e8ee7`](https://github.com/sarrumkin/adaptive-d/commit/9e9e8ee7111c9edacc7d7b73754310f45dd16ec5) with DFlash2 variants of FR32, Python, Once and Round. Add Adaptive-DSpark Round and Fixed for DFlash2 if absent. |
 
-Use the same [HumanEval index](../humaneval/panel.tsv) as revision `5dcaf66`. Python and JavaScript variants share an ID. The 120 prompts were used in previous drafter comparisons, and 12 Python tasks recur in HumanEval. These are replications on known panels. Keep them separate and exclude them from tuning. Measure controls again alongside the new model on every panel.
+Use the same [HumanEval index](../humaneval/panel.tsv) as revision [`9e9e8ee7`](https://github.com/sarrumkin/adaptive-d/commit/9e9e8ee7111c9edacc7d7b73754310f45dd16ec5). Python and JavaScript variants share an ID. The 120 prompts were used in previous drafter comparisons, and 12 Python tasks recur in HumanEval. These are replications on known panels. Keep them separate and exclude them from tuning. Measure controls again alongside the new model on every panel.
 
 **Platform.** Use local ORX with one active measurement on an Apple M1 Pro with 16 GiB, Metal, AC power and llama.cpp `7b923e60af99239b876f33c192b736623ab573cf` with a fixed patch. Use one slot, one request, a 2,048-token context, no context shifting or prompt caching, flash attention, one thread per CPU option, the Qwen template with thinking disabled, greedy generation and seed 42. Start a fresh server for each block and method with up to 24 warm-up tokens. Rotate method order by block and reverse on pass two as in the [original protocol](dspark.md). Retry a full incomplete series after failure, retain attempts and require a complete matrix.
 

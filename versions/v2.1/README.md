@@ -1,6 +1,6 @@
 # v2.1 · Dynamic Verification
 
-The separate `release/v2.1` branch at `2f186ff0a` provides an experimental LFM mode, `--verification dynamic`. After the vocabulary decision, a scheduler uses predictions from the same network to check one to four proposed tokens. This requires no retraining.
+The separate `release/v2.1` branch at [`136acebc`](https://github.com/sarrumkin/adaptive-d/commit/136acebc3363b853487ae948bb59b98eb2de5936) provides an experimental LFM mode, `--verification dynamic`. After the vocabulary decision, a scheduler uses predictions from the same network to check one to four proposed tokens. This requires no retraining.
 
 We compared three settings of the same router on eight long Russian prompts without code.
 
@@ -16,4 +16,4 @@ For each setting, one of eight responses differed from greedy AR in token IDs. A
 
 [All versions](../../README.md#versions) · [Baseline v2.0](../v2.0/README.md)
 
-[Original release notes, code and measurements](https://github.com/sarrumkin/adaptive-dspark/blob/research-archive/experiments/adaptive-dspark/versions/v2.1/README.md)
+[Original release notes, code and measurements](https://github.com/sarrumkin/adaptive-d/blob/research-archive/experiments/adaptive-dspark/versions/v2.1/README.md)

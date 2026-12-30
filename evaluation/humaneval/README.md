@@ -37,12 +37,12 @@ The input archive uses the [pinned HumanEval source and SHA-256 digest](../data/
 
 ## Run in local ORX
 
-Create two separate root experiments in a local project with GitHub synchronization disabled. The table identifies the original source revisions. Use `orx exp view set` with `--config` for the plan and `--file` for the [view](view.xml). For LFM, substitute Full for FR32 and `full_tps` for `fr32_tps` in the view.
+Create two separate root experiments in a local project with GitHub synchronization disabled. The table links to the public source for each run. The [measurement guide](../../paper/evidence/README.md#runs-and-input-selection) pairs these commits with the IDs recorded by ORX. Use `orx exp view set` with `--config` for the plan and `--file` for the [view](view.xml). For LFM, substitute Full for FR32 and `full_tps` for `fr32_tps` in the view.
 
 | Model | Revision | ORX command | Plan |
 |---|---|---|---|
-| Qwen3-1.7B | `5dcaf66` | `sh evaluation/humaneval/local.sh` | [qwen.json](qwen.json) |
-| LFM2.5-2.6B | `1a91ac2` | `sh evaluation/humaneval/lfm.sh` | [lfm.json](lfm.json) |
+| Qwen3-1.7B | [`9e9e8ee7`](https://github.com/sarrumkin/adaptive-d/commit/9e9e8ee7111c9edacc7d7b73754310f45dd16ec5) | `sh evaluation/humaneval/local.sh` | [qwen.json](qwen.json) |
+| LFM2.5-2.6B | [`7481506e`](https://github.com/sarrumkin/adaptive-d/commit/7481506e6889cd2a7501b1a3fae9dfb0426b5ddc) | `sh evaluation/humaneval/lfm.sh` | [lfm.json](lfm.json) |
 
 Run one experiment at a time on AC power. Use a checkout with both protocols and the current [sequence driver](sequence.py). Supply fresh experiment IDs for each repeat. Set `QWEN_RUN` to the run ID printed by the second command. A separate `--out` directory preserves the original measurements.
 

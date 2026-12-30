@@ -1,8 +1,8 @@
 # Sources for the paper's measurements
 
-The [paper calculator](../avr.py) reads each run directly from its results directory. The [HumanEval study](../../results/humaneval/README.md) at commit `d2cb00af4ac3717edcd3715cbb930939683ac8f4` and the [DFlash2 study](../../results/dflash2/README.md) at commit `4631f7518b12d9e712e7338400cef4a6af32c18c` use the same Qwen HumanEval index. The test and Mixed panels share the [original Qwen index](../../results/dspark/data/panel.tsv).
+The [paper calculator](../avr.py) reads each run directly from its results directory. The [HumanEval study](../../results/humaneval/README.md) at commit [`a1cefdc7`](https://github.com/sarrumkin/adaptive-d/commit/a1cefdc719ad073ff564b2f953539617fde54598) and the [DFlash2 study](../../results/dflash2/README.md) at commit [`f7b05047`](https://github.com/sarrumkin/adaptive-d/commit/f7b050479612060cb9663209e6502f94b2dcfc61) use the same Qwen HumanEval index. The test and Mixed panels share the [original Qwen index](../../results/dspark/data/panel.tsv).
 
-The only measurement stored here is the compact LFM main workload extract. It contains all 1,200 records from the [archived experiment](https://github.com/sarrumkin/adaptive-dspark/tree/094dd4cdb9a619ee099334b82bcf549acd6580ad/experiments/adaptive-dspark/benchmarks/block-head-routing/live-policy). Run `python3 -m paper.panels` from the repository root with the research archive available to regenerate the extract. The [exporter](../panels.py) verifies the archive digest before extracting the counters, response IDs, stop reasons and timings.
+The only measurement stored here is the compact LFM main workload extract. It contains all 1,200 records from the [archived experiment](https://github.com/sarrumkin/adaptive-d/tree/1fa0d98eaf54c9e604b785e68e487557640c06c0/experiments/adaptive-dspark/benchmarks/block-head-routing/live-policy). Run `python3 -m paper.panels` from the repository root with the research archive available to regenerate the extract. The [exporter](../panels.py) verifies the archive digest before extracting the counters, response IDs, stop reasons and timings.
 
 | Measurement | Source | SHA-256 of stored bytes |
 |---|---|---|
@@ -17,12 +17,16 @@ The only measurement stored here is the compact LFM main workload extract. It co
 
 ## Runs and input selection
 
-| Panel | ORX run | Code revision | Responses |
-|---|---|---|---:|
-| HumanEval on Qwen | `d45a82e3-f447-401e-9a0c-5b549046745f` | `5dcaf66` | 2,952 |
-| HumanEval on LFM | `f50f8343-e904-4c8b-a421-312aca2b138b` | `1a91ac2` | 2,624 |
-| Joint test and Mixed | `6f0ada43-833b-4ff1-acf8-93fdcf08dee7` | `8b02391` | 3,600 and 192 |
-| Joint HumanEval | `f6229d64-24c6-4dff-ada9-2a0ac3695c7c` | `3bfb207` | 3,280 |
+The raw ORX records retain the commit IDs from measurement time. The public commits below have the same source trees and use the author’s GitHub identity. Use the linked revisions to check out the code.
+
+| Panel | ORX run | Recorded revision | Public source | Responses |
+|---|---|---|---|---:|
+| HumanEval on Qwen | `d45a82e3-f447-401e-9a0c-5b549046745f` | `5dcaf66` | [`9e9e8ee7`](https://github.com/sarrumkin/adaptive-d/commit/9e9e8ee7111c9edacc7d7b73754310f45dd16ec5) | 2,952 |
+| HumanEval on LFM | `f50f8343-e904-4c8b-a421-312aca2b138b` | `1a91ac2` | [`7481506e`](https://github.com/sarrumkin/adaptive-d/commit/7481506e6889cd2a7501b1a3fae9dfb0426b5ddc) | 2,624 |
+| Joint test and Mixed | `6f0ada43-833b-4ff1-acf8-93fdcf08dee7` | `8b02391` | [`e44562e5`](https://github.com/sarrumkin/adaptive-d/commit/e44562e5438e78a5b65c137b0b4f3d2056260cd5) | 3,600 and 192 |
+| Joint HumanEval | `f6229d64-24c6-4dff-ada9-2a0ac3695c7c` | `3bfb207` | [`6018bc3c`](https://github.com/sarrumkin/adaptive-d/commit/6018bc3c9aa3f6d930e3968e5497288a3ac12661) | 3,280 |
+
+The [DFlash2 run manifest](../../results/dflash2/runs.json) also records `10a3138` for the pilot and verification ([`4f41a1f7`](https://github.com/sarrumkin/adaptive-d/commit/4f41a1f742bf9226b4257081f7f94ccf73c435a3)) and `2d3d266` for labels, calibration and training ([`1c5cde53`](https://github.com/sarrumkin/adaptive-d/commit/1c5cde53d54545346c65e5fcea3a58ee6248f08b)).
 
 The Qwen and LFM HumanEval runs measure Adaptive-DSpark. In the later DFlash2 runs, `round` means Adaptive-DFlash2 and `dspark_round` is a fresh measurement of Adaptive-DSpark. The fixed heads and `once` always belong to the same drafter as `round`. Each contrast uses methods from one file. Keep both passes and all responses, including both LFM divergences on HumanEval task 44.
 
