@@ -89,5 +89,22 @@
       "evidence/test/summary.json": "7e7621b2356f3e4a098b8117c825a6e586d048b1125d2c1d224e4914aed80397"
     },
     "experiment_id": "ecce543d-b5b4-4fc3-adb3-92f33629e629"
+  },
+  "python": {
+    "run": "f6229d64-24c6-4dff-ada9-2a0ac3695c7c",
+    "experiment": "adaptive-dflash2-humaneval-python-164",
+    "commit": "3bfb207d3229dcd9349679edd8d9c6c2150017fe",
+    "launch": "python",
+    "files": {
+      "evidence/humaneval/provenance.json": "413bda4f1805a6082d50c1cbe865c370688e918e5270cc7f306104f5c2753f7e",
+      "evidence/humaneval/quality.json": "a9efba4ecca94b288e6c2512131008ee674e75c5c52d818ff56096c40185cd5d",
+      "evidence/humaneval/quality.jsonl.gz": "1bd7d97e3678994819f06c7ba5a6b5efae874caa2278b5980ab675cfcbcfbb22",
+      "evidence/humaneval/responses.jsonl.gz": "1c00dfdd8f4cda35792730d81869f007ff43f199b160fc2b5a640ea2a4a9ca09",
+      "evidence/humaneval/rounds.zip": "0b202821d55adb71b7a4e7a9f505fac3ed95fcef70df613a449c581fb631b563",
+      "evidence/humaneval/servers.json.gz": "912c940c7915d608664c085ef44b798898d890ea58cc5aa24baf90ddb13063e5",
+      "evidence/humaneval/stage.json": "941f2059cc1c90459363af15b170cb9c3a8d1d6cc522c5354888fef07431cb47",
+      "evidence/humaneval/summary.json": "06fcb0a9fdc4e437f25b90e0c551ea5ee119649f9418fa0a089d05e43bf9757d"
+    },
+    "experiment_id": "59d1ca71-d4b9-44be-88db-2c23c7285b97"
   }
 }

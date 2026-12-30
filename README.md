@@ -4,6 +4,10 @@
 
 [Paper](paper/main.pdf) · [LaTeX and data](paper/README.md) · [Results and measurements](results/README.md) · [Reproduce the study](evaluation/README.md) · [LFM setup](docs/usage.md#lfm25-26b)
 
+## Adaptive-DFlash2 experiment
+
+This branch also includes a [separately trained DFlash2 router](artifacts/Qwen3-1.7B/dflash2/) with the same four shortlists. On the full 120-prompt panel, Adaptive-DFlash2 reached 87.08 decode tokens/s, **2.64% faster than fixed FR32** (paired 95% CI +1.68% to +3.59%) and 4.53% slower than Adaptive-DSpark measured in the same run. All output IDs and stop reasons matched greedy AR. [Five hypotheses and measurements](results/dflash2/README.md) · [Run the new router](evaluation/dflash2/README.md)
+
 ## Qwen3-1.7B on Apple M1 Pro
 
 **Round reached 98.37 decode tokens/s on 108 prompts**, compared with 93.12 for FR32, the fastest fixed vocabulary on calibration. Round beat FR32 in all 12 blocks (+5.64%, paired 95% CI +4.29% to +6.94%). It also beat each neural drafter in every block, with overall gains of **11.12% over DFlash2, 25.91% over DSpark and 37.15% over EAGLE-3**.

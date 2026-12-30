@@ -51,7 +51,7 @@ def contrasts(comps):
         title = NAMES[a] + " / " + NAMES[b]
         if key.startswith("H"):
             title = f"{key} · {title}"
-        yield [title, pct(c["delta_pct"]), f"[{num(lo, sign=True)}, {num(hi, sign=True)}]",
+        yield [title, pct(c["delta_pct"]), f"{pct(lo)} … {pct(hi)}",
                *map(pct, c["by_pass_pct"]), f"{c['wins']}/{c['blocks']}",
                "да" if c["both_match_ar"] else "нет"]
 
@@ -68,8 +68,8 @@ def task_value(item):
 def panel_tables(name, panel, selected):
     methods = panel["methods"]
     order = sorted(methods, key=lambda mode: -methods[mode]["tps"])
-    yield f"## {PANELS[name]} · {panel['prompts']} запросов"
-    yield table(["Сравнение", "Эффект", "95% ДИ, %", "Проход 1", "Проход 2", "Победы по блокам", "Оба как AR"],
+    yield f"## {PANELS[name]} · n = {panel['prompts']}"
+    yield table(["Сравнение", "Эффект", "95% ДИ", "Проход 1", "Проход 2", "Победы по блокам", "Оба как AR"],
                 contrasts(panel["comparisons"]))
     yield table(["Метод", "Токенов/с", "К AR", "Ответ, мс", "p95, мс", "Раундов", "Принято/раунд",
                  "Продвижение", "мс/раунд", "Расхождения", "Лимит"],
@@ -119,7 +119,7 @@ def mismatches(result):
         if not groups:
             continue
         yield "### " + panel
-        yield table(["ID", "Методы", "Проход", "Позиция", "AR ID", "ID", "Длина AR", "Длина", "Стоп AR", "Стоп"],
+        yield table(["Задача", "Методы", "Проход", "Позиция", "ID у AR", "ID у метода", "Длина AR", "Длина", "Стоп AR", "Стоп"],
                     ([k[0], ", ".join(names), *["—" if t is None else t for t in k[1:]]]
                      for k, names in groups.items()), text_columns=2)
 
@@ -128,8 +128,9 @@ def generate(result):
     selected = result["selected"]
     fixed = NAMES[selected["fixed"]]
     yield "# Adaptive-DFlash2 на Qwen3-1.7B · измерения"
-    yield (f"Fixed на калибровке — {fixed}. Лучшая короткая голова — {NAMES[selected['compact']]}, "
-           f"лучшая 8K — {NAMES[selected['fixed8']]}. Все три выбора одинаковы для всех панелей.")
+    yield (f"По скорости на калибровке для Fixed выбран {fixed}. Лучшая короткая голова — "
+           f"{NAMES[selected['compact']]}, лучшая 8K — {NAMES[selected['fixed8']]}. Эти варианты зафиксированы "
+           "до теста для всех панелей. В заголовках n означает число уникальных запросов.")
     yield ("Эффект равен 100 × (скорость первого метода / скорость второго − 1). "
            f"Парный бутстреп блоков включает оба прохода, {result['resamples']:,} выборок с возвращением, "
            f"seed {result['seed']}. Основное сравнение — H2 на 120 запросах. Остальные интервалы описательные. "
@@ -138,7 +139,7 @@ def generate(result):
     yield ("Скорость исключает первый токен каждого ответа. Время ответа включает обработку запроса. "
            "Принято — длина принятого префикса, продвижение — число учитываемых токенов на раунд. "
            "Для n-gram счётчик раундов пропускает шаги без черновика. Расхождения и остановки по лимиту "
-           "считаются за два прохода. Доли голов относятся ко всем раундам. мкс/раунд — среднее время "
+           "считаются за два прохода. Доли голов относятся ко всем раундам. Столбец «мкс/раунд» даёт среднее время "
            "получения признаков и выбора, включая нулевые значения при повторном использовании решения Once.")
     yield ("На первом проходе для переводов приведён средний chrF2 по предложениям. "
            "Для остальных заданий указано число успехов по критериям совпадения ответа, "
