@@ -1,11 +1,11 @@
 # v1.0 · Language Routing
 
-Историческая версия. Одно решение на запрос, K2 и L2.
+This early LFM version made one decision per request with two proposed tokens and a verification limit of two (K2/L2).
 
-Для ответа на английском выбирали EN, на русском — RU. Язык определяли по шаблону FLORES или XQuAD. Выбранная голова оставалась до конца ответа.
+The FLORES or XQuAD template determined the output language. English responses used EN and Russian responses used RU. The head stayed fixed for the entire answer.
 
-На 24 запросах выбор по языку дал **50,66 decode TPS**. Лучший постоянный двуязычный словарь MIX дал 48,06 TPS. Прирост составил 5,41%. Среднее время всей очереди из четырёх запросов выросло с 7,77 до 8,28 с. Выигрыш с учётом переключений не установлен.
+On 24 prompts, language routing reached **50.66 decode tokens/s**. The best fixed bilingual list, MIX, reached 48.06, a 5.41% difference. Mean elapsed time for a queue of four requests increased from 7.77 to 8.28 seconds. These results leave the benefit after switching costs unresolved.
 
-[Все версии](../../README.md#versions) · [Дальше — выбор по задаче](../v1.1/README.md)
+[All versions](../../README.md#versions) · [Next, routing by task](../v1.1/README.md)
 
-[Исходная карточка, код и замеры](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/versions/v1.0/README.md)
+[Original release notes, code and measurements](https://github.com/sarrumkin/adaptive-dspark/blob/research-archive/experiments/adaptive-dspark/versions/v1.0/README.md)

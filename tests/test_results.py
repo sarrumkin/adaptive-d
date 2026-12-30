@@ -7,14 +7,14 @@ import unittest
 
 from evaluation.analyze import analyze, responses, rounds_for
 from evaluation.comparisons import totals
-from evaluation.design import ROOT, read, sha
+from evaluation.design import DSPARK_RESULTS as RESULTS
+from evaluation.design import ROOT, protocol_sha256, read, sha
 from evaluation.publish import chart, measurements
 from evaluation.reproduce import STAGES
 from evaluation.subset import report, split_test
 from evaluation.traces import vocabulary_ids
 from src import QWEN_ARTIFACTS, QWEN_SRC
 
-RESULTS = ROOT / "results"
 DATA = RESULTS / "data"
 
 
@@ -31,7 +31,7 @@ class ResultsTest(unittest.TestCase):
 
     def test_held_out_runs_used_settings_locked_before_testing(self):
         fixed = read(RESULTS / "locked.json")
-        self.assertEqual(fixed["protocol_sha256"], sha(ROOT / "evaluation/protocol.md"))
+        self.assertEqual(fixed["protocol_sha256"], protocol_sha256("dspark.md"))
         self.assertEqual(fixed["vocabularies_manifest_sha256"],
                          sha(QWEN_ARTIFACTS / "vocabularies/manifest.json"))
         self.assertEqual(fixed["model_sha256"], sha(DATA / "train/model.json"))
@@ -127,12 +127,11 @@ class ResultsTest(unittest.TestCase):
         overview = (ROOT / "README.md").read_text()
         for value in ("98.37", "93.12", "5.64%"):
             self.assertIn(value, overview)
-        for filename, decimal in (("CHANGELOG.md", "."), ("results/README.md", ","),
-                                  ("versions/v2.0/README.md", ",")):
+        for filename in ("CHANGELOG.md", "results/dspark/README.md", "versions/v2.0/README.md"):
             text = (ROOT / filename).read_text()
             with self.subTest(document=filename):
                 for value in ("98.37", "96.65", "93.12", "1.78%", "5.64%"):
-                    self.assertIn(value.replace(".", decimal), text)
+                    self.assertIn(value, text)
 
     def test_paper_example_replays_from_the_first_mixed_prompt(self):
         rows, servers = responses(DATA, "mixed")

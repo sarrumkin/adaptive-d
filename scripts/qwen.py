@@ -116,16 +116,23 @@ def main():
     parser.add_argument("--work", type=Path,
                         help="Build and models directory (default: build/qwen or build/dflash2)")
     commands = parser.add_subparsers(dest="action", required=True)
-    setup = commands.add_parser("prepare", help="Verify model weights and expand vocabulary files")
+    setup = commands.add_parser("prepare", help="Verify model weights and expand vocabulary files",
+                                description="Prepare the target, selected drafter and token lists.")
     setup.add_argument("--download", action="store_true", help="Download missing pinned files")
-    setup.add_argument("--baselines", action="store_true", help="Also prepare EAGLE-3, DFlash2 and tokenizer")
-    setup.add_argument("--converter-python", type=Path, default=Path(sys.executable))
-    run = commands.add_parser("run", help="Generate one answer with Qwen3")
+    setup.add_argument("--baselines", action="store_true", help="Prepare all evaluation baselines and the tokenizer")
+    setup.add_argument("--converter-python", type=Path, default=Path(sys.executable),
+                       help="Python environment for EAGLE-3 conversion with --baselines")
+    run = commands.add_parser("run", help="Generate one answer with Qwen3",
+                              description="Generate one answer using the selected Qwen drafter.",
+                              epilog="Use --drafter dflash2 before run for Adaptive-DFlash2. See docs/usage.md.")
     run.add_argument("prompt")
-    run.add_argument("--mode", choices=HEADS + ROUTED, default="round")
+    run.add_argument("--mode", choices=HEADS + ROUTED, default="round",
+                     help="Choose before each block (round, default), once per answer (once), "
+                          "only among Full and FR32 (general) or 8K lists (specialists), "
+                          "or force a named vocabulary")
     run.add_argument("--verification", choices=("l4", "l2"), default="l4",
                      help="Maximum tokens to verify (l2 is available for DSpark only)")
-    run.add_argument("--max-tokens", type=int, default=256)
+    run.add_argument("--max-tokens", type=int, default=256, help="Response token cap (default 256)")
     run.add_argument("--trace", action="store_true", help="Print round decisions to stderr")
     args = parser.parse_args()
     work = (args.work or BUILD / ROUTERS[args.drafter].build_dir).resolve()

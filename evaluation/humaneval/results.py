@@ -8,7 +8,7 @@ import shutil
 import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
-from ..design import ROOT, read, save, sha
+from ..design import DSPARK_RESULTS, protocol_sha256, read, save, sha
 from ..comparisons import SEED, RESAMPLES
 from .analyze import check_response, replay
 from .design import METHODS, schedule
@@ -17,10 +17,10 @@ from .replication import LFM_METHODS
 
 LABELS = {"ar": "AR", "ngram-2-4": "n-gram (2, 4)", "dspark-3": "DSpark K3", "dspark-4": "DSpark K4",
           "dflash2-4": "DFlash2 K4", "eagle3-1": "EAGLE-3 K1", "fr32": "FR32", "full": "Full",
-          "python": "Python 8K", "once": "Once", "round": "Round"}
-PANELS = {"heldout": "Без обучения и калибровки роутера", "all": "Все задачи",
-          "unseen": "Без пересечений с учтёнными панелями", "common": "Общий набор без обучения и калибровки обеих моделей",
-          "v2": "Только исключения калибровки LFM v2.0"}
+          "python": "Python 8K", "once": "Route once", "round": "Adaptive-DSpark"}
+PANELS = {"heldout": "Excluding router training and calibration tasks", "all": "Full HumanEval",
+          "unseen": "No overlap with documented prior panels", "common": "Held out for both target models",
+          "v2": "Excluding only LFM v2.0 calibration tasks"}
 
 
 def records(file):
@@ -47,17 +47,17 @@ def verify(folder):
     methods = LFM_METHODS if is_lfm else METHODS
     assert state["primary"] == ("full" if is_lfm else "fr32")
     assert state["seed"] == SEED and state["resamples"] == RESAMPLES
-    protocol = "lfm.md" if is_lfm else "protocol.md"
+    protocol = "humaneval-lfm.md" if is_lfm else "humaneval-qwen.md"
     assert state["methods"] == list(methods) and state["requests"] == 328 * len(methods)
     assert state["hardware"] == "Apple M1 Pro" and state["index_sha256"] == sha(INDEX)
-    assert state["protocol_sha256"] == sha(HERE / protocol) and state["source"] == SOURCE
+    assert state["protocol_sha256"] == protocol_sha256(protocol) and state["source"] == SOURCE
     if is_lfm:
         assert state["assets"]["panel_sha256"] == sha(folder / "lfm-panel.json")
         assert state["assets"]["history_sha256"] == sha(HERE / "lfm-history.json")
         lfm_ids = {r["id"]: r["ids_sha256"] for r in read(folder / "lfm-panel.json")}
     else:
         assert state["model"] == "Qwen3-1.7B Q8_0"
-        assert state["assets"]["binaries"] == read(ROOT / "results/data/test/provenance.json")["binaries"]
+        assert state["assets"]["binaries"] == read(DSPARK_RESULTS / "data/test/provenance.json")["binaries"]
     checks = records(folder / "check.jsonl.gz")
     assert [r["mode"] for r in checks] == list(methods)
     assert len({r["id"] for r in checks}) == 1
@@ -95,26 +95,16 @@ def verify(folder):
     return state, result
 
 
-def counted(n, one, few, many):
-    word = many
-    if n % 100 not in range(11, 15):
-        if n % 10 == 1:
-            word = one
-        elif n % 10 in (2, 3, 4):
-            word = few
-    return f"{n} {word}"
-
-
 def task_count(n):
-    return counted(n, "задача", "задачи", "задач")
+    return f"{n} task" if n == 1 else f"{n} tasks"
 
 
 def percent(value):
-    return f"{value:+.2f}%".replace(".", ",")
+    return f"{value:+.2f}%"
 
 
 def decimal(value, digits=2):
-    return f"{value:.{digits}f}".replace(".", ",")
+    return f"{value:.{digits}f}"
 
 
 def render(state, result):
@@ -123,53 +113,53 @@ def render(state, result):
     main = result["heldout"]
     effect = main["contrasts"][primary]
     low, high = effect["ci95_pct"]
-    verdict = ("Round быстрее" if low > 0 else "Round медленнее" if high < 0
-               else "Направление эффекта не установлено")
+    verdict = ("Adaptive-DSpark was faster" if low > 0 else "Adaptive-DSpark was slower" if high < 0
+               else "The interval includes zero")
     diff = main["methods"]["round"]["mismatched_pairs"]
     if diff:
-        verdict = "Критерий полного совпадения с AR не выполнен"
-    agree = (f"Расхождений Round с AR по токенам или остановкам — {diff}."
-             if diff else "Все ответы Round совпали с AR по токенам и остановкам.")
+        verdict = "Adaptive-DSpark did not meet the exact AR match criterion"
+    agree = (f"Adaptive-DSpark differed from AR in {diff} responses by token sequence or stop reason."
+             if diff else "All Adaptive-DSpark token sequences and stop reasons matched AR.")
     lines = [f"# HumanEval Python · {state['model']}", "",
-             f"**{verdict}.** На {main['tasks']} задачах разница с {control} по скорости декодирования "
-             f"составила **{percent(effect['delta_pct'])}** "
-             f"(парный 95%-й интервал от {percent(low)} до {percent(high)}). {agree}", "",
-             f"ORX `{state['run']}`, коммит `{state['revision']}`, {state['hardware']}, Metal. "
-             "Два прохода, лимит 128 токенов. Учитываем время декодирования после первого токена. "
-             "Время ответа включает обработку входа. Прогрев и загрузку исключаем. "
-             "Все ответы участвуют в расчёте скорости. Сгенерированный код не исполнялся.", "",
-             "Главное сравнение приведено выше. Остальные интервалы описательные. "
-             "Во всех случаях парная выборка сохраняет оба прохода каждого из 16 блоков. "
-             "Срезы пересекаются.", ""]
+             f"**{verdict}.** On {main['tasks']} held-out tasks, Adaptive-DSpark changed decode throughput "
+             f"by **{percent(effect['delta_pct'])}** relative to {control} "
+             f"(paired 95% CI from {percent(low)} to {percent(high)}). {agree}", "",
+             f"ORX `{state['run']}`, commit `{state['revision']}`, {state['hardware']}, Metal. "
+             "Two passes with a 128-token cap. Decode time starts after the first token. Response time "
+             "includes prompt processing. We exclude loading and warm-up, retain all responses in throughput "
+             "and do not execute generated code.", "",
+             "The held-out comparison above is primary. Other intervals are descriptive. "
+             "Paired resampling keeps both passes of each of the 16 blocks together. Subsets overlap.", ""]
     for name, group in result.items():
         stats = group["methods"]
-        responses = counted(stats["ar"]["responses"], "ответ", "ответа", "ответов")
-        lines += [f"## {PANELS[name]} · {task_count(group['tasks'])}", "",
-                  f"На каждый метод получено {responses}. В последнем столбце указаны ответы, "
-                  "где отличались выходные ID, причина остановки или хотя бы одно из двух.", "",
-                  "| Метод | Ток/с | Проход 1 | Проход 2 | × AR | Ответ, с | По лимиту | Расхождения с AR, ID / стоп / любое |",
+        responses = stats["ar"]["responses"]
+        lines += [f"## {PANELS[name]}", "",
+                  f"Each method completed {task_count(group['tasks'])} twice for {responses} responses. "
+                  "The last column counts differences in token IDs, stop reasons and either of the two.", "",
+                  "| Method | Tokens/s | Pass 1 | Pass 2 | × AR | Mean response, s | At limit | AR differences, IDs / stop / either |",
                   "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
         for key, s in sorted(stats.items(), key=lambda item: -item[1]["tps"]):
             first, second = s["tps_by_pass"]
             lines.append(f"| {LABELS[key]} | {decimal(s['tps'])} | {decimal(first)} | {decimal(second)} | "
                          f"{decimal(s['versus_ar'], 3)} | {decimal(s['mean_response_s'], 3)} | {s['limits']} | "
                          f"{s['mismatched_ids']} / {s['mismatched_stops']} / {s['mismatched_pairs']} |")
-        lines += ["", "| Round относительно | Разница | Парный 95% интервал | Выиграно блоков |",
+        lines += ["", "| Adaptive-DSpark vs. | TPS change | Paired 95% CI | Blocks won |",
                   "| --- | ---: | ---: | ---: |"]
         for key, c in group["contrasts"].items():
             lo, hi = c["ci95_pct"]
             lines.append(f"| {LABELS[key]} | {percent(c['delta_pct'])} | {percent(lo)} … "
                          f"{percent(hi)} | {c['wins']}/{c['blocks']} |")
         r = stats["round"]
-        lines += ["", f"Round сменил словарь {r['switches']} раз в {r['switched_responses']} "
-                  f"из {r['responses']} ответов. Словарь Python выбрал в {r['choices']['python']} "
-                  f"из {r['rounds']} раундов. Принято {r['accepted']} из {r['proposed']} предложенных токенов.", ""]
+        lines += ["", f"Adaptive-DSpark switched vocabularies {r['switches']} times in "
+                  f"{r['switched_responses']} of {r['responses']} responses. It chose Python in "
+                  f"{r['choices']['python']} of {r['rounds']} rounds. The target accepted "
+                  f"{r['accepted']} of {r['proposed']} proposed tokens.", ""]
     for key, s in result["all"]["methods"].items():
         if s["differences"]:
-            lines += [f"## Расхождения {LABELS[key]} с AR", ""]
+            lines += [f"## {LABELS[key]} differences from AR", ""]
             for d in s["differences"]:
-                detail = ", ".join(label for field, label in (("tokens", "ID"), ("stop", "остановка")) if d[field])
-                lines.append(f"- {d['id']}, проход {d['rep'] + 1}, {detail}")
+                detail = ", ".join(label for field, label in (("tokens", "ID"), ("stop", "stop")) if d[field])
+                lines.append(f"- {d['id']}, pass {d['rep'] + 1}, {detail}")
             lines.append("")
     return "\n".join(lines)
 

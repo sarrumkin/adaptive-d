@@ -1,0 +1,28 @@
+{
+  "dev": [
+    "Переведи на русский. Только перевод.\n\nThe orange cat is sleeping near the stove.",
+    "How many pencils remain if you had 24 and gave 7 away? Show the steps.",
+    "Write a Python function that adds up all the odd integers in a list. Return code only.",
+    "日本語で春と秋の違いを二つ説明してください。",
+    "Repeat this sequence twice verbatim: apple kiwi mango orange lemon plum pear grape cherry."
+  ],
+  "translation": {
+    "en-ru": "Переведи на русский. Верни только перевод.",
+    "ru-es": "Traduce al español. Devuelve solo la traducción.",
+    "es-de": "Übersetze ins Deutsche. Gib nur die Übersetzung aus."
+  },
+  "qa": {
+    "ru": "Ответь на вопрос короткой фразой из текста.",
+    "de": "Antworte mit einer kurzen Textstelle aus dem Absatz."
+  },
+  "math": {
+    "ru": "Реши задачу кратко. В конце укажи числовой ответ.",
+    "es": "Resuelve brevemente y termina con el resultado numérico.",
+    "ja": "簡潔に解き方を説明し、最後に答えを数字で書いてください。"
+  },
+  "code": "Implement this {lang} function. Return the complete function only, with no explanation.",
+  "mixed": {
+    "ru": "Ответь по-русски. {task}\n\nСначала объясни идею в двух или трёх предложениях. Затем напиши функцию {signature} в одном блоке Markdown с меткой python без импортов. После блока пошагово разбери первый пример по-русски. Больше кода не добавляй.\n\n{examples}",
+    "es": "Responde en español. {task}\n\nPrimero explica la idea en dos o tres frases. Luego escribe la función {signature} en un único bloque Markdown con la etiqueta python, sin importaciones. Después del bloque explica paso a paso el primer ejemplo en español. No añadas más código.\n\n{examples}"
+  }
+}

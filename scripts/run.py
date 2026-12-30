@@ -1,4 +1,4 @@
-"""Generate one response with Adaptive DSpark on Apple Silicon."""
+"""Generate one response with Adaptive-DSpark and LFM2.5-2.6B on Apple Silicon."""
 import argparse
 from contextlib import contextmanager
 import json
@@ -99,7 +99,7 @@ def main():
     parser.add_argument("prompt")
     parser.add_argument("--verification", choices=VERIFICATION_MODES, default="l4",
                         help="Verify up to 4 (default) or 2 proposals per DSpark round")
-    parser.add_argument("--max-tokens", type=int, default=256)
+    parser.add_argument("--max-tokens", type=int, default=256, help="Response token cap (default 256)")
     parser.add_argument("--trace", action="store_true", help="Print round decisions to stderr")
     args = parser.parse_args()
     if not 1 <= args.max_tokens < 4096:

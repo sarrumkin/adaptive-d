@@ -1,8 +1,7 @@
 #!/bin/sh
 # Stage only the build inputs. Leave the source repository and the asset cache intact.
 set -eu
-cache=${ADAPTIVE_CACHE:-"$HOME/Documents/ChatGPT/Speculative Decoding/build"}
-python="$cache/qwen/env/bin/python"
+. ./evaluation/cache.sh
 export PATH="/opt/homebrew/bin:$PATH"
 echo '::orx:: {"phase":"build","step":0,"of":1,"unit":"builds"}'
 "$python" -Bu -c 'from evaluation.engine import ready; ready()'

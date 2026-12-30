@@ -1,4 +1,9 @@
-"""One-turn Qwen3 chat format shared by evaluation and interactive inference."""
+"""Original prompt text and one-turn Qwen3 chat formatting."""
+import json
+from pathlib import Path
+
+# Wording, punctuation and line breaks are part of the measured input.
+PROMPTS = json.loads(Path(__file__).with_name("prompts.json").read_bytes())
 
 
 def render(prompt: str) -> str:

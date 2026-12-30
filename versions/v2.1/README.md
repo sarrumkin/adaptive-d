@@ -1,19 +1,19 @@
 # v2.1 · Dynamic Verification
 
-**Отдельная ветка** `release/v2.1`, ревизия `2f186ff0a`. В ней доступен экспериментальный режим LFM `--verification dynamic`. После выбора словаря планировщик использует прогнозы той же сети для выбора длины проверки от одного до четырёх предложений. Переобучение не требуется.
+The separate `release/v2.1` branch at `2f186ff0a` provides an experimental LFM mode, `--verification dynamic`. After the vocabulary decision, a scheduler uses predictions from the same network to check one to four proposed tokens. This requires no retraining.
 
-На восьми длинных русских заданиях без кода сравнили три настройки одного роутера.
+We compared three settings of the same router on eight long Russian prompts without code.
 
-| Режим | Decode TPS | Среднее время ответа |
+| Mode | Decode tokens/s | Mean response time |
 |---|---:|---:|
-| v2.0 · L4 | 65,19 | 28,69 с |
-| v2.0 · L2 | 71,13 | 26,33 с |
-| v2.1 · Dynamic | 72,60 | 25,81 с |
+| v2.0 · L4 | 65.19 | 28.69 s |
+| v2.0 · L2 | 71.13 | 26.33 s |
+| v2.1 · Dynamic | 72.60 | 25.81 s |
 
-Динамика добавила **2,06% к L2** (95% ДИ от +0,83% до +3,51%) и выиграла 7 из 8 пар. L2 выбрали на отдельной калибровке. Цель +3% по точечной оценке не достигнута. Один проход не позволяет оценить повторяемость времени.
+Dynamic verification gained **2.06% over L2** (95% CI +0.83% to +3.51%) and won seven of eight pairs. We selected L2 on separate calibration prompts. The estimate fell short of the 3% target. A single pass cannot establish timing repeatability.
 
-Во всех трёх режимах один из восьми ответов разошёлся с greedy AR по ID. Причины остановки совпали. Ни один ответ не прошёл все содержательные проверки.
+For each setting, one of eight responses differed from greedy AR in token IDs. All stop reasons matched. No response passed every content check.
 
-[Все версии](../../README.md#versions) · [Базовая v2.0](../v2.0/README.md)
+[All versions](../../README.md#versions) · [Baseline v2.0](../v2.0/README.md)
 
-[Исходная карточка, код и замеры](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/versions/v2.1/README.md)
+[Original release notes, code and measurements](https://github.com/sarrumkin/adaptive-dspark/blob/research-archive/experiments/adaptive-dspark/versions/v2.1/README.md)

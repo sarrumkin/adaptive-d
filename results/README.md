@@ -1,122 +1,36 @@
-# Adaptive D · Результаты экспериментов
+# Results
 
-[Статья](../paper/main.pdf) · [Как пересчитать результаты](../evaluation/README.md) · [Источники чисел в статье](../paper/README.md#verify-the-numbers)
+[Paper](../paper/main.pdf) · [Verify the numbers](../README.md#verify-the-paper) · [Reproduce a run](../evaluation/README.md) · [Sources and checksums](../paper/evidence/README.md)
 
-## Совместное сравнение на Qwen3-1.7B
+## Paper results
 
-Для каждой выборки мы сравнили штатные драфтеры с двумя реализациями Adaptive Vocabulary Routing (AVR) в одной серии замеров на Apple M1 Pro. В таблице приведена скорость декодирования в токенах в секунду за два прохода.
+The paper measures how quickly a target model generates a single response on an Apple M1 Pro. The main test combines translation, passage QA, math and code. HumanEval covers Python generation. Each value below is decode throughput in tokens per second over two passes.
 
-| Выборка | DSpark | DFlash2 | Adaptive-DSpark | Adaptive-DFlash2 |
-|---|---:|---:|---:|---:|
-| [Основной срез статьи, 108 запросов](dflash2/README.md#дополнительные-панели) | 79,05 | 89,35 | **99,12** | 94,64 |
-| [Весь HumanEval, 164 задачи](dflash2/README.md#humaneval-python) | 131,60 | 164,44 | **171,74** | 169,79 |
+| Table | Target | Workload | Adaptive-DSpark | Adaptive-DFlash2 | Source |
+|---|---|---|---:|---:|---|
+| 3 | Qwen3-1.7B | 108 prompts | **99.12** | 94.64 | [Joint run](dflash2/measurements.md#paper-subset) |
+| 4 | LFM2.5-2.6B | 108 prompts | **76.14** | — | [LFM records](../paper/evidence/lfm-main.jsonl.gz) |
+| 5 | Qwen3-1.7B | 164 HumanEval tasks | **171.74** | 169.79 | [Joint run](dflash2/measurements.md#full-humaneval) |
+| 6 | LFM2.5-2.6B | 164 HumanEval tasks | **96.42** | — | [LFM run](humaneval/lfm/README.md#full-humaneval) |
 
-На 108 запросах Adaptive-DFlash2 опередил постоянный словарь FR32 на **3,37%**. В [протоколе DFlash2](../evaluation/adaptive-dflash2.md) этот срез был дополнительным. На [всех 120 запросах](dflash2/README.md#пять-гипотез) прирост составил **2,64%**. [Таблицы по всем методам и выборкам](dflash2/measurements.md) включают и 12 заданий Mixed.
+On HumanEval, both adaptive drafters outperformed stock DFlash2 on Qwen, by 4.44% and 3.25% respectively. We found no public DFlash2 or EAGLE-3 checkpoint for LFM at the time of the study. All Qwen responses in these comparisons matched greedy autoregressive decoding (AR) in token IDs and stop reasons. On LFM, one task in each workload differed from AR. All outputs count toward throughput. We did not execute generated code or measure pass@1.
 
-На всём HumanEval Adaptive-DSpark и Adaptive-DFlash2 опередили штатный DFlash2 на **4,44% и 3,25%** соответственно. Измеряли скорость генерации кода. Функции не запускали, pass@1 не оценивали.
+## Which experiment answers my question?
 
-В [отдельном эксперименте Adaptive-DSpark на HumanEval](humaneval/README.md) проверили обе целевые модели. После исключения задач обучения и калибровки осталось 134 задачи на Qwen и 147 на LFM. На [всех 164 задачах LFM2.5-2.6B](humaneval/lfm/README.md) достигла 96,42 токена/с с Adaptive-DSpark. В задаче № 44 ответы в обоих проходах отличались от авторегрессионной генерации (AR).
+- **Which drafter was fastest on Qwen?** Use [dflash2/](dflash2/README.md). Both adaptive drafters and their stock baselines ran together. The [full registered test](dflash2/measurements.md#registered-test) and [108-prompt paper subset](dflash2/measurements.md#paper-subset) are reported separately.
+- **Does changing the vocabulary help?** Use [dspark/](dspark/README.md) for the original DSpark controls and [dflash2/](dflash2/README.md) for the DFlash2 controls. On 108 prompts the router improved throughput over the fixed FR32 shortlist by 5.64% and 3.37% respectively. [Follow one response from explanation to Python and back](dspark/README.md#switching-vocabularies-within-a-response).
+- **What happens when every prompt asks for Python?** Use [humaneval/](humaneval/README.md) for the separate DSpark study on both targets, including the subsets held out from router training and calibration. Table 5 uses the later [joint Qwen comparison](dflash2/measurements.md#full-humaneval).
 
-## Исходный эксперимент Adaptive-DSpark на Qwen3-1.7B
+## Reading the run files
 
-Все разделы ниже относятся к первой серии измерений DSpark. В ней Round означает Adaptive-DSpark, а Once выбирает словарь один раз в начале ответа. Для совместного сравнения выше Adaptive-DSpark измерили повторно. Прирост скорости считаем внутри каждой серии.
+The same method can appear at different speeds in separate runs. For example, Adaptive-DSpark reached 98.37 tokens/s in the [original DSpark study](dspark/subset.md) and 99.12 in the joint Qwen study. Only compare methods timed in the same run.
 
-**На 108 запросах Round достиг 98,37 токена/с, n-gram — 96,65, FR32 — 93,12.** Среди постоянных словарей на калибровке победил FR32. Round опередил его во всех 12 блоках. Прирост составил **5,64%** (95%-й ДИ от +4,29% до +6,94%). В сравнении с n-gram разница меньше, **+1,78%** (от −1,90% до +5,82%). Интервал включает ноль.
+| Folder | `round` | `dspark_round` | Fixed heads and `once` |
+|---|---|---|---|
+| [dspark/](dspark/) | Adaptive-DSpark | — | DSpark |
+| [dflash2/](dflash2/) | Adaptive-DFlash2 | Adaptive-DSpark | DFlash2 |
+| [humaneval/](humaneval/) | Adaptive-DSpark | — | DSpark |
 
-[Все 14 режимов на 108 запросах](subset.md) · [Исходные 120 запросов](measurements.md) · [Протокол](../evaluation/protocol.md) · [Запуски ORX](runs.json) · [Индекс запросов](data/panel.tsv) · [Как пересчитать](../evaluation/README.md)
+For every response, count output tokens after the first token, including a subsequent EOS. Divide their total by total decode seconds. The paper’s **speedup vs. AR** divides these rates within one run. **Tokens per check** (τ) equals one plus the number of accepted proposals divided by the number of draft rounds. A faster round can offset a small decrease in τ.
 
-### Почему 108 запросов
-
-После просмотра результатов мы выделили 12 переводов с испанского на немецкий. Для немецкого у роутера нет отдельного словаря. Из каждого блока убрали одно и то же задание во всех 14 режимах и в обоих проходах. Осталось по девять запросов в блоке, всего 216 ответов на режим. Все 24 вопроса XQuAD, включая вопросы на немецком, остались в сравнении. Обучение и калибровку не меняли.
-
-На оставшихся 108 запросах Round потратил на декодирование на 3,10 с меньше, чем n-gram. На 12 выделенных переводах он потратил на 11,33 с больше. Этого достаточно, чтобы [изменить порядок методов](subset.md#where-the-difference-comes-from) на полной выборке. Чтобы измерить вклад немецкого словаря, нужно сравнить две версии роутера на одних и тех же запросах.
-
-На коде и математике Round показал наибольшую скорость среди 14 режимов — 172,81 и 113,49 токена/с соответственно. **На вопросах по тексту быстрее n-gram** — 121,40 против 90,91 токена/с у Round. Это верно [для каждого языка XQuAD](subset.md#questions-about-a-passage). Например, на русских вопросах n-gram дал 115,63 против 88,97 токена/с у Round. Когда продолжение уже встречалось в тексте, n-gram может предложить его без запуска нейросетевого драфтера.
-
-### Что даёт каждый шаг на 108 запросах
-
-| Что меняем | Сравнение в одном движке | Прирост TPS |
-|---|---|---:|
-| Сокращаем обе проекции драфтера | FR32 против Full | +16,05% |
-| Выбираем словарь перед каждым раундом | Round против FR32 | +5,64% |
-| Повторяем решение внутри ответа | Round против Once с теми же весами | +8,79% |
-| Добавляем три специализированных списка | Round против выбора только между Full и FR32 | +4,95% |
-| Меняем состав при одной ширине | Выбор между Russian, Python и Spanish против постоянного Python | +11,63% |
-
-У каждой строки свой знаменатель. Приросты нельзя складывать. В первом проходе Round опередил FR32 на 5,58%, во втором на 5,69%. Для расчёта интервалов 50 000 раз выбирали блоки с возвращением, сохраняя оба прохода и все методы вместе. Интервалы описывают выбранную подвыборку и не учитывают её отбор по результатам.
-
-Первые решения Once и Round совпали во всех 216 ответах. Затем Round менял словарь 2 438 раз внутри 186 ответов. При написании функций на Python сеть выбирала Python в 440 из 638 раундов. Роутер использовал префикс и скрытые состояния. Метки задач добавили после генерации.
-
-Среди трёх готовых нейросетевых драфтеров лидировал DFlash2 K4 (88,53 токена/с). Round опередил его на 11,12%. Штатный DSpark K3 достиг 78,13 токена/с, EAGLE-3 K1 — 71,72. Сравнение драфтеров учитывает различия их реализаций. Вклад роутера измеряли в одном движке DSpark K4.
-
-### Как измеряли скорость
-
-Запускали llama.cpp с Metal на Apple M1 Pro с 16 ГиБ памяти, квантованием Q8_0 и одним активным запросом. На каждом шаге выбирали самый вероятный токен. Для расчёта TPS посчитали токены после первого в каждом ответе, включая последующий EOS, и разделили их общее число на суммарное время декодирования. Оно включает работу роутера, смену словаря и проверку. На 108 запросах за два прохода Round выдал 17 086 таких токенов за 173,689 с, FR32 — за 183,479 с.
-
-От отправки запроса до разбора полного ответа в среднем прошло 0,945 с у Round, 0,959 с у n-gram, 0,991 с у FR32 и 1,157 с у AR. На 95-м процентиле Round уступил AR (1,976 с против 1,777 с). Загрузка и прогрев сервера измерены отдельно. Все словари одного драфтера уже в памяти.
-
-### Смена словаря внутри ответа
-
-На [12 отдельных заданиях Mixed](../evaluation/data/mixed.json) Round дал **111,86 токена/с против 94,98 у Once (+17,77%, 95% ДИ от +13,14% до +23,61%)**. Выиграны 12 из 12 блоков. К постоянному FR32 (107,50 токена/с) прирост составил 4,05%, выиграны 11 блоков. Среднее время ответа у Round 3,293 с, у Once 3,848 с, у FR32 3,420 с. Настройки те же, что на основном тесте. На Mixed сравнивали семь режимов. n-gram и другие драфтеры на этой панели не измерялись.
-
-В первом задании `mixed-ru/count_restarts` модель объясняла, как считать перезапуски счётчика по уменьшению показаний. Для `[4, 8, 2, 2, 5, 1]` она правильно назвала оба перехода, 8 → 2 и 5 → 1. В первом проходе из 196 раундов 58 пришлись на объяснение (52 раза Russian), 30 на блок кода (15 раз Python), 108 на разбор (57 раз Russian). Словарь менялся 82 раза, включая переключения внутри одного участка.
-
-| Раунд | Индекс опоры | Конец известного префикса | Словарь | Прогноз принятой длины | Принято из 4 |
-|---:|---:|---|---|---:|---:|
-| 35 | 46 | `значением. Если` | Russian | 0,17 | 0 |
-| 65 | 101 | `if not readings` | Python | 3,52 | 4 |
-| 68 | 110 | `restarts` | Python | 3,99 | 4 |
-| 86 | 165 | `return` | Python | 1,88 | 0 |
-| 127 | 251 | ``Второе значение — `8` —`` | Russian | 1,15 | 1 |
-
-Нумерация с нуля. Границы в выходных ID определены по фактическим ограждениям Markdown. Участок раунда задаёт первая позиция после опоры. На обоих проходах этого примера вместе скорость Round составила 98,31 токена/с, Once 81,73, FR32 100,30. Здесь Round проиграл FR32 1,98%.
-
-[События](data/mixed/rounds.zip) лежат в `mixed-p0-b00-round-a0.events`, запись запроса 1 следует за прогревом. После [полного пересчёта](../evaluation/README.md) ключ `mixed-ru/count_restarts` в `build/analysis/mixed/rounds.json` даёт все решения этого ответа.
-
-[Тест примера](../tests/test_results.py) сверяет число переключений, выбор словарей на трёх участках, прогнозы и принятые токены из таблицы. Для проверки без загрузки моделей запустите в корне проекта `python3 -m unittest discover -s tests -p test_results.py -k example -v`.
-
-По всей панели совпали все 144 пары с AR по ID и причинам остановки. На первом проходе 11 из 12 ответов прошли проверку структуры. В `clamp_readings` модель добавила второй блок Python с вызовом функции вместо одного запрошенного. Два ответа остановлены по лимиту. Разметка участков показывает смену словарей, но не оценивает содержание разбора.
-
-### Исходный тест на 120 запросах
-
-Сравнение Round с FR32 на всех 120 запросах зафиксировали [до теста](locked.json). В двух проходах Round дал **90,53 против 86,33 токена/с** у FR32 (+4,86%, 95%-й ДИ от +3,80% до +5,83%). Round выиграл во всех 12 блоках. На этой выборке учтены все три направления перевода.
-
-[Исходные таблицы](measurements.md) · [График по задачам на 120 запросах](task-speed.svg) · [Расчёт](summary.json) · [Ответы и время](data/test/responses.jsonl.gz)
-
-#### Совпадение с AR и качество ответов на полном тесте
-
-Все 13 режимов с черновиками совпали с greedy AR по ID и причинам остановки в 3 120 парах. В том числе у Round совпали 240 из 240. За пределами этих запросов тождественность не гарантирована. На калибровке встречались расхождения.
-
-На первом проходе средний chrF2 переводов равен 46,26. После нормализации с эталоном совпали 4 из 24 ответов XQuAD. В MGSM правильное последнее число при EOS дали 12 из 36 ответов, ещё 17 упёрлись в лимит 128 токенов. У 17 из 24 функций совпало имя и прошла синтаксическая проверка. Сгенерированный код не исполнялся. Это [проверки формата и отдельных свойств ответа](../evaluation/quality.py), функциональная корректность решений не измерялась.
-
-### Что проверено до обучения
-
-- На пяти отладочных входах Full и режим учителя воспроизвели предложения штатного DSpark K4 во всех 145 рабочих раундах и 8 раундах прогрева. Укороченные головы дали те же 192 ID, что и независимый расчёт на CPU. Совпали 123 лексических признака и состояния цели, считанные разными путями. [Сверка](data/verify/verification.json)
-- Из 10 015 раундов на 240 обучающих входах для 9 839 известна точная длина принятого префикса Full. На 60 калибровочных входах пригодны 2 303 из 2 345. Для каждой альтернативы известны нижняя и верхняя границы. Неоднозначные события исключены из функции потерь. [Train](data/teacher/train-labels.json) · [Calibration](data/teacher/cal-labels.json)
-- У Qwen все пять черновиков вычислены непосредственно на общих состояниях. На LFM короткие черновики восстанавливали по top-16. Различаются также токенизаторы, размеры обучающей выборки и [рецепты словарей](../evaluation/data/README.md). Общими остаются архитектура, целевая функция и правило выбора. [Обучение](../docs/training.md)
-
-### Как выбраны настройки
-
-На 60 калибровочных запросах измерена [31 конфигурация](data/calibrate/selection.json). Победители фиксированных режимов — FR32 среди всех голов и Python среди трёх 8K. Стоимость раунда составила 26,390 мс для Full и 21,825 мс для FR32. При суммировании времени и числа раундов трёх 8K получили общую цену 21,149 мс. Это позволяет сравнивать состав трёх списков при одной цене.
-
-По скорости внутри каждого семейства выбраны n-gram (2, 4), DSpark K3, DFlash2 K4 и EAGLE-3 K1. Между DFlash2 K4 и K5 всего 0,018 токена/с. Калибровка определяет настройки, её результаты не объединяются с итоговыми измерениями.
-
-### Как проверили перенос
-
-Сеть обучена с нуля. По прогнозам на калибровочных префиксах выбраны [эпоха 8 и λ = 0,09798 токена/мс](data/train/model.json). В 163 отладочных раундах, включая прогрев, [выбор Python и C++ совпал](data/train/validation.json).
-
-В [отдельном прогоне на калибровке](data/train/summary.json) Round дал 92,68 TPS против 88,44 у FR32 и 85,43 у Once. Первые решения Once и Round совпали в 60 ответах из 60. Затем Round менял словарь в 53 ответах. Выигрыш к FR32 составил 4,80% при положительной разнице во всех шести блоках. Это выше заранее заданного порога 3%. [Конфигурации обеих тестовых выборок](locked.json) зафиксированы без доработки.
-
-### Как читать записи
-
-У каждого этапа есть запись в [runs.json](runs.json). В ней указаны проект, эксперимент, запуск, коммит ORX, режимы, число ответов, исключённые попытки, контрольные суммы и расположение исходного лога в ветке `research/qwen-retention`. Первый блок AR на отладочной панели повторили после отключения сетевого питания. В расчёт входит только завершённая повторная попытка.
-
-| Файл этапа | Назначение |
-|---|---|
-| `stage.json`, `provenance.json` | Входы и их хеши, зависимости, оборудование, исполняемые файлы |
-| `responses.jsonl.gz` | Выходные ID, причина остановки, времена и счётчики каждого запроса |
-| `servers.json.gz` | Запуск процесса, прогрев, состояние машины и признак включения попытки |
-| `rounds.zip` | Предложения, оценки и выбор головы на раундах с роутером. [Формат записей](../evaluation/traces.py) |
-| `summary.json` | Суммарная скорость и число ответов отдельно для каждого режима |
-
-Состояния моделей и матрицы обучения в архив не входят. Для проверки скорости, расхождений и решений достаточно сохранённых записей и NumPy. Для оценки качества нужны также исходные задания и токенизатор.
+The original DSpark studies included 120 prompts per target. After inspecting the results we set aside the 12 Spanish-to-German translations because no German vocabulary was available. All question-answering prompts remain. The DFlash2 protocol specified the same subset as secondary before testing. The [protocols](../evaluation/protocols/README.md) and [paper measurement guide](../paper/README.md#verify-the-numbers) detail these choices.

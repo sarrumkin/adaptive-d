@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from evaluation.design import ROOT, read, save, sha
+from evaluation.design import DSPARK_RESULTS, read, save, sha
 from evaluation.engine import tps
 from evaluation.humaneval.design import METHODS
 from evaluation.humaneval.panel import HERE, digest, index
@@ -22,14 +22,14 @@ def write_run(out, lfm):
     from evaluation.humaneval.run import benchmark
 
     if lfm:
-        model, methods, base, protocol = "LFM2.5-2.6B Q8_0", LFM_METHODS, "full", "lfm.md"
+        model, methods, base, protocol = "LFM2.5-2.6B Q8_0", LFM_METHODS, "full", "humaneval-lfm.md"
         panel = [dict(p, input_tokens=65, ids_sha256=digest(p["id"].encode())) for p in lfm_index()]
         save(out / "lfm-panel.json", panel)
         assets = dict(panel_sha256=sha(out / "lfm-panel.json"), history_sha256=sha(HERE / "lfm-history.json"))
     else:
-        model, methods, base, protocol = "Qwen3-1.7B Q8_0", METHODS, "fr32", "protocol.md"
+        model, methods, base, protocol = "Qwen3-1.7B Q8_0", METHODS, "fr32", "humaneval-qwen.md"
         panel = index()
-        assets = dict(binaries=read(ROOT / "results/data/test/provenance.json")["binaries"])
+        assets = dict(binaries=read(DSPARK_RESULTS / "data/test/provenance.json")["binaries"])
     inputs = [dict(p, block=int(p["block"])) for p in panel]
     samples = {(r["mode"], r["rep"], r["id"]): r for r in measurements(methods, panel)}
 
@@ -74,7 +74,7 @@ class ExportTest(unittest.TestCase):
                     self.assertEqual(extra["common"]["tasks"], 122)
                     self.assertIn(state["model"], (dest / "README.md").read_text())
                     result["heldout"]["methods"]["round"]["mismatched_pairs"] = 1
-                    self.assertIn("Критерий полного совпадения с AR не выполнен", render(state, result))
+                    self.assertIn("Adaptive-DSpark did not meet the exact AR match criterion", render(state, result))
                     with ZipFile(dest / "rounds.zip") as archive:
                         self.assertEqual(set(archive.namelist()), {p.name for p in source.glob("*.events")})
                         self.assertIsNone(archive.testzip())

@@ -11,7 +11,7 @@ import numpy as np
 from evaluation.analyze import responses
 from evaluation.comparisons import (RESAMPLES, SEED, draft_counts, key, paired,
                                     resample, summarize_method)
-from evaluation.design import DEV, ROOT, read, save, sha
+from evaluation.design import DEV, DSPARK_RESULTS, ROOT, protocol_sha256, read, save, sha
 from evaluation.engine import tps
 from evaluation.evidence import panel_index
 from evaluation.humaneval import panel as human
@@ -29,7 +29,7 @@ RESULTS = ROOT / "results/dflash2"
 
 
 def check_matrix(rows, stage, selected):
-    index = panel_index(ROOT / "results/data")
+    index = panel_index(DSPARK_RESULTS / "data")
     for item in human.index():
         index["humaneval", int(item["block"]), int(item["position"])] = (
             item["id"], "code", int(item["input_tokens"]))
@@ -61,7 +61,7 @@ def check_stage(root, stage, selected=None):
     meta, cfg = read(folder / "provenance.json"), read(folder / "stage.json")
     if (cfg != meta["config"] or cfg["stage"] != stage or cfg["modes"] != methods(stage, selected)
             or cfg["requests"] != len(rows) or cfg["selected"] != selected
-            or meta["protocol_sha256"] != sha(PROTOCOL) or meta["humaneval"] != sha(human.INDEX)
+            or meta["protocol_sha256"] != protocol_sha256(PROTOCOL) or meta["humaneval"] != sha(human.INDEX)
             or meta["dspark"] != sha(DSPARK) or meta["engine"]["sources"] != sources()
             or meta["inputs"] != expected_inputs()):
         raise ValueError(f"Unexpected provenance or schedule in {stage}")

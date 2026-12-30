@@ -1,111 +1,115 @@
-# Adaptive-DFlash2 на Qwen3-1.7B
+# Joint Qwen comparison and Adaptive-DFlash2 controls
 
-**Смена словаря в каждом раунде увеличила скорость DFlash2 на 2,64% относительно FR32.** На 120 запросах Round достиг 87,08 токена/с, FR32 — 84,84. Парный 95%-й интервал от +1,68% до +3,59% указывает на положительный эффект. Точечная оценка ниже заранее выбранного ориентира +3%. Прежний Adaptive-DSpark оказался быстрее нового роутера на этом стенде.
+[108-prompt paper results](measurements.md#paper-subset) · [Full HumanEval](measurements.md#full-humaneval) · [Protocol](../../evaluation/protocols/dflash2.md) · [Reproduction](../../evaluation/dflash2/README.md)
 
-[Протокол](../../evaluation/adaptive-dflash2.md) · [Таблицы и расхождения](measurements.md) · [Веса](../../artifacts/Qwen3-1.7B/dflash2/router.bin) · [Параметры до теста](../../artifacts/Qwen3-1.7B/dflash2/locked.json) · [Команды воспроизведения](../../evaluation/dflash2/README.md) · [Исходные измерения](data/) · [Сводные данные](summary.json) · [Запуски и SHA-256](runs.json)
+**Adaptive-DSpark and Adaptive-DFlash2 reached 99.12 and 94.64 tokens/s on the paper’s 108 prompts.** On all 164 HumanEval tasks they reached 171.74 and 169.79 tokens/s. These runs measured both adaptive drafters alongside their stock baselines on the same Apple M1 Pro.
 
-## Пять гипотез
+Here **Round** means Adaptive-DFlash2. **Once** keeps the DFlash2 router’s first decision for the entire answer. **Full** uses every vocabulary row in the modified DFlash2 engine. **FR32** was its fastest fixed vocabulary on calibration. The raw files call Adaptive-DSpark `dspark_round`.
 
-Все сравнения относятся к одним и тем же 120 запросам на Apple M1 Pro. В паре A / B положительное число означает, что A быстрее. Все 3 600 ответов основной панели совпали с AR по выходным ID и причинам остановки.
+[Weights](../../artifacts/Qwen3-1.7B/dflash2/router.bin) · [Pre-test settings](../../artifacts/Qwen3-1.7B/dflash2/locked.json) · [Records](data/) · [Summary](summary.json) · [Runs and SHA-256 digests](runs.json)
 
-| Гипотеза и пара A / B | A, токенов/с | B, токенов/с | Эффект | 95% ДИ | Блоков в пользу A |
+## Five hypotheses on 120 prompts
+
+The registered comparison retained all 120 prompts. **Adaptive-DFlash2 gained 2.64% over FR32**, with a paired 95% interval from +1.68% to +3.59%. The point estimate fell below the 3% practical target. All 3,600 responses matched AR on token IDs and stop reasons.
+
+| Comparison A / B | A, tokens/s | B, tokens/s | TPS change | 95% CI | Blocks won by A |
 |---|---:|---:|---:|---:|---:|
-| H1 · FR32 / новый Full | 84,84 | 81,58 | +3,99% | [+3,07%, +4,81%] | 12 из 12 |
-| **H2 · Round / FR32** | **87,08** | **84,84** | **+2,64%** | **[+1,68%, +3,59%]** | **11 из 12** |
-| H3 · Round / Once | 87,08 | 81,51 | +6,82% | [+4,94%, +8,56%] | 11 из 12 |
-| H4 · Round / штатный DFlash2 K4 | 87,08 | 82,09 | +6,07% | [+5,52%, +6,67%] | 12 из 12 |
-| H5 · Round / Adaptive-DSpark Round | 87,08 | 91,21 | −4,53% | [−5,38%, −3,71%] | 0 из 12 |
+| H1 · FR32 / Full | 84.84 | 81.58 | +3.99% | [+3.07%, +4.81%] | 12/12 |
+| **H2 · Round / FR32** | **87.08** | **84.84** | **+2.64%** | **[+1.68%, +3.59%]** | **11/12** |
+| H3 · Round / Once | 87.08 | 81.51 | +6.82% | [+4.94%, +8.56%] | 11/12 |
+| H4 · Round / stock DFlash2 K4 | 87.08 | 82.09 | +6.07% | [+5.52%, +6.67%] | 12/12 |
+| H5 · Round / Adaptive-DSpark | 87.08 | 91.21 | −4.53% | [−5.38%, −3.71%] | 0/12 |
 
-H2 — единственное основное сравнение. Его результаты на двух проходах составили +2,58% и +2,70%. Ориентир +3% по точечной оценке достигнут для H1, H3 и H4. H5 дала устойчивый эффект противоположного знака. Для H1, H3, H4, H5 и дополнительных срезов интервалы описательные.
+H2 was the sole primary comparison. The gains were +2.58% and +2.70% on the two passes. H1, H3 and H4 exceeded 3%. H5 favored Adaptive-DSpark in every block. Intervals for secondary hypotheses and additional subsets are descriptive.
 
-Если нужен DFlash2, на этой панели стоит выбирать Round. Если доступен любой проверенный метод, на всей смеси задач максимальную скорость дал n-gram (2, 4) с 95,34 токена/с. На коде Adaptive-DSpark достиг 174,33, Adaptive-DFlash2 — 167,58, n-gram — 114,19 токена/с. Состав нагрузки влияет на выбор.
+Round was the fastest DFlash2 variant on this workload. Across all methods, n-gram (2, 4) led on the original 120 prompts at 95.34 tokens/s. On code, Adaptive-DSpark reached 174.33, Adaptive-DFlash2 167.58 and n-gram 114.19 tokens/s. The ranking depends on the workload.
 
-## Откуда берётся разница в скорости
+## Why faster rounds matter
 
-| Метод | Раундов | Принято на раунд | Продвижение | мс/раунд | Средний ответ, с |
+| Method | Rounds | Accepted proposals per round | Output tokens per round | ms per round | Mean response, s |
 |---|---:|---:|---:|---:|---:|
-| Штатный DFlash2 K4 | 10 188 | 0,891 | 1,891 | 23,036 | 1,115 |
-| Новый Full | 10 188 | 0,891 | 1,891 | 23,181 | 1,121 |
-| FR32 | 10 628 | 0,812 | 1,813 | 21,368 | 1,083 |
-| Once | 11 152 | 0,727 | 1,728 | 21,194 | 1,122 |
-| **Round** | **10 300** | **0,870** | **1,870** | **21,481** | **1,059** |
-| Adaptive-DSpark Round | 10 372 | 0,856 | 1,858 | 20,365 | 1,017 |
+| Stock DFlash2 K4 | 10,188 | 0.891 | 1.891 | 23.036 | 1.115 |
+| Full | 10,188 | 0.891 | 1.891 | 23.181 | 1.121 |
+| FR32 | 10,628 | 0.812 | 1.813 | 21.368 | 1.083 |
+| Once | 11,152 | 0.727 | 1.728 | 21.194 | 1.122 |
+| **Round** | **10,300** | **0.870** | **1.870** | **21.481** | **1.059** |
+| Adaptive-DSpark | 10,372 | 0.856 | 1.858 | 20.365 | 1.017 |
 
-Продвижение равно числу учитываемых выходных токенов на раунд. В него входит шаг основной модели. Из-за завершения ответов и ограничения длины оно может немного отличаться от единицы плюс среднее число принятых предложений.
+Output tokens per round include the target step. End-of-sequence and length limits can make this value differ slightly from one plus the mean accepted proposals per round.
 
-- **Постоянный словарь.** Разделение графа с сохранением Full стоило 0,62% относительно штатного DFlash2. FR32 сократил время раунда на 1,81 мс относительно нового Full. Это компенсировало снижение продвижения. При постоянном выборе любого из трёх списков 8K скорость относительно Full упала. У Russian получено −16,22%, у Python −9,11%, у Spanish −16,01%.
-- **Повторный выбор.** По сравнению с FR32 продвижение Round выросло на 3,18%, цена раунда — на 0,53%. Для тех же 19 266 выходных токенов понадобилось на 328 раундов меньше. Общее время декодирования уменьшилось с 227,10 до 221,26 с. Среднее измеренное время извлечения признаков и выбора составило 103 мкс на раунд.
-- **Сравнение с DSpark.** Round у DFlash2 продвигался чуть дальше за раунд, но тратил на него на 1,12 мс больше. При сохранении полученного продвижения для равенства с Adaptive-DSpark понадобилось бы около 20,51 мс на раунд, то есть примерно на 0,97 мс меньше. Устранения одного вычисления роутера для этого недостаточно.
-- **Роль списков 8K.** Выбор из всех пяти словарей превзошёл выбор между Full и FR32 на 1,71% [1,18%, 2,20%]. При ограничении только тремя 8K скорость снизилась до 81,99 токена/с. Из 10 300 решений Round на Full пришлось 11,1%, FR32 — 20,8%, Russian — 29,1%, Python — 8,4%, Spanish — 30,5%. Словарь менялся в 236 из 240 ответов.
+- **Static pruning.** Splitting the graph while retaining Full cost 0.62% relative to stock DFlash2. FR32 saved 1.81 ms per round against Full, enough to offset the shorter accepted prefixes. Fixing an 8K list reduced throughput relative to Full by 16.22% for Russian, 9.11% for Python and 16.01% for Spanish.
+- **Repeated selection.** Relative to FR32, Round advanced 3.18% further each round for 0.53% more time per round. It needed 328 fewer rounds for the same 19,266 counted tokens. Total decode time fell from 227.10 to 221.26 seconds. Feature extraction and selection averaged 103 µs per round.
+- **Comparison with DSpark.** Adaptive-DFlash2 advanced slightly further per round than Adaptive-DSpark but took 1.12 ms longer. At that progress rate, matching Adaptive-DSpark would require about 20.51 ms per round, a saving of roughly 0.97 ms. Eliminating the router computation alone would be insufficient.
+- **Specialist lists.** Choosing among five vocabularies beat a choice between Full and FR32 by 1.71% [1.18%, 2.20%]. Restricting the choice to the three 8K lists reduced throughput to 81.99 tokens/s. Of 10,300 Round decisions, 11.1% used Full, 20.8% FR32, 29.1% Russian, 8.4% Python and 30.5% Spanish. The vocabulary changed in 236 of 240 responses.
 
-## Дополнительные панели
+## Additional workloads
 
-**108 запросов без es→de.** Round дал 94,64 токена/с против 91,55 у FR32. Эффект H2 составил +3,37% [2,20%, 4,50%]. На 12 исключённых из этого среза переводах на немецкий Round тратил 40,71 с против 40,47 с у FR32 за два прохода. Во всех расчётах основной панели эти переводы сохранены.
+**Paper subset of 108 prompts.** Round reached 94.64 tokens/s vs. 91.55 for FR32, a gain of +3.37% [2.20%, 4.50%]. Across two passes on the 12 Spanish-to-German translations excluded from this subset, Round took 40.71 seconds and FR32 40.47 seconds. The registered comparison above retains all 12.
 
-**Mixed.** В 24 ответах на 12 длинных запросов Round сменил словарь 1 802 раза. Он достиг 109,73 токена/с против 106,94 у Once, разница +2,61% [1,57%, 3,84%]. По сравнению с Once раунд был короче на 0,68 мс при чуть меньшем продвижении. Относительно FR32 эффект составил +6,00% [3,17%, 9,79%]. Все 192 ответа совпали с AR по ID и остановке. В первом проходе 11 из 12 ответов каждого метода прошли проверку структуры.
+**Mixed.** Round switched vocabularies 1,802 times in 24 responses to 12 long prompts. It reached 109.73 tokens/s vs. 106.94 for Once, a gain of +2.61% [1.57%, 3.84%]. Its rounds were 0.68 ms shorter on average despite slightly less progress. The gain over FR32 was +6.00% [3.17%, 9.79%]. All 192 responses matched AR on IDs and stop reasons. On the first pass, 11 of 12 answers per method passed the format check.
 
-В объяснениях первого прохода на Russian и Spanish вместе пришлось 67,8% решений Round. Внутри блоков кода эта доля сократилась до 5,1%, а доля Python выросла с 2,8% до 24,9%. При этом в коде Full и FR32 вместе выбирались в 70,1% раундов. Границы сегментов определены по расположению ограждений Markdown.
+Russian and Spanish together accounted for 67.8% of Round decisions in first-pass explanations. Within code blocks this fell to 5.1%, while the share of Python rose from 2.8% to 24.9%. Full and FR32 together accounted for 70.1% of code rounds. Markdown fences determined section boundaries.
 
 ### HumanEval Python
 
-Все 3 280 ответов на 164 задачах при десяти режимах и двух проходах совпали с AR. Основной срез для Python исключает 24 задачи обучения и 6 задач калибровки, в том числе исходные задачи, встречавшиеся в форме JavaScript.
+All 3,280 responses across 164 tasks, ten methods and two passes matched AR. The primary Python subset excludes 24 training and six calibration tasks, including source IDs seen as JavaScript variants.
 
-| Срез | Round, токенов/с | FR32 | Штатный DFlash2 | Adaptive-DSpark | Round / FR32 | 95% ДИ |
+| Subset | Round, tokens/s | FR32 | Stock DFlash2 | Adaptive-DSpark | Round vs. FR32 | 95% CI |
 |---|---:|---:|---:|---:|---:|---:|
-| **134 вне обучения и калибровки** | **167,19** | **159,49** | **162,38** | **168,98** | **+4,83%** | **[+3,39%, +6,24%]** |
-| Все 164 | 169,79 | 160,74 | 164,44 | 171,74 | +5,63% | [+4,26%, +6,91%] |
-| 68 вне прежних панелей | 168,41 | 158,58 | 163,46 | 169,82 | +6,20% | [+3,88%, +8,49%] |
+| **134 held out** | **167.19** | **159.49** | **162.38** | **168.98** | **+4.83%** | **[+3.39%, +6.24%]** |
+| All 164 | 169.79 | 160.74 | 164.44 | 171.74 | +5.63% | [+4.26%, +6.91%] |
+| 68 outside previous panels | 168.41 | 158.58 | 163.46 | 169.82 | +6.20% | [+3.88%, +8.49%] |
 
-На 134 задачах Round обошёл FR32 в 15 из 16 блоков. Он опередил постоянный Python 8K на 6,70%, Once на 4,85%, штатный DFlash2 на 2,96%. Разница с Adaptive-DSpark составила −1,06% [−2,44%, +0,20%]. На этом срезе знак разницы с DSpark остаётся неопределённым. Во всех 268 ответах Round менял словарь. На Python 8K пришлось 42,1% раундов, на FR32 — 39,7%, на Full — 17,8%.
+On 134 tasks, Round beat FR32 in 15 of 16 blocks. It beat fixed Python 8K by 6.70%, Once by 4.85% and stock DFlash2 by 2.96%. The difference from Adaptive-DSpark was −1.06% [−2.44%, +0.20%], leaving the direction uncertain. Round switched vocabularies in all 268 responses. Python 8K accounted for 42.1% of rounds, FR32 for 39.7% and Full for 17.8%.
 
-На первом проходе 53 из 134 ответов остановились по лимиту 128 токенов. Проверку синтаксиса и имени функции прошли 80 из 134. Эти числа не являются pass@1, решения не запускались.
+On pass one, 53 of the 134 responses hit the 128-token cap. Eighty parsed with the requested function name. We did not run generated solutions or estimate pass@1.
 
-## Проверка реализации и обучение
+## Implementation and training checks
 
-Использованы исходные списки Qwen с прежним порядком ID, признаками и SHA-256. У Full 151 936 строк, у FR32 — 32 768, у Russian, Python и Spanish — по 8 192. Для короткой головы из замороженной матрицы Qwen копируются нужные строки Q8_0. Отбор top-16 происходит внутри списка. Перед оценкой соседних пар локальные индексы возвращаются в пространство полных ID. Верификатор всегда использует весь словарь. В рабочем режиме выполняется одна выбранная проекция.
+We kept the original Qwen IDs, order, features and SHA-256 digests. Full has 151,936 rows, FR32 has 32,768 and Russian, Python and Spanish have 8,192 each. Each shortlist gathers Q8_0 rows from the frozen Qwen matrix. The drafter selects the top 16 within that list and restores global IDs before scoring pairs. The verifier retains the entire vocabulary. Live inference runs only the selected projection.
 
-### Проверка селектора
+### Pair selector
 
-В [пяти отладочных запросах](data/verify/verification.json) Full и режим разметки повторили позиции, опоры и черновики штатного DFlash2 на 142 раундах после прогрева. Состояния Qwen при чтении с хоста и устройства и все признаки префикса совпали. В независимой проверке 12 раундов на пяти головах совпали все 240 наборов top-16 по значениям логитов и все 240 выбранных токенов. Для 61 440 оценок пар максимальное абсолютное отклонение CPU от Metal составило 0,0000153. В 35 из 60 проверок опорного ID не было в коротком списке.
+On [five development prompts](data/verify/verification.json), Full and the teacher reproduced stock DFlash2 positions, anchors and proposals for 142 rounds after warm-up. Host and device Qwen states and all prefix features matched. An independent check of 12 rounds and five heads found agreement on the logits of all 240 top-16 sets and all 240 chosen tokens. Across 61,440 pair scores, the largest CPU vs. Metal absolute difference was 0.0000153. The anchor ID was outside the shortlist in 35 of 60 checks.
 
-Медианы синхронных отладочных запусков на 142 раундах составили 2,717 мс для графа Full до выхода селектора, 0,815 мс для FR32 и 0,420–0,426 мс для 8K. Медианное время чтения состояния Qwen составило 1 мкс. При одинаковой конечной голове 8K медианная парная разница при смене предыдущей головы составила +9,5 мкс. Это отдельные диагностические запуски. Складывать их времена с задержкой измеренного рабочего раунда нельзя.
+Synchronous diagnostics on 142 rounds gave median times through selector output of 2.717 ms for Full, 0.815 ms for FR32 and 0.420–0.426 ms for 8K. Reading the Qwen state took a median 1 µs. With the destination 8K head fixed, changing the preceding head gave a median paired difference of +9.5 µs. These diagnostic times come from separate runs and cannot be added to the measured live round latency.
 
-### Калибровка и политика
+### Calibration and policy
 
-На [60 калибровочных запросах](data/calibrate/selection.json) победил FR32 с 84,60 токена/с. Среди специалистов победил Python с 73,19. Цена Full составила 24,705 мс на раунд, FR32 — 22,666 мс, общая цена трёх 8K — 22,293 мс. Первая калибровка и проверка готовой политики проведены в разных запусках серверов. Сопоставлять варианты следует внутри одной серии.
+On [60 calibration prompts](data/calibrate/selection.json), FR32 won at 84.60 tokens/s and Python led the specialists at 73.19. Round costs were 24.705 ms for Full, 22.666 ms for FR32 and 22.293 ms for all three 8K lists. Calibration and validation used separate server runs. Compare variants within each run.
 
-Из 9 923 раундов на 240 обучающих запросах использовано 9 765, из 2 356 на калибровке — 2 316. Раунды с неоднозначной длиной принятия Full исключены, неопределённые события остальных голов замаскированы. Зафиксированная MLP с 8 315 входами, 64 скрытыми узлами и 36 выходами обучалась с нуля 16 эпох. По критерию продвижения на единицу стоимости выбрана [эпоха 4](data/train/model.json), λ = 0,0903899184 токена/мс. На одних префиксах Full выбор при известных длинах принятия давал [расчётный запас](data/train/oracle.json) от +12,44% до +12,49% относительно лучшей постоянной головы. Этот расчёт не учитывает смену будущих префиксов при других решениях.
+Training used 9,765 of 9,923 rounds on 240 prompts and calibration used 2,316 of 2,356. We excluded ambiguous Full lengths and masked unknown outcomes on the other heads. We trained the 8,315-input, 64-hidden-unit, 36-output network from scratch for 16 epochs. Progress per unit cost selected [epoch 4](data/train/model.json), with λ = 0.0903899184 tokens/ms. On fixed Full prefixes, [selection with known acceptance lengths](data/train/oracle.json) suggested potential gains of 12.44% to 12.49% over the best fixed choice. Other decisions would change the future prefixes.
 
-| Проверка на тех же 60 запросах после обучения | Токенов/с |
+| Validation on the same 60 prompts after training | Tokens/s |
 |---|---:|
-| Штатный DFlash2 | 84,77 |
-| Fixed FR32 | 85,85 |
-| FR32 с вычислением и игнорированием решения сети | 85,61 |
-| Веса DSpark на состояниях DFlash2 с новыми ценами и λ | 88,28 |
-| Once | 83,78 |
-| **Round с новыми весами** | **89,81** |
-| Только Full и FR32 | 88,33 |
-| Только 8K | 83,54 |
+| Stock DFlash2 | 84.77 |
+| Fixed FR32 | 85.85 |
+| FR32 with router output computed and ignored | 85.61 |
+| DSpark weights on DFlash2 states with new costs and λ | 88.28 |
+| Once | 83.78 |
+| **Round with new weights** | **89.81** |
+| Full and FR32 only | 88.33 |
+| 8K only | 83.54 |
 
-В [этой проверке](data/train/summary.json) новые веса дали +1,74% относительно переноса и +4,62% относительно FR32. С работающей сетью и принудительным выбором FR32 среднее время раунда увеличилось на 0,061 мс. Это разница полных замеров, подверженная шуму. На отладочных данных [совпали все 155 решений Python и C++](data/train/validation.json). Первые решения Once и Round совпали для всех 60 запросов. Политика и сравнения зафиксированы в коммите `8b02391` до открытия тестовой панели.
+In [this validation run](data/train/summary.json), new weights gained 1.74% over transferred weights and 4.62% over FR32. Computing the router while forcing FR32 increased mean round time by 0.061 ms. This difference between full runs is subject to noise. [Python and C++ agreed on all 155 decisions](data/train/validation.json). Once and Round agreed on the first choice for all 60 prompts. Commit `8b02391` locked the policy and comparisons before testing.
 
-На калибровочном `mgsm-ja/131` расхождение со штатным жадным AR воспроизвелось уже у исходного DFlash2, а также у всех пяти постоянных голов и Round. На 81-м токене AR выдал ID 16 (`1`), DFlash2 — ID 5373 (`、`). Длины — 117 и 123 токена, обе остановки по EOS, оба итоговых ответа равны эталону 30. Эти данные не позволяют установить причину различия. Оно сохранено в сводке.
+On calibration task `mgsm-ja/131`, stock DFlash2, all five constant heads and Round differed from greedy AR. At token 81, AR returned ID 16 (digit one) and DFlash2 ID 5373 (ideographic comma). The outputs were 117 and 123 tokens long. Both stopped at EOS and gave the correct answer, 30. The summary retains the discrepancy. These records do not establish its cause.
 
-### Где теряется продолжение
+### Where a continuation is lost
 
-[Разбор позиций на траектории Full](data/teacher/selector.json) использует только известные следующие токены после совпавшего префикса данной головы. После первого промаха остальные позиции раунда для этой головы не учитываются. Поэтому знаменатели различаются. «Промах селектора» означает, что правильный ID присутствовал в top-16, а жадный путь выбрал другой.
+The [position analysis on Full prefixes](data/teacher/selector.json) counts only known next tokens following a prefix matched by that head. After a head misses, its remaining positions in the round are excluded. This explains the different denominators. A selector miss means the target ID appeared in the top 16 but the greedy path chose another token.
 
-| Голова | Доступно позиций | В top-16 | Выбрано верно | Нет в top-16 | Промах селектора |
+| Head | Eligible positions | In top 16 | Correct choice | Outside top 16 | Selector miss |
 |---|---:|---:|---:|---:|---:|
-| Full | 4 425 | 3 454 | 2 450 | 971 | 1 004 |
-| FR32 | 4 168 | 2 956 | 2 114 | 1 212 | 842 |
-| Russian | 3 492 | 1 768 | 1 289 | 1 724 | 479 |
-| Python | 3 657 | 1 835 | 1 519 | 1 822 | 316 |
-| Spanish | 3 508 | 1 721 | 1 313 | 1 787 | 408 |
+| Full | 4,425 | 3,454 | 2,450 | 971 | 1,004 |
+| FR32 | 4,168 | 2,956 | 2,114 | 1,212 | 842 |
+| Russian | 3,492 | 1,768 | 1,289 | 1,724 | 479 |
+| Python | 3,657 | 1,835 | 1,519 | 1,822 | 316 |
+| Spanish | 3,508 | 1,721 | 1,313 | 1,787 | 408 |
 
-## Границы вывода
+## Scope
 
-- Один Apple M1 Pro с 16 ГиБ, Metal, один слот, Qwen3-1.7B Q8_0, жадное декодирование без рассуждения, контекст 2 048. У DFlash2 четыре маски и проверка до четырёх предложений. Порядок методов сдвигался по блокам и разворачивался во втором проходе. Проверены хеши десяти бинарных файлов и исходников всех запусков.
-- Скорость равна сумме длин ответов после первого токена, включая последующий EOS, делённой на суммарное время декодирования. Время ответа включает обработку запроса. Загрузка и прогрев исключены. Для каждого из 50 000 парных повторов целиком выбраны блоки с обоими проходами, seed 20261228. Пределы интервала — процентили 2,5 и 97,5.
-- Основная панель использовалась и в предыдущих исследованиях. Двенадцать её задач Python также входят в HumanEval. Наборы анализируются отдельно. Картина применима к данным запросам и стенду. Измерений других моделей, устройств, размеров пакета или вероятностного семплирования в этом опыте нет.
-- Совпадение ID с AR проверяет воспроизводимость генерации на конкретных входах. На первом проходе основной панели все методы дали 46,26 chrF2 на переводах, 4 из 24 точных ответов по тексту, 12 из 36 верных завершённых числовых ответов и 17 из 24 функций с подходящим именем и синтаксисом. Проверка структуры Mixed и синтаксиса HumanEval не устанавливает функциональную корректность программ.
+- One Apple M1 Pro with 16 GiB, Metal, one slot, Qwen3-1.7B Q8_0, greedy decoding with thinking disabled and a 2,048-token context. DFlash2 used four masks and verified up to four proposals. Methods rotated by block and ran in reverse order on pass two. We checked source and binary digests across runs, including ten binaries.
+- Throughput divides total output IDs after the first token of each response, including subsequent EOS, by total decode time. Response time includes prompt processing. Loading and warm-up are excluded. Each of 50,000 paired resamples kept both passes of each block together, with seed 20261228. Intervals use the 2.5th and 97.5th percentiles.
+- The main panel was used in earlier studies. Twelve Python tasks also occur in HumanEval. We analyze the panels separately. The findings apply to these prompts and this setup. This study did not vary the target, hardware, batch size or sampling strategy.
+- Matching AR checks output reproducibility on these inputs. On the main panel’s first pass all methods achieved translation chrF2 of 46.26, 4/24 exact passage answers, 12/36 correct completed numeric answers and 17/24 functions with the requested name and valid syntax. Mixed format and HumanEval syntax checks cannot establish functional correctness.

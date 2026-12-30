@@ -132,7 +132,7 @@ struct live_k4 {
         for (int h = 0; h < 5; h++)
             heads[h].init(backend.get(), target, draft, h, stream);
         GGML_ASSERT(stream.peek() == std::ifstream::traits_type::eof());
-        std::fprintf(stderr, "Adaptive DSpark K4 on %s, verification=l%d\n", ggml_backend_name(backend.get()),
+        std::fprintf(stderr, "Adaptive-DSpark K4 on %s, verification=l%d\n", ggml_backend_name(backend.get()),
                      verification.width);
     }
     void average(const ids &values, int window, float *dest) {

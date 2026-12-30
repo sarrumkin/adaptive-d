@@ -8,10 +8,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 if __package__ in (None, ""):
     sys.path.insert(0, str(HERE.parent))
+from evaluation.design import DSPARK_RESULTS as RESULTS
 from paper import avr
 from paper.panels import LFM_NAMES, number, panels, round_ms, tau
 
-RESULTS = HERE.parent / "results"
 OUTPUT = HERE / "numbers.tex"
 HEADS = {"full": "Full", "fr32": "FR32", "russian": "Russian", "python": "Python", "spanish": "Spanish"}
 DRAFTERS = {"dspark": "DSpark", "dflash2": "DFlash2", "eagle3": "EAGLE-3"}
@@ -240,6 +240,7 @@ def main():
     if args.check:
         if not OUTPUT.is_file() or OUTPUT.read_text(encoding="utf-8") != generated:
             parser.error("Stale paper/numbers.tex. Regenerate it with python3 paper/measure.py")
+        print("OK: paper/numbers.tex matches the recorded measurements.")
     else:
         OUTPUT.write_text(generated, encoding="utf-8")
 

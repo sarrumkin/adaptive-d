@@ -14,12 +14,13 @@ import numpy as np
 
 from evaluation.analyze import responses, rounds_for
 from evaluation.comparisons import key, paired, resample, summarize_method
+from evaluation.design import DSPARK_RESULTS
 from evaluation.evidence import check_rows, panel_index
 from evaluation.traces import EVENT, vocabulary_ids
 from src import QWEN_ARTIFACTS
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parent / "results/data"
+DATA = DSPARK_RESULTS / "data"
 LFM = HERE / "evidence/lfm-main.jsonl.gz"
 ARCHIVE = ("094dd4cdb9a619ee099334b82bcf549acd6580ad:experiments/adaptive-dspark/"
            "benchmarks/block-head-routing/live-policy/data/orx/test/evidence.tar.gz")

@@ -2,7 +2,7 @@
 from collections import defaultdict
 
 from evaluation.comparisons import draft_counts
-from evaluation.design import BLOCKS, DEV, ROOT, read, sha
+from evaluation.design import BLOCKS, DEV, ROOT, protocol_sha256, read, sha
 from evaluation.engine import tps
 from evaluation.humaneval import panel as human
 from evaluation.traces import HEADS, ROUTED, env_for
@@ -12,7 +12,7 @@ from src.qwen_routers import ROUTERS
 MAGIC = ROUTERS["dflash2"].magic
 POLICY = ROUTERS["dflash2"].directory
 DSPARK = ROUTERS["dspark"].directory / "router.bin"
-PROTOCOL = ROOT / "evaluation/adaptive-dflash2.md"
+PROTOCOL = "dflash2.md"
 STOCK = "dflash2-4"
 OLD = "dspark_round"
 CONTROLS = ("ar", "ngram-2-4", "dspark-3", STOCK, "eagle3-1")
@@ -131,7 +131,7 @@ def sources():
 
 def fixed_lock(model, selection):
     chosen = selection["selected"]
-    return dict(protocol_sha256=sha(PROTOCOL), engine_sources=sources(), drafter=STOCK,
+    return dict(protocol_sha256=protocol_sha256(PROTOCOL), engine_sources=sources(), drafter=STOCK,
                 k=4, verification="l4", top_k=16, selector_rank=256, slots=1, seed=42,
                 inputs=read(ROOT / "evaluation/data/manifest.json")["inputs"],
                 humaneval_sha256=sha(human.INDEX), dspark_sha256=sha(DSPARK),

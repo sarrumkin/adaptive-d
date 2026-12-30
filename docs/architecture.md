@@ -1,12 +1,12 @@
-# Как Adaptive D выбирает словарь
+# How Adaptive D selects a vocabulary
 
-В начале ответа могут понадобиться русские слова, затем имена функций и операторы Python. У каждого из двух словарей по 8 192 строки, но разные токены. В режиме **Round** выбор повторяется перед каждым черновиком. Целевая модель всегда проверяет предложения по полному словарю.
+A response can start with a Russian explanation, switch to Python, then return to prose. The Russian and Python lists each contain 8,192 tokens, but their contents differ. **Adaptive Vocabulary Routing (AVR)** lets the drafter change lists before every draft block. The target model verifies proposals with its full vocabulary.
 
-Обе версии Adaptive Vocabulary Routing (AVR) выбирают словарь до выходной проекции. Для Qwen списки токенов одинаковы у DSpark и DFlash2, а веса роутера и длительности раундов зависят от драфтера. Для LFM мы проверили только DSpark.
+A **round** includes drafting and verification. The **anchor** is the last confirmed token when a round starts. Both drafters select a vocabulary before the output projection. On Qwen they share lists, with separate router weights and measured costs. On LFM we evaluated DSpark.
 
-## Один раунд Adaptive-DSpark
+## One Adaptive-DSpark round
 
-DSpark использует подтверждённый префикс и состояния цели, чтобы подготовить четыре вектора позиций. Роутер выбирает список кандидатов. По нему одновременно выбираются строки двух проекций и таблица исходных ID. Голова на схеме показана для одной позиции. После первого предложения марковская поправка учитывает только что предложенный токен.
+DSpark uses the confirmed prefix and target states to prepare four draft states. The router selects one candidate list for the entire block. The same list indexes two projections and the map back to global token IDs. The diagram shows one draft position. After the first proposal, each Markov correction uses the preceding proposed token.
 
 ```mermaid
 flowchart TD
@@ -39,17 +39,17 @@ flowchart TD
     class M,O,I,ID modified
 ```
 
-На схеме синим показан выбор, зелёным — компоненты, зависящие от списка токенов. Пять голов разделяют внутренние блоки драфтера и KV-кэш. Для обычной генерации вычисляется выход только выбранной головы. При [сборе обучающих примеров](training.md) все пять дают альтернативы для одного и того же префикса.
+Blue marks the routing decision. Green marks operations that depend on the vocabulary. The five heads share the draft backbone and KV cache. Inference computes only the selected head. During [label collection](training.md), all five heads propose continuations from the same prefix.
 
-## Один раунд Adaptive-DFlash2
+## One Adaptive-DFlash2 round
 
-DFlash2 находит 16 лучших кандидатов на каждой позиции внутри выбранного словаря. Затем драфтер возвращает им исходные ID и оценивает пары соседних токенов. Если сначала взять 16 кандидатов из полного словаря и только потом применить фильтр, можно потерять все варианты. Обе таблицы селектора остаются полными, так что опорный токен может находиться за пределами списка.
+DFlash2 finds the 16 highest-scoring candidates at each position **within the selected vocabulary**. Filtering a global top 16 afterwards could discard every candidate. DFlash2 maps the local indices back to global IDs before scoring adjacent pairs. Both selector tables keep their original rows so the anchor can fall outside the selected list.
 
-[Схема раунда DFlash2](../evaluation/dflash2/README.md#как-устроен-один-раунд) · [Реализация селектора](../src/Qwen3-1.7B/dflash2/qrouter-dflash2.h) · [Сравнение с DSpark](../results/dflash2/README.md)
+[Round diagram](../evaluation/dflash2/README.md#one-dflash2-round) · [Pair selector](../src/Qwen3-1.7B/dflash2/qrouter-dflash2.h) · [Comparison with DSpark](../results/dflash2/README.md)
 
-## Как устроен роутер
+## The router
 
-Входы сети — 123 признака известных токенов, состояние целевой модели непосредственно перед опорным токеном и первые три состояния драфтера до выходной проекции. Состояние перед опорой соответствует последней принятой позиции, даже если проверенный блок содержал отклонённый хвост. Роутер не получает название задачи.
+The network receives 123 features of known tokens, the target state just before the anchor and the first three draft states before projection. Reading the target state at the confirmed boundary prevents a rejected suffix from becoming part of the next decision. The network receives no task label.
 
 ```mermaid
 flowchart TD
@@ -81,14 +81,14 @@ flowchart TD
     class V1,V2,V3,V4,V5 candidate
 ```
 
-Каждая ℓᵢ — ожидаемая длина принятой части черновика для одного списка, от нуля до четырёх. Сеть оценивает вероятности принятия первых одного, двух, трёх и четырёх токенов подряд. Их сумма даёт ℓᵢ. За типичный раунд цель выдаёт ещё один токен, поэтому ожидаемое продвижение μᵢ = 1 + ℓᵢ.
+For each head, the network estimates four probabilities. Each is the chance that the target accepts at least the first one, two, three or four tokens in order. Their sum ℓᵢ is the expected accepted prefix length, between zero and four. The target typically adds one token, giving expected progress μᵢ = 1 + ℓᵢ.
 
-Выбираем максимальное значение `μᵢ − λ·Cᵢ`. Стоимость раунда Cᵢ измеряем в миллисекундах, λ — в токенах за миллисекунду. Дорогой список оправдан, если ожидаемое дополнительное продвижение покрывает его цену. У Russian, Python и Spanish общая цена, поэтому выбор между ними определяется прогнозом принятия.
+The router maximizes `μᵢ − λ·Cᵢ`. The measured round cost Cᵢ is in milliseconds and λ is in tokens per millisecond. A larger vocabulary pays off if the extra accepted tokens cover its additional cost. Russian, Python and Spanish share a price, so the predicted length alone determines the choice among them.
 
-## Какие решения можно зафиксировать
+## Controls
 
-- Режимы Full и Pruned-Fixed используют постоянный словарь. В Route once (команда `--mode once`) первый выбор сети действует весь ответ. В AVR (`--mode round`) роутер повторяет выбор в каждом раунде.
-- Режимы Qwen `general` и `specialists` ограничивают выбор первыми двумя или последними тремя словарями. Веса, стоимости и λ остаются прежними.
-- При K4 всегда строятся четыре предложения. По умолчанию цель проверяет до четырёх токенов. В DSpark можно ограничить проверку двумя токенами через `--verification l2`. DFlash2 поддерживает только `l4`. Остаток лимита может сократить последний блок. Исследование Qwen использует L4.
+- **Full** and **Pruned-Fixed** always use one vocabulary. **Route once** (`--mode once`) keeps the first network decision. **AVR** (`--mode round`) reconsiders it every round.
+- On Qwen, `general` restricts the network to Full and FR32. The `specialists` mode lets it choose only among the three 8K lists. Both use the same trained weights, costs and λ.
+- **K4** generates four proposals. By default **L4** allows the target to verify up to four of them. DSpark also supports `--verification l2`. DFlash2 requires L4. The remaining output budget can shorten the last block.
 
-[Код Qwen](../src/Qwen3-1.7B/router/qrouter.cpp) · [Признаки и выбор](../src/Qwen3-1.7B/router/qrouter-policy.h) · [Код LFM](../src/LFM2.5-2.6B/router/live-k4.cpp) · [Подготовка словарей](pruning.md)
+[Qwen runtime](../src/Qwen3-1.7B/router/qrouter.cpp) · [Features and policy](../src/Qwen3-1.7B/router/qrouter-policy.h) · [LFM runtime](../src/LFM2.5-2.6B/router/live-k4.cpp) · [Building vocabularies](pruning.md)

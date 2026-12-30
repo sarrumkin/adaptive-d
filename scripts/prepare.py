@@ -1,4 +1,4 @@
-"""Reconstruct the five-head bundle from the two original Q8_0 files."""
+"""Pack the five LFM2.5-2.6B draft heads from the original Q8_0 files."""
 import argparse
 import json
 from pathlib import Path

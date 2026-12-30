@@ -1,48 +1,48 @@
-# Как обучается роутер
+# Training the router
 
-При обычном [запуске](usage.md) обучение не требуется. У Qwen3-1.7B и LFM2.5-2.6B разные токенизаторы, словари, веса и цены раунда. Общими остаются [признаки и правило выбора](architecture.md), архитектура сети и [функция потерь](../training/train.py). Веса целевой модели и драфтера заморожены.
+[Inference](usage.md) uses the trained routers shipped with the repository. Training freezes the target and draft models. All three pairs use the same [features and selection rule](architecture.md), network architecture and [loss](../training/train.py).
 
-У Qwen роутеры [DSpark](../artifacts/Qwen3-1.7B/router/) и [DFlash2](../artifacts/Qwen3-1.7B/dflash2/) используют одинаковые списки и архитектуру сети. Каждый драфтер даёт свои скрытые состояния, черновики и длительности раундов. Поэтому для DFlash2 мы повторили [сбор разметки](../evaluation/dflash2/collect.py), [обучение и калибровку](../evaluation/dflash2/fit.py). Заголовок файла весов позволяет проверить, какому драфтеру они принадлежат.
+Qwen’s [DSpark](../artifacts/Qwen3-1.7B/router/) and [DFlash2](../artifacts/Qwen3-1.7B/dflash2/) routers share vocabulary lists. Their draft states, proposals and round costs differ. We therefore repeated [label collection](../evaluation/dflash2/run.py), [training and calibration](../evaluation/dflash2/fit.py) for DFlash2. The weight file header identifies the intended drafter. LFM has its own tokenizer, lists, router weights and costs.
 
-## Один пример для обучения
+## One training example
 
-Пусть цель продолжила известный префикс токенами `a b c d`. Full предложил `a b x y`, а Python предложил `a b c z`. Принятые длины равны двум и трём. На третьей позиции Python исправил промах Full. Сеть должна предсказать такую возможность **до** вычисления обеих проекций.
+Suppose the target continues the known prefix with `a b c d`. Full proposes `a b x y` and Python proposes `a b c z`. The target would accept two tokens from Full and three from Python. The network must predict that the Python head could recover the third token **before** computing either projection.
 
-В режиме учителя ответ ведёт Full. В каждом раунде на одних состояниях вычисляются все пять черновиков. [Разметчик](../training/labels.py) сравнивает каждый с продолжением до первого несовпадения. Если запись закончилась после двух совпадений, известен лишь интервал от 2 до 4. Для Full требуется точная длина. Для остальных голов неизвестные события исключаются из потерь. При обычной генерации выполняется только выбранная голова.
+In teacher mode, Full and the verifier determine the next prefix. On Qwen all five heads draft from the same hidden states. The [labeler](../training/labels.py) counts matches up to the first difference. If a sequence ends after two matches, the accepted length may lie anywhere from two to four. We require an exact label for Full and mask unknown outcomes for other heads. During inference we run only the selected head.
 
-На одних и тех же 240 обучающих запросах Qwen мы получили 9 839 пригодных раундов для DSpark и 9 765 для DFlash2. На 60 отдельных калибровочных запросах для DSpark пригодны 2 303 раунда из 2 345. Исходная реализация LFM восстанавливала сокращённые предложения по top-16 и пропускала последние короткие префиксы. Здесь пять голов вычисляются напрямую, а последние раунды допустимы при известной длине Full.
+The same 240 Qwen training prompts yielded 9,839 usable rounds for DSpark and 9,765 for DFlash2. On 60 separate calibration prompts, DSpark yielded 2,303 usable rounds out of 2,345. We retain short final rounds if the accepted length for Full is known. The original LFM pipeline reconstructed pruned proposals from the top 16 and skipped short final prefixes.
 
-## Признаки и 36 выходов
+## Inputs and outputs
 
-На входе 123 признака известных токенов, состояние цели перед опорным токеном и три состояния драфтера по 2 048 чисел. Всего 8 315 признаков. Среднее и стандартное отклонение вычисляются только на train. Стандартизованные значения ограничиваются интервалом [−5, 5]. Пять групп масштабируются так, чтобы короткий лексический вектор не терялся среди четырёх крупных. Скрытый слой содержит 64 нейрона с ReLU.
+Each input contains 123 token features, the target state before the anchor and three draft states. Each hidden state has 2,048 values, giving 8,315 features in total. We estimate the mean and standard deviation on training data alone and clip standardized values to [−5, 5]. Scaling the five groups keeps the shorter lexical vector influential alongside the four large state vectors. The hidden layer has 64 ReLU units.
 
-Для каждой длины префикса j от 1 до 4 сеть выдаёт девять логитов. После сигмоиды получаем следующие вероятности.
+For each prefix length j from one to four the network emits nine logits, or 36 in total. A sigmoid converts each logit into a probability.
 
-| Событие | Выходов для каждого j | Когда входит в loss |
+| Event | Outputs per j | When it contributes to the loss |
 |---|---:|---|
-| stock — Full сохраняет первые j предложений | 1 | Во всех пригодных раундах |
-| miss — сокращённая голова теряет префикс | 4 | При успехе Full и известном исходе альтернативы |
-| rescue — сокращённая голова сохраняет префикс | 4 | При неудаче Full и известном исходе альтернативы |
+| Stock · Full keeps the first j tokens | 1 | Every usable round |
+| Miss · a pruned head loses the prefix | 4 | Full succeeds and the alternative outcome is known |
+| Rescue · a pruned head keeps the prefix | 4 | Full fails and the alternative outcome is known |
 
-Для сокращённой головы вероятность сохранить j токенов равна `stock × (1 − miss) + (1 − stock) × rescue`. Сумма четырёх таких вероятностей даёт ожидаемую длину принятого префикса. Взвешенная бинарная кросс-энтропия повышает вклад редких событий. [Параметры обучения](../training/hyperparameters.json) задают Adam, шаг 0,002, dropout 0,2 и батч из 256 раундов.
+A pruned head keeps j tokens with probability `stock × (1 − miss) + (1 − stock) × rescue`. Summing these probabilities over j gives the expected accepted prefix length. Weighted binary cross-entropy emphasizes rare events. The [training configuration](../training/hyperparameters.json) uses Adam, a 0.002 learning rate, 0.2 dropout and batches of 256 rounds.
 
-## Выбор на калибровке
+## Calibration
 
-1. Для каждого постоянного словаря делим суммарное время декодирования на число раундов. Для трёх словарей 8K суммируем времена и раунды до деления. При равной ширине решающим становится прогноз принятия.
-2. На эпохах 2, 4, 8, 12 и 16 оцениваем ожидаемое продвижение μ для каждого действия. К принятому префиксу прибавляем один токен цели. По прогнозам находим λ, при котором выбор максимума `μ − λ·C` оптимизирует отношение суммарного ожидаемого продвижения к суммарному времени.
-3. [Выбираем эпоху](../training/qwen.py) по приближённой оценке скорости на префиксах Full. Для выбранных голов складываем величины `1 + нижняя граница принятой длины` и делим сумму на общую стоимость раундов. При EOS или достижении лимита дополнительный токен не гарантирован. Реальную скорость измеряем отдельно по выданным ID и времени генерации.
-4. На пяти отладочных входах сравниваем оценки и решения NumPy и C++. Для итоговой оценки используем другие входы. [Протокол измерения](../evaluation/protocol.md).
+1. Divide the total decode time of each constant vocabulary by its round count. Pool times and counts across all three 8K vocabularies before dividing. Among equal-width lists, only the predicted accepted length affects the choice.
+2. At epochs 2, 4, 8, 12 and 16, estimate progress μ for each action as one target token plus the accepted prefix. Find λ such that maximizing `μ − λ·C` optimizes total expected progress divided by total cost.
+3. [Select the epoch](../training/qwen.py) using a throughput estimate on Full prefixes. Sum one plus the lower bound on accepted length for the chosen heads, then divide by the total round cost. EOS or an output cap can remove the extra target token. The live benchmark measures actual output IDs and decode time.
+4. Compare NumPy and C++ predictions and decisions on five development prompts. The [test protocol](../evaluation/protocols/dspark.md) uses different inputs.
 
-## Как решается, когда расширить словарь
+## When a larger vocabulary pays off
 
-На [калибровке DSpark для Qwen3-1.7B](../artifacts/Qwen3-1.7B/router/model.json) цена раунда FR32 оказалась на 0,676 мс выше общей цены 8K. При λ = 0,09798 токена/мс расширение до FR32 окупается по прогнозу сети, если оно добавляет больше 0,066 принятого токена за раунд в среднем. Для Full относительно FR32 порог выше, около 0,447 токена. Оба порога округлены и зависят от устройства.
+On [DSpark calibration for Qwen3-1.7B](../artifacts/Qwen3-1.7B/router/model.json), FR32 cost 0.676 ms more per round than the pooled 8K price. At λ = 0.09798 tokens/ms, FR32 pays off if the network expects it to add more than 0.066 accepted tokens per round. Moving from FR32 to Full requires about 0.447 extra tokens. Both thresholds are rounded and device-specific.
 
-Между Russian, Python и Spanish решает только прогноз принятой длины. Например, у двух ответов на русскоязычные запросы сеть может отдать предпочтение Spanish при переводе и Python при написании функции. Показать ей название задачи не требуется.
+The three specialists share a cost. On two prompts in Russian, the router might choose Spanish for a translation and Python for a function. It never needs a task label.
 
-## Формат данных и LFM
+## Training files and the LFM run
 
-Общий [скрипт MLX](../training/train.py) читает `x` типа float32 с формой [N, 8315] до нормировки и целочисленный `y` с формой [N, 5, 2]. Последняя ось хранит нижнюю и верхнюю границы принятой длины от 0 до 4. Порядок голов фиксирован — Full, FR32, Russian, Python, Spanish. [Воспроизведение Qwen](../evaluation/README.md) включает сбор матриц, обучение и проверку.
+The [shared MLX trainer](../training/train.py) reads raw float32 features `x` of shape `[N, 8315]` and integer labels `y` of shape `[N, 5, 2]`. The last axis holds lower and upper accepted-length bounds between zero and four. The head order is Full, FR32, Russian, Python, Spanish. The [Qwen reproduction guide](../evaluation/README.md) covers collection, training and verification.
 
-У LFM исходные 800 ответов на 528 разных запросов дали 31 085 раундов. Для 272 запросов использовали два шаблона. На калибровке выбрана четвёртая эпоха. [Веса](../artifacts/LFM2.5-2.6B/router/weights.npz) · [Параметры](../artifacts/LFM2.5-2.6B/router/model.json) · [Исходная методика](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/benchmarks/block-head-routing/learned-policy/methods.md)
+LFM yielded 31,085 rounds from 800 responses to 528 unique prompts. We used two templates for 272 prompts. Calibration selected epoch 4. [Weights](../artifacts/LFM2.5-2.6B/router/weights.npz) · [Settings](../artifacts/LFM2.5-2.6B/router/model.json) · [Original method](https://github.com/sarrumkin/adaptive-dspark/blob/research-archive/experiments/adaptive-dspark/benchmarks/block-head-routing/learned-policy/methods.md)
 
-Для обучения LFM из подготовленных данных выполните `python3 training/train.py train.npz --out candidate.npz` в среде с MLX. Старый формат хранит `lex` и `offset` со связанным файлом DYTRACE1 рядом с каждым NPZ. Порядок частей — archive, train, direct_train. Скрипт обучает до выбранной эпохи. Калибровка цен выполняется отдельно. Обучающие состояния в выпуск не входят.
+To fit LFM from prepared data, run `python3 training/train.py train.npz --out candidate.npz` in an MLX environment. The legacy format stores `lex` and `offset` alongside a DYTRACE1 file for each NPZ. The split order is `archive`, `train`, `direct_train`. The script trains to the selected epoch. Cost calibration is separate. The original training states are outside this release.

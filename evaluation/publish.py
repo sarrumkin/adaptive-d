@@ -89,7 +89,10 @@ def measurements(data):
     fixed = name(data["selected"]["fixed"])
     fixed8 = name(data["selected"]["fixed8"])
     lines = [
-        "# Qwen3-1.7B measurements", "",
+        "# Original Adaptive-DSpark study on Qwen3-1.7B", "",
+        "**Round** is Adaptive-DSpark. **Once** keeps the first router decision. "
+        "Full uses the full vocabulary in the same DSpark K4 engine. "
+        "See the [joint Qwen study](../../results/dflash2/README.md) for Adaptive-DFlash2.", "",
         f"Calibration selected **{fixed}** as Fixed and **{fixed8}** as the best fixed 8K head. "
         "These choices are shared across tasks and held-out panels.", "",
         "Decode TPS pools output IDs after the first token, including subsequent EOS, over the server's "
@@ -163,8 +166,8 @@ def measurements(data):
     lines += table(["Comparison", "TPS change", "95% CI (%)", "Wins"],
                    comparisons(data["calibration"][k] for k in
                                ("full_vs_stock", "round_vs_fixed", "round_vs_once", "round_vs_general")))
-    lines += ["[Audited summary](summary.json) · [Protocol](../evaluation/protocol.md) · "
-              "[Reproduction](../evaluation/README.md)", ""]
+    lines += ["[Audited summary](summary.json) · [Protocol](../../evaluation/protocols/dspark.md) · "
+              "[Reproduction](../../evaluation/README.md)", ""]
     return "\n".join(lines)
 
 

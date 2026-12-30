@@ -3,7 +3,7 @@ from collections import Counter
 
 from .analyze import responses
 from .comparisons import RESAMPLES, SEED, check_design, paired, resample, summarize_method, totals
-from .design import BLOCKS, ROOT, modes, read
+from .design import BLOCKS, DSPARK_RESULTS, modes, read
 from .engine import tps
 from .publish import comparisons, performance, table
 
@@ -25,9 +25,8 @@ def split_test(rows, selected):
 
 
 def report():
-    results = ROOT / "results"
-    selected = read(results / "locked.json")["selected"]
-    rows, _ = responses(results / "data", "test")
+    selected = read(DSPARK_RESULTS / "locked.json")["selected"]
+    rows, _ = responses(DSPARK_RESULTS / "data", "test")
     kept, omitted = split_test(rows, selected)
     methods = {m: summarize_method(sample, kept["ar"]) for m, sample in kept.items()}
     draws = resample(BLOCKS["test"])
@@ -38,7 +37,10 @@ def report():
     contrasts = [paired(kept[a], kept[b], draws) for a, b in pairs]
 
     lines = [
-        "# Qwen3-1.7B · 108 prompts", "",
+        "# Adaptive-DSpark on Qwen3-1.7B · 108 prompts", "",
+        "**Round** is Adaptive-DSpark. **Once** keeps the first router decision. "
+        "This run supplies the DSpark controls for the paper. "
+        "Table 3 compares both adaptive drafters in a [later joint run](../dflash2/measurements.md#paper-subset).", "",
         "We separated the 12 Spanish-to-German FLORES translations after reviewing the "
         "[original 120-prompt test](measurements.md). All XQuAD questions remain. Each method "
         "uses the same nine prompts per block, 12 blocks and two passes (216 responses). "
@@ -51,7 +53,7 @@ def report():
                    performance(methods))
     lines += [
         "## Paired comparisons", "",
-        f"The [bootstrap](../evaluation/comparisons.py) uses {RESAMPLES:,} resamples of 12 whole blocks "
+        f"The [bootstrap](../../evaluation/comparisons.py) uses {RESAMPLES:,} resamples of 12 whole blocks "
         f"(seed {SEED}), keeping both passes and all methods together. "
         "Intervals describe this subset and do not account for its selection. "
         "Wins count blocks with higher pooled TPS for the first method.", "",

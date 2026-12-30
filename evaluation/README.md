@@ -1,45 +1,41 @@
-# Adaptive D · Воспроизведение экспериментов
+# Reproducing the experiments
 
-[Результаты](../results/README.md) · [Статья](../paper/main.pdf) · [Данные и словари](data/README.md)
+[Results by paper table](../results/README.md) · [Study protocols](protocols/README.md) · [Datasets and vocabularies](data/README.md) · [Run a demo](../docs/usage.md)
 
-## Проверка сохранённых измерений
+## Check existing measurements
 
-Все команды выполняются из корня репозитория. Для пересчёта достаточно Python 3.12 и NumPy. Модели, сеть и ORX не требуются.
+Start with the [CPU-only setup](../README.md#verify-the-paper). These commands run from the project root using Python 3.12 and NumPy. They need no network, model weights, GPU or ORX installation.
 
-| Что проверить | Какие данные используются | Команда |
-|---|---|---|
-| [Числа в статье](../paper/README.md#verify-the-numbers) | Срез из 108 запросов, Mixed и весь HumanEval | `python3 paper/measure.py --check` |
-| [Совместное сравнение Adaptive-DSpark и Adaptive-DFlash2](../results/dflash2/README.md) | Qwen, 120 запросов и срез из 108, Mixed, HumanEval на 164, 134 и 68 задачах | `python3 -m evaluation.dflash2.replay` |
-| [Таблицы совместного сравнения](../results/dflash2/measurements.md) | Сверка сводки и таблиц с новым расчётом | `python3 -m evaluation.dflash2.report --check` |
-| [HumanEval на Qwen](../results/humaneval/qwen/README.md) | Отдельный эксперимент Adaptive-DSpark, 164 задачи | `python3 -m evaluation.humaneval.results results/humaneval/qwen` |
-| [HumanEval на LFM](../results/humaneval/lfm/README.md) | 164 задачи, включая расхождение с AR на задаче № 44 | `python3 -m evaluation.humaneval.results results/humaneval/lfm` |
-| [Исходный эксперимент DSpark](../results/subset.md) | Qwen, 108 запросов, 14 режимов | `python3 -m evaluation.subset` |
+| Goal | Command |
+|---|---|
+| Verify the paper’s numerical inputs for both targets | `python3 paper/measure.py --check` |
+| Replay the [joint Qwen study](../results/dflash2/README.md), including Mixed and HumanEval | `python3 -m evaluation.dflash2.replay` |
+| Compare the regenerated [joint tables](../results/dflash2/measurements.md) with the release | `python3 -m evaluation.dflash2.report --check` |
+| Inspect the [original Qwen DSpark controls](../results/dspark/subset.md) on 108 prompts | `python3 -m evaluation.subset` |
+| Recompute the original 120-prompt DSpark test and Mixed results | `python3 -m evaluation.analyze --timing-only` |
+| Verify [the separate DSpark study on HumanEval](../results/humaneval/README.md) for Qwen | `python3 -m evaluation.humaneval.results results/humaneval/qwen` |
+| Verify the same study on LFM | `python3 -m evaluation.humaneval.results results/humaneval/lfm` |
 
-В [совместной серии](dflash2/README.md) режим `round` обозначает Adaptive-DFlash2, а `dspark_round` — повторный замер Adaptive-DSpark. В исходной серии и в [отдельных экспериментах HumanEval](humaneval/README.md) режим `round` обозначает Adaptive-DSpark. Для сравнения драфтеров берите результаты одной серии.
+The [joint run](dflash2/README.md) calls Adaptive-DFlash2 `round` and Adaptive-DSpark `dspark_round`. The original DSpark and [separate HumanEval runs](humaneval/README.md) call Adaptive-DSpark `round`. Compare methods within one run.
 
-## Исходный эксперимент Adaptive-DSpark на Qwen3-1.7B
+## Choose a study to repeat
 
-Далее приведены команды для первой серии измерений DSpark. [Протокол](protocol.md) задаёт порядок замеров и критерий успеха. [Данные](data/README.md) описывают источники запросов и словарей.
+- **DSpark on Qwen** uses the six stages below. The shared modules here implement the original [study](study.py), [engine](engine.py), [trace checks](traces.py) and [paired statistics](comparisons.py).
+- **DFlash2 and DSpark on Qwen** share the same inputs and vocabulary files. See [dflash2/](dflash2/README.md) for the new router and joint measurements.
+- **DSpark on the complete HumanEval benchmark** uses separate Qwen and LFM runs. See [humaneval/](humaneval/README.md) for model-specific task histories and checks.
+- **The main LFM workload** comes from an earlier study. [The compact evidence and extraction instructions](../paper/evidence/README.md) cover the records needed to check the paper. The historical training states are outside this release.
 
-### Пересчитать скорость без моделей и сети
+## Original DSpark study on Qwen
 
-Достаточно NumPy. [Сводка на 108 запросах](../results/subset.md) использует подвыборку, выбранную после просмотра результатов. [Скрипт](subset.py) проверяет полный тест, затем исключает по одному переводу с испанского на немецкий в каждом блоке обоих проходов для всех методов. Он выводит таблицы в терминал, сохраняя исходные файлы без изменений.
+The [protocol](protocols/dspark.md) defines the controls and success criterion. The [data guide](data/README.md) describes the sources, split and vocabulary construction.
 
-```sh
-python3 -m evaluation.subset
-```
+The [subset calculator](subset.py) checks the full test, then removes one Spanish-to-German translation per block for every method and both passes. This retrospective selection leaves 108 prompts. The command prints Markdown and leaves the original files unchanged.
 
-Для [исходных 120 запросов и отдельного теста Mixed](../results/measurements.md) используйте полный пересчёт. [Программа анализа](analyze.py) читает записи отдельных ответов, время сервера, ID и решения каждого раунда. Она проверяет соответствие запросов [индексу](../results/data/panel.tsv), версии движка и зависимости от калибровки и обучения. Токенизатор и Metal не требуются.
+[Timing analysis](analyze.py) checks the [prompt index](../results/dspark/data/panel.tsv), server records, engine versions, training and calibration dependencies, token IDs and decisions. The `--timing-only` command writes `build/analysis/timing.json` with throughput, latency, paired intervals, AR differences and vocabulary frequencies. [Block resampling](comparisons.py) keeps both passes together. The n-gram counter skips steps with no match, so we omit its acceptance length.
 
-```sh
-python3 -m evaluation.analyze --timing-only
-```
+### Rescore outputs
 
-В `build/analysis/timing.json` сохраняются скорость, время ответа, парные интервалы, расхождения с AR и частоты выбора словарей. Сравнение по блокам находится в [comparisons.py](comparisons.py). Оба прохода одного блока всегда попадают в одну выборку. Для n-gram число проверенных черновиков не включает шаги без совпадений, поэтому продвижение на раунд для него не приводится.
-
-### Пересчитать и проверить ответы
-
-Для проверки синтаксиса JavaScript нужен Node.js в `PATH`. При подготовке результатов использован Node.js 26.5.0 с `--check`. Для Python используется `ast.parse`.
+Use Python’s `ast.parse` for Python and Node.js on the executable search path for JavaScript (`node --check`, version 26.5.0 in the study).
 
 ```sh
 python3 -m pip install -r evaluation/scoring-requirements.txt
@@ -48,47 +44,50 @@ python3 -m evaluation.analyze
 python3 -m evaluation.publish
 ```
 
-Первый шаг подготовки загружает исходные наборы заданий и токенизатор. Подготовленные входы, эталоны и токенизатор сверяются с SHA-256. Эта команда не запускает языковые модели. Результат в `build/analysis/summary.json` включает [оценку заданий](quality.py) на первом проходе и распределение выбора словарей по частям Mixed. В каталогах `test/` и `mixed/` лежат построчные оценки `quality.jsonl.gz`. Позиции в `mixed/rounds.json` позволяют сопоставить решение с первым токеном после опоры. Разделы определены по границам блока Python. Отсутствие однозначных границ отмечено как `unclassified`. Сгенерированный код не выполняется.
+Preparation downloads the datasets and tokenizer, then verifies the input and reference hashes. No models run. `build/analysis/summary.json` includes [first-pass scores](quality.py) and vocabulary choices by response region. The `test/` and `mixed/` subdirectories contain per-response `quality.jsonl.gz` files. In `mixed/rounds.json`, the first token after the anchor determines the region. Code fences delimit the Python block. Ambiguous regions are `unclassified`.
 
-На Mixed проверка структуры требует букв до и после единственного блока Python и синтаксически разбираемой функции с нужным именем. Язык и смысл объяснений, ход разбора и корректность программы по примерам эта проверка не устанавливает. Для разметки участков первого прохода достаточно одной пары границ кода, даже если проверка структуры не пройдена.
+The Mixed format check requires text on either side of one Python block and a parseable function with the requested name. A single pair of code fences suffices for region labels even when the response fails the format check. We did not grade the explanation or execute any generated code.
 
-[Генератор таблиц и графика](publish.py) читает `summary.json` и записывает `measurements.md` и `task-speed.svg` рядом с ним. Для пересчёта таблиц статьи и сборки PDF см. [инструкцию по LaTeX](../paper/README.md).
+The [publisher](publish.py) writes `measurements.md` and `task-speed.svg` next to the summary. See the [paper guide](../paper/README.md) to regenerate the TeX numbers and build the PDF.
 
-### Повторить все шесть этапов на Apple Silicon
+### Repeat the six stages on Apple Silicon
 
-Используйте отдельную среду для конвертации EAGLE-3. Упаковка проверяет результат по хешу. Калибровка и тест используют собственные выходные каталоги. Подключите питание, оставьте один активный замер и избегайте другой нагрузки. Загрузка, прогрев и обработка входа измеряются отдельно от скорости декодирования.
+Use a plugged-in Apple Silicon Mac with Metal, the development tools listed in [setup](../docs/usage.md), Node.js and Python 3.12. Run one measurement at a time with the machine otherwise idle. Loading, warm-up and prompt processing are timed separately. The converter for EAGLE-3 uses its own environment and the packer verifies the converted file.
 
 ```sh
+python3 -m venv build/qwen/env
+source build/qwen/env/bin/activate
 python3 -m pip install -r evaluation/requirements.txt
 sh src/Qwen3-1.7B/build.sh
 python3 -m venv build/qwen-convert
 build/qwen-convert/bin/python -m pip install -r evaluation/conversion-requirements.txt
 python3 scripts/qwen.py prepare --download --baselines --converter-python build/qwen-convert/bin/python
 python3 evaluation/data/prepare.py --download
+```
+
+These steps also prepare the Qwen cache for the follow-up studies. When using a separate ORX checkout, set `ADAPTIVE_CACHE` in its launch environment to the **absolute** path of this checkout’s `build/` directory. The [launch scripts](cache.sh) otherwise look in the current checkout’s `build/`.
+
+```sh
 python3 -m evaluation.reproduce repeat-01 --through train
 ```
 
-| Этап | Что проверить |
+| Stage | What to check |
 |---|---|
-| verify | Штатный DSpark K4, полная и четыре короткие головы, сверка с CPU, признаки и n-gram на пяти отладочных входах |
-| teacher | Метки пяти голов на одних и тех же префиксах из 240 train и 60 cal |
-| calibrate | 31 конфигурация на 60 cal, выбор Fixed и Fixed 8K, параметров драфтеров и цен |
-| train | Обучение и выбор эпохи, равенство решений Python и C++, измерение пяти режимов на cal |
-| test | 14 режимов, 120 других запросов, два прохода в разном порядке |
-| mixed | 12 длинных запросов с переходами между кодом и пояснениями, два прохода |
+| `verify` | Stock DSpark K4, Full and four pruned heads, CPU checks, token features and n-gram on five development prompts |
+| `teacher` | Labels for all five heads on shared prefixes from 240 training and 60 calibration prompts |
+| `calibrate` | 31 configurations on 60 prompts, the best fixed and fixed 8K vocabularies, drafter settings and costs |
+| `train` | Fit and epoch selection, Python/C++ agreement and five modes on calibration inputs |
+| `test` | 14 modes on 120 new prompts, with a different order on each of two passes |
+| `mixed` | Two passes on 12 longer prompts combining explanations and code |
 
-Сначала проверьте `build/qwen/replications/repeat-01/data/train/`. Файл `model.json` содержит цены, λ, выбранную эпоху и хеш весов. Файл `validation.json` показывает результат сверки решений, а `summary.json` — скорость на калибровке. При продолжении без изменений уже завершённые этапы переиспользуются.
+Inspect `build/qwen/replications/repeat-01/data/train/`. The file `model.json` records costs, λ, the selected epoch and the weight digest. Check `validation.json` for decision agreement and `summary.json` for calibration speed. Resume to reuse completed stages with unchanged settings.
 
 ```sh
 python3 -m evaluation.reproduce repeat-01 --resume
 ```
 
-[Локальный запуск](reproduce.py) использует тот же [код измерения](study.py), что и ORX. Новая серия получает свои цены и веса. Исходные данные каждого запуска остаются в `build/qwen/runs/`. В `build/qwen/replications/repeat-01/` сохраняются конфигурации, `runs.json`, переносимые записи `data/` и итоговый расчёт `analysis/`. Повтор не меняет веса демонстрации или результаты статьи. Для пересчёта собственных записей передайте `--data build/qwen/replications/repeat-01/data` в команду анализа.
+The [local runner](reproduce.py) shares the [measurement code](study.py) with ORX. A repeat produces its own costs and weights. Raw files stay in `build/qwen/runs/`. Each replication directory contains configurations, `runs.json`, portable `data/` and final `analysis/`. The demo weights and released results remain intact. To analyze the new records, pass `--data build/qwen/replications/repeat-01/data` to `evaluation.analyze`.
 
-### Где искать исходные измерения
+### Original run identifiers
 
-В [манифесте выпуска](../results/runs.json) указаны идентификаторы ORX и ревизии для всех этапов. Ветка `research/qwen-retention` содержит подробные материалы в `experiments/qwen3-retention/`, включая снимки исходников и логи. В рабочем проекте с этой веткой доступен индекс результатов.
-
-```sh
-git show research/qwen-retention:experiments/qwen3-retention/results.md
-```
+The [release manifest](../results/dspark/runs.json) lists ORX IDs and source revisions for each stage. If the optional `research/qwen-retention` branch is present, inspect its original experiment index with `git show research/qwen-retention:experiments/qwen3-retention/results.md`.

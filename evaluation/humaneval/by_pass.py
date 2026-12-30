@@ -53,14 +53,14 @@ def describe(folder, number, dest):
     with lines:
         rows = [r for r in (json.loads(s) for s in lines if s.endswith("\n")) if r["rep"] == number - 1]
     result = analyze_pass(rows, methods, panel, number - 1)
-    output = [f"# HumanEval Python · {state['model']} · проход {number}", "",
-              f"Отдельная оценка по одному проходу. ORX `{state['run']}`, коммит `{state['revision']}`. "
-              "Основной протокол требует объединить оба прохода. Здесь интервалы описательные, "
-              f"с повторной выборкой {BLOCKS} блоков, {RESAMPLES} повторов, seed {SEED}. "
-              "Положительная разница означает, что Round быстрее.", ""]
+    output = [f"# HumanEval Python · {state['model']} · pass {number}", "",
+              f"This standalone estimate covers one pass of ORX `{state['run']}` at `{state['revision']}`. "
+              "The primary analysis requires both passes. Intervals here are descriptive and use "
+              f"{RESAMPLES:,} resamples of {BLOCKS} blocks with seed {SEED}. "
+              "A positive change favors Adaptive-DSpark.", ""]
     for name, group in result.items():
         output += [f"## {NAMES[name]} · {task_count(group['tasks'])}", "",
-                   "| Метод | Токенов/с | Разница Round | Парный 95% интервал | По лимиту | Различия с AR, ID / стоп |",
+                   "| Method | Tokens/s | Adaptive-DSpark change | Paired 95% CI | At limit | AR differences, IDs / stop |",
                    "| --- | ---: | ---: | ---: | ---: | ---: |"]
         for m, stat in sorted(group["methods"].items(), key=lambda item: -item[1]["tps"]):
             c = group["contrasts"].get(m)

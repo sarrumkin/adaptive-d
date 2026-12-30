@@ -1,6 +1,6 @@
 {
   "run": "d45a82e3-f447-401e-9a0c-5b549046745f",
-  "manifest_sha256": "0afdcbaee54f31614cd3563555eb4f103ca38174489f14730d14663c1ef0c1f2",
+  "manifest_sha256": "a194029ec99f89ab53fec81e3056da152e133217bde1153eb13e0de5d6f74c84",
   "series": 288,
   "checked_rounds": {
     "fr32": 9288,

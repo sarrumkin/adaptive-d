@@ -7,7 +7,7 @@ import platform
 import shutil
 import subprocess
 
-from evaluation.design import ROOT, read, save, sha
+from evaluation.design import DSPARK_RESULTS, ROOT, protocol_sha256, read, save, sha
 from evaluation.engine import DRAFT, TARGET
 from evaluation.humaneval import panel as human
 from scripts.assets import ASSETS
@@ -65,7 +65,7 @@ def prepare(work, cache, launch):
             raise ValueError(f"Unexpected {folder} cache")
     expected = expected_inputs()
     verify_files(work, expected)
-    if sha(DSPARK) != read(ROOT / "results/locked.json")["weights_sha256"]:
+    if sha(DSPARK) != read(DSPARK_RESULTS / "locked.json")["weights_sha256"]:
         raise ValueError("The previous Adaptive-DSpark weights have changed")
     built = work / "engine.json"
     if not built.exists():
@@ -87,7 +87,7 @@ def prepare(work, cache, launch):
                 packages={name: version(name) for name in ("numpy", "mlx", "mlx-metal", "gguf",
                                                            "tokenizers", "sacrebleu")},
                 inputs=expected, humaneval=sha(human.INDEX), dspark=sha(DSPARK),
-                protocol_sha256=sha(PROTOCOL))
+                protocol_sha256=protocol_sha256(PROTOCOL))
     return work, info
 
 

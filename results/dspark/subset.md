@@ -1,4 +1,6 @@
-# Qwen3-1.7B · 108 prompts
+# Adaptive-DSpark on Qwen3-1.7B · 108 prompts
+
+**Round** is Adaptive-DSpark. **Once** keeps the first router decision. This run supplies the DSpark controls for the paper. Table 3 compares both adaptive drafters in a [later joint run](../dflash2/measurements.md#paper-subset).
 
 We separated the 12 Spanish-to-German FLORES translations after reviewing the [original 120-prompt test](measurements.md). All XQuAD questions remain. Each method uses the same nine prompts per block, 12 blocks and two passes (216 responses). The [calibrated settings](locked.json) and the separate Mixed test are unchanged.
 
@@ -23,7 +25,7 @@ Decode TPS pools output tokens after the first token of each response, including
 
 ## Paired comparisons
 
-The [bootstrap](../evaluation/comparisons.py) uses 50,000 resamples of 12 whole blocks (seed 20261228), keeping both passes and all methods together. Intervals describe this subset and do not account for its selection. Wins count blocks with higher pooled TPS for the first method.
+The [bootstrap](../../evaluation/comparisons.py) uses 50,000 resamples of 12 whole blocks (seed 20261228), keeping both passes and all methods together. Intervals describe this subset and do not account for its selection. Wins count blocks with higher pooled TPS for the first method.
 
 | Comparison | TPS change | 95% CI (%) | Wins |
 | --- | ---: | ---: | ---: |

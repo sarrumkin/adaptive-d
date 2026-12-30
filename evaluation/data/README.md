@@ -2,6 +2,8 @@
 
 The release contains four ordered ID lists, a compact table of lexical features, the original Mixed tasks and the information needed to reconstruct the other prompts. The target model keeps its entire vocabulary.
 
+[prompts.json](prompts.json) contains the original multilingual instructions and development prompts. [mixed.json](mixed.json) supplies the bilingual tasks and examples. These are experimental inputs. Changing their wording or whitespace changes the token IDs checked against the [input manifest](manifest.json). The Python and JavaScript tasks share one instruction template with [HumanEval](../humaneval/panel.py).
+
 ## Reproduce the inputs
 
 Run these commands at the repository root. The reference environment is CPython 3.12.7. Downloads use curl.

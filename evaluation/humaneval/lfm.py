@@ -56,7 +56,7 @@ def main():
         out = ROOT / "build/measurement"
         out.mkdir(parents=True, exist_ok=False)
         benchmark(out, "LFM2.5-2.6B Q8_0", LFM_METHODS, "full",
-                  *setup(args.work.resolve(), args.source, out), protocol="lfm.md")
+                  *setup(args.work.resolve(), args.source, out), protocol="humaneval-lfm.md")
 
 
 if __name__ == "__main__":

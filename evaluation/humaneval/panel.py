@@ -9,15 +9,15 @@ from pathlib import Path
 import struct
 import subprocess
 
-from ..data import render
-from ..design import ROOT, read, sha
+from ..data import PROMPTS, render
+from ..design import DSPARK_RESULTS, ROOT, read, sha
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
 SOURCE = read(DATA / "sources.json")["HumanEval.jsonl.gz"]
-PREVIOUS = ROOT / "results/data/panel.tsv"
+PREVIOUS = DSPARK_RESULTS / "data/panel.tsv"
 ARCHIVE = DATA / "previous.tsv"
-HEADER = "Implement this Python function. Return the complete function only, with no explanation."
+HEADER = PROMPTS["code"].format(lang="Python")
 BLOCKS = 16
 PANELS = ("heldout", "all", "unseen")
 INDEX = HERE / "panel.tsv"

@@ -1,4 +1,6 @@
-# Qwen3-1.7B measurements
+# Original Adaptive-DSpark study on Qwen3-1.7B
+
+**Round** is Adaptive-DSpark. **Once** keeps the first router decision. Full uses the full vocabulary in the same DSpark K4 engine. See the [joint Qwen study](../../results/dflash2/README.md) for Adaptive-DFlash2.
 
 Calibration selected **FR32** as Fixed and **Python** as the best fixed 8K head. These choices are shared across tasks and held-out panels.
 
@@ -217,4 +219,4 @@ These estimates use six tuning blocks and one pass. The stock comparison and the
 | Round vs Once | +8.49% | +5.27 to +11.65 | 6/6 |
 | Round vs Round (Full + FR32) | +2.20% | +1.66 to +2.94 | 6/6 |
 
-[Audited summary](summary.json) · [Protocol](../evaluation/protocol.md) · [Reproduction](../evaluation/README.md)
+[Audited summary](summary.json) · [Protocol](../../evaluation/protocols/dspark.md) · [Reproduction](../../evaluation/README.md)

@@ -11,7 +11,7 @@ import numpy as np
 from src import QWEN_ARTIFACTS
 
 from .comparisons import analyze_panel, paired, resample, RESAMPLES, SEED
-from .design import ROOT, read, save, select, sha
+from .design import DSPARK_RESULTS, ROOT, read, save, select, sha
 from .engine import tps
 from .evidence import check_lineage, check_rows, panel_index
 from .traces import EVENT, HEADS, ROUTED, check_trace, vocabulary_ids
@@ -251,7 +251,7 @@ def analyze(root, work, out, splits, *, timing_only=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=ROOT / "results/data")
+    parser.add_argument("--data", type=Path, default=DSPARK_RESULTS / "data")
     parser.add_argument("--work", type=Path, default=ROOT / "build/qwen")
     parser.add_argument("--out", type=Path, default=ROOT / "build/analysis")
     parser.add_argument("--splits", nargs="+", choices=("test", "mixed"), default=["test", "mixed"])

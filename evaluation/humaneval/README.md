@@ -1,36 +1,12 @@
-# HumanEval Python на Apple Silicon
+# HumanEval Python on Apple Silicon
 
-[Протокол Qwen](protocol.md) · [Протокол LFM](lfm.md) · [Порядок входов](panel.tsv) · [История LFM](lfm-history.json)
+[Results](../../results/humaneval/README.md) · [Qwen protocol](../protocols/humaneval-qwen.md) · [LFM protocol](../protocols/humaneval-lfm.md) · [Prompt order](panel.tsv) · [LFM task history](lfm-history.json)
 
-## Подготовка
+These two runs test **Adaptive-DSpark** on Qwen and LFM. For both adaptive drafters on Qwen, see the [joint DFlash2 study](../dflash2/README.md). The benchmark measures generation throughput and agreement with greedy decoding. We did not execute generated code.
 
-Входной архив HumanEval загружается по версии из [реестра](../data/sources.json) и сверяется с SHA-256. Для автономного запуска положите его в `build/humaneval/HumanEval.jsonl.gz` внутри снимка или задайте `--source /path/to/HumanEval.jsonl.gz`. Скрипты читают модели из `ADAPTIVE_CACHE`. По умолчанию это локальный каталог `$HOME/Documents/ChatGPT/Speculative Decoding/build`. Кэш не изменяется.
+## Check existing results
 
-- Qwen использует `qwen/env/bin/python` (CPython 3.12.7, NumPy 2.2.6, tokenizers 0.22.2) и файлы из [инструкции подготовки](../README.md) в `qwen/{models,metal,vocabularies,patched}`. Для точного повтора проверяются хеши десяти двоичных файлов из [калиброванной сборки](../../results/data/test/provenance.json). Независимая пересборка может дать другие хеши.
-- Для LFM в корне кэша нужны обе GGUF LFM Q8_0, пакет `adaptive.bin` и исходники `llama.cpp.tar.gz` из [реестра весов](../../artifacts/assets.json). Скрипт использует то же окружение Python, CMake и компилятор Apple. Сборка для всех режимов LFM создаётся один раз внутри снимка.
-
-## Запуск
-
-В локальном проекте ORX без синхронизации с GitHub создайте два отдельных корневых эксперимента на зафиксированных коммитах с командами из таблицы. Используйте `orx exp view set` с параметрами `--config` для плана и `--file` для отображения. Для LFM в представлении замените FR32 на Full и `fr32_tps` на `full_tps`.
-
-| Модель | Коммит | Команда ORX | План |
-|---|---|---|---|
-| Qwen3-1.7B | `5dcaf66` | `sh evaluation/humaneval/local.sh` | [qwen.json](qwen.json) |
-| LFM2.5-2.6B | `1a91ac2` | `sh evaluation/humaneval/lfm.sh` | [lfm.json](lfm.json) |
-
-Запускайте только один эксперимент за раз на питании от сети. Диспетчер запускайте из рабочей копии с обоими протоколами и актуальной версией [sequence.py](sequence.py). Вместо переменных подставьте ID экспериментов и ID запуска Qwen, который напечатает команда без `--estimate`. Для каждого нового повтора нужны отдельные ID экспериментов. Флаг `--out` направляет повтор в отдельный каталог, сохраняя исходные результаты.
-
-```sh
-orx exp run "$QWEN_EXPERIMENT" --backend local --estimate
-orx exp run "$QWEN_EXPERIMENT" --backend local
-python3 -m evaluation.humaneval.sequence "$QWEN_EXPERIMENT" "$QWEN_RUN" "$LFM_EXPERIMENT" --out "build/humaneval-$QWEN_RUN"
-```
-
-[Диспетчер](sequence.py) проверит завершение Qwen, пересчитает все оценки и сохранит их в подкаталоге `qwen`. Только затем запустит LFM, если у него ещё нет запуска. Экспорт LFM попадёт в соседний подкаталог `lfm`. При неудаче первого задания последовательность остановится. По умолчанию каталог экспорта — `results/humaneval`. Только с флагом `--record-on orx/humaneval` диспетчер делает Git-коммиты новых файлов внутри этого каталога в указанной ветке.
-
-## Проверка без моделей
-
-Нужны CPython 3.12 и NumPy. [Проверка](results.py) сверяет расписание, данные сервера, условия измерений, состав выборок, артефакты и пересчитанные интервалы. Полные проверки кода запуска в тестах используют также tokenizers.
+Use Python 3.12 and NumPy from the repository root. Tests for the run writer also use `tokenizers`.
 
 ```sh
 python3 -m unittest discover -s tests -p 'test_humaneval*.py'
@@ -39,29 +15,56 @@ python3 -m evaluation.humaneval.results results/humaneval/lfm
 python3 -m evaluation.humaneval.analyze results/humaneval/lfm --extra
 ```
 
-Каждая папка результатов содержит ответы по запросам, серверные времена и условия серий, отдельную проверку до замеров, выбор словаря по раундам, версии входов и бинарников, парные оценки и контрольные суммы. `summary.json` содержит три предзаданных среза модели, `additional.json` — общий срез и для LFM также срез v2.0. Поля `differences` перечисляют все расхождения с AR по заданию и проходу. Сырые попытки остаются в выделенном каталоге запуска ORX.
+[The verifier](results.py) checks the schedule, server records, measurement conditions, subsets, asset identities and recomputed intervals. Each release folder includes responses, timings, an unscored precheck, round decisions, input and binary versions, paired estimates and checksums. The raw attempts remain in the corresponding ORX run directory.
 
-При проверке архива все срезы заново вычисляются по ответам. Конец последовательности сверяется с последним токеном независимо от сравнения с AR. Для Qwen допустимы ID 151643 и 151645, для LFM — 124895 и 124900. Если остановка произошла по лимиту, ни один из этих ID соответствующей модели не должен встречаться в ответе.
+- `summary.json` contains three predefined subsets. `additional.json` adds the common subset and, for LFM, the v2.0 exclusion rule.
+- `differences` lists every departure from AR by task and pass.
+- We check EOS against the final token independently of AR. Qwen uses 151643 and 151645. LFM uses 124895 and 124900. A response stopped at the limit must contain none of its model’s EOS IDs.
 
-Оценки для отдельного полного прохода можно пересчитать независимо по выходным данным ORX или по сохранённому архиву. Последний аргумент задаёт отдельный выходной каталог для прохода. Оценки по одному проходу описательные, основной результат требует обоих проходов.
+For a descriptive estimate from a single completed pass, use a fresh destination for each pass. The primary comparison pools both.
 
 ```sh
 python3 -m evaluation.humaneval.by_pass results/humaneval/qwen 1 build/qwen-first
 python3 -m evaluation.humaneval.by_pass results/humaneval/qwen 2 build/qwen-second
 ```
 
-## Дополнительные проверки
+## Prepare an independent run
 
-[Аудит пересечений LFM](overlap.py) читает локальные архивы ORX, считает ID задач Python и родственных заданий JavaScript. Для Python отдельно ищет в запросах полный текст задачи после нормализации пробельных символов. [Результаты сверки](../../results/humaneval/lfm-overlap.json) включают контрольные суммы первоисточников. В архиве обучающей панели 528 строк, включая варианты с пояснениями. Сравнение не исключает семантических дублей с другим текстом.
+The input archive uses the [pinned HumanEval source and SHA-256 digest](../data/sources.json). To work offline, place it in `build/humaneval/HumanEval.jsonl.gz` inside the snapshot or pass `--source /path/to/HumanEval.jsonl.gz`. Set `ADAPTIVE_CACHE` in the ORX launch environment to the absolute path of the prepared build directory. The scripts use the current checkout’s `build/` by default and read the model cache without modifying it.
 
-[Аудит измерений](audit.py) сверяет настройки и контрольные суммы с зафиксированной калибровкой. Проверяет, что сохранённые события соответствуют выходным токенам, словарям и счётчикам серверов. Сопоставляет повторы по каждой задаче и методу. Если какую-либо серию пришлось повторить, отдельно оценивает эффект без затронутых блоков целиком, на всех оставшихся задачах основной выборки и в обоих проходах сразу. Это дополнительная проверка устойчивости после отключения питания. В основной результат входят все предусмотренные протоколом блоки.
+- **Qwen** uses `qwen/env/bin/python` (CPython 3.12.7, NumPy 2.2.6, tokenizers 0.22.2) and the [prepared Qwen files](../README.md#repeat-the-six-stages-on-apple-silicon) in `qwen/{models,metal,vocabularies,patched}`. Exact replication checks ten binary digests from the [calibrated build](../../results/dspark/data/test/provenance.json). An independent rebuild can produce different hashes.
+- **LFM** needs both LFM Q8_0 GGUF files, `adaptive.bin` and `llama.cpp.tar.gz` at the cache root. See the [asset manifest](../../artifacts/assets.json) and [LFM setup](../../docs/usage.md#lfm25-26b). This run uses the same Python environment, CMake and Apple compiler. The script builds one LFM runtime for all modes inside the snapshot.
 
-Поле `agreement.cases` объединяет одинаковые варианты ответа внутри задачи и прохода. Номер прохода `rep` начинается с нуля, позиция первого различия `first.position` — с единицы. В `round_vs_control_differences` перечислены прямые расхождения Round с постоянным словарём, выбранным на калибровке.
+## Run in local ORX
 
-Дополнительный срез `heldout_all_agree` введён после обнаружения первого расхождения на LFM. Из основной выборки удаляем целиком задачу, если хотя бы один метод хотя бы в одном проходе отличается от AR по ID или остановке. Если такие задачи есть, заново считаем главную пару по оставшимся блокам. Отбор зависит от выходов, поэтому интервал описательный. Основной протокол сохраняет все ответы и требует полного совпадения Round с AR для вывода о выигрыше.
+Create two separate root experiments in a local project with GitHub synchronization disabled. The table identifies the original source revisions. Use `orx exp view set` with `--config` for the plan and `--file` for the [view](view.xml). For LFM, substitute Full for FR32 and `full_tps` for `fr32_tps` in the view.
+
+| Model | Revision | ORX command | Plan |
+|---|---|---|---|
+| Qwen3-1.7B | `5dcaf66` | `sh evaluation/humaneval/local.sh` | [qwen.json](qwen.json) |
+| LFM2.5-2.6B | `1a91ac2` | `sh evaluation/humaneval/lfm.sh` | [lfm.json](lfm.json) |
+
+Run one experiment at a time on AC power. Use a checkout with both protocols and the current [sequence driver](sequence.py). Supply fresh experiment IDs for each repeat. Set `QWEN_RUN` to the run ID printed by the second command. A separate `--out` directory preserves the original measurements.
 
 ```sh
-python3 -m evaluation.humaneval.overlap
+orx exp run "$QWEN_EXPERIMENT" --backend local --estimate
+orx exp run "$QWEN_EXPERIMENT" --backend local
+python3 -m evaluation.humaneval.sequence "$QWEN_EXPERIMENT" "$QWEN_RUN" "$LFM_EXPERIMENT" --out "build/humaneval-$QWEN_RUN"
+```
+
+The driver waits for Qwen, recomputes its scores and exports to `qwen/`. It then starts LFM if that experiment has no previous run, exporting to `lfm/`. A failed Qwen run stops the sequence. The default output is `results/humaneval/`. Only `--record-on orx/humaneval` requests Git commits for new files in that directory on the dedicated experiment branch.
+
+## Additional checks
+
+```sh
 python3 -m evaluation.humaneval.audit results/humaneval/qwen
 python3 -m evaluation.humaneval.audit results/humaneval/lfm
 ```
+
+The [measurement audit](audit.py) checks settings and digests against calibration. It reconciles trace events with output IDs, vocabularies and server counters and compares passes by task and method. After a retry, it estimates sensitivity by removing each affected block from both passes. The primary analysis retains all scheduled blocks.
+
+The field `agreement.cases` groups identical response variants within a task and pass. The pass index `rep` starts at zero and `first.position` starts at one. `round_vs_control_differences` lists direct differences between Adaptive-DSpark and the fixed calibration winner.
+
+We added `heldout_all_agree` after the first LFM discrepancy. It removes an entire task if any method differs from AR in token IDs or stop reason on either pass. The recalculated interval is descriptive because selection depends on outputs. The original protocol keeps all responses and requires exact AR agreement for a positive conclusion.
+
+The [LFM overlap audit](overlap.py) uses local ORX archives. It counts Python task IDs and related JavaScript tasks, then searches for complete Python prompts after whitespace normalization. [Saved results and source hashes](../../results/humaneval/lfm-overlap.json) cover 528 training records including explanation variants. Semantically equivalent prompts with different wording may remain. With those archives available, run `python3 -m evaluation.humaneval.overlap`.

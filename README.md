@@ -1,14 +1,14 @@
 # Adaptive D
 
-**Adaptive Vocabulary Routing (AVR) for diffusion-based speculative decoding.** An answer can start in Russian, switch to Python, then return to prose. Before each draft block, a small router chooses which tokens the drafter should score. The target model always verifies with its full vocabulary.
+**Adaptive Vocabulary Routing (AVR) for diffusion-based speculative decoding.** A small language model, the drafter, proposes several tokens at once. The target model verifies them. AVR speeds up the drafter by choosing which tokens to score before each draft block. When an answer switches from a Russian explanation to Python code, the router can switch vocabularies with it. The target always uses its full vocabulary.
 
-[Paper](paper/main.pdf) · [LaTeX and data](paper/README.md) · [Results and measurements](results/README.md) · [Reproduce the study](evaluation/README.md) · [Quick start](#quick-start)
+[Read the paper](paper/main.pdf) · [Results by experiment](results/README.md) · [Check the numbers](#verify-the-paper) · [Run a model](#quick-start) · [Explore the code](#repository-structure)
 
-**Adaptive-DSpark** runs with Qwen3-1.7B and LFM2.5-2.6B. **Adaptive-DFlash2** runs with Qwen3-1.7B. The two Qwen drafters share the same five vocabularies and selection rule. Each has its own trained router and timing measurements.
+**Adaptive-DSpark** runs with Qwen3-1.7B and LFM2.5-2.6B. **Adaptive-DFlash2** runs with Qwen3-1.7B. The two Qwen drafters share [five vocabularies and a selection rule](docs/architecture.md). Each has its own trained router and timing measurements.
 
 ## Qwen3-1.7B on Apple M1 Pro
 
-On 108 prompts covering translation, passage QA, math and code, **Adaptive-DSpark reached 99.12 tokens/s and Adaptive-DFlash2 reached 94.64**. Both beat stock DSpark, DFlash2 and EAGLE-3 in all 12 blocks. On the full HumanEval benchmark, the two adaptive drafters ranked first and second among the methods tested.
+On 108 prompts covering translation, passage QA, math and code, **Adaptive-DSpark reached 99.12 tokens/s and Adaptive-DFlash2 reached 94.64**. Both outperformed stock DSpark, DFlash2 and EAGLE-3 in all 12 blocks of nine prompts. On the full HumanEval benchmark, the two adaptive drafters ranked first and second among the methods tested.
 
 | Method | 108 prompts, tokens/s | HumanEval (164), tokens/s |
 |---|---:|---:|
@@ -20,27 +20,34 @@ On 108 prompts covering translation, passage QA, math and code, **Adaptive-DSpar
 | n-gram | 97.88 | 126.12 |
 | Autoregressive (AR) | 78.77 | 78.59 |
 
-Each column comes from a [joint run](results/dflash2/README.md) with one request at a time. We divide total output tokens after the first token of each response by total decode time. All Qwen methods matched AR token IDs and stop reasons on both passes. HumanEval measures generation speed here. We did not execute the generated code. [HumanEval inputs and overlap checks](paper/evidence/README.md)
+Each column comes from a [joint run](results/dflash2/README.md) with one request at a time and two passes over the prompts. We divide total output tokens after the first token of each response by total decode time. All Qwen methods matched AR token IDs and stop reasons on both passes. HumanEval measures generation speed here. We did not execute the generated code. [HumanEval inputs and overlap checks](paper/evidence/README.md)
 
-**What does the router add?** Against the fastest fixed vocabulary on calibration, AVR improved throughput by 5.64% for DSpark and 3.37% for DFlash2 on the main test set. Each comparison uses its own matched controls. The [original DSpark run](results/subset.md) measured 98.37 tokens/s for Adaptive-DSpark and 93.12 for FR32. On 12 additional prompts that mix prose and code, revisiting the decision every round improved throughput over choosing once by 17.77% for DSpark and 2.61% for DFlash2. [Follow one response](results/README.md#смена-словаря-внутри-ответа)
+**What does the router add?** Compared with FR32, the fastest fixed vocabulary on calibration, AVR improved throughput by 5.64% for DSpark and 3.37% for DFlash2. The [DSpark control run](results/dspark/subset.md) measured 98.37 tokens/s for Adaptive-DSpark and 93.12 for FR32. The table above uses a separate run of both adaptive drafters.
 
-We selected the [108-prompt subset](results/subset.md) after the initial DSpark measurements, excluding 12 Spanish-to-German prompts because we had no German vocabulary. The [DFlash2 protocol](evaluation/adaptive-dflash2.md) specified this subset as a secondary analysis. On the original 120 prompts, AVR improved throughput over FR32 by 4.86% for [DSpark](results/measurements.md) and 2.64% for [DFlash2](results/dflash2/README.md).
+On 12 prompts mixing prose and code, choosing again before each block improved throughput over choosing once by 17.77% for DSpark and 2.61% for DFlash2. [Follow one response](results/dspark/README.md#switching-vocabularies-within-a-response)
+
+We selected the [108-prompt subset](results/dspark/subset.md) after the initial DSpark measurements, excluding 12 Spanish-to-German prompts because we had no German vocabulary. The [DFlash2 protocol](evaluation/protocols/dflash2.md) specified this subset as a secondary analysis. On the original 120 prompts, AVR improved throughput over FR32 by 4.86% for [DSpark](results/dspark/measurements.md) and 2.64% for [DFlash2](results/dflash2/README.md).
 
 ## LFM2.5-2.6B on Apple M1 Pro
 
-We found no public DFlash2 or EAGLE-3 weights for LFM at the time of the study. On a separate set of 108 prompts with the same task mix, Adaptive-DSpark reached **76.14 tokens/s**, up 42.82% over AR and 3.84% over the best fixed choice, the full vocabulary. On HumanEval it reached **96.42 tokens/s**, or 1.77 times AR throughput. Outputs differed from AR on one task in each set. [LFM measurements](results/humaneval/README.md) · [LFM setup](docs/usage.md#lfm25-26b)
+We found no public DFlash2 or EAGLE-3 weights for LFM at the time of the study. On a separate set of 108 prompts with the same task mix, Adaptive-DSpark reached **76.14 tokens/s**, up 42.82% over AR and 3.84% over the best fixed choice, the full vocabulary. On HumanEval it reached **96.42 tokens/s**, or 1.77 times AR throughput. Outputs differed from AR on one task in each set. [LFM measurements](results/README.md#paper-results) · [LFM setup](docs/usage.md#lfm25-26b)
 
-To verify the four results tables offline, install NumPy and run `python3 paper/measure.py --check` from the repository root. [Data sources and matched runs](paper/README.md#verify-the-numbers)
+## Verify the paper
 
-## Quick start
-
-Use an Apple Silicon Mac with Metal, Xcode Command Line Tools, CMake and Python 3.12. The examples below use Qwen3-1.7B. Each downloads the pinned llama.cpp sources and two Q8_0 models on demand. The trained routers and token lists ship with the project.
+The repository includes the measured outputs and timings. From the repository root, run the following commands with Python 3.12. Once NumPy is installed, verification works offline on a CPU without any model downloads.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install numpy==2.2.6
+python3 paper/measure.py --check
 ```
+
+The check recomputes the numbers for Tables 3–6 and the routing example, then compares them with [the paper’s TeX inputs](paper/numbers.tex). [Results by experiment](results/README.md) · [Raw records and checksums](paper/evidence/README.md) · [Reproduce the experiments](evaluation/README.md) · [Build the paper](paper/README.md)
+
+## Quick start
+
+For inference, use the Python environment above on an Apple Silicon Mac with Metal, Xcode Command Line Tools and CMake. The examples below download pinned llama.cpp sources and Q8_0 models for Qwen3-1.7B. The trained routers and token lists ship with the project. [Run LFM instead](docs/usage.md#lfm25-26b) · [Offline setup](docs/usage.md#offline-setup)
 
 ### Adaptive-DSpark
 
@@ -59,7 +66,7 @@ adaptive pos=72 head=russian L=4
 adaptive pos=73 head=russian L=4
 ```
 
-Each head names a set of candidate tokens. A switch can happen even within a sentence. Use `--mode once` to keep the first decision or `--mode python` to force a particular head. The default is Round with four draft positions and up to four verifications (K4/L4). Set `--verification l2` for a fixed two-position limit. [Other modes, offline setup and tests](docs/usage.md)
+Each head names a set of candidate tokens. A switch can happen even within a sentence. Use `--mode once` to keep the first decision or `--mode python` to force a particular head. By default the router chooses again before every draft. Each draft has four positions and the target checks up to four proposed tokens together (K4/L4). Set `--verification l2` for a fixed two-position limit. [Other modes, offline setup and tests](docs/usage.md)
 
 ### Adaptive-DFlash2
 
@@ -83,7 +90,7 @@ python3 scripts/qwen.py --drafter dflash2 run "Show the Python code for is_even(
 | Python | 8,192 | 8,192 |
 | Spanish | 8,192 | 8,192 |
 
-Russian, Python and Spanish have the same width and different token IDs. Switching between them changes which tokens can be proposed at a given cost. Only the chosen head runs during generation. The router sees no task label.
+FR32 contains frequent tokens across domains. Russian, Python and Spanish have the same width and different token IDs. Switching between them changes which tokens can be proposed at a given cost. Only the chosen head runs during generation. The router sees no task label.
 
 ### One DSpark round
 
@@ -160,9 +167,31 @@ flowchart TD
 
 [Architecture](docs/architecture.md) · [Token lists](docs/pruning.md) · [Training and calibration](docs/training.md)
 
+## Repository structure
+
+| Directory | Start here |
+|---|---|
+| [paper/](paper/README.md) | [PDF](paper/main.pdf), LaTeX, figures and the [mapping from tables to measurements](paper/README.md#verify-the-numbers) |
+| [results/](results/README.md) | Joint [Qwen comparison](results/dflash2/README.md), [DSpark controls](results/dspark/README.md) and [HumanEval runs](results/humaneval/README.md) |
+| [evaluation/](evaluation/README.md) | [Datasets](evaluation/data/README.md), [protocols](evaluation/protocols/README.md), benchmark runners and offline checks |
+| [docs/](docs/README.md) | [How AVR works](docs/architecture.md), [vocabulary construction](docs/pruning.md), [training](docs/training.md) and [usage](docs/usage.md) |
+| [src/](src/README.md) | Runtime code for each target, llama.cpp patches and vocabulary packers |
+| [scripts/](scripts/) | [Qwen commands](scripts/qwen.py) and LFM [build](scripts/build.py), [prepare](scripts/prepare.py) and [run](scripts/run.py) scripts |
+| [artifacts/](artifacts/README.md) | Trained router weights, vocabulary IDs, lexical features and the [model download manifest](artifacts/assets.json) |
+| [training/](training/) | [Label construction](training/labels.py), [shared loss](training/train.py) and [Qwen calibration](training/qwen.py) |
+| [tests/](tests/) | [Offline checks and optional Metal tests](docs/usage.md#tests) |
+| [versions/](versions/) | [Earlier Adaptive-DSpark releases](CHANGELOG.md) |
+
+Each target has matching directories under `src/` and `artifacts/`. The setup scripts use the [download URLs and SHA-256 checksums](artifacts/assets.json) to fetch the base models into `build/`.
+
+| Target | Source code | Router weights | Token lists |
+|---|---|---|---|
+| Qwen3-1.7B | [DSpark](src/Qwen3-1.7B/router/) · [DFlash2](src/Qwen3-1.7B/dflash2/) | [DSpark](artifacts/Qwen3-1.7B/router/) · [DFlash2](artifacts/Qwen3-1.7B/dflash2/) | [vocabularies/](artifacts/Qwen3-1.7B/vocabularies/) |
+| LFM2.5-2.6B | [src/LFM2.5-2.6B/](src/LFM2.5-2.6B/) | [router/](artifacts/LFM2.5-2.6B/router/) | [vocabularies/](artifacts/LFM2.5-2.6B/vocabularies/) |
+
 ## Versions
 
-These releases trace the development of Adaptive-DSpark on LFM. Both Qwen drafters are available on `main`.
+The release numbers describe the development of Adaptive-DSpark on LFM. Both Qwen drafters are available on `main`.
 
 | Version | How the vocabulary is chosen | Status |
 |---|---|---|
@@ -173,26 +202,6 @@ These releases trace the development of Adaptive-DSpark on LFM. Both Qwen drafte
 | [v2.1](versions/v2.1/README.md) | Same router, plus adaptive verification | Separate LFM branch `release/v2.1` |
 
 [Version history and original evidence](CHANGELOG.md)
-
-## Repository structure
-
-| Directory | Contents |
-|---|---|
-| [src/](src/) | Router implementation, vocabulary packers and llama.cpp patches |
-| [artifacts/](artifacts/) | Trained router weights, token lists and lexical features |
-| [training/](training/) | Retention loss, training labels, fitting and export |
-| [evaluation/](evaluation/) | Datasets, experiment protocol, runners, scoring and paired statistics |
-| [results/](results/) | Measurements, per-round decisions and figures |
-| [scripts/](scripts/) | Commands to build, prepare and run each model |
-| [tests/](tests/) | Offline checks and Metal regressions |
-| [paper/](paper/) | Report, LaTeX source and Mermaid diagrams |
-
-Each target has matching directories under `src/` and `artifacts/`. The setup scripts use the [download URLs and SHA-256 checksums](artifacts/assets.json) to fetch the base models into `build/`.
-
-| Target | Source code | Router weights | Token lists |
-|---|---|---|---|
-| Qwen3-1.7B | [DSpark](src/Qwen3-1.7B/router/) · [DFlash2](src/Qwen3-1.7B/dflash2/) | [DSpark](artifacts/Qwen3-1.7B/router/) · [DFlash2](artifacts/Qwen3-1.7B/dflash2/) | [vocabularies/](artifacts/Qwen3-1.7B/vocabularies/) |
-| LFM2.5-2.6B | [src/LFM2.5-2.6B/](src/LFM2.5-2.6B/) | [router/](artifacts/LFM2.5-2.6B/router/) | [vocabularies/](artifacts/LFM2.5-2.6B/vocabularies/) |
 
 ## Licensing
 

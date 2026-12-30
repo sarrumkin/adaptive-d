@@ -3,18 +3,17 @@ from collections import defaultdict
 import hashlib
 import json
 from pathlib import Path
+from zipfile import ZipFile
 
+from .data import PROMPTS
 from .engine import tps
 from .traces import HEADS, ROUTED
 
 ROOT = Path(__file__).resolve().parents[1]
-DEV = (
-    "Переведи на русский. Только перевод.\n\nThe orange cat is sleeping near the stove.",
-    "How many pencils remain if you had 24 and gave 7 away? Show the steps.",
-    "Write a Python function that adds up all the odd integers in a list. Return code only.",
-    "日本語で春と秋の違いを二つ説明してください。",
-    "Repeat this sequence twice verbatim: apple kiwi mango orange lemon plum pear grape cherry.",
-)
+# The original DSpark run supplies the calibration and Qwen controls used
+# by both follow-up studies. Keep it separate from the joint measurements.
+DSPARK_RESULTS = ROOT / "results/dspark"
+DEV = tuple(PROMPTS["dev"])
 FAMILIES = ("ngram", "dspark", "dflash2", "eagle3")
 BLOCKS = {"train": 24, "cal": 6, "test": 12, "mixed": 12}
 CAP = {"mixed": 512}
@@ -23,6 +22,12 @@ CAP = {"mixed": 512}
 def sha(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def protocol_sha256(name):
+    """Fingerprint the exact preregistration used for these runs, before translation."""
+    with ZipFile(ROOT / "evaluation/protocols/originals.zip") as protocols:
+        return hashlib.sha256(protocols.read(name)).hexdigest()
 
 
 def read(path):

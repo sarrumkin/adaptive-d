@@ -14,16 +14,16 @@ import tokenizers
 
 from src import QWEN_ARTIFACTS
 from ..comparisons import SEED, RESAMPLES
-from ..design import ROOT, read, save, sha
+from ..design import DSPARK_RESULTS, ROOT, protocol_sha256, read, save, sha
 from ..study import measure, report
 from ..traces import HEADS, ROUTED, read_trace, vocabulary_ids
 from .analyze import analyze, check_response
 from .design import METHODS, schedule
-from .panel import HERE, INDEX, SOURCE, index, load_inputs
+from .panel import INDEX, SOURCE, index, load_inputs
 
 
 def qwen_assets(work):
-    previous = read(ROOT / "results/data/test/provenance.json")
+    previous = read(DSPARK_RESULTS / "data/test/provenance.json")
     expected = {k: v for k, v in previous["input_hashes"].items() if not k.startswith("inputs/")}
     bins = {p.name: sha(p) for p in (work / "metal/bin").iterdir()
             if p.is_file() and not p.is_symlink() and (p.suffix == ".dylib" or p.name == "llama-server")}
@@ -32,10 +32,10 @@ def qwen_assets(work):
     for path, digest in expected.items():
         if sha(work / path) != digest:
             raise ValueError(f"Unexpected asset {path}")
-    lock = read(ROOT / "results/locked.json")
+    lock = read(DSPARK_RESULTS / "locked.json")
     model = QWEN_ARTIFACTS / "router/router.bin"
     assert sha(model) == lock["weights_sha256"]
-    assert sha(ROOT / "results/data/calibrate/selection.json") == lock["selection_sha256"]
+    assert sha(DSPARK_RESULTS / "data/calibrate/selection.json") == lock["selection_sha256"]
     selected = lock["selected"]
     assert METHODS == ("ar", *(selected[f] for f in ("ngram", "dspark", "dflash2", "eagle3",
                                                        "fixed", "fixed8")), "once", "round")
@@ -64,7 +64,7 @@ def checkpoint(path, rows):
             print(json.dumps(r, separators=(",", ":"), allow_nan=False), file=stream)
 
 
-def benchmark(out, model, methods, reference, inputs, panel, assets, cell, protocol="protocol.md"):
+def benchmark(out, model, methods, reference, inputs, panel, assets, cell, protocol="humaneval-qwen.md"):
     count = 2 * len(inputs) * len(methods)
     hardware = subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip()
     assert hardware == "Apple M1 Pro"
@@ -72,7 +72,7 @@ def benchmark(out, model, methods, reference, inputs, panel, assets, cell, proto
                  revision=os.getenv("ORX_COMMIT"), experiment=os.getenv("ORX_EXPERIMENT"), hardware=hardware,
                  macos=platform.mac_ver()[0], python=platform.python_version(), numpy=np.__version__,
                  tokenizers=tokenizers.__version__, source=SOURCE, index_sha256=sha(INDEX), assets=assets,
-                 protocol_sha256=sha(HERE / protocol), seed=SEED, resamples=RESAMPLES)
+                 protocol_sha256=protocol_sha256(protocol), seed=SEED, resamples=RESAMPLES)
     save(out / "provenance.json", state)
     print("HumanEval", json.dumps(state))
     report(phase="setup", step=1, of=1, unit="checks")

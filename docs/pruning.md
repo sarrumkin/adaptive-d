@@ -1,37 +1,37 @@
-# Как устроены сменные словари
+# Draft vocabularies
 
-| Набор | LFM2.5-2.6B | Qwen3-1.7B |
+| Vocabulary | LFM2.5-2.6B | Qwen3-1.7B |
 |---|---:|---:|
-| Full | 128 000 | 151 936 |
-| FR32 | 32 768 | 32 768 |
-| Russian | 8 192 | 8 192 |
-| Python | 8 192 | 8 192 |
-| Spanish | 8 192 | 8 192 |
+| Full | 128,000 | 151,936 |
+| FR32 | 32,768 | 32,768 |
+| Russian | 8,192 | 8,192 |
+| Python | 8,192 | 8,192 |
+| Spanish | 8,192 | 8,192 |
 
-Full использует все строки модели. FR32 — универсальный частотный список. Три специализированных списка содержат разные наборы токенов одной ширины. Для каждой модели нужны свои ID. Например, в использованных GGUF строка `return` имеет номер 2954 у LFM и 689 у Qwen.
+Full scores every model row. FR32 contains frequent tokens across domains. The three specialist lists have equal width and different contents. Token IDs depend on the target. For example, `return` has ID 2954 in the LFM GGUF and 689 in Qwen.
 
-У Qwen в списках Russian и Python всего 948 общих ID из 8 192. В Python есть 3 731 ID, отсутствующий даже в FR32. Поэтому переход к Python может вернуть нужный токен и одновременно уменьшить число строк проекции. [Проверка состава по спискам](../tests/test_qwen_data.py).
+On Qwen, the Russian and Python lists share only 948 of their 8,192 IDs. The Python list includes 3,731 IDs missing from FR32. Switching to Python can therefore restore useful candidates while reducing the number of rows scored. [Check these counts](../tests/test_qwen_data.py)
 
-## Что сокращаем
+## What changes in each drafter
 
-На каждой позиции выходная проекция даёт базовые оценки кандидатов. У Qwen оба драфтера используют одни и те же четыре коротких списка и полный словарь. Дальнейшие вычисления зависят от устройства выходной головы.
+The output projection gives a base score for each candidate at each position. DSpark and DFlash2 share the four shortlists and full vocabulary on Qwen.
 
-**DSpark.** Матрица W1 даёт вектор предыдущего токена, матрица W2 вычисляет по нему марковские поправки. Для первой позиции предыдущим служит последний подтверждённый токен, для следующих — предыдущее предложение драфтера.
+**DSpark** looks up the previous token in W1 and computes Markov corrections with W2. At the first position the previous token is the last confirmed token. Later positions use the preceding draft proposal. We gather the same rows of the output projection and W2 in the same order. W1 retains all rows. After adding the scores and taking the maximum, the drafter maps the local index to a global ID for the next position and for verification.
 
-Берём одни и те же строки выходной проекции и W2 в одном порядке. W1 остаётся полной. После сложения оценок и выбора максимума возвращаем локальному индексу глобальный ID по той же таблице. Так следующая позиция и целевая модель получают токен из своего пространства ID.
+**DFlash2** prunes only the output projection. Its [pair selector](../src/Qwen3-1.7B/dflash2/qrouter-dflash2.h) takes the best 16 candidates at each position. Mapping local indices to global IDs before scoring pairs lets all vocabularies share both selector tables.
 
-**DFlash2.** [Селектор пар](../src/Qwen3-1.7B/dflash2/qrouter-dflash2.h) получает 16 лучших кандидатов с каждой позиции. Сокращаем только выходную матрицу. Перед оценкой пар переводим индексы из выбранного списка в исходные ID. Это позволяет обращаться к обеим таблицам селектора без их копирования для каждого словаря.
+With the Python list, the drafter scores 8,192 candidates per position. If the desired token is missing, the target can supply it during verification. A miss at the first position loses the whole proposal. A miss at the fourth can still leave three accepted tokens.
 
-Например, для Python нужно оценить 8 192 кандидата на позицию. Если нужного токена нет в списке, цель может исправить ошибку во время проверки. Пропущенный первый токен стоит дороже четвёртого, так как во втором случае предыдущие три предложения всё ещё могут быть приняты.
+## Adding a vocabulary
 
-## Как добавить словарь
+1. Tokenize a representative corpus with the target tokenizer and rank token IDs by frequency.
+2. Save an ordered shortlist, gather the corresponding projection rows and update token membership features.
+3. Extend the five-head policy and output dimensions, collect labels for the new head, then [retrain and calibrate the router](training.md). The target and drafter weights stay frozen.
 
-Соберите корпус нужного языка или предметной области и подсчитайте частоты токенов тем же токенизатором, что использует модель. Из частых ID соберите упорядоченный список, подготовьте соответствующие строки проекции и обновите признаки вхождения токенов. Сейчас роутер работает с пятью вариантами. Для шестого понадобятся дополнительные признаки и выходы сети, разметка новых черновиков, повторное [обучение роутера и калибровка](training.md). Веса обеих языковых моделей остаются прежними.
+## Files
 
-## Где хранятся данные
+- [Qwen vocabularies](../artifacts/Qwen3-1.7B/vocabularies/) include ID lists, compact features and checksums. The [packer](../src/Qwen3-1.7B/qwen_vocabulary.py) expands the features. The [runtime](../src/Qwen3-1.7B/router/qrouter.cpp) gathers Q8_0 rows at startup.
+- [LFM vocabularies](../artifacts/LFM2.5-2.6B/vocabularies/) feed a [separate packer](../src/LFM2.5-2.6B/lfm_vocabulary.py). It writes selected rows without requantization, ID maps, features and router weights to a local bundle.
+- [Data preparation](../evaluation/data/README.md) explains the source corpora and differences between the two recipes. Row order is part of the checksum.
 
-- [Списки Qwen](../artifacts/Qwen3-1.7B/vocabularies/) содержат ID, компактные признаки и контрольные суммы. [Упаковщик](../src/Qwen3-1.7B/qwen_vocabulary.py) разворачивает признаки. [Движок](../src/Qwen3-1.7B/router/qrouter.cpp) собирает четыре короткие головы из строк Q8_0 при запуске.
-- [Списки LFM](../artifacts/LFM2.5-2.6B/vocabularies/) использует [автономный упаковщик](../src/LFM2.5-2.6B/lfm_vocabulary.py). Он записывает выбранные строки без повторной квантизации в локальный пакет вместе с таблицами ID, признаками и весами роутера.
-- [Источники и проверка воспроизводимости](../evaluation/data/README.md) объясняют, как получены все четыре списка Qwen и в чём отличаются рецепты для LFM. Порядок строк входит в контрольную сумму.
-
-[Общая схема и роутер](architecture.md) · [Запуск](usage.md)
+[Architecture](architecture.md) · [Run a model](usage.md)

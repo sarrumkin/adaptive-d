@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import pyarrow.parquet as pq
 
-from evaluation.data import render
+from evaluation.data import PROMPTS, render
 from evaluation.data.mixed import mixed_cases
 
 HERE = Path(__file__).resolve().parent
@@ -153,27 +153,20 @@ class Sources:
         if not self.urls[start] or self.urls[start] != self.urls[start + 1]:
             raise ValueError(f"FLORES sentences from different articles at {b.flores}")
         passage = [" ".join(x[start:start + 2]) for x in self.texts[:4]]
-        for j, (pair, header) in enumerate((
-            ("en-ru", "Переведи на русский. Верни только перевод."),
-            ("ru-es", "Traduce al español. Devuelve solo la traducción."),
-            ("es-de", "Übersetze ins Deutsche. Gib nur die Übersetzung aus."),
-        )):
+        # FLORES passages and XQuAD sources use a fixed language order.
+        for j, pair in enumerate(("en-ru", "ru-es", "es-de")):
+            header = PROMPTS["translation"][pair]
             yield "translation", f"flores-{pair}/{b.flores}", header + "\n\n" + passage[j], passage[j + 1]
-        for qa, (lang, header) in zip(self.qa, (
-            ("ru", "Ответь на вопрос короткой фразой из текста."),
-            ("de", "Antworte mit einer kurzen Textstelle aus dem Absatz."),
-        ), strict=True):
+        for qa, lang in zip(self.qa, ("ru", "de"), strict=True):
+            header = PROMPTS["qa"][lang]
             _, context, query, refs = qa[b.xquad]
             yield "qa", f"xquad-{lang}/{b.xquad}", f"{header}\n\n{context}\n\n{query}", refs
-        for lang, header in (
-            ("ru", "Реши задачу кратко. В конце укажи числовой ответ."),
-            ("es", "Resuelve brevemente y termina con el resultado numérico."),
-            ("ja", "簡潔に解き方を説明し、最後に答えを数字で書いてください。"),
-        ):
+        for lang in ("ru", "es", "ja"):
+            header = PROMPTS["math"][lang]
             query, ref = self.math[lang][b.mgsm - 1]
             yield "math", f"mgsm-{lang}/{b.mgsm}", header + "\n\n" + query, ref
         for source, lang, cell in ((self.py, "Python", "humaneval-py"), (self.js, "JavaScript", "multiple-js")):
-            header = f"Implement this {lang} function. Return the complete function only, with no explanation."
+            header = PROMPTS["code"].format(lang=lang)
             yield "code", f"{cell}/{b.humaneval}", header + "\n\n" + source[b.humaneval], None
 
 

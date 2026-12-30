@@ -1,6 +1,6 @@
 # Sources for the paper's measurements
 
-The [paper calculator](../avr.py) reads each run directly from its results directory. The [HumanEval study](../../results/humaneval/README.md) at commit `d2cb00af4ac3717edcd3715cbb930939683ac8f4` and the [DFlash2 study](../../results/dflash2/README.md) at commit `4631f7518b12d9e712e7338400cef4a6af32c18c` use the same Qwen HumanEval index. The test and Mixed panels share the [original Qwen index](../../results/data/panel.tsv).
+The [paper calculator](../avr.py) reads each run directly from its results directory. The [HumanEval study](../../results/humaneval/README.md) at commit `d2cb00af4ac3717edcd3715cbb930939683ac8f4` and the [DFlash2 study](../../results/dflash2/README.md) at commit `4631f7518b12d9e712e7338400cef4a6af32c18c` use the same Qwen HumanEval index. The test and Mixed panels share the [original Qwen index](../../results/dspark/data/panel.tsv).
 
 The only measurement stored here is the compact LFM main workload extract. It contains all 1,200 records from the [archived experiment](https://github.com/sarrumkin/adaptive-dspark/tree/094dd4cdb9a619ee099334b82bcf549acd6580ad/experiments/adaptive-dspark/benchmarks/block-head-routing/live-policy). Run `python3 -m paper.panels` from the repository root with the research archive available to regenerate the extract. The [exporter](../panels.py) verifies the archive digest before extracting the counters, response IDs, stop reasons and timings.
 

@@ -1,11 +1,11 @@
 # v1.1 · Task Routing
 
-Историческая версия. К языку ответа добавили тип задачи. Словарь по-прежнему выбирали один раз при K2 и L2.
+This version added the task type to the output language. It still chose once per response at K2/L2.
 
-На тех же 24 запросах переводов и вопросов получили **49,78 против 50,66 decode TPS у v1.0 (−1,74%)**. Усложнение правила не помогло.
+On the same 24 translation and QA prompts, throughput fell to **49.78 tokens/s from 50.66 in v1.0 (−1.74%)**. The extra rule did not help on this workload.
 
-Для свободной генерации добавили отдельную голову Python. Русские ответы направляли в Russian, остальные — в полный словарь. На 36 новых запросах такой выбор дал **63,24 TPS**. С закреплённой полной головой тот же сервер дал 60,27 TPS (+4,92% в пользу роутера). На этих запросах v1.0 не запускали.
+For open-ended generation, we added a Python head. Russian answers used Russian and the remaining answers used Full. On 36 new prompts, routing reached **63.24 tokens/s**. The same server with Full reached 60.27, a 4.92% gain for routing. We did not run v1.0 on these prompts.
 
-[Все версии](../../README.md#versions) · [Дальше — поддержка разных форматов](../v1.2/README.md)
+[All versions](../../README.md#versions) · [Next, multiple output formats](../v1.2/README.md)
 
-[Исходная карточка, код и замеры](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/versions/v1.1/README.md)
+[Original release notes, code and measurements](https://github.com/sarrumkin/adaptive-dspark/blob/research-archive/experiments/adaptive-dspark/versions/v1.1/README.md)

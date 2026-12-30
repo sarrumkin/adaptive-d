@@ -1,4 +1,4 @@
-"""Build the single-slot Adaptive DSpark llama-server on Apple Silicon."""
+"""Build the single-slot Adaptive-DSpark server for LFM2.5-2.6B on Apple Silicon."""
 import argparse
 import os
 from pathlib import Path

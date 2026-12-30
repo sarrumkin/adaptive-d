@@ -9,13 +9,13 @@ import zipfile
 import numpy as np
 
 from evaluation.analyze import responses
-from evaluation.design import DEV, ROOT
+from evaluation.design import DEV, DSPARK_RESULTS, ROOT
 from evaluation.traces import EVENT, HEADS
 from scripts.qwen import generate, MAIN, validate_runtime
 from src.qwen_routers import ROUTERS
 
 WORK = ROOT / "build/qwen"
-DATA = ROOT / "results/data"
+DATA = DSPARK_RESULTS / "data"
 BUILT = (WORK / "metal/bin/llama-server").exists() and all((WORK / "models" / f).exists() for f in MAIN)
 
 

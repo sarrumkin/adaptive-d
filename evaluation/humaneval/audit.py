@@ -11,7 +11,7 @@ import numpy as np
 
 from src import LFM_ARTIFACTS, QWEN_ARTIFACTS
 from ..comparisons import paired, resample
-from ..design import ROOT, read, sha
+from ..design import DSPARK_RESULTS, ROOT, read, sha
 from ..engine import tps
 from ..traces import EVENT, HEADS, ROUTED, check_trace, vocabulary_ids
 from .panel import HERE, index, in_panel
@@ -22,13 +22,13 @@ def check_assets(state):
     """Compare the run manifest with the original calibration and pinned build inputs."""
     assets = state["assets"]
     if state["primary"] == "fr32":
-        lock = read(ROOT / "results/locked.json")
+        lock = read(DSPARK_RESULTS / "locked.json")
         for key in ("engine", "policy", "selected"):
             assert assets[key] == lock[key], key
         assert assets["weights"] == lock["weights_sha256"] == sha(QWEN_ARTIFACTS / "router/router.bin")
-        calibration = ROOT / "results/data/calibrate/selection.json"
+        calibration = DSPARK_RESULTS / "data/calibrate/selection.json"
         assert assets["calibration"] == lock["selection_sha256"] == sha(calibration)
-        previous = read(ROOT / "results/data/test/provenance.json")
+        previous = read(DSPARK_RESULTS / "data/test/provenance.json")
         assert assets["inputs"] == {k: v for k, v in previous["input_hashes"].items()
                                     if not k.startswith("inputs/")}
         assert assets["binaries"] == previous["binaries"]

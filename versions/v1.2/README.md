@@ -1,11 +1,11 @@
 # v1.2 · Multidomain Routing
 
-Историческая версия. Добавили испанский словарь, разбор цитат и проверку формата. Для неподдерживаемых запросов сохраняли полный словарь. Решение принимали один раз до генерации при K2 и L2.
+This version added a Spanish vocabulary, quotation handling and format checks. Unsupported requests used Full. The router chose once before generation at K2/L2.
 
-На первых 100 запросах правила с детектором языка дали **63,93 против 63,74 decode TPS** у штатного DSpark (+0,30%). На отдельной выборке из 60 запросов финальная версия дала **63,13 против 61,26 TPS (+3,06%)**. Состав заданий изменился, поэтому разница между приростами не оценивает эффект одной правки.
+On the first 100 prompts, rules with language detection reached **63.93 tokens/s vs. 63.74** for stock DSpark (+0.30%). The final version reached **63.13 vs. 61.26 tokens/s (+3.06%)** on a separate set of 60 prompts. The change in workload prevents attributing the difference in gains to a single revision.
 
-Оставалось ограничение всех версий v1. Если внутри ответа текст сменялся кодом, словарь оставался прежним.
+All v1 versions kept their first choice even when a response switched from prose to code.
 
-[Все версии](../../README.md#versions) · [Дальше — выбор на каждом раунде](../v2.0/README.md)
+[All versions](../../README.md#versions) · [Next, choosing at every round](../v2.0/README.md)
 
-[Исходная карточка, код и замеры](https://github.com/sarrumkin/universal-speculative-decoding/blob/9b7367f629a79e2e3b0311eeaf93e9a77abb2f3f/experiments/adaptive-dspark/versions/v1.2/README.md)
+[Original release notes, code and measurements](https://github.com/sarrumkin/adaptive-dspark/blob/research-archive/experiments/adaptive-dspark/versions/v1.2/README.md)
