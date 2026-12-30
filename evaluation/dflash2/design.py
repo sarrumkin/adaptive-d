@@ -7,10 +7,11 @@ from evaluation.engine import tps
 from evaluation.humaneval import panel as human
 from evaluation.traces import HEADS, ROUTED, env_for
 from src import QWEN_ARTIFACTS, QWEN_SRC
+from src.qwen_routers import ROUTERS
 
-MAGIC = b"QDFK4v01"
-POLICY = QWEN_ARTIFACTS / "dflash2"
-DSPARK = QWEN_ARTIFACTS / "router/router.bin"
+MAGIC = ROUTERS["dflash2"].magic
+POLICY = ROUTERS["dflash2"].directory
+DSPARK = ROUTERS["dspark"].directory / "router.bin"
 PROTOCOL = ROOT / "evaluation/adaptive-dflash2.md"
 STOCK = "dflash2-4"
 OLD = "dspark_round"

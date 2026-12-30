@@ -1,6 +1,8 @@
 """Optional Metal regression against an ORX development prompt and its greedy AR output."""
 from itertools import pairwise
+from pathlib import Path
 import re
+import tempfile
 import unittest
 import zipfile
 
@@ -9,11 +11,34 @@ import numpy as np
 from evaluation.analyze import responses
 from evaluation.design import DEV, ROOT
 from evaluation.traces import EVENT, HEADS
-from scripts.qwen import generate, MAIN
+from scripts.qwen import generate, MAIN, validate_runtime
+from src.qwen_routers import ROUTERS
 
 WORK = ROOT / "build/qwen"
 DATA = ROOT / "results/data"
 BUILT = (WORK / "metal/bin/llama-server").exists() and all((WORK / "models" / f).exists() for f in MAIN)
+
+
+class QwenSetupTest(unittest.TestCase):
+    def test_missing_model_instructions_keep_selected_drafter_and_work_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp) / "custom build"
+            for name in ("metal/bin/llama-server", "patched/src/qrouter-dflash2.h"):
+                (work / name).parent.mkdir(parents=True)
+                (work / name).touch()
+            for drafter in ROUTERS:
+                with self.subTest(drafter=drafter):
+                    with self.assertRaises(FileNotFoundError) as err:
+                        validate_runtime(work, "round", drafter)
+                    self.assertIn(f"--drafter {drafter} --work '{work}' prepare --download",
+                                  str(err.exception))
+
+    def test_router_headers_match_their_drafters(self):
+        self.assertNotEqual(ROUTERS["dspark"].magic, ROUTERS["dflash2"].magic)
+        for drafter, spec in ROUTERS.items():
+            with self.subTest(drafter=drafter):
+                with (spec.directory / "router.bin").open("rb") as stream:
+                    self.assertEqual(stream.read(8), spec.magic)
 
 
 @unittest.skipUnless(BUILT, "build the Qwen server and prepare both models first")

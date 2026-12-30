@@ -1,4 +1,4 @@
-"""Model-specific source and artifact directories for Adaptive DSpark."""
+"""Model-specific source and artifact directories for Adaptive D."""
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[1]
@@ -8,6 +8,6 @@ ARTIFACTS = _ROOT / "artifacts"
 LFM_ARTIFACTS = ARTIFACTS / LFM_SRC.name
 QWEN_ARTIFACTS = ARTIFACTS / QWEN_SRC.name
 
-# Model IDs contain dots and hyphens. Expose both vocabulary modules within
+# Model IDs contain dots and hyphens. Expose the model-specific modules within
 # this package so callers can import them without changing sys.path.
 __path__.extend((str(LFM_SRC), str(QWEN_SRC)))

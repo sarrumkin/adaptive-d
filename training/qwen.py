@@ -4,11 +4,12 @@ import numpy as np
 
 from evaluation.design import ROOT, read, save, sha
 from evaluation.traces import HEADS, INPUT, K, read_trace
+from src.qwen_routers import ROUTERS
 from .train import fit, normalize, read_part
 
 PARAMS = ("mean", "std", "scale", "a", "b", "c", "d")
 SHAPES = ((INPUT,), (INPUT,), (INPUT,), (INPUT, 64), (64,), (64, 36), (36,))
-MAGIC = b"QWNK4v01"
+MAGIC = ROUTERS["dspark"].magic
 
 
 def expected(logits):

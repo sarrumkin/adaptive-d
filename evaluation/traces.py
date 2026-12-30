@@ -1,4 +1,4 @@
-"""Validate the Qwen DSpark audit stream before measuring or labelling any rounds."""
+"""Configure and validate Qwen routing traces for DSpark and DFlash2."""
 from pathlib import Path
 
 import numpy as np

@@ -4,13 +4,19 @@ import struct
 import unittest
 
 from evaluation.design import ROOT, read
-from evaluation.humaneval.audit import agreement, check_assets, check_lfm_events, sensitivity
+from evaluation.humaneval.audit import agreement, audit, check_assets, check_lfm_events, sensitivity
 from evaluation.humaneval.panel import index, in_panel
 from evaluation.humaneval.results import records
 from tests.test_humaneval import measurements
 
 
 class AuditTest(unittest.TestCase):
+    def test_archived_audits_are_reproducible(self):
+        root = ROOT / "results/humaneval"
+        for target in ("qwen", "lfm"):
+            with self.subTest(target=target):
+                self.assertEqual(audit(root / target), read(root / f"{target}-audit.json"))
+
     def test_group_variants_and_filter_both_passes_of_affected_tasks(self):
         ids = {p["id"] for p in index() if in_panel(p["history"], "heldout")}
         rows = measurements()
