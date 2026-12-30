@@ -1,121 +1,62 @@
-\section{Related Work}
-\label{sec:related}
+\section{Related Work}\label{sec:related}
+\subsection{Speculative Decoding and Diffusion Drafters}
+EAGLE-2 builds a tree of continuations by repeatedly expanding the most
+promising branches \citep{eagletwo}. EAGLE-3 uses features from several
+layers of the target model \citep{eagle}. The diffusion drafter DFlash
+computes representations for all positions in a block in parallel
+\citep{dflash}.
 
-При переходе от объяснения к коду можно сменить драфтер, обновить список
-токенов или выбрать другую выходную голову той же модели. От этого выбора
-зависит, какие вычисления придётся повторять в каждом раунде.
+When a drafter predicts tokens independently, adjacent predictions may
+be inconsistent. DSpark uses a Markov head to adjust each token's score
+based on the preceding token \citep{dspark}. DFlash2 keeps 16 candidates
+at each position and scores adjacent pairs. On HumanEval with Qwen3.5-4B
+at temperature~1, mean acceptance length was 5.43 tokens for DFlash,
+5.80 for DSpark and 6.28 for DFlash2 \citep[Table~3]{dflash2}. To compare
+throughput, we also need to know how long it takes to draft and verify
+each block.
 
-\subsection{Speculative Decoding}
+\subsection{Vocabulary Pruning}
+Early work on machine translation restricted the vocabulary to frequent
+words and likely translations \citep{jean}. AdaptiVocab replaces some
+tokens with domain-specific sequences and fine-tunes the model
+\citep{adaptivocab}. FR-Spec prunes only the drafter's vocabulary.
+The authors report that retaining frequent tokens increased EAGLE-2
+throughput by 12\% on average \citep{frspec}.
 
-В EAGLE-2 драфтер строит дерево продолжений и расширяет наиболее
-перспективные ветви~\citep{eagletwo}. EAGLE-3 использует признаки
-нескольких слоёв целевой модели~\citep{eagle}. Чем длиннее ветвь,
-тем больше последовательных проходов требуется драфтеру.
+The corpus used to estimate token frequencies matters.
+\citet[Table~9]{krash} compared two 16\,000-token shortlists on multilingual
+prompts with Llama-3.2-1B-Instruct and EAGLE-2. Relative to the full
+vocabulary, a shortlist built from an English corpus reduced throughput
+by 2.3\%, while one built from a multilingual corpus increased it by 12.5\%.
 
-Диффузионный DFlash вычисляет представления для всех позиций блока
-параллельно~\citep{dflash}. При независимом выборе токенов соседние
-позиции могут получить несовместимые продолжения. В DSpark марковская
-голова уточняет оценки с учётом предыдущего токена~\citep{dspark}.
-DFlash2 оставляет 16 кандидатов на каждой позиции и оценивает пары
-соседних токенов. По данным технического отчёта \citet[табл.~3]{dflash2},
-на HumanEval с Qwen3.5-4B при температуре~1 средняя длина принятого
-продолжения составила 5,43 токена у DFlash, 5,80 у DSpark и 6,28
-у DFlash2. Чтобы понять, какой метод быстрее, нужно знать и время раунда.
+H-Spec restricts DSpark to the 32\,000 most frequent tokens in the training
+corpus \citep{hspec}. VocabTrim prepares a separate output head for each
+task \citep{vocabtrim}. Which head should the drafter use when the type
+of text changes within a response?
 
-\subsection{Vocabulary Pruning Depends on the Target Workload}
+\subsection{Adaptive Vocabulary Selection}
+NanoSpec expands the shortlist using recent predictions from the target.
+Across seven tasks, the authors report throughput gains of 17--29\% over
+EAGLE-2 and EAGLE-3 \citep{nanospec}. SpecVocab uses the drafter's hidden
+states to select individual tokens \citep{williams}. DynaSpec uses these
+features to select groups of tokens and combines them into a vocabulary
+for the current step.
 
-В нейронном машинном переводе словарь ограничивали частыми словами
-целевого языка и вероятными переводами слов исходного предложения%
-~\citep{jean}. AdaptiVocab заменяет часть токенов характерными для
-предметной области последовательностями и дообучает модель%
-~\citep{adaptivocab}. FR-Spec сокращает только словарь драфтера.
-В экспериментах авторов отбор частых токенов ускорил EAGLE-2
-в среднем на 12\%~\citep{frspec}.
+With Llama-3-8B-Instruct and EAGLE-2, DynaSpec improved mean throughput
+over the full vocabulary by 16.58\% across seven tasks. FR-Spec improved
+it by 10.26\%. The gap was particularly large on HumanEval, where the
+fixed FR-Spec shortlist gained 0.01\% and DynaSpec gained 16.45\%
+\citep[Tables~1 and~2]{dynaspec}.
 
-Результат зависит от того, на каких текстах подсчитаны частоты.
-\citet[табл.~9]{krash} сравнили два списка по 16\,000 токенов
-на многоязычных запросах к Llama-3.2-1B-Instruct с EAGLE-2.
-По сравнению с полным словарём список из английского корпуса
-снизил скорость на 2,3\%, а список из многоязычного корпуса повысил
-её на 12,5\%. Разницу объясняет состав списков при одинаковой
-стоимости проекции.
+Routers can also choose the drafter itself. Some make this decision
+once per prompt \citep{huang}, while others revisit it after each
+verification step \citep{hedgespec,whiflash}. SpecRouter accounts for
+the time per token on the device. Across 16 workloads with Qwen3-8B,
+the authors report a $2.95\times$ speedup over AR, compared with
+$2.33\times$ for a fixed EAGLE-3 drafter \citep{specrouter}.
 
-В работе о H-Spec авторы ограничили словарь базового DSpark
-32\,000 самыми частыми токенами обучающего корпуса~\citep{hspec}.
-Авторы VocabTrim предложили готовить отдельную выходную голову
-для каждой задачи~\citep{vocabtrim}. Остаётся вопрос, как выбирать
-голову, если тип текста меняется внутри ответа.
-
-\subsection{Dynamic Vocabulary Selection Improves Token Coverage}
-
-Если в словаре нет токена из имени переменной, драфтер будет
-пропускать его при каждом повторении имени. NanoSpec пополняет список
-кандидатов, используя недавние прогнозы целевой модели. На семи задачах
-время построения черновика сократилось в среднем на 51,6\%, а скорость
-генерации выросла на 17--29\% относительно EAGLE-2 и EAGLE-3%
-~\citep{nanospec}. SpecVocab выбирает токены по скрытым состояниям
-драфтера~\citep{williams}. DynaSpec по тем же признакам выбирает целые
-группы токенов и объединяет их в словарь текущего шага~\citep{dynaspec}.
-
-\begin{table}[!htbp]
-\centering
-\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-Method & Accepted length & TPS gain & HumanEval gain\\
-\midrule
-EAGLE-2 (Full) & 3.89 & 0\% & 0\%\\
-FR-Spec & 3.64 & $+10.26\%$ & $+0.01\%$\\
-DynaSpec & 3.83 & $\mathbf{+16.58\%}$ & $\mathbf{+16.45\%}$\\
-\bottomrule
-\end{tabular*}
-\caption{Llama-3-8B-Instruct with EAGLE-2. Accepted tokens per round and
-throughput gain over the full vocabulary across seven tasks. The last column
-reports the gain on HumanEval alone. Calculated from Tables 1 and 2
-of \citet{dynaspec}.}
-\label{tab:prior-vocab}
-\end{table}
-
-На HumanEval постоянный список FR-Spec почти не изменил скорость
-(табл.~\ref{tab:prior-vocab}). Число принятых токенов за раунд
-снизилось с 3,92 до 3,31. DynaSpec восстановил его до 3,86.
-На коде выигрыш в скорости достиг 16,45\%, почти как в среднем по семи задачам.
-
-В диффузионном драфтере DSpruce сначала оценивает весь словарь
-параллельно, затем уточняет оценки 128 лучших кандидатов на каждой
-позиции~\citep{dspruce}. В \adaptive{} один выбор задаёт строки
-сразу для обеих проекций. Если словарь Python содержит нужный токен,
-он доступен на всех четырёх позициях блока.
-
-\subsection{Routing Granularity in Speculative Decoding}
-
-Если выбрать драфтер по запросу один раз, переход от объяснения к коду
-уже не повлияет на выбор~\citep{huang}. Как часто стоит пересматривать
-решение, зависит и от того, чем управляет роутер (табл.~\ref{tab:routing}).
-
-\begin{table}[!htbp]
-\centering
-\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
-\toprule
-Method & Choice & Decision time\\
-\midrule
-\citet{huang} & Drafter & Once per request\\
-HedgeSpec~\citep{hedgespec} & Drafter based on past checks & Every round\\
-SpecRouter~\citep{specrouter} & Drafting strategy & Every round\\
-WhiFlash~\citep{whiflash} & EAGLE-3 or DFlash & Every round\\
-\textbf{\adaptive{}} & Vocabulary within one drafter & Every round\\
-\bottomrule
-\end{tabular*}
-\caption{Routing decisions when an answer switches from prose to code.}
-\label{tab:routing}
-\end{table}
-
-SpecRouter оценивает время на один выданный токен с учётом стоимости
-вычислений на конкретном устройстве. На Qwen3-8B по 16 типам нагрузки
-среднее ускорение относительно авторегрессионной генерации составило
-$2{,}95\times$ против $2{,}33\times$ у постоянного EAGLE-3%
-~\citep{specrouter}. В \adaptive{} все головы используют общие
-скрытые состояния. Поэтому можно пересматривать выбор перед каждым
-блоком без повторного прохода диффузионных слоёв. Вклад этой возможности
-мы проверяем на одном и том же роутере, меняя только частоту его вызова.
+The diffusion drafter DSpruce scores the full vocabulary and then refines
+the scores of the top 128 candidates at each position \citep{dspruce}.
+AVR selects the vocabulary \emph{before} the output projection. All
+positions in the block share the same shortlist. The drafter can switch
+lists without recomputing its hidden states.

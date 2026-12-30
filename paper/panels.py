@@ -4,6 +4,7 @@ import gzip
 import hashlib
 import io
 import json
+from math import isfinite
 from pathlib import Path
 import subprocess
 import tarfile
@@ -12,17 +13,19 @@ import zipfile
 import numpy as np
 
 from evaluation.analyze import responses, rounds_for
-from evaluation.comparisons import check_design, paired, resample, summarize_method
+from evaluation.comparisons import key, paired, resample, summarize_method
+from evaluation.evidence import check_rows, panel_index
 from evaluation.traces import EVENT, vocabulary_ids
 from src import QWEN_ARTIFACTS
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "results/data"
-LFM = HERE / "lfm.jsonl.gz"
+LFM = HERE / "evidence/lfm-main.jsonl.gz"
 ARCHIVE = ("094dd4cdb9a619ee099334b82bcf549acd6580ad:experiments/adaptive-dspark/"
            "benchmarks/block-head-routing/live-policy/data/orx/test/evidence.tar.gz")
-LFM_NAMES = {"ar": "Autoregressive (AR)", "stock": "DSpark", "fr32": "FR32 (native)",
-             "res-stock": "Full (Fixed)", "res-augmented": "Adaptive-DSpark (Round)"}
+LFM_NAMES = {"ar": "Autoregressive (AR)", "stock": "DSpark (stock)",
+             "fr32": "Pruned-Fixed (FR32, native)", "res-stock": "Full",
+             "res-augmented": "Adaptive-DSpark (AVR)"}
 BENCHMARKS = {"HumanEval": ("humaneval-py/", 1), "MultiPL-E": ("multiple-js/", 1),
               "MGSM": ("mgsm-", 3), "XQuAD": ("xquad-", 2)}
 
@@ -66,8 +69,23 @@ def groups(rows):
     return by_method
 
 
-def summaries(group):
-    return {m: summarize_method(g, group["ar"]) for m, g in group.items()}
+def summaries(group, ar="ar"):
+    return {m: summarize_method(g, group[ar]) for m, g in group.items()}
+
+
+def number(value, digits=2):
+    if not isfinite(value):
+        raise ValueError("Non-finite measurement")
+    return f"{value:.{digits}f}"
+
+
+def tau(stats):
+    """Pool verification rounds and include one target token per round."""
+    return 1 + stats["accepted"] / stats["rounds"]
+
+
+def round_ms(stats):
+    return 1000 * stats["decode_s"] / stats["rounds"]
 
 
 def benchmark_results(main, selected, draws):
@@ -106,7 +124,7 @@ def split_panel(rows, modes):
 
 def panels(summary):
     q, servers = responses(DATA, "test")
-    check_design(q, "test", summary["selected"])
+    check_rows(q, "test", summary["selected"], panel_index(DATA))
     main, de = split_panel(q, summary["test"]["methods"])
     draws = resample(12)
     contrasts = [paired(main[c["candidate"]], main[c["reference"]], draws)
@@ -127,7 +145,8 @@ def panels(summary):
             decisions[r["rep"], r["id"]].append(e["head"])
             by_workload[r["id"].split("/")[0]][e["head"]] += 1
     route = dict(by_workload=by_workload, switched_responses=sum(len(set(s)) > 1 for s in decisions.values()))
-    test = dict(methods=summaries(main), families=families, contrasts=contrasts, routing={"round": route},
+    test = dict(methods=summaries(main), inputs=sorted(map(key, main["ar"])),
+                families=families, contrasts=contrasts, routing={"round": route},
                 benchmarks=benchmark_results(main, summary["selected"], draws))
 
     with gzip.open(LFM) as stream:

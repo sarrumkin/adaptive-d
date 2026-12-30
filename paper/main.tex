@@ -5,10 +5,9 @@
 \setmainfont{cmunrm.otf}[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]
 \setsansfont{cmunss.otf}[BoldFont=cmunsx.otf,ItalicFont=cmunsi.otf,BoldItalicFont=cmunso.otf]
 \setmonofont{cmuntt.otf}[Scale=0.93,BoldFont=cmuntb.otf,ItalicFont=cmunit.otf]
-\usepackage[english,russian]{babel}
+\usepackage[english]{babel}
 \usepackage{amsmath,amssymb,booktabs,graphicx,tabularx,xcolor}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
+\usepackage{tikz}
 \usepackage[authoryear,round]{natbib}
 \usepackage[unicode,colorlinks,bookmarksnumbered]{hyperref}
 \definecolor{ink}{HTML}{152F40}
@@ -16,11 +15,9 @@
 \definecolor{secondary}{HTML}{4D6677}
 \definecolor{faint}{HTML}{C5D2D7}
 \hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,
-  pdftitle={Adaptive-DSpark: Context-Aware Vocabulary Selection for Speculative Decoding},
-  pdfsubject={Выбор словаря DSpark для LFM2.5-2.6B и Qwen3-1.7B на Apple M1 Pro},
-  pdfauthor={Владислав Енбаев},pdflang={ru-RU}}
-\addto\captionsrussian{\renewcommand{\abstractname}{Abstract}\renewcommand{\refname}{References}%
-  \renewcommand{\figurename}{Figure}\renewcommand{\tablename}{Table}}
+  pdftitle={Adaptive Vocabulary Routing for Diffusion-Based Speculative Decoding},
+  pdfsubject={Vocabulary routing for DSpark and DFlash2 with LFM2.5-2.6B and Qwen3-1.7B on Apple M1 Pro},
+  pdfauthor={Vladislav Enbaev},pdflang={en-US}}
 \setlength{\emergencystretch}{2em}
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.13}
@@ -31,7 +28,7 @@
 \clubpenalty=10000
 \raggedbottom
 \newcommand{\diagram}[4]{\begin{figure}[!htbp]\centering
-  \includegraphics[#1]{#2.pdf}\small\caption{#4}\label{#3}\end{figure}}
+  \includegraphics[#1]{figures/#2.pdf}\small\caption{#4}\label{#3}\end{figure}}
 \newcommand{\mone}{\mbox{M1 Pro}}
 \newcommand{\lfm}{\mbox{LFM2.5-2.6B}}
 \newcommand{\qwen}{\mbox{Qwen3-1.7B}}
@@ -40,99 +37,110 @@
 \newcommand{\method}[1]{\textsf{#1}}
 \newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
 \newcommand{\adaptive}{\mbox{Adaptive-DSpark}}
+\newcommand{\adflash}{\mbox{Adaptive-DFlash2}}
+\newcommand{\pruned}{\mbox{Pruned-Fixed}}
+\newcommand{\once}{\mbox{Route once}}
 \input{numbers}
 
-\title{Adaptive-DSpark: Context-Aware Vocabulary\\Selection for Speculative Decoding}
-\author{Владислав Енбаев}
-\date{Декабрь 2026}
+\title{Adaptive Vocabulary Routing for\\Diffusion-Based Speculative Decoding}
+\author{Vladislav Enbaev}
+\date{December 2026}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begingroup\centering
+  {\LARGE \@title\par}\vspace{.9em}
+  {\large \@author\par}\vspace{.3em}
+  \@date\par
+  \endgroup}
+\makeatother
 \begin{document}
 \maketitle
 \pdfbookmark[1]{Abstract}{abstract}
 \begin{abstract}
-Спекулятивное декодирование ускоряет генерацию текста, когда целевая
-модель за один проход принимает несколько токенов, предложенных меньшей
-моделью~--- драфтером. Сокращение словаря драфтера экономит время, но
-может исключить нужные токены. В \adaptive{} перед каждым блоком
-роутер выбирает один из пяти словарей, сопоставляя ожидаемое число
-принятых токенов со временем вычислений. На Apple \mone{} мы проверили
-метод на двух выборках по 108 запросов. По сравнению с авторегрессионной
-генерацией скорость выросла на \lfmVsAR\% для \lfm{} и на \vsAR\%
-для \qwen{}. Прирост к лучшему постоянному словарю составил
-\lfmVsFixed\% и \vsFixed\% соответственно. На Qwen \adaptive{}
-опередил штатный DSpark на \vsStock\%, а DFlash2~--- на \vsDrafter\%.
+In speculative decoding, a small language model called the \emph{drafter}
+proposes several tokens at a time. The target model verifies them in one
+forward pass. The drafter can save time by scoring only part of its vocabulary.
+But which tokens should it keep when an answer starts with an explanation
+in Russian and switches to Python code?
 
-\noindent Код и измерения~--- \url{https://github.com/sarrumkin/adaptive-dspark}.
+We introduce Adaptive Vocabulary Routing (AVR), a method that lets a diffusion
+drafter switch vocabularies within a response. Before each draft block,
+a learned router weighs the number of tokens the target is likely to accept
+against the time it takes to generate and verify the block.
+
+On HumanEval, both AVR variants generated code faster than all other methods
+we tested. On an Apple \mone{}, \qwen{} generated \avHAllAdsTPS{} tokens/s
+with \adaptive{} and \avHAllAdfTPS{} tokens/s with \adflash{}.
+
+\noindent Code and measurements are available at
+\url{https://github.com/sarrumkin/adaptive-dspark}.
 \end{abstract}
 
 \section{Introduction}
 \subsection{The Cost of Speculative Decoding}
-При авторегрессионной генерации языковая модель обычно делает отдельный
-проход для каждого следующего токена. При спекулятивном декодировании
-драфтер предлагает блок токенов, а целевая модель проверяет его за один
-проход \citep{leviathan,chen}. Чем длиннее принятый префикс, тем больше
-токенов делят стоимость проверки. Генерация ускоряется, если экономия
-на проходах целевой модели покрывает время построения черновика.
+In autoregressive decoding (AR), a language model makes one forward pass
+per token. Speculative decoding lets the target model verify an entire draft
+block in a single pass \citep{leviathan,chen}. Under greedy decoding, the
+target accepts tokens up to the first disagreement. If the drafter gets
+the first three tokens right and misses the fourth, the target accepts
+the first three and supplies its own fourth token. This round saves time
+if drafting and verification together take less than four AR steps.
 
-Авторегрессионный драфтер \eagle{} делает последовательные проходы вдоль
-ветви черновика \citep{eagle}. Диффузионный DFlash параллельно вычисляет
-представления нескольких будущих позиций \citep{dflash}. В DSpark к ним
-добавляется лёгкая марковская голова, которая учитывает предыдущий токен.
-На девяти бенчмарках с Qwen3-8B при температуре~1 пятислойный DSpark
-выдавал в среднем на 26,7\% больше токенов за раунд, чем однослойный
-\eagle{}, с учётом токена целевой модели \citep{dspark}. Можно ли
-сократить и время самого раунда, оценивая меньше кандидатов?
+A diffusion drafter computes representations for all positions in a block
+in parallel \citep{dflash}. It still has to score every token in the
+vocabulary at each position. How much time could it save by scoring fewer
+candidates?
 
 \subsection{Pruning the Draft Vocabulary}
-Для этого в выходной матрице драфтера можно оставить только строки
-частых токенов \citep{frspec,vocabtrim}. Цена пропуска зависит от его
-позиции. Если в списке нет первого нужного токена, жадная проверка
-отклонит весь черновик. Если нет только второго, драфтер ещё может
-угадать первый.
+One way to reduce this cost is to keep only the rows of the drafter's
+output matrix that correspond to frequent tokens \citep{frspec,vocabtrim}.
+The target retains its full vocabulary. The cost of omitting a token
+depends on its position. If the fourth token is missing, the drafter can
+still match the first three. If the first is missing, the target rejects
+the entire block.
 
-Два пользователя пишут по-русски. Один просит перевести текст на испанский,
-другой~--- написать функцию на Python. По языку запроса оба получили бы один
-словарь, хотя ответы требуют разной лексики. Более того, подходящий словарь
-может измениться прямо в ходе ответа. Рассмотрим запрос «Объясни алгоритм
-по-русски, напиши функцию на Python и разбери пример». После объяснения
-понадобятся отступы, операторы и имена переменных. Затем модель вернётся
-к русскому тексту.
+Consider two users who both write in Russian. One asks for a Spanish
+translation and the other for a Python function. The language of the
+prompt alone cannot tell us which vocabulary to use. Even a single
+response may call for several vocabularies. Suppose a user asks the model
+to explain an algorithm in Russian, implement it in Python and walk through
+an example. The code calls for indentation, operators and variable names.
+The walkthrough brings the model back to Russian prose.
 
-\subsection{Adaptive Vocabulary Selection in DSpark}
-В авторегрессионных драфтерах обновление списка кандидатов по ходу
-генерации уже позволяло увеличить скорость \citep{dynaspec,nanospec}.
-В DSpark один список сокращает сразу две операции~--- параллельную
-проекцию и последовательную марковскую поправку. Мы подготовили пять
-таких списков и обучили сеть выбирать один из них перед каждым блоком.
-Все варианты используют общие скрытые состояния и кэш драфтера.
+\subsection{Adaptive Vocabulary Routing}
+We prepare separate vocabularies for Russian, Spanish and Python, along with
+a general list of frequent tokens and the full vocabulary. Before each
+block, the router uses the context and hidden states to predict how
+many tokens the target would accept with each vocabulary. A larger vocabulary
+is worth using when the extra accepted tokens justify the time spent
+scoring more candidates.
 
-\textbf{Даёт ли повторный выбор выигрыш относительно лучшего постоянного
-словаря?} Чтобы отделить эффект состава от размера, мы также сравнили
-три разных списка по 8\,192 токена. Чтобы проверить, когда нужно менять
-словарь, сопоставили выбор на весь ответ с выбором на каждый блок.
-В обоих опытах веса роутера оставались неизменными.
-
-Сначала мы проверили метод на \lfm{}, затем перенесли его на \qwen{}
-\citep{liquid,qwen}. Для Qwen выбор между словарями равного размера дал
-\textbf{+\vsSmall\%} к скорости лучшего из них. В ответах со сменой текста
-и кода повторный выбор дал \textbf{+\mixedVsOnce\%} по сравнению с фиксацией
-первого решения. Для переноса идеи на другие диффузионные драфтеры
-потребуется адаптировать выходные проекции и переобучить роутер.
+\textbf{Does it pay to switch vocabularies within a response?}
+We tested this idea with two diffusion drafters, DSpark and DFlash2
+\citep{dspark,dflash2}. On our main \qwen{} workload, both ran faster
+when the router chose a vocabulary before each block than when it chose
+once at the start. Even when we restricted the router to three vocabularies
+of equal size, switching between them beat the best fixed choice.
 
 \subsection{Team}
-\textbf{Владислав Енбаев} предложил метод и спланировал эксперименты.
-Для реализации, проведения измерений, проверки расчётов и подготовки
-текста автор использовал OpenAI Codex.
+\textbf{Vladislav Enbaev} conceived Adaptive Vocabulary Routing, designed
+the router and its training procedure, and led the implementation and
+experiments. He selected the datasets and baselines, analyzed the results,
+and wrote the paper. He used OpenAI Codex to assist with coding, running
+experiments, checking calculations, and editing the manuscript.
 
 \input{related}
 \clearpage
 \input{model}
-\input{dataset}
+\clearpage\input{dataset}
 \clearpage\input{experiment}
-\clearpage\input{results}
-\input{conclusion}
 \clearpage
 \begingroup
-\selectlanguage{english}
+\input{results}
+\clearpage\input{conclusion}
+\endgroup
+\clearpage
+\begingroup
 \fontsize{8.6}{9.9}\selectfont\setlength{\bibsep}{2.4pt plus .2pt}
 \pdfbookmark[1]{References}{references}
 \bibliographystyle{apalike}

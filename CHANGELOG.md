@@ -1,4 +1,10 @@
-# Adaptive DSpark version history
+# Adaptive D version history
+
+## Adaptive Vocabulary Routing
+
+The [paper](paper/main.pdf) covers both Adaptive-DSpark and Adaptive-DFlash2. The two Qwen drafters share a tokenizer and vocabulary lists, with a separate router and calibration for each. The [joint measurements](results/dflash2/README.md) include both drafters on the same prompts. The [HumanEval study](results/humaneval/README.md) records the separate DSpark runs on Qwen and LFM. Use the [measurement guide](paper/README.md#verify-the-numbers) to match each table to its inputs.
+
+## Adaptive-DSpark releases
 
 Each version records a change in how the drafter makes decisions. The numbers were assigned retrospectively. The workloads and draft widths changed between generations, so the results do not form a speed ranking.
 

@@ -1,74 +1,73 @@
 \section{Experiments}\label{sec:experiments}
 \subsection{Metrics}
-Скорость декодирования (TPS) измеряем после первого токена. Для ответа $r$
-считаем число выходных токенов $n_r$, включая EOS, и серверное время
-декодирования $t_r$ в секундах. Суммируем за оба прохода. Прирост скорости
-метода $m$ относительно варианта $b$ вычисляем по той же выборке.
+\textbf{Our primary metric is decoding throughput in tokens per second
+(TPS).} For each response $r$, we count the output tokens $n_r$, including
+EOS, and measure the decoding time $t_r$ in seconds after the first token.
+We pool counts and times across both passes and report the percentage
+gain of method $m$ over baseline $b$.
 \begin{equation}
  \mathrm{TPS}_m=\frac{\sum_r\max(n_r-1,0)}{\sum_r t_r},\qquad
  \Delta_{m,b}=\left(\frac{\mathrm{TPS}_m}{\mathrm{TPS}_b}-1\right)100\%.
  \label{eq:tps}
 \end{equation}
-Обозначим через $R$ суммарное число раундов за оба прохода. Драфтер
-предложил $D$ токенов, из которых целевая модель приняла $A$.
-Доля принятых токенов (Acceptance Rate) равна $A/D$.
-Среднюю длину принятого продолжения (Mean Acceptance Length) считаем
-с дополнительным токеном целевой модели, как в DSpark \citep{dspark}.
+
+To explain differences in throughput, we measure tokens per check and
+the time to generate and verify a draft block. Suppose the drafter proposes
+$D$ tokens over $R$ rounds and the target model accepts $A$ of them. The
+acceptance rate is $A/D$. Following DSpark \citep{dspark}, we include one
+additional token from the target model per round in the mean acceptance
+length $\tau$.
 \begin{equation}
  \tau=1+\frac{A}{R},\qquad
- T_{\mathrm{round}}=\frac{\sum_r t_r}{R}.
+ T_{\mathrm{round}}=\frac{\sum_r t_r}{R},\qquad
+ \mathrm{TPS}\approx\frac{\tau}{T_{\mathrm{round}}}.
  \label{eq:tau}
 \end{equation}
-При разной максимальной длине черновика $K$ одна и та же доля принятия
-может дать разное число токенов за проверку. Время раунда включает выбор
-словаря, построение и проверку блока. При EOS последний раунд может
-закончиться без дополнительного токена. Если до лимита остался один токен,
-модель может выдать его без черновика. Поэтому TPS считаем по числу
-фактически выданных токенов.
+For example, $\tau=2$ and a round time of 20~ms yield about 100 tokens/s.
+The model may stop before emitting the additional token in the final
+round. We therefore calculate throughput from the actual output counts
+using Eq.~\eqref{eq:tps}.
 
-Для парных 95\%-х доверительных интервалов (ДИ) 50\,000 раз выбираем
-с возвращением 12 блоков, сохраняя вместе оба прохода и все методы.
-Берём процентили 2,5 и 97,5 прироста скорости. Интервалы не учитывают
-ретроспективный отбор. Основное сравнение~--- с лучшим постоянным словарём
-в той же реализации. Остальные сравнения описательные.
+We estimate uncertainty with a paired bootstrap. We draw 50\,000 samples
+with replacement from 12 task blocks (16 for HumanEval). Each block keeps
+related tasks together across both passes and all methods. The 2.5th and
+97.5th percentiles of the throughput gain define the 95\% confidence
+interval (CI). These intervals do not account for post hoc task selection.
 
 \subsection{Experiment Setup}
-На Apple \mone{} с 16~ГиБ памяти используем llama.cpp с Metal и веса Q8\_0.
-Один активный запрос, контекст 2\,048 токенов, жадная генерация до EOS
-или лимита в 512 токенов для LFM и Mixed, 128 для основного теста Qwen.
-Перед каждым блоком для каждого режима заново запускаем и прогреваем сервер.
-Загрузку и прогрев исключаем. Во втором проходе меняем порядок режимов
-на обратный. Сверяем ID и причины остановки с AR.
+We ran all experiments on an Apple \mone{} with 16~GiB of memory using
+llama.cpp, Metal and Q8\_0 weights. We processed one request at a time
+with a 2\,048-token context window. Greedy decoding stopped at EOS or
+the output limit. We set the limit to 512 tokens for the main LFM test
+set and Mixed, and to 128 tokens for all other experiments. We restarted
+and warmed up the server before timing each block. We reversed the order
+of methods in the second pass.
 
-На калибровке выбрали четвёртую эпоху для LFM и восьмую для Qwen.
-У \adaptive{} длина черновика и предел проверки равны четырём.
-Для штатного DSpark на Qwen перебрали $K$ от 1 до 8, для DFlash2
-и \eagle{}~--- от 1 до 7. На LFM штатный DSpark использует $K=4$.
-\repo{artifacts/assets.json}{Версии моделей} и настройки зафиксированы до теста.
+In our first experiment on \qwen{} \citep{qwen}, stock DFlash2 was faster
+than stock DSpark. To test whether AVR could also accelerate the faster
+drafter, we trained a router for DFlash2 and compared both drafters again
+on the same prompts. For \lfm{} \citep{liquid}, we could find no public
+DFlash2 or \eagle{} weights at the time of the experiment, so we used
+DSpark with $K=4$.
+
+Based on calibration results, we selected epoch 4 for the DSpark router
+on LFM, epoch 8 for DSpark on Qwen and epoch 4 for DFlash2. Both AVR
+implementations propose up to four tokens per round. We tuned the draft
+block length separately for each stock Qwen drafter, selecting \dsparkK{}
+for DSpark, \dflashK{} for DFlash2 and \eagleK{} for \eagle{}.
 
 \subsection{Baselines}
-На обеих моделях сравниваем \adaptive{} (Round) с AR и штатным DSpark.
-На LFM измеряем также штатный FR32. Готовые веса DFlash2 и \eagle{}
-мы нашли только для Qwen. На ней проверили и n-gram. Он ищет в контексте
-предыдущее вхождение последних $N$ токенов и предлагает до $M$ следующих.
-Калибровка дала $(N,M)=(\ngramPair)$. Без совпадения n-gram пропускает
-построение черновика, поэтому сравниваем его только по скорости.
+\lead{Competing methods.}
+We compare AVR with AR, stock drafters and n-gram lookup. The n-gram
+method searches the context for an earlier occurrence of the last two
+tokens and proposes up to four tokens that follow the match. It skips
+drafting if it finds no match.
 
-Лучший постоянный словарь (Fixed) выбираем на калибровке. На Qwen
-варьируем доступные словари и частоту выбора при одних весах (табл.~\ref{tab:controls}).
-
-\begin{table}[!htbp]\centering\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
-\toprule
-Control & Choices & Decision time\\
-\midrule
-Fixed & Best constant head on calibration & Before test\\
-Once & All five heads & First round only\\
-Round (Full + FR32) & Full, FR32 & Every round\\
-Round (8K) & Russian, Python, Spanish & Every round\\
-\adaptive{} (Round) & All five heads & Every round\\
-\bottomrule
-\end{tabular*}
-\caption{Qwen controls share the draft backbone and use $K=4$.}
-\label{tab:controls}
-\end{table}
+\lead{Vocabulary selection.}
+In the tables, DSpark and DFlash2 denote stock drafters with the full
+vocabulary. The suffix “+ FR32” indicates a fixed list of 32\,768
+frequent tokens (\pruned{}). In \once{}, the router selects a vocabulary
+at the start of the response. AVR makes this decision before each draft
+block. To isolate the router's contribution, we also ran our implementation
+with the full vocabulary and the router disabled. Each comparison uses
+measurements from a single experimental run.

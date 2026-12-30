@@ -122,8 +122,13 @@ class ResultsTest(unittest.TestCase):
         self.assertIn("| Round vs FR32 | +5.64% | +4.29 to +6.94 | 12/12 |", rendered)
         self.assertIn("| Russian | 12 | 77.23 | 88.97 | 115.63 |", rendered)
         self.assertIn("| Both | 24 | 77.44 | 90.91 | 121.40 |", rendered)
-        for filename, decimal in (("README.md", "."), ("CHANGELOG.md", "."),
-                                  ("results/README.md", ","), ("versions/v2.0/README.md", ",")):
+        # The overview quotes the earlier FR32 control, but ranks the drafters
+        # and n-gram using the joint measurements checked in test_avr.py.
+        overview = (ROOT / "README.md").read_text()
+        for value in ("98.37", "93.12", "5.64%"):
+            self.assertIn(value, overview)
+        for filename, decimal in (("CHANGELOG.md", "."), ("results/README.md", ","),
+                                  ("versions/v2.0/README.md", ",")):
             text = (ROOT / filename).read_text()
             with self.subTest(document=filename):
                 for value in ("98.37", "96.65", "93.12", "1.78%", "5.64%"):

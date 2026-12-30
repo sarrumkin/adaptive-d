@@ -2,144 +2,110 @@
 \newcommand{\trainExamples}{9\,839}
 \newcommand{\calExamples}{2\,303}
 \newcommand{\chosenEpoch}{8}
-\newcommand{\chosenLambda}{0,09798}
+\newcommand{\chosenLambda}{0.09798}
 \newcommand{\fixedName}{FR32}
 \newcommand{\fixedSmallName}{Python}
 \newcommand{\ngramPair}{2, 4}
 \newcommand{\bestDrafter}{DFlash2}
-\newcommand{\bestDrafterTPS}{88,53}
-\newcommand{\ngramTPS}{96,65}
-\newcommand{\roundTPS}{98,37}
-\newcommand{\fixedTPS}{93,12}
-\newcommand{\fixedVsFull}{16,05}
-\newcommand{\fullThreshold}{0,447}
-\newcommand{\roundSeconds}{0,945}
-\newcommand{\fixedSeconds}{0,991}
+\newcommand{\bestDrafterTPS}{88.53}
+\newcommand{\ngramTPS}{96.65}
+\newcommand{\roundTPS}{98.37}
+\newcommand{\fixedTPS}{93.12}
+\newcommand{\fixedVsFull}{16.05}
+\newcommand{\fullThreshold}{0.447}
+\newcommand{\roundSeconds}{0.945}
+\newcommand{\fixedSeconds}{0.991}
 \newcommand{\mixedComplete}{11}
-\newcommand{\mixedRoundTPS}{111,86}
-\newcommand{\mixedOnceTPS}{94,98}
+\newcommand{\mixedRoundTPS}{111.86}
+\newcommand{\mixedOnceTPS}{94.98}
 \newcommand{\switchedAnswers}{186}
 \newcommand{\pythonShare}{69}
 \newcommand{\dsparkK}{3}
 \newcommand{\dflashK}{4}
 \newcommand{\eagleK}{1}
-\newcommand{\benchmarkRows}{%
-  HumanEval & 12 & 136.05 & 173.27 & 143.30 & \textbf{186.78} & +7.80\% & 4.10 & 3.91\\
-  MultiPL-E & 12 & 119.32 & 145.62 & 82.70 & \textbf{153.64} & +5.50\% & 3.44 & 3.25\\
-  MGSM & 36 & 91.38 & 104.09 & 99.33 & \textbf{113.49} & +9.03\% & 2.42 & 2.38\\
-  XQuAD & 24 & 77.16 & 82.88 & \textbf{121.40} & 90.91 & +9.69\% & 2.00 & 1.96\\}
-\newcommand{\vsFixed}{5,64}
-\newcommand{\vsFixedLow}{4,29}
-\newcommand{\vsFixedHigh}{6,94}
-\newcommand{\vsOnce}{8,79}
-\newcommand{\vsOnceLow}{6,55}
-\newcommand{\vsOnceHigh}{10,97}
-\newcommand{\vsGeneral}{4,95}
-\newcommand{\vsGeneralLow}{3,80}
-\newcommand{\vsGeneralHigh}{5,97}
-\newcommand{\vsSmall}{11,63}
-\newcommand{\vsSmallLow}{9,98}
-\newcommand{\vsSmallHigh}{13,28}
-\newcommand{\vsAR}{26,38}
-\newcommand{\vsARLow}{23,57}
-\newcommand{\vsARHigh}{29,13}
-\newcommand{\vsNgram}{1,78}
-\newcommand{\vsNgramLow}{-1,90}
-\newcommand{\vsNgramHigh}{5,82}
-\newcommand{\vsStock}{25,91}
-\newcommand{\vsStockLow}{24,74}
-\newcommand{\vsStockHigh}{27,00}
-\newcommand{\vsEagle}{37,15}
-\newcommand{\vsEagleLow}{34,96}
-\newcommand{\vsEagleHigh}{39,29}
-\newcommand{\vsDrafter}{11,12}
-\newcommand{\vsDrafterLow}{9,81}
-\newcommand{\vsDrafterHigh}{12,56}
-\newcommand{\mixedVsFixed}{4,05}
-\newcommand{\mixedVsFixedLow}{1,64}
-\newcommand{\mixedVsFixedHigh}{7,28}
-\newcommand{\mixedVsOnce}{17,77}
-\newcommand{\mixedVsOnceLow}{13,14}
-\newcommand{\mixedVsOnceHigh}{23,61}
-\newcommand{\fullVsStock}{4,73}
-\newcommand{\fullVsStockLow}{3,00}
-\newcommand{\fullVsStockHigh}{6,32}
-\newcommand{\vsDFlashHumanEval}{7,80}
-\newcommand{\vsDFlashHumanEvalLow}{2,23}
-\newcommand{\vsDFlashHumanEvalHigh}{12,70}
-\newcommand{\vsDFlashMultiPLE}{5,50}
-\newcommand{\vsDFlashMultiPLELow}{-1,56}
-\newcommand{\vsDFlashMultiPLEHigh}{11,45}
-\newcommand{\vsDFlashMGSM}{9,03}
-\newcommand{\vsDFlashMGSMLow}{6,46}
-\newcommand{\vsDFlashMGSMHigh}{11,67}
-\newcommand{\vsDFlashXQuAD}{9,69}
-\newcommand{\vsDFlashXQuADLow}{2,84}
-\newcommand{\vsDFlashXQuADHigh}{14,68}
-\newcommand{\externalRows}{%
-  Autoregressive (AR) & --- & --- & --- & --- & 77.83 & 1.000$\times$\\
-  n-gram & --- & --- & --- & --- & 96.65 & 1.242$\times$\\
-  DSpark & 3 & 32.15\% & 1.96 & 25.12 & 78.13 & 1.004$\times$\\
-  DFlash2 & 4 & 26.63\% & 2.06 & 23.28 & 88.53 & 1.137$\times$\\
-  EAGLE-3 & 1 & 38.33\% & 1.38 & 19.22 & 71.72 & 0.921$\times$\\}
-\newcommand{\internalRows}{%
-  Full & 4 & 26.28\% & 2.05 & 25.53 & 80.24 & 1.031$\times$\\
-  FR32 (Fixed) & 4 & 23.76\% & 1.95 & 20.93 & 93.12 & 1.196$\times$\\
-  \textbf{Adaptive-DSpark (Round)} & 4 & 25.73\% & 2.03 & 20.60 & \textbf{98.37} & 1.264$\times$\\}
-\newcommand{\ablationRows}{%
-  Russian & 4 & 12.28\% & 1.49 & 20.02 & 74.51 & 0.957$\times$\\
-  Python (Fixed 8K) & 4 & 16.16\% & 1.64 & 20.01 & 82.28 & 1.057$\times$\\
-  Spanish & 4 & 12.20\% & 1.49 & 20.04 & 74.28 & 0.954$\times$\\
-  Once & 4 & 20.99\% & 1.84 & 20.34 & 90.42 & 1.162$\times$\\
-  Round (Full + FR32) & 4 & 25.09\% & 2.00 & 21.35 & 93.73 & 1.204$\times$\\
-  Round (8K) & 4 & 21.39\% & 1.85 & 20.18 & 91.84 & 1.180$\times$\\}
-\newcommand{\lfmRows}{%
-  Autoregressive (AR) & --- & --- & --- & --- & 53.31 & 1.000$\times$\\
-  DSpark & 4 & 55.13\% & 3.20 & 45.19 & 70.74 & 1.327$\times$\\
-  FR32 (native) & 4 & 33.61\% & 2.34 & 40.21 & 58.30 & 1.093$\times$\\
-  Full (Fixed) & 4 & 55.13\% & 3.20 & 43.60 & 73.33 & 1.375$\times$\\
-  \textbf{Adaptive-DSpark (Round)} & 4 & 51.17\% & 3.05 & 39.96 & \textbf{76.14} & 1.428$\times$\\}
-\newcommand{\lfmTPS}{76,14}
-\newcommand{\lfmVsFixed}{3,84}
-\newcommand{\lfmLow}{2,08}
-\newcommand{\lfmHigh}{5,48}
-\newcommand{\lfmVsAR}{42,82}
-\newcommand{\lfmMathFull}{75,40}
-\newcommand{\lfmMathRound}{74,12}
-\newcommand{\stockTPS}{78,13}
-\newcommand{\arTPS}{77,83}
-\newcommand{\qaNgram}{121,40}
-\newcommand{\qaRound}{90,91}
-\newcommand{\msStock}{25,12}
-\newcommand{\tauStock}{1,96}
-\newcommand{\msFull}{25,53}
-\newcommand{\tauFull}{2,05}
-\newcommand{\msFixed}{20,93}
-\newcommand{\tauFixed}{1,95}
-\newcommand{\msRound}{20,60}
-\newcommand{\tauRound}{2,03}
-\newcommand{\msDFlash}{23,28}
-\newcommand{\tauDFlash}{2,06}
-\newcommand{\msEagle}{19,22}
-\newcommand{\tauEagle}{1,38}
-\newcommand{\timeSavedFull}{19,30}
-\newcommand{\timeSavedDFlash}{11,48}
-\newcommand{\tauKeptFull}{98,94}
-\newcommand{\tauLossDFlash}{1,71}
-\newcommand{\lfmTauLoss}{4,94}
-\newcommand{\lfmTimeSaved}{8,35}
-\newcommand{\eagleRate}{38,33}
-\newcommand{\humanEvalRate}{73,30}
-\newcommand{\mixedTauOnce}{2,14}
-\newcommand{\mixedTauRound}{2,35}
-\newcommand{\chartLimit}{2.0}
-\newcommand{\fixedValues}{(1.005257729,4) [1.005] (1.302039316,3) [1.302] (1.427593629,2) [1.428] (1.484001555,1) [1.484]}
-\newcommand{\roundValues}{(1.112419254,4) [1.112] (1.333824818,3) [1.334] (1.403369681,2) [1.403] (1.560622424,1) [1.561]}
-\newcommand{\lfmTranslationTPS}{59,32}
-\newcommand{\lfmTranslationAR}{11,24}
-\newcommand{\lfmTranslationFixed}{10,66}
-\newcommand{\lfmGermanRound}{46,22}
-\newcommand{\lfmGermanFull}{47,97}
+\newcommand{\vsFixed}{5.64}
+\newcommand{\vsFixedLow}{4.29}
+\newcommand{\vsFixedHigh}{6.94}
+\newcommand{\vsOnce}{8.79}
+\newcommand{\vsOnceLow}{6.55}
+\newcommand{\vsOnceHigh}{10.97}
+\newcommand{\vsGeneral}{4.95}
+\newcommand{\vsGeneralLow}{3.80}
+\newcommand{\vsGeneralHigh}{5.97}
+\newcommand{\vsSmall}{11.63}
+\newcommand{\vsSmallLow}{9.98}
+\newcommand{\vsSmallHigh}{13.28}
+\newcommand{\vsAR}{26.38}
+\newcommand{\vsARLow}{23.57}
+\newcommand{\vsARHigh}{29.13}
+\newcommand{\vsNgram}{1.78}
+\newcommand{\vsNgramLow}{-1.90}
+\newcommand{\vsNgramHigh}{5.82}
+\newcommand{\vsStock}{25.91}
+\newcommand{\vsStockLow}{24.74}
+\newcommand{\vsStockHigh}{27.00}
+\newcommand{\vsEagle}{37.15}
+\newcommand{\vsEagleLow}{34.96}
+\newcommand{\vsEagleHigh}{39.29}
+\newcommand{\vsDrafter}{11.12}
+\newcommand{\vsDrafterLow}{9.81}
+\newcommand{\vsDrafterHigh}{12.56}
+\newcommand{\mixedVsFixed}{4.05}
+\newcommand{\mixedVsFixedLow}{1.64}
+\newcommand{\mixedVsFixedHigh}{7.28}
+\newcommand{\mixedVsOnce}{17.77}
+\newcommand{\mixedVsOnceLow}{13.14}
+\newcommand{\mixedVsOnceHigh}{23.61}
+\newcommand{\fullVsStock}{4.73}
+\newcommand{\fullVsStockLow}{3.00}
+\newcommand{\fullVsStockHigh}{6.32}
+\newcommand{\vsDFlashHumanEval}{7.80}
+\newcommand{\vsDFlashHumanEvalLow}{2.23}
+\newcommand{\vsDFlashHumanEvalHigh}{12.70}
+\newcommand{\vsDFlashMultiPLE}{5.50}
+\newcommand{\vsDFlashMultiPLELow}{-1.56}
+\newcommand{\vsDFlashMultiPLEHigh}{11.45}
+\newcommand{\vsDFlashMGSM}{9.03}
+\newcommand{\vsDFlashMGSMLow}{6.46}
+\newcommand{\vsDFlashMGSMHigh}{11.67}
+\newcommand{\vsDFlashXQuAD}{9.69}
+\newcommand{\vsDFlashXQuADLow}{2.84}
+\newcommand{\vsDFlashXQuADHigh}{14.68}
+\newcommand{\qVsFull}{22.59}
+\newcommand{\stockGap}{13.31}
+\newcommand{\lfmTPS}{76.14}
+\newcommand{\lfmFullTPS}{73.33}
+\newcommand{\lfmVsStock}{7.63}
+\newcommand{\lfmVsFixed}{3.84}
+\newcommand{\lfmLow}{2.08}
+\newcommand{\lfmHigh}{5.48}
+\newcommand{\lfmVsAR}{42.82}
+\newcommand{\stockTPS}{78.13}
+\newcommand{\arTPS}{77.83}
+\newcommand{\qaNgram}{121.40}
+\newcommand{\qaRound}{90.91}
+\newcommand{\msStock}{25.12}
+\newcommand{\tauStock}{1.96}
+\newcommand{\msFull}{25.53}
+\newcommand{\tauFull}{2.05}
+\newcommand{\msFixed}{20.93}
+\newcommand{\tauFixed}{1.95}
+\newcommand{\msRound}{20.60}
+\newcommand{\tauRound}{2.03}
+\newcommand{\msDFlash}{23.28}
+\newcommand{\tauDFlash}{2.06}
+\newcommand{\msEagle}{19.22}
+\newcommand{\tauEagle}{1.38}
+\newcommand{\timeSavedFull}{19.30}
+\newcommand{\timeSavedDFlash}{11.48}
+\newcommand{\tauKeptFull}{98.94}
+\newcommand{\tauLossDFlash}{1.71}
+\newcommand{\lfmTauLoss}{4.94}
+\newcommand{\lfmTimeSaved}{8.35}
+\newcommand{\eagleRate}{38.33}
+\newcommand{\humanEvalRate}{73.30}
+\newcommand{\mixedTauOnce}{2.14}
+\newcommand{\mixedTauRound}{2.35}
 \newcommand{\exampleRows}{%
   Full & 3.539 & 26.390 & 1.954\\
   FR32 & 3.537 & 21.825 & 2.398\\
@@ -230,3 +196,229 @@
 \spanRun{191}{192}{python}
 \spanRun{192}{194}{russian}
 \spanRun{194}{196}{python}}
+\newcommand{\avDArTPS}{78.77}
+\newcommand{\avDNgramTPS}{97.88}
+\newcommand{\avDEagleTPS}{72.64}
+\newcommand{\avDDsTPS}{79.05}
+\newcommand{\avDDfTPS}{89.35}
+\newcommand{\avDAdsTPS}{99.12}
+\newcommand{\avDAdfTPS}{94.64}
+\newcommand{\avDFullTPS}{88.80}
+\newcommand{\avDFixedTPS}{91.55}
+\newcommand{\avDOnceTPS}{87.35}
+\newcommand{\avDAdsSpeed}{1.26}
+\newcommand{\avDAdsTau}{2.03}
+\newcommand{\avDAdsMs}{20.45}
+\newcommand{\avDAdsMismatches}{0}
+\newcommand{\avDAdfSpeed}{1.20}
+\newcommand{\avDAdfTau}{2.04}
+\newcommand{\avDAdfMs}{21.56}
+\newcommand{\avDAdfMismatches}{0}
+\newcommand{\avDDsSpeed}{1.00}
+\newcommand{\avDDsTau}{1.96}
+\newcommand{\avDDsMs}{24.83}
+\newcommand{\avDDsMismatches}{0}
+\newcommand{\avDDfSpeed}{1.13}
+\newcommand{\avDDfTau}{2.06}
+\newcommand{\avDDfMs}{23.06}
+\newcommand{\avDDfMismatches}{0}
+\newcommand{\avDAdfVsFixed}{3.37}
+\newcommand{\avDAdfVsFixedLow}{2.20}
+\newcommand{\avDAdfVsFixedHigh}{4.50}
+\newcommand{\avDAdfVsFull}{6.58}
+\newcommand{\avDAdfVsFullLow}{5.93}
+\newcommand{\avDAdfVsFullHigh}{7.20}
+\newcommand{\avDAdfVsDf}{5.92}
+\newcommand{\avDAdfVsDfLow}{5.31}
+\newcommand{\avDAdfVsDfHigh}{6.52}
+\newcommand{\avDAdfVsOnce}{8.34}
+\newcommand{\avDAdfVsOnceLow}{6.10}
+\newcommand{\avDAdfVsOnceHigh}{10.36}
+\newcommand{\avDAdfVsGeneral}{2.09}
+\newcommand{\avDAdfVsGeneralLow}{1.42}
+\newcommand{\avDAdfVsGeneralHigh}{2.70}
+\newcommand{\avDSpecialistsVsPython}{12.30}
+\newcommand{\avDSpecialistsVsPythonLow}{10.18}
+\newcommand{\avDSpecialistsVsPythonHigh}{14.29}
+\newcommand{\avDAdsVsDs}{25.39}
+\newcommand{\avDAdsVsDsLow}{24.31}
+\newcommand{\avDAdsVsDsHigh}{26.46}
+\newcommand{\avDAdsVsAdf}{4.73}
+\newcommand{\avDAdsVsAdfLow}{3.63}
+\newcommand{\avDAdsVsAdfHigh}{5.88}
+\newcommand{\avDAdsVsDf}{10.93}
+\newcommand{\avDAdsVsDfLow}{9.57}
+\newcommand{\avDAdsVsDfHigh}{12.49}
+\newcommand{\avDAdsVsAr}{25.84}
+\newcommand{\avDAdsVsArLow}{23.22}
+\newcommand{\avDAdsVsArHigh}{28.35}
+\newcommand{\avDAdsVsEagle}{36.45}
+\newcommand{\avDAdsVsEagleLow}{34.65}
+\newcommand{\avDAdsVsEagleHigh}{38.16}
+\newcommand{\avDAdsVsNgram}{1.26}
+\newcommand{\avDAdsVsNgramLow}{-2.29}
+\newcommand{\avDAdsVsNgramHigh}{5.19}
+\newcommand{\avDOutputTokens}{17\,086}
+\newcommand{\avDExtraRounds}{82}
+\newcommand{\avDSecondsSaved}{10.68}
+\newcommand{\avDDfSeconds}{191.22}
+\newcommand{\avDAdfSeconds}{180.54}
+\newcommand{\avDAdsSeconds}{172.38}
+\newcommand{\avAllAdfVsFixed}{2.64}
+\newcommand{\avAllAdfVsFixedLow}{1.68}
+\newcommand{\avAllAdfVsFixedHigh}{3.59}
+\newcommand{\avQwenRows}{%
+  Autoregressive (AR) & 78.77 & 1.000$\times$ & ---\\
+  n-gram & 97.88 & 1.243$\times$ & ---\\
+  EAGLE-3 & 72.64 & 0.922$\times$ & 1.38\\
+  DSpark & 79.05 & 1.004$\times$ & 1.96\\
+  DFlash2 & 89.35 & 1.134$\times$ & 2.06\\
+  DSpark + FR32 & 93.12 & 1.196$\times$ & 1.95\\
+  DFlash2 + FR32 & 91.55 & 1.162$\times$ & 1.96\\
+\midrule
+  \textbf{Adaptive-DFlash2} & 94.64 & 1.201$\times$ & 2.04\\
+  \textbf{Adaptive-DSpark} & \textbf{99.12} & 1.258$\times$ & 2.03\\}
+\newcommand{\avLfmRows}{%
+  Autoregressive (AR) & 53.31 & 1.000$\times$ & ---\\
+  DSpark & 70.74 & 1.327$\times$ & 3.20\\
+  DSpark + FR32 & 58.30 & 1.093$\times$ & 2.34\\
+\midrule
+  \textbf{Adaptive-DSpark} & \textbf{76.14} & 1.428$\times$ & 3.05\\}
+\newcommand{\avMixedAdfVsOnce}{2.61}
+\newcommand{\avMixedAdfVsOnceLow}{1.57}
+\newcommand{\avMixedAdfVsOnceHigh}{3.84}
+\newcommand{\avQwenHumanRows}{%
+  Autoregressive (AR) & 78.59 & 1.000$\times$ & ---\\
+  n-gram & 126.12 & 1.605$\times$ & ---\\
+  EAGLE-3 & 93.52 & 1.190$\times$ & 1.79\\
+  DSpark & 131.60 & 1.674$\times$ & 3.29\\
+  DFlash2 & 164.44 & 2.092$\times$ & 3.84\\
+  DSpark + FR32 & 151.23 & 2.076$\times$ & 3.42\\
+  DFlash2 + FR32 & 160.74 & 2.045$\times$ & 3.48\\
+\midrule
+  \textbf{Adaptive-DFlash2} & 169.79 & 2.160$\times$ & 3.73\\
+  \textbf{Adaptive-DSpark} & \textbf{171.74} & 2.185$\times$ & 3.57\\}
+\newcommand{\avQAdsTPS}{156.62}
+\newcommand{\avQFixedTPS}{150.17}
+\newcommand{\avQPythonTPS}{152.73}
+\newcommand{\avQOnceTPS}{151.64}
+\newcommand{\avQDfTPS}{154.12}
+\newcommand{\avQAdsSpeed}{2.15}
+\newcommand{\avQAdsTau}{3.52}
+\newcommand{\avQAdsMs}{22.49}
+\newcommand{\avQAdsMismatches}{0}
+\newcommand{\avQAdsVsFixed}{4.29}
+\newcommand{\avQAdsVsFixedLow}{1.67}
+\newcommand{\avQAdsVsFixedHigh}{6.79}
+\newcommand{\avQAdsVsPython}{2.55}
+\newcommand{\avQAdsVsPythonLow}{0.09}
+\newcommand{\avQAdsVsPythonHigh}{4.87}
+\newcommand{\avQAdsVsOnce}{3.28}
+\newcommand{\avQAdsVsOnceLow}{0.69}
+\newcommand{\avQAdsVsOnceHigh}{5.66}
+\newcommand{\avQAdsVsDf}{1.62}
+\newcommand{\avQAdsVsDfLow}{-0.74}
+\newcommand{\avQAdsVsDfHigh}{3.83}
+\newcommand{\avQMismatches}{0}
+\newcommand{\avQAllAdsTPS}{159.05}
+\newcommand{\avQUnseenAdsTPS}{157.50}
+\newcommand{\avLfmHumanRows}{%
+  Autoregressive (AR) & 54.52 & 1.000$\times$ & ---\\
+  n-gram & 58.43 & 1.072$\times$ & ---\\
+  DSpark & 86.71 & 1.590$\times$ & 3.95\\
+  DSpark + FR32 & 96.33 & 1.767$\times$ & 3.76\\
+\midrule
+  \textbf{Adaptive-DSpark} & \textbf{96.42} & 1.769$\times$ & 3.75\\}
+\newcommand{\avLAllAdsTPS}{96.42}
+\newcommand{\avLAllFixedTPS}{96.33}
+\newcommand{\avLAllAdsSpeed}{1.77}
+\newcommand{\avLAllAdsTau}{3.75}
+\newcommand{\avLAllAdsMs}{38.87}
+\newcommand{\avLAllAdsMismatches}{2}
+\newcommand{\avLAllAdsVsFixed}{0.10}
+\newcommand{\avLAllAdsVsFixedLow}{-0.32}
+\newcommand{\avLAllAdsVsFixedHigh}{0.54}
+\newcommand{\avLAdsTPS}{96.27}
+\newcommand{\avLFixedTPS}{96.19}
+\newcommand{\avLPythonTPS}{94.10}
+\newcommand{\avLOnceTPS}{94.59}
+\newcommand{\avLFullTPS}{89.91}
+\newcommand{\avLAdsSpeed}{1.77}
+\newcommand{\avLAdsTau}{3.74}
+\newcommand{\avLAdsMs}{38.86}
+\newcommand{\avLAdsMismatches}{2}
+\newcommand{\avLAdsVsFixed}{0.09}
+\newcommand{\avLAdsVsFixedLow}{-0.35}
+\newcommand{\avLAdsVsFixedHigh}{0.55}
+\newcommand{\avLAdsVsPython}{2.31}
+\newcommand{\avLAdsVsPythonLow}{0.82}
+\newcommand{\avLAdsVsPythonHigh}{3.88}
+\newcommand{\avLAdsVsOnce}{1.78}
+\newcommand{\avLAdsVsOnceLow}{0.58}
+\newcommand{\avLAdsVsOnceHigh}{3.08}
+\newcommand{\avLAdsVsFull}{7.08}
+\newcommand{\avLAdsVsFullLow}{6.24}
+\newcommand{\avLAdsVsFullHigh}{7.96}
+\newcommand{\avLMismatches}{2}
+\newcommand{\avLUnseenAdsTPS}{96.36}
+\newcommand{\avHAllAdsTPS}{171.74}
+\newcommand{\avHAllAdfTPS}{169.79}
+\newcommand{\avHAllDfTPS}{164.44}
+\newcommand{\avHAllAdsSpeed}{2.19}
+\newcommand{\avHAllAdsTau}{3.57}
+\newcommand{\avHAllAdsMs}{20.83}
+\newcommand{\avHAllAdsMismatches}{0}
+\newcommand{\avHAllAdfSpeed}{2.16}
+\newcommand{\avHAllAdfTau}{3.73}
+\newcommand{\avHAllAdfMs}{22.01}
+\newcommand{\avHAllAdfMismatches}{0}
+\newcommand{\avHAllAdsVsDf}{4.44}
+\newcommand{\avHAllAdsVsDfLow}{3.34}
+\newcommand{\avHAllAdsVsDfHigh}{5.65}
+\newcommand{\avHAllAdsVsAdf}{1.15}
+\newcommand{\avHAllAdsVsAdfLow}{0.12}
+\newcommand{\avHAllAdsVsAdfHigh}{2.31}
+\newcommand{\avHAllAdfVsDf}{3.25}
+\newcommand{\avHAllAdfVsDfLow}{2.49}
+\newcommand{\avHAllAdfVsDfHigh}{4.06}
+\newcommand{\avHAdsTPS}{168.98}
+\newcommand{\avHAdfTPS}{167.19}
+\newcommand{\avHDfTPS}{162.38}
+\newcommand{\avHAdsSpeed}{2.15}
+\newcommand{\avHAdsTau}{3.52}
+\newcommand{\avHAdsMs}{20.84}
+\newcommand{\avHAdsMismatches}{0}
+\newcommand{\avHAdfSpeed}{2.13}
+\newcommand{\avHAdfTau}{3.68}
+\newcommand{\avHAdfMs}{22.04}
+\newcommand{\avHAdfMismatches}{0}
+\newcommand{\avHDfSpeed}{2.07}
+\newcommand{\avHDfTau}{3.80}
+\newcommand{\avHDfMs}{23.40}
+\newcommand{\avHDfMismatches}{0}
+\newcommand{\avHAdsVsDf}{4.06}
+\newcommand{\avHAdsVsDfLow}{2.73}
+\newcommand{\avHAdsVsDfHigh}{5.60}
+\newcommand{\avHAdsVsAdf}{1.07}
+\newcommand{\avHAdsVsAdfLow}{-0.20}
+\newcommand{\avHAdsVsAdfHigh}{2.50}
+\newcommand{\avHAdsVsAr}{115.01}
+\newcommand{\avHAdsVsArLow}{111.23}
+\newcommand{\avHAdsVsArHigh}{118.86}
+\newcommand{\avHAdfVsDf}{2.96}
+\newcommand{\avHAdfVsDfLow}{2.06}
+\newcommand{\avHAdfVsDfHigh}{3.90}
+\newcommand{\avHAdfVsAr}{112.74}
+\newcommand{\avHAdfVsArLow}{108.72}
+\newcommand{\avHAdfVsArHigh}{117.19}
+\newcommand{\avHAdfVsFixed}{4.83}
+\newcommand{\avHAdfVsFixedLow}{3.39}
+\newcommand{\avHAdfVsFixedHigh}{6.24}
+\newcommand{\avHAdfVsPython}{6.70}
+\newcommand{\avHAdfVsPythonLow}{5.47}
+\newcommand{\avHAdfVsPythonHigh}{7.96}
+\newcommand{\avHAdfVsOnce}{4.85}
+\newcommand{\avHAdfVsOnceLow}{3.37}
+\newcommand{\avHAdfVsOnceHigh}{6.32}
+\newcommand{\avHMismatches}{0}
+\newcommand{\avHUnseenAdsTPS}{169.82}

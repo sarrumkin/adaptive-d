@@ -2,45 +2,42 @@
 import argparse
 import json
 import sys
-from math import ceil, isclose, isfinite
+from math import isclose, isfinite
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 if __package__ in (None, ""):
     sys.path.insert(0, str(HERE.parent))
-from paper.panels import LFM_NAMES, panels
+from paper import avr
+from paper.panels import LFM_NAMES, number, panels, round_ms, tau
 
 RESULTS = HERE.parent / "results"
 OUTPUT = HERE / "numbers.tex"
-TASKS = {"translation": "Translation", "qa": "QA", "math": "Math", "code": "Code"}
 HEADS = {"full": "Full", "fr32": "FR32", "russian": "Russian", "python": "Python", "spanish": "Spanish"}
 DRAFTERS = {"dspark": "DSpark", "dflash2": "DFlash2", "eagle3": "EAGLE-3"}
-ROUTED = {"once": "Once", "round": "Adaptive-DSpark (Round)", "general": "Round (Full + FR32)", "specialists": "Round (8K)"}
+ROUTED = {"once": "Route once", "round": "Adaptive-DSpark (AVR)",
+          "general": "AVR (Full + FR32)", "specialists": "AVR (8K only)"}
 
 
 def table_rows(summary):
-    """Report each measurement once. Fixed and Fixed 8K are roles, not extra runs."""
+    """Keep calibration roles separate from the vocabulary used for decoding."""
     chosen = summary["selected"]
     fixed, fixed8 = chosen["fixed"], chosen["fixed8"]
     if fixed not in HEADS or fixed8 not in ("russian", "python", "spanish"):
         raise ValueError("Invalid fixed vocabulary selection")
     methods = summary["test"]["methods"]
     labels = {"ar": "Autoregressive (AR)", chosen["ngram"]: "n-gram"}
-    labels.update({chosen[key]: name for key, name in DRAFTERS.items()})
+    labels.update({chosen[key]: name + " (stock)" for key, name in DRAFTERS.items()})
     for key, name in HEADS.items():
-        roles = [role for mode, role in ((fixed, "Fixed"), (fixed8, "Fixed 8K")) if mode == key]
-        labels[key] = f"{name} ({', '.join(roles)})" if roles else name
+        if key == "full":
+            labels[key] = name
+        else:
+            vocab = name if key == "fr32" else name + " 8K"
+            labels[key] = f"Pruned-Fixed ({vocab})"
     labels.update(ROUTED)
     if labels.keys() != methods.keys():
         raise ValueError("Table does not cover the test methods")
     return [(mode, label, methods[mode]) for mode, label in labels.items()]
-
-
-def task_speedups(lfm):
-    """The full vocabulary won LFM calibration and stays fixed for all four tasks."""
-    return {name: tuple(lfm["families"][key][mode]["versus_ar"]
-                        for mode in ("res-stock", "res-augmented"))
-            for key, name in TASKS.items()}
 
 
 def contrast(panel, candidate, reference):
@@ -77,13 +74,6 @@ def validate(summary, model, selection):
                     raise ValueError(f"Wrong AR reference in {split}/{mode}")
 
 
-def number(value, digits=2):
-    """Use a decimal comma in Russian prose, a point in English tables and plots."""
-    if not isfinite(value):
-        raise ValueError("Non-finite measurement")
-    return f"{value:.{digits}f}".replace(".", ",")
-
-
 def routing_example(test):
     """Summarize observed Qwen choices in the two passes."""
     route = test["routing"]["round"]
@@ -98,44 +88,15 @@ def routing_example(test):
     }
 
 
-def tau(stats):
-    """Pool verification rounds and include one target token per round."""
-    return 1 + stats["accepted"] / stats["rounds"]
-
-
-def round_ms(stats):
-    return 1000 * stats["decode_s"] / stats["rounds"]
-
-
-def table_line(mode, label, stats):
-    # AR has no proposals. n-gram skips drafting on misses, but decode_s
-    # includes those steps, so its round statistics are not comparable.
+def validate_draft_counts(mode, stats):
     if mode == "ar" or mode.startswith("ngram-"):
-        draft = "--- & --- & --- & ---"
-    else:
-        # All LFM modes and all Qwen vocabulary controls use K4. The
-        # external Qwen drafter names encode their calibrated limits.
-        k = int(mode.split("-")[1]) if mode.partition("-")[0] in DRAFTERS else 4
-        if not (0 < stats["rounds"] <= stats["proposed"] <= k * stats["rounds"]
-                and 0 <= stats["accepted"] <= stats["proposed"]):
-            raise ValueError(f"Inconsistent draft counts for {mode}")
-        rate = 100 * stats["accepted"] / stats["proposed"]
-        draft = rf"{k} & {rate:.2f}\% & {tau(stats):.2f} & {round_ms(stats):.2f}"
-    pooled = f"{stats['tps']:.2f}"
-    if mode in ("round", "res-augmented"):
-        label = rf"\textbf{{{label}}}"
-        pooled = rf"\textbf{{{pooled}}}"
-    return rf"  {label} & {draft} & {pooled} & {stats['versus_ar']:.3f}$\times$\\"
-
-
-def benchmark_line(name, benchmark, chosen):
-    modes = (chosen["dspark"], chosen["dflash2"], chosen["ngram"], "round")
-    rates = [benchmark["methods"][m]["tps"] for m in modes]
-    best = max(rates)
-    cells = [rf"\textbf{{{t:.2f}}}" if t == best else f"{t:.2f}" for t in rates]
-    gain = benchmark["vs_dflash"]["delta_pct"]
-    lengths = [f"{tau(benchmark['methods'][m]):.2f}" for m in (chosen["dflash2"], "round")]
-    return "  " + " & ".join([name, str(benchmark["n"]), *cells, rf"{gain:+.2f}\%", *lengths]) + r"\\"
+        return
+    # The stock Qwen drafter names encode their calibrated limits. The LFM
+    # methods and all vocabulary controls offer up to four draft tokens.
+    k = int(mode.split("-")[1]) if mode.partition("-")[0] in DRAFTERS else 4
+    if not (0 < stats["rounds"] <= stats["proposed"] <= k * stats["rounds"]
+            and 0 <= stats["accepted"] <= stats["proposed"]):
+        raise ValueError(f"Inconsistent draft counts for {mode}")
 
 
 def render(summary, model, selection, subset=None):
@@ -190,29 +151,16 @@ def render(summary, model, selection, subset=None):
         "mixedVsOnce": contrast(mixed, "round", "once"),
         "fullVsStock": summary["calibration"]["full_vs_stock"],
     }
-    if "benchmarks" in test:
-        rows = []
-        for name, benchmark in test["benchmarks"].items():
-            rows.append(benchmark_line(name, benchmark, chosen))
-            pairs["vsDFlash" + name.replace("-", "")] = benchmark["vs_dflash"]
-        values["benchmarkRows"] = "%\n" + "\n".join(rows)
+    for name, benchmark in test.get("benchmarks", {}).items():
+        pairs["vsDFlash" + name.replace("-", "")] = benchmark["vs_dflash"]
     for name, pair in pairs.items():
         low, high = pair["ci95_pct"]
         values[name] = number(pair["delta_pct"])
         values[name + "Low"] = number(low)
         values[name + "High"] = number(high)
 
-    blocks = {"externalRows": [], "internalRows": [], "ablationRows": []}
-    for mode, label, stats in table_rows(summary):
-        if mode in ("full", "fr32", "round"):
-            block = "internalRows"
-        elif mode in HEADS or mode in ROUTED:
-            block = "ablationRows"
-        else:
-            block = "externalRows"
-        blocks[block].append(table_line(mode, label, stats))
-    for block, lines in blocks.items():
-        values[block] = "%\n" + "\n".join(lines)
+    for mode, _, stats in table_rows(summary):
+        validate_draft_counts(mode, stats)
     return "% Generated by paper/measure.py from recorded Qwen and LFM runs.\n" + commands(values)
 
 
@@ -225,19 +173,25 @@ def source():
     def read(path):
         return json.loads((RESULTS / path).read_bytes())
     summary = read("summary.json")
-    test, lfm, _, lde, events, scores = panels(summary)
+    test, lfm, _, _, events, scores = panels(summary)
     chosen = summary["selected"]
     tex = render(summary, read("data/train/model.json"), read("data/calibrate/selection.json"), test)
     q, lm = test["methods"], lfm["methods"]
+    if chosen["fixed"] != "fr32" or chosen["fixed8"] != "python":
+        raise ValueError("Update the calibration references in the AVR comparison")
+    for mode in LFM_NAMES:
+        validate_draft_counts(mode, lm[mode])
+    measured = avr.values(test, lfm)
     pair = lfm["fixed"]
     extra = {
-        "lfmRows": "%\n" + "\n".join(table_line(m, label, lm[m]) for m, label in LFM_NAMES.items()),
+        "qVsFull": number(100*(q["round"]["tps"]/q["full"]["tps"]-1)),
+        "stockGap": number(100*(q[chosen["dflash2"]]["tps"]/q[chosen["dspark"]]["tps"]-1)),
         "lfmTPS": number(lm["res-augmented"]["tps"]),
+        "lfmFullTPS": number(lm["res-stock"]["tps"]),
+        "lfmVsStock": number(100*(lm["res-augmented"]["tps"]/lm["stock"]["tps"]-1)),
         "lfmVsFixed": number(pair["delta_pct"]),
         "lfmLow": number(pair["ci95_pct"][0]), "lfmHigh": number(pair["ci95_pct"][1]),
         "lfmVsAR": number((lm["res-augmented"]["versus_ar"]-1)*100),
-        "lfmMathFull": number(lfm["families"]["math"]["res-stock"]["tps"]),
-        "lfmMathRound": number(lfm["families"]["math"]["res-augmented"]["tps"]),
         "stockTPS": number(q[chosen["dspark"]]["tps"]),
         "arTPS": number(q["ar"]["tps"]),
         "qaNgram": number(test["families"]["qa"][chosen["ngram"]]["tps"]),
@@ -257,18 +211,6 @@ def source():
     extra["humanEvalRate"] = number(100 * test["benchmarks"]["HumanEval"]["methods"]["round"]["acceptance"])
     for name, mode in (("Once", "once"), ("Round", "round")):
         extra["mixedTau"+name] = number(tau(summary["mixed"]["methods"][mode]))
-    ratios = list(task_speedups(lfm).values())
-    extra["chartLimit"] = max(1.5, ceil((max(map(max, ratios)) + .2) * 4) / 4)
-    for name, series in zip(("fixedValues", "roundValues"), zip(*ratios)):
-        # PGFPlots displays the supplied labels, avoiding a second rounding step.
-        extra[name] = " ".join(f"({v:.9f},{4-i}) [{v:.3f}]" for i, v in enumerate(series))
-    translations = lfm["families"]["translation"]
-    rate = translations["res-augmented"]["tps"]
-    extra.update(lfmTranslationTPS=number(rate),
-                 lfmTranslationAR=number(100*(translations["res-augmented"]["versus_ar"]-1)),
-                 lfmTranslationFixed=number(100*(rate/translations["res-stock"]["tps"]-1)),
-                 lfmGermanRound=number(lde["res-augmented"]["tps"]),
-                 lfmGermanFull=number(lde["res-stock"]["tps"]))
     example = []
     for name, price, score in zip(HEADS.values(), summary["policy"]["prices_ms"], scores):
         length = float(score) + price*summary["policy"]["lambda"] - 1
@@ -284,7 +226,7 @@ def source():
             marks.append(rf"\spanRun{{{start}}}{{{i}}}{{{event['head']}}}")
             start = i
     extra["traceMarks"] = "%\n" + "\n".join(marks)
-    return tex + commands(extra)
+    return tex + commands(extra) + commands(measured)
 
 
 def main():

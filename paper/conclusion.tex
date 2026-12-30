@@ -1,43 +1,79 @@
 \section{Conclusion}
-\textbf{\adaptive{} опередил три современных нейросетевых драфтера
-в каждом из 12 блоков теста на \qwen{}.} На Apple \mone{} при обработке
-одного запроса за раз мы получили \roundTPS{} токена/с. На одних и тех же
-108 запросах это на \vsDrafter\% быстрее DFlash2, на \vsStock\% быстрее
-штатного DSpark и на \vsEagle\% быстрее \eagle{}. В обоих проходах
-\adaptive{} воспроизвёл токены и причины остановки авторегрессионной
-генерации на всех заданиях Qwen.
+\textbf{Across a diverse mix of tasks, drafters benefit from changing
+the vocabulary within a response.} On the main set of 108 prompts,
+Adaptive Vocabulary Routing (AVR) accelerated generation for all three
+combinations of target model and drafter. For each pair, we selected the fastest
+fixed vocabulary on the calibration set. On Qwen, AVR improved throughput
+over this baseline by \vsFixed\% for DSpark and \avDAdfVsFixed\% for
+DFlash2. On LFM, the gain for DSpark was \lfmVsFixed\%.
 
-\textbf{На Qwen \adaptive{} сохранил \tauKeptFull\% средней длины принятого
-продолжения по сравнению с полным словарём и сократил время раунда на \timeSavedFull\%.}
-Для этого мы подготовили пять выходных голов с общими скрытыми состояниями
-и автоматически разметили альтернативные черновики для одних и тех же
-префиксов. Роутер научился оценивать, сколько токенов примет целевая модель.
-Сопоставляя прогноз со временем раунда, он выбирает, когда стоит расширить
-словарь, а когда достаточно короткого специализированного списка.
+\lead{The value of switching.}
+In the example from the introduction, the router favored the Russian
+vocabulary while the model explained the algorithm. It switched to
+Python for the code and returned to Russian for the walkthrough.
+On the main Qwen test set, we compared two ways of using the same router.
+Selecting the vocabulary before each draft block increased throughput
+by \vsOnce\% for DSpark and \avDAdfVsOnce\% for DFlash2 relative to
+choosing once at the start of the response.
 
-На LFM роутер превзошёл лучший постоянный вариант, Full, на \lfmVsFixed\%.
-На Qwen он оказался на \vsFixed\% быстрее FR32, победившего на калибровке
-этой модели. По сравнению с AR скорость выросла на \lfmVsAR\% и
-\vsAR\% соответственно. На Qwen даже при одинаковом размере в 8\,192 строки
-выбор состава словаря дал \vsSmall\% прироста. В ответах со сменой текста
-и кода возможность пересматривать решение по ходу генерации повысила
-скорость на \mixedVsOnce\% по сравнению с выбором один раз на запрос.
+To isolate the effect of vocabulary composition from that of size, we
+restricted the router to three vocabularies of 8\,192 tokens each.
+Choosing among them improved throughput by more than 11\% for both
+drafters relative to the fastest fixed vocabulary of the same size.
 
-\lead{Сравнение с современными методами.}
-Для спекулятивного декодирования рекорд скорости (SotA) имеет смысл
-указывать вместе с целевой моделью, оборудованием и режимом запуска.
-В нашем сравнении на Qwen все драфтеры работали на одном устройстве
-с одинаковыми входами. На подвыборках HumanEval и MGSM
-\adaptive{} показал лучшую скорость среди всех проверенных методов.
-Прирост к самому быстрому из готовых нейросетевых драфтеров, DFlash2,
-составил \vsDFlashHumanEval\% и \vsDFlashMGSM\% соответственно.
-В обоих случаях более короткий раунд компенсировал небольшое отставание по $\tau$.
+\lead{How routing saves time.}
+For each context, we automatically labeled draft blocks generated
+with five different vocabularies. From these labels, the router learned
+to predict the length of the accepted prefix under each vocabulary.
+It selects a larger vocabulary when the expected gain in prefix length
+justifies the extra computation.
 
-\lead{Перенос на более крупные модели.}
-При увеличении размерности скрытых состояний растёт стоимость выходной
-проекции. Если её доля во времени раунда и длина принимаемого префикса
-останутся близкими к наблюдаемым, мы ожидаем сопоставимый относительный
-выигрыш. Если основное время займёт проверка целевой моделью, эффект
-сокращения словаря уменьшится. Проверить эту гипотезу можно, повторив
-сравнение с лучшим постоянным словарём на более крупных моделях
-и отдельно измерив время проекций и проверки.
+On Qwen, we compared the same DSpark implementation with the full draft
+vocabulary and with AVR. Routing retained \tauKeptFull\% of the mean
+number of tokens per check and reduced the time to draft and verify a
+block by \timeSavedFull\%. The model therefore generated more tokens
+per second even as it accepted slightly fewer tokens per check.
+
+\lead{Adding a vocabulary.}
+Building a vocabulary for a new language or domain is straightforward.
+We select frequent tokens from a relevant corpus and copy the corresponding
+rows of the output matrix. Adding this vocabulary requires extending the router's
+inputs and outputs, generating labels for the new choice, and measuring
+its round time. Only the router needs retraining.
+
+\lead{Transfer across drafters.}
+Stock DFlash2 was faster than stock DSpark on Qwen, so we tested whether
+AVR could also accelerate DFlash2. We kept the vocabularies, router
+architecture, and selection rule. For DFlash2, we generated new labels,
+trained a new router, and repeated calibration. Both drafters benefited
+from AVR. On the main test set, \adaptive{} outperformed \adflash{}
+by \avDAdsVsAdf\%.
+
+Applying AVR to another diffusion drafter requires adapting vocabulary
+selection to its output head. In DSpark, we restrict the rows of two
+matrices, one for the output projection and one for the Markov correction.
+In DFlash2, we restrict the candidate set before scoring pairs of adjacent
+tokens.
+
+\lead{Comparison with recent methods.}
+On \qwen{} running on an Apple \mone{}, both AVR variants outperformed
+stock DSpark, DFlash2, and \eagle{} in each of the 12 blocks of the main
+test set. Across all 164 HumanEval tasks, \textbf{\adaptive{} and
+\adflash{} ranked first and second in code generation speed} among the
+methods tested. They exceeded the throughput of their closest competitor,
+DFlash2, by \avHAllAdsVsDf\% and \avHAllAdfVsDf\%, respectively.
+On both test sets, Qwen with AVR reproduced the autoregressive output
+token for token.
+
+\lead{Larger models.}
+As the hidden dimension grows, scoring each token in the vocabulary
+becomes more expensive. We expect similar relative gains if the output
+projection accounts for a similar share of round time and the reduction
+in accepted prefix length remains comparable. If verification by the
+target model dominates round time, we expect smaller gains.
+
+Selecting the vocabulary for the next draft block requires only the
+context and the hidden states the two models have already computed.
+In our experiments with DSpark and DFlash2, this allowed the drafter
+to change the candidate set within a response and speed up generation
+without retraining either language model.

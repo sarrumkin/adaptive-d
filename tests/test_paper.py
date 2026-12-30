@@ -8,10 +8,11 @@ import shutil
 import subprocess
 import unittest
 
-from paper import measure, panels
+from paper import avr, measure, panels
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "paper"
+FIGURES = PAPER / "figures"
 
 
 class PaperTest(unittest.TestCase):
@@ -19,10 +20,10 @@ class PaperTest(unittest.TestCase):
         source = []
         for name in ("projection", "choice"):
             with self.subTest(diagram=name):
-                source.append((PAPER / f"{name}.mmd").read_text(encoding="utf-8"))
-                self.assertTrue((PAPER / f"{name}.pdf").read_bytes().startswith(b"%PDF-"))
-        self.assertIn("Router MLP", (PAPER / "training.mmd").read_text())
-        self.assertTrue((PAPER / "training.pdf").read_bytes().startswith(b"%PDF-"))
+                source.append((FIGURES / f"{name}.mmd").read_text(encoding="utf-8"))
+                self.assertTrue((FIGURES / f"{name}.pdf").read_bytes().startswith(b"%PDF-"))
+        self.assertIn("Router MLP", (FIGURES / "training.mmd").read_text())
+        self.assertTrue((FIGURES / "training.pdf").read_bytes().startswith(b"%PDF-"))
         docs = [ROOT / "README.md", ROOT / "docs/architecture.md"]
         for doc in docs:
             with self.subTest(document=doc):
@@ -31,7 +32,7 @@ class PaperTest(unittest.TestCase):
                 self.assertEqual(source, blocks)
 
     def test_local_references_and_bibliography(self):
-        tex = "\n".join(path.read_text(encoding="utf-8") for path in PAPER.glob("*.tex"))
+        tex = "\n".join(path.read_text(encoding="utf-8") for path in PAPER.rglob("*.tex"))
         for href in re.findall(r"\\href\{([^}]+)\}", tex):
             if href.startswith("https://"):
                 continue
@@ -73,7 +74,7 @@ def example_results(fixed):
         contrasts.append(dict(pair, candidate="specialists", reference="russian"))
         families = {key: {"ar": dict(tps=1, versus_ar=1), fixed: dict(tps=v, versus_ar=v),
                           "round": dict(tps=v+1, versus_ar=v+1, accepted_per_round=0.25)}
-                    for key, v in zip(measure.TASKS, (2, 3, 4, 5))}
+                    for key, v in zip(("translation", "qa", "math", "code"), (2, 3, 4, 5))}
         return dict(methods=methods, families=families, contrasts=contrasts)
 
     modes = ["ar", chosen["ngram"], *(chosen[k] for k in measure.DRAFTERS), *measure.HEADS, *measure.ROUTED]
@@ -94,15 +95,17 @@ class MeasurementTest(unittest.TestCase):
                 rows = measure.table_rows(summary)
                 self.assertCountEqual([row[0] for row in rows], summary["test"]["methods"])
                 labels = {mode: label for mode, label, _ in rows}
-                self.assertIn("Fixed", labels[fixed])
-                self.assertIn("Fixed 8K", labels["russian"])
+                self.assertEqual(labels["full"], "Full")
+                self.assertEqual(labels["fr32"], "Pruned-Fixed (FR32)")
+                self.assertEqual(labels["russian"], "Pruned-Fixed (Russian 8K)")
+                self.assertEqual(labels["once"], "Route once")
                 tex = measure.render(summary, model, selection)
-                self.assertIn(r"EAGLE-3 & 1 & 100.00\% & 2.00 & 1000.00 & 2.00 & 1.000$\times$", tex)
+                self.assertIn(r"\newcommand{\eagleK}{1}", tex)
                 self.assertIn(r"\newcommand{\chosenEpoch}{2}", tex)
                 self.assertIn(r"\newcommand{\mixedComplete}{9}", tex)
-                self.assertIn(r"\newcommand{\vsNgram}{0,00}", tex)
-                self.assertIn(r"\newcommand{\fixedVsFull}{0,00}", tex)
-                self.assertIn(r"\newcommand{\fullThreshold}{1,000}", tex)
+                self.assertIn(r"\newcommand{\vsNgram}{0.00}", tex)
+                self.assertIn(r"\newcommand{\fixedVsFull}{0.00}", tex)
+                self.assertIn(r"\newcommand{\fullThreshold}{1.000}", tex)
                 self.assertIn(r"\newcommand{\pythonShare}{50}", tex)
 
     def test_incomplete_or_inconsistent_results_fail(self):
@@ -125,7 +128,7 @@ class MeasurementTest(unittest.TestCase):
         for rounds, proposed, accepted in [(0, 0, 0), (3, 2, 1), (3, 13, 1), (3, 6, 7), (3, 6, -1)]:
             with self.subTest(counts=(rounds, proposed, accepted)):
                 with self.assertRaisesRegex(ValueError, "Inconsistent draft counts"):
-                    measure.table_line("round", "Round", dict(rounds=rounds, proposed=proposed, accepted=accepted))
+                    measure.validate_draft_counts("round", dict(rounds=rounds, proposed=proposed, accepted=accepted))
 
     def test_pooled_mean_acceptance_length(self):
         data = json.loads((measure.RESULTS / "summary.json").read_bytes())
@@ -208,10 +211,8 @@ class MeasurementTest(unittest.TestCase):
                 self.assertEqual((pair["blocks"], pair["wins"]), (12, wins))
                 self.assertEqual(round(pair["delta_pct"], 2), delta)
                 self.assertEqual([round(x, 2) for x in pair["ci95_pct"]], [low, high])
-                line = measure.benchmark_line(name, result, selected)
                 winner = selected["ngram"] if name == "XQuAD" else "round"
-                self.assertIn(rf"\textbf{{{stats[winner]['tps']:.2f}}}", line)
-                self.assertIn(rf"{delta:+.2f}\%", line)
+                self.assertEqual(max(stats, key=lambda mode: stats[mode]["tps"]), winner)
         # Pool counts and times before dividing, even for differently sized workloads.
         for mode, all_rows in q["methods"].items():
             stats = [r["methods"][mode] for r in q["benchmarks"].values()]
@@ -227,56 +228,88 @@ class MeasurementTest(unittest.TestCase):
         self.assertEqual([round(x, 2) for x in eagle["ci95_pct"]], [34.96, 39.29])
 
     @unittest.skipUnless(shutil.which("pdftotext"), "Poppler is needed to inspect the rendered PDF")
-    def test_pdf_matches_table_and_chart(self):
+    def test_pdf_matches_tables_and_routing_example(self):
         text = subprocess.check_output(["pdftotext", "-layout", str(PAPER / "main.pdf"), "-"],
                                        encoding="utf-8")
         summary = measure.RESULTS / "summary.json"
         data = json.loads(summary.read_bytes())
         self.assertNotIn("pending", text)
         data["test"], lfm, *_ = panels.panels(data)
-        table = " ".join(text.split())
+        # Rejoin words hyphenated at the end of a typeset line.
+        table = " ".join(re.sub(r"(?<=[a-z])-\s*\n\s*(?=[a-z])", "", text).split())
+        self.assertNotRegex(table, r"[\u0400-\u04ff]")
         abstract = table.split("1 Introduction")[0]
         self.assertIn("https://github.com/sarrumkin/adaptive-dspark", abstract)
+        self.assertIn("Adaptive Vocabulary Routing for Diffusion-Based Speculative Decoding", abstract)
         sections = ["1 Introduction", "1.4 Team", "2 Related Work", "3 Model Description",
-                    "4 Dataset", "5 Experiments", "5.1 Metrics", "5.2 Experiment Setup",
-                    "5.3 Baselines", "6 Results", "7 Conclusion", "References"]
+                    "3.3 Router Training", "3.4 Integration with Diffusion Drafters",
+                    "3.5 Example of a Routing Decision", "4 Dataset", "4.1 Task Definition",
+                    "4.2 Data Collection and Annotation", "4.3 Evaluation Datasets",
+                    "5 Experiments", "5.1 Metrics", "5.2 Experiment Setup", "5.3 Baselines",
+                    "6 Results", "6.1 Overall Performance", "6.2 Why Does Adaptive Vocabulary Routing Work?",
+                    "6.3 Vocabulary Switching Within a Response", "6.4 Comparison on HumanEval",
+                    "7 Conclusion", "References"]
         offsets = [table.index(s) for s in sections]
         self.assertEqual(offsets, sorted(offsets))
         conclusion = table[offsets[-2]:offsets[-1]]
-        for gain in ("11,12%", "25,91%", "37,15%", "17,77%", "98,94%", "19,30%"):
+        results = table[table.index("6 Results"):offsets[-2]]
+        for gain in ("3.84%", "5.64%", "3.37%", "4.44%", "3.25%"):
             self.assertIn(gain, conclusion)
+        for gain in ("11.63%", "12.30%", "17.77%", "2.61%", "4.73%"):
+            self.assertIn(gain, results)
+        for obsolete in ("Research Questions", "Source Datasets", "Router Training Dataset",
+                         "Contributions", "120 prompts", "Fixed (Full)", "Full (Fixed)"):
+            self.assertNotIn(obsolete, table)
         self.assertNotIn("n-gram", abstract)
-        self.assertNotIn("120 запрос", table)
-        self.assertIn("штатный DSpark на 25,91%", abstract)
-        self.assertIn("DFlash2 — на 11,12%", abstract)
-        rows = measure.table_rows(data) + [(m, label, lfm["methods"][m])
-                                           for m, label in panels.LFM_NAMES.items()]
-        selected = data["selected"]
-        limits = {selected[m]: int(selected[m].rsplit("-", 1)[1]) for m in measure.DRAFTERS}
-        for mode, name, stat in rows:
-            if mode in ("ar", selected["ngram"]):
-                draft = "— — — —"
-            else:
-                length = 1 + stat["accepted"] / stat["rounds"]
-                latency = 1000 * stat["decode_s"] / stat["rounds"]
-                draft = f"{limits.get(mode, 4)} {stat['acceptance']:.2%} {length:.2f} {latency:.2f}"
-            self.assertIn(f"{name} {draft} {stat['tps']:.2f} {stat['versus_ar']:.3f}×", table)
-        for name, result in data["test"]["benchmarks"].items():
-            modes = (selected["dspark"], selected["dflash2"], selected["ngram"], "round")
-            rates = " ".join(f"{result['methods'][m]['tps']:.2f}" for m in modes)
-            lengths = " ".join(f"{1 + s['accepted'] / s['rounds']:.2f}" for s in
-                               (result["methods"][selected["dflash2"]], result["methods"]["round"]))
-            self.assertIn(f"{name} {result['n']} {rates} {result['vs_dflash']['delta_pct']:+.2f}% {lengths}", table)
-        chart = re.split(r"Figure \d+[:.]", table.split("Task-Dependent Performance")[1])[0]
-        labels = re.findall(r"\d+\.\d{3}(?=\s*×)", chart)
-        self.assertIn("on LFM2.5-2.6B", chart)
-        self.assertIn("Fixed (Full)", chart)
-        self.assertEqual(labels, ["1.005", "1.112", "1.302", "1.334", "1.428", "1.403", "1.484", "1.561"])
+        self.assertNotIn("%", abstract)
+        self.assertIn("small language model called the drafter", abstract)
+        self.assertIn("HumanEval", abstract)
+        self.assertEqual(re.findall(r"(\d+\.\d+) tokens/s with (Adaptive-\w+)", abstract),
+                         [("171.74", "Adaptive-DSpark"), ("169.79", "Adaptive-DFlash2")])
+        self.assertIn("stock DSpark by 25.39%", results)
+        self.assertIn("DFlash2 by 10.93%", results)
+        self.assertEqual(len(re.findall(r"Table \d+:", table)), 6)
+        self.assertEqual(results.count("Tokens/s (TPS)"), 4)
+        self.assertEqual(results.count("Method Tokens/s (TPS) Speedup vs. AR Tokens per check"), 4)
+        self.assertNotIn("Round, ms", results)
+        self.assertIn("no public DFlash2 or EAGLE-3 weights", table)
+        self.assertIn("no publicly available DFlash2 or EAGLE-3 weights compatible with LFM", results)
+        self.assertIn("7.63%", results)
+        # Each caption has its own full-width table with the matched AR reference.
+        test, _ = avr.load("test")
+        main = {k: [r for r in rows if not panels.german(r)] for k, rows in test.items()}
+        def human_stats(name):
+            return panels.summaries(avr.load(name)[0], ar="Ar")
+
+        lfm_stats = {avr.LFM_MODES[k]: s for k, s in lfm["methods"].items()}
+        for number, name, labels, stats in [
+                (3, "Qwen3-1.7B, 108 prompts.", avr.QWEN_ROWS, panels.summaries(main, ar="Ar")),
+                (4, "LFM2.5-2.6B, 108 prompts.", avr.LFM_ROWS, lfm_stats),
+                (5, "Qwen3-1.7B, HumanEval (164).", avr.QWEN_ROWS, human_stats("humaneval")),
+                (6, "LFM2.5-2.6B, HumanEval (164).", avr.LFM_ROWS, human_stats("lfm"))]:
+            title = f"Table {number}: {name}"
+            self.assertIn(title, results)
+            body = results.split(title)[1].split(f"Table {number + 1}:")[0].split("6.2 Why Does")[0]
+            self.assertNotIn("Full", body)
+            if number in (3, 5):
+                paired = data["test"]["methods"] if number == 3 else human_stats("qwen")
+                stats["DsFixed"] = paired["fr32" if number == 3 else "Fixed"]
+            self.assertNotRegex(body, r"[*∗⋆]")
+            self.assertNotIn("Separate run on the same inputs", body)
+            for mode, label in labels.items():
+                if number == 4 and mode == "Ngram":
+                    continue
+                stat = stats[mode]
+                length = "—" if mode in ("Ar", "Ngram") else f"{measure.tau(stat):.2f}"
+                row = f"{label} {stat['tps']:.2f} {stat['versus_ar']:.3f}× {length}"
+                self.assertIn(row, body)
+        self.assertIn("All 196 routing decisions in one Qwen response.", table)
+        self.assertNotIn("Task-Dependent Performance", table)
+        self.assertNotIn("When no suitable vocabulary is available", table)
+        self.assertNotIn("??", table)
         self.assertEqual([v["ar"]["responses"] for v in lfm["families"].values()], [48, 48, 72, 48])
-        self.assertIn("11,24%", table)
-        self.assertIn("10,66%", table)
         self.assertNotIn("Sensitivity to the translation workload", text)
         self.assertNotIn("Output checks and reproducibility", text)
-        self.assertNotIn("На переводах Qwen", text)
+        self.assertNotIn("On Qwen translation tasks", table)
         self.assertIn("References", text.split("Conclusion")[-1])
         self.assertIn("Python 3.521 21.149 2.449", table)

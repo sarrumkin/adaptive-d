@@ -1,51 +1,50 @@
-# Adaptive-DSpark
+# Adaptive D
 
-**Choose a draft vocabulary on every decoding round.** An answer can start in Russian, switch to Python, then return to prose. A small router uses the current prefix and hidden states to select one of five vocabulary heads. All heads share a DSpark backbone and its KV cache. The target model always verifies with its full vocabulary.
+**Adaptive Vocabulary Routing (AVR) for diffusion-based speculative decoding.** An answer can start in Russian, switch to Python, then return to prose. Before each draft block, a small router chooses which tokens the drafter should score. The target model always verifies with its full vocabulary.
 
-[Paper](paper/main.pdf) · [LaTeX and data](paper/README.md) · [Results and measurements](results/README.md) · [Reproduce the study](evaluation/README.md) · [LFM setup](docs/usage.md#lfm25-26b)
+[Paper](paper/main.pdf) · [LaTeX and data](paper/README.md) · [Results and measurements](results/README.md) · [Reproduce the study](evaluation/README.md) · [Quick start](#quick-start)
 
-## Adaptive-DFlash2 experiment
-
-This branch also includes a [separately trained DFlash2 router](artifacts/Qwen3-1.7B/dflash2/) with the same four shortlists. On the full 120-prompt panel, Adaptive-DFlash2 reached 87.08 decode tokens/s, **2.64% faster than fixed FR32** (paired 95% CI +1.68% to +3.59%) and 4.53% slower than Adaptive-DSpark measured in the same run. All output IDs and stop reasons matched greedy AR. [Five hypotheses and measurements](results/dflash2/README.md) · [Run the new router](evaluation/dflash2/README.md)
+**Adaptive-DSpark** runs with Qwen3-1.7B and LFM2.5-2.6B. **Adaptive-DFlash2** runs with Qwen3-1.7B. The two Qwen drafters share the same five vocabularies and selection rule. Each has its own trained router and timing measurements.
 
 ## Qwen3-1.7B on Apple M1 Pro
 
-**Round reached 98.37 decode tokens/s on 108 prompts**, compared with 93.12 for FR32, the fastest fixed vocabulary on calibration. Round beat FR32 in all 12 blocks (+5.64%, paired 95% CI +4.29% to +6.94%). It also beat each neural drafter in every block, with overall gains of **11.12% over DFlash2, 25.91% over DSpark and 37.15% over EAGLE-3**.
+On 108 prompts covering translation, passage QA, math and code, **Adaptive-DSpark reached 99.12 tokens/s and Adaptive-DFlash2 reached 94.64**. Both beat stock DSpark, DFlash2 and EAGLE-3 in all 12 blocks. On the full HumanEval benchmark, the two adaptive drafters ranked first and second among the methods tested.
 
-We selected this [108-prompt subset](results/subset.md) after reviewing the [original 120-prompt test](results/measurements.md). We set aside 12 Spanish-to-German translations because the router has no dedicated German vocabulary. All question-answering prompts remain. On the full test, the prespecified comparison with FR32 showed a gain of +4.86% (95% CI +3.80% to +5.83%).
-
-| Method on 108 prompts | Decode tokens/s | Mean response time |
+| Method | 108 prompts, tokens/s | HumanEval (164), tokens/s |
 |---|---:|---:|
-| Adaptive-DSpark (Round) | **98.37** | 0.945 s |
-| n-gram (2, 4) | 96.65 | 0.959 s |
-| FR32 | 93.12 | 0.991 s |
-| Once | 90.42 | 1.016 s |
-| DFlash2 K4 | 88.53 | 1.035 s |
-| Full | 80.24 | 1.127 s |
-| Stock DSpark K3 | 78.13 | 1.154 s |
-| Greedy autoregressive decoding (AR) | 77.83 | 1.157 s |
-| EAGLE-3 K1 | 71.72 | 1.269 s |
+| Adaptive-DSpark | **99.12** | **171.74** |
+| Adaptive-DFlash2 | 94.64 | 169.79 |
+| DFlash2 | 89.35 | 164.44 |
+| DSpark | 79.05 | 131.60 |
+| EAGLE-3 | 72.64 | 93.52 |
+| n-gram | 97.88 | 126.12 |
+| Autoregressive (AR) | 78.77 | 78.59 |
 
-Round was fastest on code and math. The pooled difference from n-gram across all 108 prompts was +1.78% (paired 95% CI −1.90% to +5.82%). On questions about a supplied passage, n-gram reached 121.40 tokens/s against 90.91 for Round. [All 14 methods and paired comparisons](results/subset.md)
+Each column comes from a [joint run](results/dflash2/README.md) with one request at a time. We divide total output tokens after the first token of each response by total decode time. All Qwen methods matched AR token IDs and stop reasons on both passes. HumanEval measures generation speed here. We did not execute the generated code. [HumanEval inputs and overlap checks](paper/evidence/README.md)
 
-With one request at a time, we divide total output tokens after the first token of each response, including subsequent EOS, by server decode seconds. Response time includes prompt processing and excludes startup and warm-up. Round matched AR token IDs and stop reasons on all 216 responses across two passes.
+**What does the router add?** Against the fastest fixed vocabulary on calibration, AVR improved throughput by 5.64% for DSpark and 3.37% for DFlash2 on the main test set. Each comparison uses its own matched controls. The [original DSpark run](results/subset.md) measured 98.37 tokens/s for Adaptive-DSpark and 93.12 for FR32. On 12 additional prompts that mix prose and code, revisiting the decision every round improved throughput over choosing once by 17.77% for DSpark and 2.61% for DFlash2. [Follow one response](results/README.md#смена-словаря-внутри-ответа)
 
-On 12 separate prompts combining prose, Python and a walkthrough, Round gained 17.77% over making a single decision at the start. [Follow the choices inside one response](results/README.md#смена-словаря-внутри-ответа).
-
-With NumPy installed, run `python3 -m evaluation.subset` for the 108-prompt comparison or `python3 -m evaluation.analyze --timing-only` for the original test and Mixed. Both work offline without models.
+We selected the [108-prompt subset](results/subset.md) after the initial DSpark measurements, excluding 12 Spanish-to-German prompts because we had no German vocabulary. The [DFlash2 protocol](evaluation/adaptive-dflash2.md) specified this subset as a secondary analysis. On the original 120 prompts, AVR improved throughput over FR32 by 4.86% for [DSpark](results/measurements.md) and 2.64% for [DFlash2](results/dflash2/README.md).
 
 ## LFM2.5-2.6B on Apple M1 Pro
 
-On a separate set of 108 prompts with the same task mix and exclusion rule, Adaptive-DSpark reached **76.14 decode tokens/s**, up 42.82% over AR and 3.84% over the best fixed head, Full (paired 95% CI +2.08% to +5.48%). The router matched stock DSpark and differed from AR on both passes of one JavaScript task. [Measurements and reproduction](paper/README.md#verify-the-numbers)
+We found no public DFlash2 or EAGLE-3 weights for LFM at the time of the study. On a separate set of 108 prompts with the same task mix, Adaptive-DSpark reached **76.14 tokens/s**, up 42.82% over AR and 3.84% over the best fixed choice, the full vocabulary. On HumanEval it reached **96.42 tokens/s**, or 1.77 times AR throughput. Outputs differed from AR on one task in each set. [LFM measurements](results/humaneval/README.md) · [LFM setup](docs/usage.md#lfm25-26b)
+
+To verify the four results tables offline, install NumPy and run `python3 paper/measure.py --check` from the repository root. [Data sources and matched runs](paper/README.md#verify-the-numbers)
 
 ## Quick start
 
-The main example uses Qwen3-1.7B and its DSpark drafter, both Q8_0. Use an Apple Silicon Mac with Metal, Xcode Command Line Tools, CMake and Python 3.12. The two GGUFs and the pinned llama.cpp sources are downloaded on demand. The small router and candidate lists ship with this project.
+Use an Apple Silicon Mac with Metal, Xcode Command Line Tools, CMake and Python 3.12. The examples below use Qwen3-1.7B. Each downloads the pinned llama.cpp sources and two Q8_0 models on demand. The trained routers and token lists ship with the project.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install numpy==2.2.6
+```
+
+### Adaptive-DSpark
+
+```sh
 sh src/Qwen3-1.7B/build.sh
 python3 scripts/qwen.py prepare --download
 python3 scripts/qwen.py run "Show the Python code for is_even(n) in a fenced block. In Russian, explain the result for 7 in one short sentence." --trace
@@ -61,6 +60,18 @@ adaptive pos=73 head=russian L=4
 ```
 
 Each head names a set of candidate tokens. A switch can happen even within a sentence. Use `--mode once` to keep the first decision or `--mode python` to force a particular head. The default is Round with four draft positions and up to four verifications (K4/L4). Set `--verification l2` for a fixed two-position limit. [Other modes, offline setup and tests](docs/usage.md)
+
+### Adaptive-DFlash2
+
+Use the same Python environment with the DFlash2 build and router. The two builds live in separate directories. DFlash2 uses K4/L4. Put `--drafter dflash2` before the subcommand.
+
+```sh
+sh src/Qwen3-1.7B/build.sh build/dflash2 dflash2
+python3 scripts/qwen.py --drafter dflash2 prepare --download
+python3 scripts/qwen.py --drafter dflash2 run "Show the Python code for is_even(n) in a fenced block. In Russian, explain the result for 7 in one short sentence." --trace
+```
+
+[Setup and verification](evaluation/dflash2/README.md) · [Training and calibration](docs/training.md) · [HumanEval protocol](evaluation/humaneval/README.md)
 
 ## What changes during decoding
 
@@ -109,6 +120,10 @@ flowchart TD
     class M,O,I,ID modified
 ```
 
+### One DFlash2 round
+
+The router selects a vocabulary before the output projection. DFlash2 then keeps the 16 highest-scoring tokens **within that vocabulary** at each position. It maps these candidates back to their original token IDs before scoring adjacent pairs. Both selector tables stay intact, so the preceding token can fall outside the shortlist. [DFlash2 diagram](evaluation/dflash2/README.md) · [Selector implementation](src/Qwen3-1.7B/dflash2/qrouter-dflash2.h)
+
 ### The router
 
 The network predicts how many consecutive proposals each head is likely to retain. The expected progress is one target token plus that length. The router subtracts the calibrated cost penalty and picks the largest utility. The three 8K heads share a cost.
@@ -147,6 +162,8 @@ flowchart TD
 
 ## Versions
 
+These releases trace the development of Adaptive-DSpark on LFM. Both Qwen drafters are available on `main`.
+
 | Version | How the vocabulary is chosen | Status |
 |---|---|---|
 | [v1.0](versions/v1.0/README.md) | By output language, once per request | Historical |
@@ -174,7 +191,7 @@ Each target has matching directories under `src/` and `artifacts/`. The setup sc
 
 | Target | Source code | Router weights | Token lists |
 |---|---|---|---|
-| Qwen3-1.7B | [src/Qwen3-1.7B/](src/Qwen3-1.7B/) | [router/](artifacts/Qwen3-1.7B/router/) | [vocabularies/](artifacts/Qwen3-1.7B/vocabularies/) |
+| Qwen3-1.7B | [DSpark](src/Qwen3-1.7B/router/) · [DFlash2](src/Qwen3-1.7B/dflash2/) | [DSpark](artifacts/Qwen3-1.7B/router/) · [DFlash2](artifacts/Qwen3-1.7B/dflash2/) | [vocabularies/](artifacts/Qwen3-1.7B/vocabularies/) |
 | LFM2.5-2.6B | [src/LFM2.5-2.6B/](src/LFM2.5-2.6B/) | [router/](artifacts/LFM2.5-2.6B/router/) | [vocabularies/](artifacts/LFM2.5-2.6B/vocabularies/) |
 
 ## Licensing

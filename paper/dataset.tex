@@ -1,25 +1,22 @@
 \section{Dataset}
 \subsection{Task Definition}
-Задача роутера~--- выбрать словарь по известному префиксу так, чтобы
-за единицу времени целевая модель выдала как можно больше токенов.
-При обучении мы размечаем один раунд сразу для нескольких вариантов
-словаря. При проверке измеряем скорость на целых ответах и сверяем
-последовательности токенов с жадной авторегрессионной генерацией (AR).
-Это позволяет отделить влияние декодера от способности самой модели
-решать задачу.
+Given a prompt and the response so far, the router selects a vocabulary
+for the next draft block. The goal is to increase throughput while preserving
+the target model's greedy output. We label individual routing decisions for
+training. During evaluation, we measure how long it takes to generate each
+response and compare its tokens with those from autoregressive decoding (AR).
 
-\subsection{Source Datasets}
-Мы собрали две выборки с одинаковыми пропорциями задач (табл.~\ref{tab:data}).
-Для каждой модели выбраны свои примеры, поэтому методы сравниваем
-внутри одной модели. Один блок объединяет девять запросов. В него входят
-два перевода, два вопроса, три языковые версии одной арифметической задачи
-и две реализации одной функции. Так варианты одного задания остаются
-вместе при оценке разброса результатов.
+\subsection{Data Collection and Annotation}
+We drew prompts from five public datasets (Table~\ref{tab:data}).
+Translation and programming require different vocabularies. Answers to
+passage-based questions often reuse phrases from the source, and arithmetic
+solutions interleave prose and formulas. This mix lets us test how well
+one router handles different kinds of output.
 
 \begin{table}[!htbp]\small\centering
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
 \toprule
-Source & Task & Train & Calibration & Test\\
+Source & Task & Qwen train & Qwen calibration & Test per model\\
 \midrule
 FLORES-200 \citep{flores} & Translation & 72 & 18 & 24\\
 XQuAD \citep{xquad} & Passage QA & 48 & 12 & 24\\
@@ -30,91 +27,49 @@ MultiPL-E \citep{multiple} & JavaScript & 24 & 6 & 12\\
 Total & & 240 & 60 & 108\\
 \bottomrule
 \end{tabular*}
-\caption{Prompt counts. Train and calibration refer to Qwen. Test counts apply
-to each model separately, before the second pass.}
+\caption{Number of prompts by source. LFM and Qwen use different test examples
+in the same proportions. Both Qwen drafters use identical splits.}
 \label{tab:data}
 \end{table}
 
-Для Qwen мы разделили исходные статьи, задачи и функции между обучением,
-калибровкой и тестом. Из FLORES взяли пары соседних предложений одной
-статьи, из XQuAD~--- вопросы на русском и немецком к фрагментам до 1\,200
-токенов. У 12 статей из прежнего теста XQuAD выбрали новые абзацы и вопросы.
-Для MGSM использовали русский, испанский и японский варианты.
-\repo{evaluation/data/README.md}{Инструкция по сборке} содержит ссылки
-на источники, условия использования, правила фильтрации и контрольные суммы.
+For Qwen, we assigned each source article, problem or function to a single
+split, keeping all language versions together. We used the Russian, Spanish
+and Japanese versions of MGSM and Russian and German questions from XQuAD
+with passages of up to 1\,200 tokens. Our
+\repo{evaluation/data/README.md}{data collection guide} lists sources, terms
+of use and selection criteria.
 
-\newpage
-\lead{Границы сравнения.}
-В переводе язык ответа задан заранее. Чтобы проверить, умеет ли роутер
-выбирать между подготовленными языковыми словарями, мы оставили переводы
-на русский и испанский. Для немецкого отдельный словарь
-не готовили. После просмотра результатов мы вынесли 12 переводов на немецкий
-из основного сравнения во всех режимах и обоих проходах. Остальные задачи,
-включая немецкие вопросы XQuAD, сохранили. Настройки остались прежними.
-Доля переводов в блоке снизилась с 3/10 до 2/9.
-Работу без подходящего словаря на LFM рассматриваем отдельно
-в разделе~\ref{sec:lfmtasks}. Исходные замеры доступны в \repo{paper/README.md}{репозитории}.
+A single prompt yields many training examples. In each round, we record
+how many tokens the target model would accept with each draft vocabulary
+(Section~\ref{sec:training}). We retain rounds where the accepted prefix
+length is known for Full. The same 240 Qwen prompts yielded \trainExamples{}
+examples for DSpark and 9\,765 for DFlash2. The drafters propose different
+continuations and take different numbers of rounds to complete a response.
 
-\subsection{Router Training Dataset}
-Для LFM собрали 800 ответов на 528 разных запросов. Для 272 из них использовали по два
-шаблона. По 16 лучшим кандидатам на каждой позиции восстанавливали
-сокращённые черновики, пока был известен предыдущий токен. Получили
-31\,085 обучающих раундов. Для калибровки использовали отдельную
-выборку из 32 диалогов, 60 инструкций и 18 заданий с переходом к коду.
-\href{https://github.com/sarrumkin/adaptive-dspark/tree/research-archive/experiments/adaptive-dspark/benchmarks/block-head-routing/learned-policy}{Архив LFM} содержит правила формирования выборок и разметки.
+For LFM, we applied two templates to a subset of the 528 prompts, yielding
+800 responses in total. Filtering left 31\,085 training examples. The separate
+\href{https://github.com/sarrumkin/adaptive-dspark/tree/research-archive/experiments/adaptive-dspark/benchmarks/block-head-routing/learned-policy}{LFM calibration set}
+contains 110 prompts spanning dialogues, instructions and tasks that require
+a switch from prose to code.
 
-На Qwen мы вычислили все пять черновиков напрямую. Это дало метки и в тех
-случаях, когда нужный токен не входил в первые 16 кандидатов полного
-словаря. Из 10\,015 обучающих раундов сохранили \trainExamples{},
-из 2\,345 калибровочных~--- \calExamples{}. В пригодном раунде известна
-точная длина принятого префикса Full. Для остальных словарей достаточно
-частичных наблюдений (табл.~\ref{tab:labels}).
+\subsection{Evaluation Datasets}
+\lead{Main test set.}
+We used 108 prompts from the five sources for each target model. For
+translation, we retained directions with a dedicated vocabulary for the
+output language. We had no German vocabulary, so we excluded 12 Spanish-to-German
+prompts for every method in both passes. We made this decision after the first
+DSpark measurements and specified the same 108-prompt subset in advance
+as a secondary analysis for DFlash2.
 
-\subsection{Vocabulary Construction}
-Чтобы измерить влияние состава словаря при одинаковом объёме вычислений,
-для каждого из трёх специализированных списков отвели 8\,192 строки.
-Корпуса токенизировали заново для каждой модели. Токены ранжировали
-по частоте. У Qwen зарезервировали 14 служебных идентификаторов.
-В списках Russian и Python у Qwen совпадают лишь 948 из 8\,192 ID.
-Поэтому переключение между ними существенно меняет доступные токены.
+\lead{Mixed.}
+Each of the \repo{evaluation/data/mixed.json}{12 Qwen prompts} asks for an
+algorithm description, a Python function and a worked example. Six prompts
+are in Russian and six in Spanish. We identify code boundaries in the
+completed response. The router has no advance knowledge of these boundaries.
 
-\begin{table}[!htbp]\small\centering
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
-\toprule
-Vocabulary & LFM & Qwen & Source\\
-\midrule
-Full & 128\,000 & 151\,936 & Original output matrices\\
-FR32 & 32\,768 & 32\,768 & UltraChat, also FLORES for Qwen\\
-Russian & 8\,192 & 8\,192 & Russian news summaries\\
-Python & 8\,192 & 8\,192 & CPython 3.13 sources\\
-Spanish & 8\,192 & 8\,192 & UD Spanish-GSD\\
-\bottomrule
-\end{tabular*}
-\caption{Rows in each draft projection. Full includes physical padding.}
-\label{tab:vocab}
-\end{table}
-
-Для FR32 взяли 16\,384 диалога UltraChat \citep{ultrachat} на LFM,
-а на Qwen~--- 4\,096 диалогов и 4\,985 предложений FLORES из части dev.
-Словарь Russian построили по 60\,964 редакционным аннотациям, на LFM добавили
-частоты из ответов модели. Источники Python и Spanish в табл.~\ref{tab:vocab}
-содержат 167 файлов и 14\,186 предложений соответственно.
-
-\subsection{Mixed Workload}
-Обычная смесь задач позволяет ускориться, один раз распознав тип запроса.
-Чтобы проверить пользу смены словаря \emph{внутри} ответа, мы составили
-\repo{evaluation/data/mixed.json}{12 отдельных заданий} для Qwen, по шесть
-на русском и испанском. В одном ответе нужно объяснить алгоритм, написать
-функцию на Python и разобрать первый из трёх примеров на исходном языке.
-Границы частей определяем по фактической разметке кода в ответе.
-Чтобы результат не зависел от заранее заданных границ, роутер
-не получает ни разметки частей, ни указания сменить словарь. Мы проверяем,
-сколько раз он изменил решение, какие словари выбирал в каждой части и
-как это повлияло на скорость всей генерации.
-
-Например, в задании \texttt{count\_restarts} требуется подсчитать, сколько
-раз показания счётчика уменьшились относительно предыдущего значения.
-Для входа \texttt{[4, 8, 2, 2, 5, 1]} функция должна вернуть 2. Сначала
-модели нужны слова для описания правила, затем синтаксис Python, а после
-кода~--- пояснение обоих уменьшений. Решения роутера для этого задания
-показаны на рис.~\ref{fig:switching}.
+\lead{HumanEval.}
+To compare AVR with published methods, we measured throughput separately
+on all 164 HumanEval tasks. We asked the model to return only the Python
+function. Some functions appeared in router training or calibration, so
+the \repo{paper/evidence/README.md}{repository} also reports results
+excluding those tasks.

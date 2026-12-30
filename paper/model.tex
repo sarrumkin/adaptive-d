@@ -1,167 +1,214 @@
 \section{Model Description}
-\subsection{Vocabulary Pruning in DSpark}
-В начале раунда известны запрос и подтверждённое начало ответа. Последний
-выданный токен $y_0$ назовём опорным. За один проход DSpark вычисляет скрытые
-состояния $h_1,\ldots,h_4$ для четырёх будущих позиций. Роутер выбирает
-словарь $V_i$ сразу для всего блока. Доступны полный словарь (Full),
-частотный список (FR32) и три специализированных списка (Russian, Python
-и Spanish). При смене словаря сохраняются и эти
-состояния, и кэш подтверждённого префикса (рис.~\ref{fig:projection}).
+\subsection{Vocabulary Pruning for Diffusion Drafters}
+A diffusion drafter computes hidden states $h_1,\ldots,h_K$ for $K$ future
+positions in a single pass. Both AVR implementations use $K=4$. Before
+the output projection, the router selects one of five draft vocabularies
+for the entire block. Switching vocabularies preserves the hidden states
+and the cache for the verified prefix (Figure~\ref{fig:projection}).
 
-\diagram{height=115mm}{projection}{fig:projection}{One round, from top to bottom. The router selects a vocabulary before
-either projection. Dashed arrows select the two matrices and the ID map. The target verifies the
-completed block using its full vocabulary.}
+\lead{Building the vocabularies.}
+The full output matrix (Full) has 128\,000 rows for LFM and 151\,936 for
+Qwen. To build the shorter lists, we tokenize each corpus separately for
+each model and rank tokens by frequency. We reserve 14 special token IDs
+for Qwen. For FR32 (32\,768 rows), we use 16\,384 UltraChat dialogues
+\citep{ultrachat} for LFM. For Qwen we use 4\,096 UltraChat dialogues
+and 4\,985 sentences from the FLORES-200 development set \citep{flores}.
 
-\noindent У \qwen{} полная выходная матрица $W$ имеет размер
-$151\,936\times2\,048$. Драфтер использует её для базовых оценок.
-Марковская поправка задаётся двумя матрицами $E$ и $M$ размера
-$151\,936\times256$ каждая. Строку $E[y_{j-1}]$ берём по исходному ID.
-Поэтому опорный токен может лежать за пределами выбранного списка.
+Each specialized vocabulary has 8\,192 rows. For Russian, we count tokens
+in 60\,964 editorial summaries and, for LFM, in 96 additional model
+responses. We use 167 files from CPython 3.13 for Python and 14\,186
+sentences from UD Spanish-GSD for Spanish. On Qwen, the Russian and
+Python lists share only 948 IDs. Switching between them changes most
+candidates while keeping the projection size constant.
 
-Пусть $g_i(k)$~--- исходный идентификатор токена на позиции $k$ в списке $V_i$.
-Заранее собираем $W_i$ и $M_i$ из строк $W$ и $M$ с номерами $g_i(k)$
-в одном порядке. Для каждой позиции $j$ получаем
+\lead{Pruning the projection.}
+Let $V_1$ be the full vocabulary, $W$ the full output matrix, and $g_i(k)$
+the original ID of the token at index $k$ in $V_i$. We assemble a matrix
+$W_i$ for each list in advance. In each round, we compute the base scores
+$b_j$ only for the selected vocabulary.
 \begin{equation}
- z_j=W_i h_j+M_i E[y_{j-1}]^\top,\qquad
- y_j=g_i\!\left(\underset{k}{\arg\max}\ z_j[k]\right).
- \label{eq:draft}
+ W_i[k,:]=W[g_i(k),:],\qquad b_j=W_i h_j,\qquad j=1,\ldots,K.
+ \label{eq:projection}
 \end{equation}
-Сразу для четырёх позиций вычисляем первое слагаемое. Затем по очереди
-добавляем поправку и восстанавливаем исходный ID для следующего шага.
-Целевая модель проверяет блок по полному словарю. До первого расхождения
-она принимает предложения драфтера и выдаёт своё продолжение.
+
+\diagram{height=96mm}{projection}{fig:projection}{One round of \adaptive{}. The router selects the vocabulary before both
+projections. Dashed arrows select the two matrices and the index map.}
+
+\noindent The drafter builds a draft block from $b_j$ (Section~\ref{sec:integration}).
+The target model checks the block using its full vocabulary. If the draft
+vocabulary lacks the first required token, the target rejects the entire
+block. If only the fourth is missing, it can still accept the first three.
 
 \newpage
-\subsection{Adaptive Vocabulary Router}
-Как оценить пять словарей до вычисления проекций? Мы прогнозируем,
-сколько первых токенов подряд целевая модель примет для каждого словаря (рис.~\ref{fig:choice}).
-Например, для продолжения \texttt{if not readings} выгодным может
-оказаться список Python. Сеть должна решить это по уже известному контексту.
+\subsection{Adaptive Vocabulary Routing}
+How can we compare five draft vocabularies before computing the projections?
+For each vocabulary, the router predicts how many consecutive tokens the
+target model will accept from the start of the block (Figure~\ref{fig:choice}).
+We call the last token of the verified prefix, $y_0$, the anchor.
 
 \diagram{width=.84\linewidth}{choice}{fig:choice}{Inside the router. The target state comes from the
 verified prefix. Each $l_i$ predicts the accepted length for one vocabulary. Only the selected
 vocabulary is used to draft the next block.}
 
-\lead{Что известно до выбора.}
-Из запроса и подтверждённой части ответа извлекаем 123 признака. Среди них
-частотные ранги, доля токенов из каждого списка в последних 1, 4, 16 и
-64 позициях, повторы и границы блока кода. Добавляем состояние целевой
-модели перед опорным токеном и первые три состояния драфтера до проекции.
-Каждый из четырёх векторов состояний содержит 2\,048 чисел. Всего на вход сети поступает
-8\,315 чисел. Метку задачи и будущие токены сеть не получает.
+\lead{Router inputs.}
+We extract 123 features from the prompt and the verified part of the
+response. These include frequency ranks, the fraction of tokens in each
+list over windows of 1, 4, 16, and 64 tokens, repetitions, and code block
+boundaries. We add the target model's state immediately before the anchor
+and the drafter's first three hidden states before projection. Each state
+has 2\,048 entries, giving 8\,315 inputs in total. The router has no
+access to task labels or future tokens.
 
-\lead{Прогноз принятия (retention).}
-Многослойный перцептрон (MLP) с одним скрытым слоем из 64 нейронов
-и активацией ReLU выдаёт 36 логитов. После сигмоиды получаем по девять вероятностей для каждой
-позиции $j$. Пусть $A_i$~--- длина принятого префикса для словаря $V_i$.
-Сеть оценивает вероятность $s_j$ события $A_1\ge j$ для полного словаря.
-Для каждого из четырёх коротких списков она оценивает вероятность потери
-префикса $m_{ij}$ при успехе полного и вероятность его сохранения $r_{ij}$
-при неудаче полного. Последнее возможно, если из списка исчез ошибочный
-кандидат с наибольшей оценкой. По формуле полной вероятности получаем
+\lead{Predicting acceptance.}
+A multilayer perceptron (MLP) with one hidden layer of 64 ReLU units
+produces 36 logits. Applying a sigmoid gives nine probabilities per
+position $j$. Let $A_i$ denote the accepted prefix length for $V_i$.
+The network estimates the probability $s_j$ that Full yields $A_1\ge j$.
+For each shorter list $V_i$, it estimates two conditional probabilities.
+Given that Full gets the first $j$ tokens right, $m_{ij}$ is the probability
+that pruning introduces an error. Given that Full makes an error within
+those $j$ tokens, $r_{ij}$ is the probability that the shorter list gets
+all $j$ right. By the law of total probability,
 \begin{equation}
  p_{1j}=s_j,\qquad
  p_{ij}=s_j(1-m_{ij})+(1-s_j)r_{ij}\quad(i>1),\qquad
  l_i=\sum_{j=1}^{4}p_{ij}.
  \label{eq:retention}
 \end{equation}
-Величина $p_{ij}$ оценивает вероятность принять все первые $j$ предложений. Угаданный
-третий токен бесполезен, если первый уже отклонён.
+Here $p_{ij}$ estimates the probability that the target accepts the first
+$j$ tokens. Summing these probabilities gives the expected accepted prefix
+length $l_i$.
 
-\lead{Выбор словаря.}
-Обычно к принятому префиксу добавляется один токен целевой модели.
-Если $C_i$~--- среднее время раунда со словарём $V_i$, выбираем
+\lead{Selecting a vocabulary.}
+The target model usually adds one token to the accepted prefix. Let $C_i$
+denote the mean round time for $V_i$. The router selects the vocabulary
+that maximizes the expected number of tokens per check minus a time penalty.
 \begin{equation}
  \mu_i=1+l_i,\qquad
  i^*=\underset{i}{\arg\max}\ \bigl(\mu_i-\lambda C_i\bigr).
  \label{eq:utility}
 \end{equation}
-Коэффициент $\lambda$ переводит дополнительное время в токены. На калибровке
-Qwen раунд с FR32 дороже раунда с 8K на 0,676~мс. При
-$\lambda=\text{\chosenLambda}$~токена/мс переход к FR32 оправдан, если сеть
-ожидает выигрыш более $0{,}676\lambda\approx0{,}066$ токена за раунд.
-Для перехода с FR32 на Full порог равен \fullThreshold{} токена.
+The coefficient $\lambda$ converts extra time into tokens. On the DSpark
+calibration set for Qwen, FR32 took 0.676~ms longer per round than an
+8K list. At $\lambda=\text{\chosenLambda}$~tokens/ms, switching to FR32
+pays off if the predicted gain exceeds $0.676\lambda\approx0.066$ tokens
+per round. The threshold for switching from FR32 to Full is
+\fullThreshold{} tokens.
 
 \newpage
-\subsection{Router Training}
-Обучаем только роутер. Веса целевой модели и DSpark остаются неизменными.
-Один обучающий пример (рис.~\ref{fig:training}) отвечает на вопрос, что произошло бы на том же
-префиксе при каждом из пяти возможных решений.
+\subsection{Router Training}\label{sec:training}
+We train only the router and freeze the target model and the drafter.
+Each training example captures how all five vocabularies would perform
+on the same prefix (Figure~\ref{fig:training}).
 
 \diagram{width=\linewidth}{training}{fig:training}{Training on Qwen. The observed continuation
 provides labels for all five drafts. It is never an input to the router.}
 
-\noindent При сборе данных для Qwen ответ ведёт \method{Full}. На каждом
-шаге мы сохраняем общие состояния и вычисляем все пять черновиков.
-Каждый сравниваем с продолжением целевой модели до первого расхождения.
-При обычной генерации выполняется только выбранная голова.
+\noindent For Qwen, we use \method{Full} to generate responses with each
+drafter. In every round we build five drafts from the same hidden states
+and compare each with the target model's continuation up to the first
+mismatch. For LFM, we reconstruct the alternative drafts from the top
+16 candidates per position under Full.
 
-Пусть цель выдала \texttt{a b c d}, полный словарь предложил
-\texttt{a b x y}, а Python~--- \texttt{a b c z}. Длины принятых префиксов
-равны двум и трём. На третьей позиции список Python исключил ошибочный
-вариант \texttt{x} и тем самым позволил принять ещё один токен.
-Именно такие случаи роутер должен научиться распознавать заранее.
+Suppose the target generates \mbox{\texttt{a b c d}}, Full proposes
+\mbox{\texttt{a b x y}}, and Python proposes \mbox{\texttt{a b c z}}. The accepted
+prefix lengths are two and three. By excluding the incorrect token
+\texttt{x} at the third position, Python gains one accepted token.
+The router must learn to anticipate such cases.
 
-\lead{Разметка и функция потерь.}
-Для каждой позиции $j$ проверяем, совпали ли все первые $j$ токенов.
-У полного словаря получаем четыре бинарные метки (табл.~\ref{tab:labels}). Для каждой из четырёх
-альтернатив различаем два случая. Всего у сети $4+4\cdot 4\cdot 2=36$ выходов.
+\lead{Deriving labels from the accepted prefix.}
+At position $j$, the label for $s_j$ is 1 if the target accepts at least
+$j$ consecutive tokens from Full and 0 otherwise. This label determines
+which of two outputs we train for each shorter vocabulary $V_i$.
 
-\begin{table}[!htbp]\small\centering
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr@{}}
-\toprule
-Output & Training condition & Positive label & Outputs\\
-\midrule
-Stock $s_j$ & Known Full outcome & $A_1\ge j$ & 4\\
-Miss $m_{ij}$ & Full succeeds, $A_1\ge j$ & $A_i<j$ & 16\\
-Rescue $r_{ij}$ & Full fails, $A_1<j$ & $A_i\ge j$ & 16\\
-\bottomrule
-\end{tabular*}
-\caption{Supervision for a prefix of length $j$. $A_i$ is the accepted draft length.}
-\label{tab:labels}
-\end{table}
+When Full preserves the prefix ($A_1\ge j$), we train \emph{Miss}. Its
+label is 1 if the shorter list introduces an error in the first $j$ tokens
+($A_i<j$). When Full fails ($A_1<j$), we train \emph{Rescue}. Its label
+is 1 if the shorter list preserves the entire prefix ($A_i\ge j$).
+In the example above, we label Rescue for Python at position three
+as 1 and skip Miss. The network has four outputs for Full and 16 each
+for Miss and Rescue.
 
-\noindent Если запись обрывается после двух совпадений, возможны длины от
-двух до четырёх. Первые две метки уже известны. Для третьей и четвёртой
-исключаем слагаемые с неизвестным исходом из функции потерь. Для Full
-требуем точную длину. В примере выше при $j=3$ обучаем выход Rescue для
-Python с меткой 1, а выход Miss для него пропускаем.
+We require the exact accepted prefix length for Full. For another vocabulary,
+a recording may end after two matches. In that case, we know the labels
+for the first two positions and exclude the last two from the loss.
 
-Для пакета из $B$ раундов обозначим через $y_{bk}$ бинарную метку
-выхода $k$, через $u_{bk}$ его логит и через $M_{bk}$ маску известного
-и применимого события. Тогда вклад данных в функцию потерь равен
+\lead{Loss function.}
+For a batch of $B$ rounds, let $y_{bk}$ be the binary label for output
+$k$ in round $b$, $u_{bk}$ its logit, and $M_{bk}$ a mask indicating
+whether the label is known and applicable. The data term of the loss is
 \begin{equation}
  \mathcal L_{\rm data}=\frac{1}{36B}
  \sum_{b=1}^{B}\sum_{k=1}^{36}M_{bk} w_k
  \left[\log(1+\exp u_{bk})-y_{bk}u_{bk}\right].
  \label{eq:loss}
 \end{equation}
-При $M_{bk}=0$ выход не влияет на градиент. Коэффициенты $w_k$
-повышают вес редко наблюдаемых событий, чтобы сеть училась распознавать
-случаи, в которых сокращённый словарь изменяет исход проверки.
+Outputs with $M_{bk}=0$ contribute no gradient. The weights $w_k$ give
+rare events more influence so the router learns when pruning changes
+the outcome of a check.
 
-Среднее и стандартное отклонение признаков считаем на обучающей выборке.
-Выравниваем вклад пяти групп входов~--- лексических признаков и четырёх
-скрытых состояний. К потерям~\eqref{eq:loss} добавляем $L_2$-регуляризацию
-с коэффициентом $3\cdot10^{-6}$. Используем
-Adam с шагом 0,002, dropout 0,2 и пакеты по 256 раундов.
-\repo{training/train.py}{Код обучения} задаёт точные веса и маски.
+We standardize features using training set statistics and balance the
+contributions of the lexical features and the four hidden states.
+We add $L_2$ regularization with coefficient $3\cdot10^{-6}$ to
+Equation~\eqref{eq:loss}. We use Adam with a learning rate of 0.002,
+dropout of 0.2, and batches of 256 rounds. The
+\repo{training/train.py}{training code} specifies the weights and masks.
 
-\lead{Калибровка.}
-Для каждого постоянного словаря делим суммарное время декодирования на число
-раундов. Три списка по 8\,192 токена получают общую цену. Между ними
-решает только прогноз принятия. После 2, 4, 8, 12 и 16 эпох на отдельных
-примерах подбираем $\lambda$ методом Динкельбаха~\citep{dinkelbach}.
-Чередуем выбор по~\eqref{eq:utility} и обновление
-$\lambda\leftarrow\sum_r\mu_{i_r}/\sum_r C_{i_r}$ до сходимости.
-Для сравнения эпох подставляем вместо прогноза нижнюю границу фактической
-длины на тех же префиксах. Итоговую скорость измеряем при генерации ответов.
+\lead{Calibration.}
+For each fixed vocabulary, we divide total decoding time by the number
+of rounds. The three 8\,192-token lists share one time estimate, so only
+predicted acceptance affects the choice among them. At epochs 2, 4, 8,
+12, and 16, we tune $\lambda$ on held-out examples using Dinkelbach's
+method~\citep{dinkelbach}. We alternate the selection in
+Equation~\eqref{eq:utility} with the update
+$\lambda\leftarrow\sum_r\mu_{i_r}/\sum_r C_{i_r}$ until convergence.
+To compare checkpoints, we replace the predicted length with the lower
+bound on the observed accepted length for the same prefixes. We measure
+final throughput on complete responses.
 
 \newpage
+\subsection{Integration with Diffusion Drafters}\label{sec:integration}
+Both drafters condition each token on its predecessor. The output head
+determines which matrices we can prune alongside $W$ and when we need
+to recover the original token IDs.
+
+\lead{\adaptive{}.}
+DSpark \citep{dspark} adds a Markov correction to the base scores in
+Equation~\eqref{eq:projection}. On Qwen, two matrices $E$ and $M$, each
+of size $151\,936\times256$, define this correction. We select the same
+rows in the same order for $M_i$ and $W_i$. At position $j$, we select
+the token as follows.
+\begin{equation}
+ z_j=b_j+M_i E[y_{j-1},:]^\top,\qquad
+ y_j=g_i\!\left(\underset{k}{\arg\max}\ z_j[k]\right).
+ \label{eq:draft}
+\end{equation}
+We compute $b_j$ in parallel across the block. We then apply the correction
+one position at a time and recover the original ID for the next step.
+We retain the full matrix $E$ because the anchor $y_0$ may fall outside
+the selected vocabulary.
+
+\lead{\adflash{}.}
+The DFlash2 selector \citep{dflash2} scores adjacent token pairs. At each
+position we take the 16 candidates with the highest scores $b_j$ within
+$V_i$. Taking the top 16 over the full vocabulary and then discarding
+tokens outside $V_i$ could leave an empty list.
+
+Before scoring pairs, we recover the original IDs using $g_i$. We keep
+both predecessor and successor tables intact. In parallel, we add a
+correction to each candidate's base score for every possible predecessor.
+Starting with $y_0$, we then choose the highest-scoring candidate at each
+step given the selected predecessor.
+
+On Qwen, both drafters use the same vocabularies and router architecture.
+Changing the drafter changes the hidden states, draft blocks, and round
+times. We therefore collect labels, train a router, and calibrate $C_i$
+and $\lambda$ separately for each drafter.
+
 \subsection{Example of a Routing Decision}
-В одном из ответов Qwen дописывает функцию после \texttt{if not readings}.
-С полным словарём роутер ожидает 3,54 принятого токена, со словарём
-Python~--- 3,52. Почему он всё же выбирает Python?
+Consider how \adaptive{} on Qwen continues a function after
+\texttt{if not readings}. The router predicts an accepted prefix of
+3.54 tokens for Full and 3.52 for Python. Why does it select Python?
 
 \begin{table}[!htbp]\small\centering
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
@@ -175,9 +222,10 @@ Vocabulary & Expected length $l_i$ & Cost $C_i$, ms & $1+l_i-\lambda C_i$\\
 \label{tab:example}
 \end{table}
 
-\noindent Как видно из табл.~\ref{tab:example}, переход от Python к FR32
-добавил бы к прогнозу лишь 0,016 токена, а для окупаемости нужно 0,066.
-Полный словарь ещё дороже. Целевая модель приняла все четыре токена
-из списка Python. В раунде 86 после \texttt{return} та же сеть ожидала
-1,88 токена с Python, но целевая модель отклонила уже первый.
-Поэтому эффект переключений оцениваем по времени генерации целых ответов.
+\noindent Table~\ref{tab:example} shows that switching from Python to FR32
+would add just 0.016 tokens to the expected length. The extra computation
+would require a gain of 0.066 tokens to break even. Full costs even more.
+The target model accepted all four tokens proposed with Python. In round
+86, after \texttt{return}, the same router predicted 1.88 accepted tokens
+with Python, yet the target rejected the first token. We therefore evaluate
+routing decisions by timing the generation of complete responses.
