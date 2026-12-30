@@ -1,0 +1,1234 @@
+{
+  "common": {
+    "tasks": 122,
+    "methods": {
+      "ar": {
+        "responses": 244,
+        "counted_tokens": 19992,
+        "decode_s": 366.691584,
+        "tps": 54.51993138735358,
+        "versus_ar": 1.0,
+        "mean_response_s": 1.7731392993811472,
+        "p95_response_s": 2.72052158475,
+        "completion_s": 432.6459890489999,
+        "tps_by_pass": [
+          54.53321834585626,
+          54.506650901979285
+        ],
+        "rounds": 0,
+        "proposed": 0,
+        "accepted": 0,
+        "acceptance": null,
+        "tokens_per_round": null,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 44,
+        "limit_rate": 0.18032786885245902,
+        "limits_by_pass": [
+          22,
+          22
+        ]
+      },
+      "ngram-2-4": {
+        "responses": 244,
+        "counted_tokens": 19998,
+        "decode_s": 345.083293,
+        "tps": 57.95122628553332,
+        "versus_ar": 1.0629365226783039,
+        "mean_response_s": 1.6844440039180326,
+        "p95_response_s": 2.7498586019,
+        "completion_s": 411.004336956,
+        "tps_by_pass": [
+          57.936952555117244,
+          57.96550705082364
+        ],
+        "rounds": 3266,
+        "proposed": 12866,
+        "accepted": 4600,
+        "acceptance": 0.3575314783149386,
+        "tokens_per_round": null,
+        "mismatched_ids": 2,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 2,
+        "differences": [
+          {
+            "id": "humaneval-py/44",
+            "rep": 0,
+            "tokens": true,
+            "stop": false
+          },
+          {
+            "id": "humaneval-py/44",
+            "rep": 1,
+            "tokens": true,
+            "stop": false
+          }
+        ],
+        "limits": 44,
+        "limit_rate": 0.18032786885245902,
+        "limits_by_pass": [
+          22,
+          22
+        ]
+      },
+      "dspark-4": {
+        "responses": 244,
+        "counted_tokens": 19998,
+        "decode_s": 229.873479,
+        "tps": 86.99568165495072,
+        "versus_ar": 1.5956674823536225,
+        "mean_response_s": 1.2282171246803277,
+        "p95_response_s": 1.9370381625,
+        "completion_s": 299.684978422,
+        "tps_by_pass": [
+          86.93597482367556,
+          87.05547055479958
+        ],
+        "rounds": 5074,
+        "proposed": 20214,
+        "accepted": 15060,
+        "acceptance": 0.7450281982784209,
+        "tokens_per_round": 3.941269215608987,
+        "mismatched_ids": 2,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 2,
+        "differences": [
+          {
+            "id": "humaneval-py/44",
+            "rep": 0,
+            "tokens": true,
+            "stop": false
+          },
+          {
+            "id": "humaneval-py/44",
+            "rep": 1,
+            "tokens": true,
+            "stop": false
+          }
+        ],
+        "limits": 44,
+        "limit_rate": 0.18032786885245902,
+        "limits_by_pass": [
+          22,
+          22
+        ]
+      },
+      "full": {
+        "responses": 244,
+        "counted_tokens": 19998,
+        "decode_s": 221.63155799999998,
+        "tps": 90.23083256040641,
+        "versus_ar": 1.65500634840007,
+        "mean_response_s": 1.194037703684426,
+        "p95_response_s": 1.8861809937499998,
+        "completion_s": 291.345199699,
+        "tps_by_pass": [
+          90.19587768125602,
+          90.26581454317414
+        ],
+        "rounds": 5074,
+        "proposed": 20214,
+        "accepted": 15060,
+        "acceptance": 0.7450281982784209,
+        "tokens_per_round": 3.941269215608987,
+        "mismatched_ids": 2,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 2,
+        "differences": [
+          {
+            "id": "humaneval-py/44",
+            "rep": 0,
+            "tokens": true,
+            "stop": false
+          },
+          {
+            "id": "humaneval-py/44",
+            "rep": 1,
+            "tokens": true,
+            "stop": false
+          }
+        ],
+        "limits": 44,
+        "limit_rate": 0.18032786885245902,
+        "limits_by_pass": [
+          22,
+          22
+        ],
+        "choices": {
+          "full": 5074,
+          "fr32": 0,
+          "russian": 0,
+          "python": 0,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "fr32": {
+        "responses": 244,
+        "counted_tokens": 19998,
+        "decode_s": 207.328558,
+        "tps": 96.45559778600303,
+        "versus_ar": 1.7691804690784483,
+        "mean_response_s": 1.1352810394549182,
+        "p95_response_s": 1.8076111231,
+        "completion_s": 277.00857362700003,
+        "tps_by_pass": [
+          96.3888508436179,
+          96.52243723372467
+        ],
+        "rounds": 5312,
+        "proposed": 21164,
+        "accepted": 14676,
+        "acceptance": 0.6934416934416935,
+        "tokens_per_round": 3.764683734939759,
+        "mismatched_ids": 2,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 2,
+        "differences": [
+          {
+            "id": "humaneval-py/44",
+            "rep": 0,
+            "tokens": true,
+            "stop": false
+          },
+          {
+            "id": "humaneval-py/44",
+            "rep": 1,
+            "tokens": true,
+            "stop": false
+          }
+        ],
+        "limits": 44,
+        "limit_rate": 0.18032786885245902,
+        "limits_by_pass": [
+          22,
+          22
+        ],
+        "choices": {
+          "full": 0,
+          "fr32": 5312,
+          "russian": 0,
+          "python": 0,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "python": {
+        "responses": 244,
+        "counted_tokens": 19998,
+        "decode_s": 212.38247399999997,
+        "tps": 94.16031192856339,
+        "versus_ar": 1.7270805287624547,
+        "mean_response_s": 1.1561562840163937,
+        "p95_response_s": 1.805478342,
+        "completion_s": 282.10213330000005,
+        "tps_by_pass": [
+          94.14052571594534,
+          94.18010646016002
+        ],
+        "rounds": 5628,
+        "proposed": 22420,
+        "accepted": 14510,
+        "acceptance": 0.6471900089206066,
+        "tokens_per_round": 3.553304904051173,
+        "mismatched_ids": 2,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 2,
+        "differences": [
+          {
+            "id": "humaneval-py/44",
+            "rep": 0,
+            "tokens": true,
+            "stop": false
+          },
+          {
+            "id": "humaneval-py/44",
+            "rep": 1,
+            "tokens": true,
+            "stop": false
+          }
+        ],
+        "limits": 44,
+        "limit_rate": 0.18032786885245902,
+        "limits_by_pass": [
+          22,
+          22
+        ],
+        "choices": {
+          "full": 0,
+          "fr32": 0,
+          "russian": 0,
+          "python": 5628,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "once": {
+        "responses": 244,
+        "counted_tokens": 19998,
+        "decode_s": 211.627079,
+        "tps": 94.49641366547425,
+        "versus_ar": 1.7332452785770307,
+        "mean_response_s": 1.1529198546885244,
+        "p95_response_s": 1.8135435813,
+        "completion_s": 281.31244454399996,
+        "tps_by_pass": [
+          94.55412495987194,
+          94.43877277650643
+        ],
+        "rounds": 5520,
+        "proposed": 21984,
+        "accepted": 14558,
+        "acceptance": 0.6622088791848617,
+        "tokens_per_round": 3.622826086956522,
+        "mismatched_ids": 2,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 2,
+        "differences": [
+          {
+            "id": "humaneval-py/44",
+            "rep": 0,
+            "tokens": true,
+            "stop": false
+          },
+          {
+            "id": "humaneval-py/44",
+            "rep": 1,
+            "tokens": true,
+            "stop": false
+          }
+        ],
+        "limits": 44,
+        "limit_rate": 0.18032786885245902,
+        "limits_by_pass": [
+          22,
+          22
+        ],
+        "choices": {
+          "full": 0,
+          "fr32": 2564,
+          "russian": 0,
+          "python": 2956,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "round": {
+        "responses": 244,
+        "counted_tokens": 19998,
+        "decode_s": 207.62747099999999,
+        "tps": 96.31673450378828,
+        "versus_ar": 1.766633450425249,
+        "mean_response_s": 1.1364626005655738,
+        "p95_response_s": 1.7650822973,
+        "completion_s": 277.296874538,
+        "tps_by_pass": [
+          96.3528383701806,
+          96.28065768384211
+        ],
+        "rounds": 5342,
+        "proposed": 21276,
+        "accepted": 14648,
+        "acceptance": 0.6884752773077646,
+        "tokens_per_round": 3.7435417446649195,
+        "mismatched_ids": 2,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 2,
+        "differences": [
+          {
+            "id": "humaneval-py/44",
+            "rep": 0,
+            "tokens": true,
+            "stop": false
+          },
+          {
+            "id": "humaneval-py/44",
+            "rep": 1,
+            "tokens": true,
+            "stop": false
+          }
+        ],
+        "limits": 44,
+        "limit_rate": 0.18032786885245902,
+        "limits_by_pass": [
+          22,
+          22
+        ],
+        "choices": {
+          "full": 160,
+          "fr32": 3122,
+          "russian": 2,
+          "python": 2014,
+          "spanish": 44
+        },
+        "switches": 2170,
+        "switched_responses": 244,
+        "switched_response_rate": 1.0,
+        "switch_rate": 0.42565712043938797
+      }
+    },
+    "contrasts": {
+      "ar": {
+        "candidate": "round",
+        "reference": "ar",
+        "delta_pct": 76.6633450425249,
+        "ci95_pct": [
+          71.755672930674,
+          81.69050646453879
+        ],
+        "by_pass_pct": [
+          76.68650648692557,
+          76.64020094902932
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          71.66657450774257,
+          81.0284482598116,
+          93.06421381378523,
+          91.84226016806004,
+          54.77095105112409,
+          73.1533637346526,
+          65.57409186405248,
+          80.48747772044314,
+          80.6699228934129,
+          80.5248216755652,
+          81.83082766775894,
+          83.61391151008387,
+          82.46136905463493,
+          76.15379363091542,
+          61.88666354899366,
+          68.71090493891265
+        ]
+      },
+      "ngram-2-4": {
+        "candidate": "round",
+        "reference": "ngram-2-4",
+        "delta_pct": 66.20309987785768,
+        "ci95_pct": [
+          60.00563478547823,
+          72.16593733883117
+        ],
+        "by_pass_pct": [
+          66.30636255594754,
+          66.09991455681407
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          81.41744088749157,
+          66.48550035979277,
+          73.50117748367946,
+          69.20509527894583,
+          58.83081601503595,
+          44.9889848581686,
+          53.07360273612185,
+          80.30756661511289,
+          79.9202523917796,
+          71.39161711321597,
+          82.28926645212591,
+          50.31639822913883,
+          78.70568147666872,
+          62.701062515272035,
+          47.79093680510271,
+          65.75595776569538
+        ]
+      },
+      "dspark-4": {
+        "candidate": "round",
+        "reference": "dspark-4",
+        "delta_pct": 10.714385670092753,
+        "ci95_pct": [
+          9.918850754125298,
+          11.608839749965984
+        ],
+        "by_pass_pct": [
+          10.83195255543452,
+          10.596906857490884
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          9.402957854979865,
+          10.36210709783969,
+          11.262810204255103,
+          10.258422491565188,
+          10.307417806926033,
+          8.536747697502767,
+          12.239898746080513,
+          12.100991173535647,
+          10.590794879594402,
+          11.266063870149123,
+          13.456342374269559,
+          8.657280932119992,
+          15.07606076276784,
+          12.093729290376555,
+          9.386045090005734,
+          8.804017815224885
+        ]
+      },
+      "full": {
+        "candidate": "round",
+        "reference": "full",
+        "delta_pct": 6.744814129147669,
+        "ci95_pct": [
+          5.943591166225061,
+          7.6601357024033545
+        ],
+        "by_pass_pct": [
+          6.8262107395669736,
+          6.6634784952736
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          5.359213161988707,
+          6.2145178768525655,
+          7.302871685308143,
+          6.163158945914726,
+          6.162627409167021,
+          4.668476395337096,
+          8.360649246997687,
+          8.219289777519446,
+          6.7796116266114925,
+          7.24723752909795,
+          9.503255200190509,
+          4.839979054077559,
+          11.305666853518037,
+          7.978505809490533,
+          5.389805765636924,
+          4.820933912354164
+        ]
+      },
+      "fr32": {
+        "candidate": "round",
+        "reference": "fr32",
+        "delta_pct": -0.14396601690533917,
+        "ci95_pct": [
+          -0.6177101613819636,
+          0.34536256295469303
+        ],
+        "by_pass_pct": [
+          -0.037361658658763286,
+          -0.25049051475679596
+        ],
+        "blocks": 16,
+        "wins": 5,
+        "by_block_pct": [
+          -1.6603431906747734,
+          0.2740939326228764,
+          -0.24837578717064046,
+          -0.7865191939520844,
+          0.8640497791414514,
+          1.3350332914964236,
+          -0.5770976371898606,
+          -0.1617013147225066,
+          -1.6505510808146662,
+          -0.7678923288365058,
+          -0.08008437651273459,
+          0.7907203162969223,
+          -0.01896517835208167,
+          -0.8127433219108582,
+          -0.43036958330398,
+          1.5359695599365342
+        ]
+      },
+      "python": {
+        "candidate": "round",
+        "reference": "python",
+        "delta_pct": 2.2901608236609583,
+        "ci95_pct": [
+          0.7554203197124337,
+          3.8819269760852855
+        ],
+        "by_pass_pct": [
+          2.350010940995362,
+          2.2303555417732213
+        ],
+        "blocks": 16,
+        "wins": 12,
+        "by_block_pct": [
+          6.184150015953227,
+          0.7554559638603076,
+          -2.598876594137578,
+          8.184398929901748,
+          1.377637502406981,
+          2.720726524013206,
+          -0.2265308700889257,
+          2.122554329601267,
+          3.7554681626257302,
+          5.45665767219099,
+          4.209847567246672,
+          3.565783452809357,
+          1.8725285482081189,
+          -1.106219689988297,
+          4.836710835554414,
+          -1.5015651494400206
+        ]
+      },
+      "once": {
+        "candidate": "round",
+        "reference": "once",
+        "delta_pct": 1.926338543130468,
+        "ci95_pct": [
+          0.7796803092779181,
+          2.993929433639573
+        ],
+        "by_pass_pct": [
+          1.9023108839218095,
+          1.950348202527552
+        ],
+        "blocks": 16,
+        "wins": 14,
+        "by_block_pct": [
+          3.5855602879067527,
+          0.15915617752546574,
+          -2.7141787114192795,
+          3.0840131828880235,
+          1.6597695451875616,
+          3.8336534324081573,
+          0.20796909220865967,
+          3.428220704288032,
+          3.010754416207506,
+          1.0466723421866275,
+          5.116929752986676,
+          1.168350282530639,
+          2.473441887906991,
+          -0.7479742822059876,
+          5.178076557087818,
+          2.235227246791749
+        ]
+      }
+    }
+  },
+  "v2": {
+    "tasks": 152,
+    "methods": {
+      "ar": {
+        "responses": 304,
+        "counted_tokens": 24668,
+        "decode_s": 452.49682,
+        "tps": 54.51530024012102,
+        "versus_ar": 1.0,
+        "mean_response_s": 1.7547726558749999,
+        "p95_response_s": 2.699557652649999,
+        "completion_s": 533.450887386,
+        "tps_by_pass": [
+          54.51929915339273,
+          54.51130191343553
+        ],
+        "rounds": 0,
+        "proposed": 0,
+        "accepted": 0,
+        "acceptance": null,
+        "tokens_per_round": null,
+        "mismatched_ids": 0,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 0,
+        "differences": [],
+        "limits": 50,
+        "limit_rate": 0.16447368421052633,
+        "limits_by_pass": [
+          25,
+          25
+        ]
+      },
+      "ngram-2-4": {
+        "responses": 304,
+        "counted_tokens": 24674,
+        "decode_s": 423.29800900000004,
+        "tps": 58.28990327237754,
+        "versus_ar": 1.069239333097877,
+        "mean_response_s": 1.6585676588585525,
+        "p95_response_s": 2.7326404357,
+        "completion_s": 504.20456829299997,
+        "tps_by_pass": [
+          58.27932524285099,
+          58.300485142546435
+        ],
+        "rounds": 3968,
+        "proposed": 15632,
+        "accepted": 5728,
+        "acceptance": 0.3664278403275333,
+        "tokens_per_round": null,
+        "mismatched_ids": 2,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 2,
+        "differences": [
+          {
+            "id": "humaneval-py/44",
+            "rep": 0,
+            "tokens": true,
+            "stop": false
+          },
+          {
+            "id": "humaneval-py/44",
+            "rep": 1,
+            "tokens": true,
+            "stop": false
+          }
+        ],
+        "limits": 50,
+        "limit_rate": 0.16447368421052633,
+        "limits_by_pass": [
+          25,
+          25
+        ]
+      },
+      "dspark-4": {
+        "responses": 304,
+        "counted_tokens": 24674,
+        "decode_s": 284.78943,
+        "tps": 86.63945147121507,
+        "versus_ar": 1.5892685372656536,
+        "mean_response_s": 1.2184938262269736,
+        "p95_response_s": 1.920577556249998,
+        "completion_s": 370.42212317299993,
+        "tps_by_pass": [
+          86.584975096029,
+          86.69399643898981
+        ],
+        "rounds": 6288,
+        "proposed": 25056,
+        "accepted": 18558,
+        "acceptance": 0.7406609195402298,
+        "tokens_per_round": 3.9239821882951653,
+        "mismatched_ids": 2,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 2,
+        "differences": [
+          {
+            "id": "humaneval-py/44",
+            "rep": 0,
+            "tokens": true,
+            "stop": false
+          },
+          {
+            "id": "humaneval-py/44",
+            "rep": 1,
+            "tokens": true,
+            "stop": false
+          }
+        ],
+        "limits": 50,
+        "limit_rate": 0.16447368421052633,
+        "limits_by_pass": [
+          25,
+          25
+        ]
+      },
+      "full": {
+        "responses": 304,
+        "counted_tokens": 24674,
+        "decode_s": 274.556221,
+        "tps": 89.86866118032707,
+        "versus_ar": 1.6485034620461914,
+        "mean_response_s": 1.1846318670197369,
+        "p95_response_s": 1.872961375049998,
+        "completion_s": 360.128087574,
+        "tps_by_pass": [
+          89.82993555625035,
+          89.90742020798443
+        ],
+        "rounds": 6288,
+        "proposed": 25056,
+        "accepted": 18558,
+        "acceptance": 0.7406609195402298,
+        "tokens_per_round": 3.9239821882951653,
+        "mismatched_ids": 2,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 2,
+        "differences": [
+          {
+            "id": "humaneval-py/44",
+            "rep": 0,
+            "tokens": true,
+            "stop": false
+          },
+          {
+            "id": "humaneval-py/44",
+            "rep": 1,
+            "tokens": true,
+            "stop": false
+          }
+        ],
+        "limits": 50,
+        "limit_rate": 0.16447368421052633,
+        "limits_by_pass": [
+          25,
+          25
+        ],
+        "choices": {
+          "full": 6288,
+          "fr32": 0,
+          "russian": 0,
+          "python": 0,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "fr32": {
+        "responses": 304,
+        "counted_tokens": 24674,
+        "decode_s": 256.295124,
+        "tps": 96.2718276294636,
+        "versus_ar": 1.7659597801978442,
+        "mean_response_s": 1.1245326495460528,
+        "p95_response_s": 1.7907682534999971,
+        "completion_s": 341.857925462,
+        "tps_by_pass": [
+          96.20543448177918,
+          96.33831247870856
+        ],
+        "rounds": 6568,
+        "proposed": 26174,
+        "accepted": 18096,
+        "acceptance": 0.691373118361733,
+        "tokens_per_round": 3.7566991473812426,
+        "mismatched_ids": 2,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 2,
+        "differences": [
+          {
+            "id": "humaneval-py/44",
+            "rep": 0,
+            "tokens": true,
+            "stop": false
+          },
+          {
+            "id": "humaneval-py/44",
+            "rep": 1,
+            "tokens": true,
+            "stop": false
+          }
+        ],
+        "limits": 50,
+        "limit_rate": 0.16447368421052633,
+        "limits_by_pass": [
+          25,
+          25
+        ],
+        "choices": {
+          "full": 0,
+          "fr32": 6568,
+          "russian": 0,
+          "python": 0,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "python": {
+        "responses": 304,
+        "counted_tokens": 24674,
+        "decode_s": 261.74187,
+        "tps": 94.26844852907944,
+        "versus_ar": 1.7292108474842762,
+        "mean_response_s": 1.1424101538125,
+        "p95_response_s": 1.8085138688,
+        "completion_s": 347.292686759,
+        "tps_by_pass": [
+          94.26541249427413,
+          94.27148475945603
+        ],
+        "rounds": 6936,
+        "proposed": 27636,
+        "accepted": 17914,
+        "acceptance": 0.6482124764799537,
+        "tokens_per_round": 3.557381776239908,
+        "mismatched_ids": 2,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 2,
+        "differences": [
+          {
+            "id": "humaneval-py/44",
+            "rep": 0,
+            "tokens": true,
+            "stop": false
+          },
+          {
+            "id": "humaneval-py/44",
+            "rep": 1,
+            "tokens": true,
+            "stop": false
+          }
+        ],
+        "limits": 50,
+        "limit_rate": 0.16447368421052633,
+        "limits_by_pass": [
+          25,
+          25
+        ],
+        "choices": {
+          "full": 0,
+          "fr32": 0,
+          "russian": 0,
+          "python": 6936,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "once": {
+        "responses": 304,
+        "counted_tokens": 24674,
+        "decode_s": 260.60794599999997,
+        "tps": 94.67861735881225,
+        "versus_ar": 1.7367347688040917,
+        "mean_response_s": 1.138628268799342,
+        "p95_response_s": 1.8250475356999996,
+        "completion_s": 346.142993715,
+        "tps_by_pass": [
+          94.72136134151674,
+          94.63591193602554
+        ],
+        "rounds": 6796,
+        "proposed": 27072,
+        "accepted": 17984,
+        "acceptance": 0.6643026004728132,
+        "tokens_per_round": 3.6306650971159504,
+        "mismatched_ids": 2,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 2,
+        "differences": [
+          {
+            "id": "humaneval-py/44",
+            "rep": 0,
+            "tokens": true,
+            "stop": false
+          },
+          {
+            "id": "humaneval-py/44",
+            "rep": 1,
+            "tokens": true,
+            "stop": false
+          }
+        ],
+        "limits": 50,
+        "limit_rate": 0.16447368421052633,
+        "limits_by_pass": [
+          25,
+          25
+        ],
+        "choices": {
+          "full": 36,
+          "fr32": 3038,
+          "russian": 0,
+          "python": 3722,
+          "spanish": 0
+        },
+        "switches": 0,
+        "switched_responses": 0,
+        "switched_response_rate": 0.0,
+        "switch_rate": 0.0
+      },
+      "round": {
+        "responses": 304,
+        "counted_tokens": 24674,
+        "decode_s": 256.199168,
+        "tps": 96.30788496549685,
+        "versus_ar": 1.7666211970088022,
+        "mean_response_s": 1.1241635009473683,
+        "p95_response_s": 1.7531185206499986,
+        "completion_s": 341.74570428799996,
+        "tps_by_pass": [
+          96.3491008528844,
+          96.26670432541277
+        ],
+        "rounds": 6592,
+        "proposed": 26262,
+        "accepted": 18074,
+        "acceptance": 0.6882187190617622,
+        "tokens_per_round": 3.7430218446601944,
+        "mismatched_ids": 2,
+        "mismatched_stops": 0,
+        "mismatched_pairs": 2,
+        "differences": [
+          {
+            "id": "humaneval-py/44",
+            "rep": 0,
+            "tokens": true,
+            "stop": false
+          },
+          {
+            "id": "humaneval-py/44",
+            "rep": 1,
+            "tokens": true,
+            "stop": false
+          }
+        ],
+        "limits": 50,
+        "limit_rate": 0.16447368421052633,
+        "limits_by_pass": [
+          25,
+          25
+        ],
+        "choices": {
+          "full": 204,
+          "fr32": 3878,
+          "russian": 2,
+          "python": 2452,
+          "spanish": 56
+        },
+        "switches": 2662,
+        "switched_responses": 304,
+        "switched_response_rate": 1.0,
+        "switch_rate": 0.42334605597964375
+      }
+    },
+    "contrasts": {
+      "ar": {
+        "candidate": "round",
+        "reference": "ar",
+        "delta_pct": 76.66211970088021,
+        "ci95_pct": [
+          72.05622071115168,
+          81.29691496658361
+        ],
+        "by_pass_pct": [
+          76.72476049591444,
+          76.59953247545843
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          73.4852331193808,
+          79.9714033034689,
+          91.88205099320321,
+          90.56846533578675,
+          59.04501092470345,
+          73.81089588922532,
+          61.44176421146996,
+          80.09603982749793,
+          82.63854668079615,
+          75.05648043144792,
+          76.77048139407512,
+          83.5030252882764,
+          86.42507327640045,
+          78.62674524957221,
+          65.75370582690365,
+          71.13291630940613
+        ]
+      },
+      "ngram-2-4": {
+        "candidate": "round",
+        "reference": "ngram-2-4",
+        "delta_pct": 65.2222418614568,
+        "ci95_pct": [
+          60.16445675491168,
+          70.17640579023875
+        ],
+        "by_pass_pct": [
+          65.32295192402448,
+          65.12161792485567
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          75.41721712886165,
+          65.79290961645779,
+          73.8983760109724,
+          71.37921429813359,
+          62.996418531643705,
+          46.20363840999748,
+          53.38087133756406,
+          80.39064667174709,
+          75.28264316347463,
+          67.50623434273031,
+          77.29222637349164,
+          52.090506104051215,
+          70.93176097777152,
+          58.518779497769934,
+          54.33938674503642,
+          65.00592250700798
+        ]
+      },
+      "dspark-4": {
+        "candidate": "round",
+        "reference": "dspark-4",
+        "delta_pct": 11.15938908903873,
+        "ci95_pct": [
+          10.36840270750694,
+          11.977654358504754
+        ],
+        "by_pass_pct": [
+          11.276928527179564,
+          11.041950169132742
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          9.933891392691695,
+          11.130479162573437,
+          11.614876326878253,
+          11.398913461433269,
+          10.066866678217966,
+          8.43235303410681,
+          12.816214286601069,
+          12.814678740341524,
+          11.078212125051579,
+          11.253974125692356,
+          13.364700649575534,
+          8.854069272615671,
+          14.672568703576626,
+          12.422931984983965,
+          10.871869807906753,
+          9.238367577486862
+        ]
+      },
+      "full": {
+        "candidate": "round",
+        "reference": "full",
+        "delta_pct": 7.165149341936972,
+        "ci95_pct": [
+          6.387705966415548,
+          7.986109780701422
+        ],
+        "by_pass_pct": [
+          7.257230294406525,
+          7.0731471359285925
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          5.849453451129216,
+          6.962588437223238,
+          7.618943986498827,
+          7.267355372826811,
+          6.110511443453692,
+          4.611965088957959,
+          8.929131104005418,
+          8.72636198500305,
+          7.146410928945701,
+          7.252490166449088,
+          9.367816980021693,
+          5.032376890674106,
+          10.86415333888857,
+          8.294109922026728,
+          6.792004745430935,
+          5.2457812331959675
+        ]
+      },
+      "fr32": {
+        "candidate": "round",
+        "reference": "fr32",
+        "delta_pct": 0.03745367354197615,
+        "ci95_pct": [
+          -0.3896725498558795,
+          0.5005149980850765
+        ],
+        "by_pass_pct": [
+          0.14933290606617966,
+          -0.0743298812833304
+        ],
+        "blocks": 16,
+        "wins": 7,
+        "by_block_pct": [
+          -1.1467441021735247,
+          0.4228980419240358,
+          -0.13132764582336476,
+          -0.5683941530500114,
+          0.45742695919408494,
+          1.6526960742072827,
+          -0.37414166635265644,
+          -0.3964492302357625,
+          -0.849111523257684,
+          -0.6759584320021106,
+          0.23274512293176564,
+          0.6029126769120374,
+          1.573181436303006,
+          -0.9382142624411061,
+          -0.3768120168271327,
+          1.4349532036647794
+        ]
+      },
+      "python": {
+        "candidate": "round",
+        "reference": "python",
+        "delta_pct": 2.163434816462795,
+        "ci95_pct": [
+          0.7223549599144186,
+          3.688395260135603
+        ],
+        "by_pass_pct": [
+          2.2104484598068685,
+          2.1164613785894737
+        ],
+        "blocks": 16,
+        "wins": 12,
+        "by_block_pct": [
+          6.740053573891647,
+          1.122280065277459,
+          -2.174337435929863,
+          6.357811362847521,
+          -0.576927525851012,
+          0.9858884210083074,
+          0.8960625390275423,
+          1.31412686080703,
+          2.099260622689725,
+          4.741999617227055,
+          3.1250362954126976,
+          3.153244025141766,
+          1.5881909070531774,
+          -0.11435390431291381,
+          7.459816991753332,
+          -1.5815759628305393
+        ]
+      },
+      "once": {
+        "candidate": "round",
+        "reference": "once",
+        "delta_pct": 1.7208400926578937,
+        "ci95_pct": [
+          0.5684196651839413,
+          2.9753763198303655
+        ],
+        "by_pass_pct": [
+          1.7184502928530243,
+          1.7232278487363972
+        ],
+        "blocks": 16,
+        "wins": 12,
+        "by_block_pct": [
+          4.069296758728824,
+          0.5962345114502332,
+          -2.2869214645776736,
+          2.7415701514439172,
+          -0.33729855562706357,
+          1.9171954260043478,
+          -0.6519110345219792,
+          3.034615508601668,
+          1.509327890563883,
+          1.396192837575727,
+          4.386637066779198,
+          0.8803158989930893,
+          2.4729146811171665,
+          -0.9086853759655678,
+          7.792330258855462,
+          1.7348086986651134
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<signal name="gain" label="Round vs fixed" digits="2" unit="%" better="higher" sign="true"/>
+<signal name="low" label="95% lower" digits="2" unit="%" better="higher" sign="true"/>
+<signal name="high" label="95% upper" digits="2" unit="%" better="higher" sign="true"/>
+<signal name="mismatches" label="Round vs AR mismatches" digits="0" better="lower"/>
+<signal name="round_tps" label="Round" digits="2" unit="tok/s" better="higher"/>
+<signal name="ar_tps" label="AR" digits="2" unit="tok/s" better="higher"/>
+<signal name="fr32_tps" label="FR32" digits="2" unit="tok/s" better="higher"/>
+<signal name="python_tps" label="Python" digits="2" unit="tok/s" better="higher"/>
+<signal name="once_tps" label="Once" digits="2" unit="tok/s" better="higher"/>
+<view headline="gain round_tps">
+  <stats of="gain low high mismatches"/>
+  <chart y="round_tps ar_tps fr32_tps python_tps once_tps" phase="eval" title="Decode speed per block"/>
+</view>

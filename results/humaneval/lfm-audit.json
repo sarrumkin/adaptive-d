@@ -1,0 +1,116 @@
+{
+  "run": "f50f8343-e904-4c8b-a421-312aca2b138b",
+  "manifest_sha256": "202cad818faa00553d3b0016b0d8ea7d4eae9f0e404bb7ed8ea58e39d7118190",
+  "series": 256,
+  "checked_rounds": {
+    "full": 6738,
+    "fr32": 7040,
+    "python": 7448,
+    "once": 7286,
+    "round": 7060
+  },
+  "across_pass_differences": [],
+  "paired_ar_checks": 2296,
+  "mismatched_pairs": 14,
+  "agreement": {
+    "cases": [
+      {
+        "id": "humaneval-py/44",
+        "rep": 0,
+        "heldout": true,
+        "ar_length": 78,
+        "ar_stop": "eos",
+        "variants": [
+          {
+            "modes": [
+              "dspark-4",
+              "fr32",
+              "full",
+              "ngram-2-4",
+              "once",
+              "python",
+              "round"
+            ],
+            "length": 81,
+            "stop": "eos",
+            "first": {
+              "position": 48,
+              "ar_token": 2552,
+              "other_token": 28325
+            }
+          }
+        ]
+      },
+      {
+        "id": "humaneval-py/44",
+        "rep": 1,
+        "heldout": true,
+        "ar_length": 78,
+        "ar_stop": "eos",
+        "variants": [
+          {
+            "modes": [
+              "dspark-4",
+              "fr32",
+              "full",
+              "ngram-2-4",
+              "once",
+              "python",
+              "round"
+            ],
+            "length": 81,
+            "stop": "eos",
+            "first": {
+              "position": 48,
+              "ar_token": 2552,
+              "other_token": 28325
+            }
+          }
+        ]
+      }
+    ],
+    "control": "full",
+    "round_vs_control_differences": [],
+    "heldout_all_agree": {
+      "omitted": [
+        "humaneval-py/44"
+      ],
+      "tasks": 146,
+      "blocks": 16,
+      "contrast": {
+        "candidate": "round",
+        "reference": "full",
+        "delta_pct": 7.110641844506738,
+        "ci95_pct": [
+          6.265366068581539,
+          8.003278413317808
+        ],
+        "by_pass_pct": [
+          7.202859116847593,
+          7.018503100710616
+        ],
+        "blocks": 16,
+        "wins": 16,
+        "by_block_pct": [
+          5.691902360927936,
+          7.645867976175036,
+          7.618943986498827,
+          6.70461047133446,
+          5.007572044570785,
+          4.611965088957959,
+          8.929131104005418,
+          9.360480250472293,
+          7.146410928945701,
+          6.86697604968447,
+          9.367816980021693,
+          5.032376890674106,
+          10.86415333888857,
+          8.294109922026728,
+          6.792004745430935,
+          5.2457812331959675
+        ]
+      }
+    }
+  },
+  "excluding_retried_blocks": null
+}

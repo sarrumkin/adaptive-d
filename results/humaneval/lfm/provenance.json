@@ -1,0 +1,106 @@
+{
+  "model": "LFM2.5-2.6B Q8_0",
+  "methods": [
+    "ar",
+    "ngram-2-4",
+    "dspark-4",
+    "full",
+    "fr32",
+    "python",
+    "once",
+    "round"
+  ],
+  "primary": "full",
+  "requests": 2624,
+  "run": "f50f8343-e904-4c8b-a421-312aca2b138b",
+  "revision": "1a91ac2992d2886b600aa17cefc2e7b411b3e04a",
+  "experiment": "lfm2-5-2-6b-humaneval-python-eight-methods",
+  "hardware": "Apple M1 Pro",
+  "macos": "26.5.2",
+  "python": "3.12.7",
+  "numpy": "2.2.6",
+  "tokenizers": "0.22.2",
+  "source": {
+    "sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+    "url": "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz"
+  },
+  "index_sha256": "5c343e5b392abe5a1efec867d9b1a671d7dfb6b4b452566948c930a859d6b963",
+  "assets": {
+    "inputs": {
+      "LFM2.5-2.6B-Q8_0.gguf": "36587fdf27bdfc69caf2637273679a0870ec155162161bde6fd16e8c70bdb757",
+      "LFM2.5-2.6B-DSpark-Q8_0.gguf": "85a98fafdaf1328b6876fd1360d7ed69e74c6cefc14dd07fb6306e1940386c87",
+      "adaptive.bin": "1b63d51a7275c0fa6b8ba1fbba03fea9fb6c2aed37e4312ff4b113f5042849d4"
+    },
+    "binaries": {
+      "libllama-server-impl.dylib": "d2a3022258dcf9c8bc67ea0766f74c8e974adebbe52d80472434be2e785f3be3",
+      "libggml-blas.0.25.3.dylib": "6496e834a8f89c1620ef90d0d956a2b28e8bf99b9a1895d409b947437eb002eb",
+      "libggml.0.25.3.dylib": "2689c4f584202d82d86d8d079cae06cdbebc61fef159dfb626f147596de499e0",
+      "libggml-cpu.0.25.3.dylib": "2c2a5596273f8fc0ab260d2271205f5177191b2bb2d9db2275ff2ff6d76a7796",
+      "libmtmd.0.5.0.dylib": "a2a81c15c523f628cca59a308c87e8a9498244056ca028e64f6752e848dfe761",
+      "libllama.0.5.0.dylib": "db7295dd0f1a33f6d0e4c22449717f618548a2123f9cb480ef6c1ebb83e36b45",
+      "libggml-metal.0.25.3.dylib": "9c42cc05cf5d885f254a1b8d7de89720a483aa60642544e0eb8e30511048ba63",
+      "libllama-common.0.5.0.dylib": "a405271e11ee4a595abdfbdc9cb247b278ba927054944fd824c529ef3f9e84bc",
+      "libggml-base.0.25.3.dylib": "1c33be55f5666d5ceedc576d5d1703146ab263ef4681e7f2daffc54c9ed168fc",
+      "llama-server": "9b6b88d200b17872176194a1df850ff721929e41afa3b2f3a413fdac38db7a80"
+    },
+    "revision": "2145525a4081d66ff1a87cf43ef809f95a85ac0c",
+    "patch_sha256": "3f2c535eea781ac850d78fbaebda9f4a1dd9116f94d6b1ab71650b017035825f",
+    "engine": {
+      "k": 4,
+      "verification": "l4",
+      "context": 2048,
+      "batch": 64,
+      "slots": 1,
+      "greedy": true
+    },
+    "router": {
+      "features": "shared",
+      "architecture": "mlp",
+      "objective": "retention",
+      "seed": 20261220,
+      "width": 64,
+      "lr": 0.002,
+      "regularization": 3e-06,
+      "dropout": 0.2,
+      "batch": 256,
+      "checkpoints": [
+        2,
+        4,
+        8,
+        12,
+        16
+      ],
+      "policy": {
+        "prices": [
+          45.93519500883392,
+          40.88317814425517,
+          39.152349568894046,
+          39.152349568894046,
+          39.152349568894046
+        ],
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lambda": 0.07508091520152423
+      },
+      "epoch": 4,
+      "weights_sha256": "54f99c52b6a8297b4fac98ca0613d2a2ec12e4e78b11c3ab9be36d5c494f6ddb",
+      "parameters": 534564,
+      "train_examples": 31085,
+      "training": [
+        "archive",
+        "train",
+        "direct_train"
+      ]
+    },
+    "history_sha256": "a3d29d251e5bae7a1ed9283ef1dc3be4ac316b5f80e48334c3f8dd9f5ebe312f",
+    "panel_sha256": "ebe72f417778615ad73f471d7bbdf6f6da9260c6398f769990f387a25d1d47ec"
+  },
+  "protocol_sha256": "01dba27c52776cddcbc25e7a7641189b92bf49df5195d6bb53e17c83b88945ec",
+  "seed": 20261228,
+  "resamples": 50000
+}

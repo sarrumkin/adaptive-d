@@ -1,0 +1,84 @@
+--- a/src/LFM2.5-2.6B/router/live-k4.cpp
++++ b/src/LFM2.5-2.6B/router/live-k4.cpp
+@@ -97,4 +97,7 @@
+     const FixedVerification verification{std::getenv("ADAPTIVE_VERIFICATION")};
+     bool trace = false;
++    bool once = false;
++    int fixed = -1, saved = -1, request = -1;
++    std::ofstream events;
+     double price[6]; // Five head costs in ms, followed by the calibrated cost multiplier.
+     floats mean, sd, scale, a, b, c, d, rows;
+@@ -106,4 +109,15 @@
+     bool direct = false;
+     live_k4(const llama_model *target, const llama_model *draft) {
++        if (const char *mode = std::getenv("ADAPTIVE_MODE")) {
++            if (!std::strcmp(mode, "full")) fixed = 0;
++            else if (!std::strcmp(mode, "fr32")) fixed = 1;
++            else if (!std::strcmp(mode, "python")) fixed = 3;
++            else if (!std::strcmp(mode, "once")) once = true;
++            else GGML_ASSERT(!std::strcmp(mode, "round"));
++        }
++        if (const char *path = std::getenv("ADAPTIVE_EVENTS")) {
++            events.open(path, std::ios::binary);
++            GGML_ASSERT(events.good());
++        }
+         trace = std::getenv("ADAPTIVE_TRACE") != nullptr;
+         std::ifstream stream(std::getenv("ADAPTIVE_BUNDLE"), std::ios::binary);
+@@ -149,4 +163,6 @@
+     void begin(const llama_token *data, int n) {
+         GGML_ASSERT(n >= 3);
++        ++request;
++        saved = -1;
+         prompt.assign(data, data + n);
+         seen.fill(0);
+@@ -267,8 +283,18 @@
+                 const float *shared, llama_token *result, int limit) {
+         GGML_ASSERT(!prompt.empty() && pos >= int(prompt.size()) && anchor >= 0 && anchor < V && limit > 0);
+-        features(history, pos, anchor, lfm, shared);
+-        const int selected = choose();
++        int selected = once ? saved : fixed;
++        if (selected < 0) {
++            features(history, pos, anchor, lfm, shared);
++            selected = choose();
++            if (once) saved = selected;
++        }
+         const int length = verification.length(limit);
+         heads[selected].run(backend.get(), anchor, shared, result);
++        if (events.is_open()) {
++            const int32_t event[] = {request, pos, selected, anchor, length,
++                                     result[0], result[1], result[2], result[3]};
++            events.write(reinterpret_cast<const char *>(event), sizeof(event));
++            GGML_ASSERT(events.good());
++        }
+         if (trace) {
+             static const char *names[] = {"full", "fr32", "russian", "python", "spanish"};
+--- a/src/LFM2.5-2.6B/patches/llama.cpp.patch
++++ b/src/LFM2.5-2.6B/patches/llama.cpp.patch
+@@ -129,2 +129,27 @@
+              if (is_dflash2) {
+                  const float * lattice = llama_get_embeddings_nextn(ctx_dft);
++--- a/tools/server/server-common.h
+++++ b/tools/server/server-common.h
++@@ -361,4 +361,5 @@
++     uint64_t n_draft_tokens      = 0;
++     uint64_t n_draft_accepted    = 0;
+++    uint64_t n_draft_max_actual  = 0;
++     uint64_t n_draft_verif_steps = 0;
++
++--- a/tools/server/server-context.cpp
+++++ b/tools/server/server-context.cpp
++@@ -3054,4 +3054,5 @@
++
++             slot.stats.n_draft_tokens += draft.size();
+++            slot.stats.n_draft_max_actual = std::max<uint64_t>(slot.stats.n_draft_max_actual, draft.size());
++
++             // TODO: avoid restoring the draft context and re-evaluating the drafted tokens when not needed [TAG_SPEC_AVOID_DRAFT_REEVAL]
++--- a/tools/server/server-common.cpp
+++++ b/tools/server/server-common.cpp
++@@ -100,4 +100,6 @@
++         base["draft_n"]          = n_draft_tokens;
++         base["draft_n_accepted"] = n_draft_accepted;
+++        base["draft_rounds"]     = n_draft_verif_steps;
+++        base["draft_max_actual"] = n_draft_max_actual;
++     }
++
