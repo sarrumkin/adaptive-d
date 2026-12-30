@@ -1,0 +1,66 @@
+{
+  "ar": {
+    "mixed": {
+      "n": 12,
+      "limit": 2,
+      "metric": "structure",
+      "value": 11
+    }
+  },
+  "dflash2-4": {
+    "mixed": {
+      "n": 12,
+      "limit": 2,
+      "metric": "structure",
+      "value": 11
+    }
+  },
+  "fr32": {
+    "mixed": {
+      "n": 12,
+      "limit": 2,
+      "metric": "structure",
+      "value": 11
+    }
+  },
+  "python": {
+    "mixed": {
+      "n": 12,
+      "limit": 2,
+      "metric": "structure",
+      "value": 11
+    }
+  },
+  "once": {
+    "mixed": {
+      "n": 12,
+      "limit": 2,
+      "metric": "structure",
+      "value": 11
+    }
+  },
+  "round": {
+    "mixed": {
+      "n": 12,
+      "limit": 2,
+      "metric": "structure",
+      "value": 11
+    }
+  },
+  "general": {
+    "mixed": {
+      "n": 12,
+      "limit": 2,
+      "metric": "structure",
+      "value": 11
+    }
+  },
+  "specialists": {
+    "mixed": {
+      "n": 12,
+      "limit": 2,
+      "metric": "structure",
+      "value": 11
+    }
+  }
+}
